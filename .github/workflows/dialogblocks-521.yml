@@ -1,0 +1,91 @@
+name: DialogBlocks 5.21
+on:
+  push:
+    branches: [main]
+    tags: [ci-release-5.21-*]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a prerelease to this private repository
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  linux:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install GTK2 toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-12 g++-12 libgtk2.0-dev libpng-dev zlib1g-dev libjpeg-dev libexpat1-dev libx11-dev libsm-dev libxt-dev libgl-dev libglu1-mesa-dev libxpm-dev xvfb xauth
+      - name: Build and exercise the Linux package
+        run: bash ci/linux.sh "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux
+          path: |
+            ${{ runner.temp }}/out/*.txt
+            ${{ runner.temp }}/out/*.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-package
+          path: ${{ runner.temp }}/out/*.tar.gz
+          if-no-files-found: error
+  windows:
+    if: github.event.repository.private == true
+    runs-on: windows-2022
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build, install, and exercise the Windows package
+        shell: powershell
+        run: ./ci/windows.ps1 -Output "$env:RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: windows
+          path: |
+            ${{ runner.temp }}/out/*.txt
+            ${{ runner.temp }}/out/*.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-package
+          path: |
+            ${{ runner.temp }}/out/*.zip
+            ${{ runner.temp }}/out/*.exe
+          if-no-files-found: error
+  prerelease:
+    if: github.event.repository.private == true && ((github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/ci-release-5.21-')))
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: '*-package'
+          path: packages
+          merge-multiple: true
+      - name: Publish tested packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = private
+          cd packages
+          test -n "$(find . -maxdepth 1 -name '*.exe' -print -quit)"
+          sha256sum -- *.zip *.exe *.tar.gz > SHA256SUMS
+          tag="v5.21-ci-$GITHUB_RUN_ID"
+          if [[ "$GITHUB_REF" == refs/tags/ci-release-5.21-* ]]; then
+            tag="$GITHUB_REF_NAME"
+          fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "DialogBlocks 5.21 CI $GITHUB_RUN_NUMBER" --notes "Windows x86 and Linux GTK2 x86-64 packages built from commit $GITHUB_SHA. Both passed fresh-profile C++/XRC generation without a registration key." -- *.zip *.exe *.tar.gz SHA256SUMS
