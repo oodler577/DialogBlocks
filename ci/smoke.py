@@ -11,7 +11,14 @@ with tempfile.TemporaryDirectory() as directory:
     env = dict(os.environ, HOME=directory, XDG_CONFIG_HOME=directory,
                APPDATA=directory, LOCALAPPDATA=directory, USERPROFILE=directory)
     results = []
-    for command in (['--version'], ['--generate', str(project)], ['--resource', str(project)]):
+    # Windows displays --version in a modal wxLog GUI. The PowerShell
+    # packager checks the version from the executable's PE resource.
+    commands = ([] if os.name == 'nt' else [['--version']])
+    commands.extend((['--generate', str(project)], ['--resource', str(project)]))
+    for command in commands:
+        if command[0] == '--resource':
+            for old_resource in project.parent.glob('*.xrc'):
+                old_resource.unlink()
         if command != ['--version']:
             command[1:1] = ['--write', str(output / (command[0][2:] + '.log'))]
         run = subprocess.run([str(exe), *command], cwd=profile, env=env,
