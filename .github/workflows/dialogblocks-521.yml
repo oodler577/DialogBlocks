@@ -120,6 +120,8 @@ jobs:
             target_run=$(gh run list --repo "$GITHUB_REPOSITORY" --commit 9be03d9358285a9612ea0003c4ce87b8281634e7 --branch ci-release-5.21-5 --json databaseId --jq '.[0].databaseId')
             for run_id in "$target_run"; do
               printf '\nStep status for run %s\n' "$run_id"
+              curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/150164221745/logs" \
+                | grep -iE 'fatal error|error (C|U|LNK)[0-9]+|returned|##\[error\]' | tail -25 || true
               gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs" \
                 --jq '.jobs[] | {name, conclusion, steps: [.steps[] | {name, conclusion}]}'
               gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs" \
