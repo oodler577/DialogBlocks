@@ -110,13 +110,15 @@ jobs:
           {
             printf 'Run: %s/%s/actions/runs/%s\nLinux: %s\nWindows: %s\nRelease: %s\n' \
               "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$LINUX_RESULT" "$WINDOWS_RESULT" "$RELEASE_RESULT"
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
-              --jq '.jobs[] | select(.conclusion == "failure") | [.id, .name, .html_url] | @tsv' |
-            while IFS=$'\t' read -r id name url; do
-              printf '\nFailed job: %s\n%s\n' "$name" "$url"
-              curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" |
-                grep -iE 'fatal error|error (C|U|LNK)[0-9]+|returned|##\[error\]|not found|unexpected|missing|could not|cannot' |
-                tail -35 | cut -c1-650 || true
+            target=$(gh run list --repo "$GITHUB_REPOSITORY" --branch ci-windows-5.21-1 --json databaseId --jq '.[0].databaseId')
+            printf 'Target: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$target"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$target/jobs" \
+              --jq '.jobs[] | {id, name, status, conclusion, steps: [.steps[] | {name, conclusion}]}'
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$target/jobs" \
+              --jq '.jobs[] | select(.conclusion == "failure") | .id' |
+            while read -r id; do
+              curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" \
+                | grep -iE 'fatal error|error (C|U|LNK)[0-9]+|returned|##\[error\]|missing|unexpected|could not|cannot' | tail -28 | cut -c1-700 || true
             done
             if [[ "$RELEASE_RESULT" == success ]]; then
               gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json url,assets --jq '.url, (.assets[] | .name)'
