@@ -14,7 +14,7 @@ In 2026, Julian shared the DialogBlocks 5.21 source with Brett Estrade, along wi
 
 ## The DialogBlocks 5.21 preservation snapshot
 
-The [archive branch](https://github.com/oodler577/DigitalBlocks/tree/archive/original-5.21) and the [annotated archive tag](https://github.com/oodler577/DigitalBlocks/tree/archive-5.21) both point to [the reviewed import](https://github.com/oodler577/DigitalBlocks/commit/eb4de492835066f73c1e042aaa06f9457ca12ff7) (`eb4de492835066f73c1e042aaa06f9457ca12ff7`). Keep both refs at that commit. Build fixes, documentation, and new development belong on `main`. The reviewed import records the original source baseline. The [README](README.md) lists the source archives, their checksums, and the scope of the import.
+The [annotated archive tag](https://github.com/oodler577/DigitalBlocks/tree/archive-5.21) pins [the reviewed import](https://github.com/oodler577/DigitalBlocks/commit/eb4de492835066f73c1e042aaa06f9457ca12ff7) (`eb4de492835066f73c1e042aaa06f9457ca12ff7`). The [archive branch](https://github.com/oodler577/DigitalBlocks/tree/archive/original-5.21) adds a README and licensing notice to that snapshot. Build fixes and new development belong on `main`. The reviewed import records the original source baseline. The [README](README.md) lists the source archives, their checksums, and the scope of the import.
 
 The historical Windows installer is `DialogBlocks-5.21-Setup.exe`. The copy supplied with the handoff measures 8,096,106 bytes and has SHA-256 `ea333f50a6fe0a0409b2d5198abe9e63548dfdb446ab0f8689379fcb327205b7`. The original installer is retained with the private handoff. Its distribution is a separate decision from distribution of the source and CI builds.
 
