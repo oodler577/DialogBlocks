@@ -14,3 +14,7 @@ This private repository contains the reviewed portions of the DialogBlocks sourc
 The import omitted historical deployment and account material, installed binaries, build products, backups, nested distribution archives, and the separate ImageBlocks application. Source copyright and component notices remain with their respective files.
 
 GitHub Actions builds native Windows x86 Unicode and Linux x86-64 GTK2 packages. The build scripts use the supplied application registration behavior and exercise code generation in a clean profile. Use the workflow's publish input for a private prerelease after the build and package checks pass. CI build outputs and the original historical installer have different provenance.
+
+## Licensing
+
+See the [repository licensing notice](LICENSE.md) for the status of the DialogBlocks source and the terms that accompany bundled components.
