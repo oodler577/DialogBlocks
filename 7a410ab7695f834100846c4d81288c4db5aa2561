@@ -1,0 +1,10 @@
+Run: https://github.com/oodler577/wxPerl-GUI/actions/runs/48833159811
+Linux: failure
+Windows: failure
+Release: skipped
+
+Failed job: linux
+https://github.com/oodler577/wxPerl-GUI/actions/runs/48833159811/job/150152718858
+
+Failed job: windows
+https://github.com/oodler577/wxPerl-GUI/actions/runs/48833159811/job/150152719536
