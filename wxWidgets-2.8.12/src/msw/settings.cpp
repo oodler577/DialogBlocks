@@ -220,6 +220,13 @@ wxColour wxSystemSettingsNative::GetColour(wxSystemColour index)
 // fonts
 // ----------------------------------------------------------------------------
 
+static void wxScaleStockFont(LOGFONT& font)
+{
+    const double scale = wxFont::GetGlobalFontScale() / 100.0;
+    font.lfHeight = wxRound(font.lfHeight * scale);
+    font.lfWidth = wxRound(font.lfWidth * scale);
+}
+
 wxFont wxCreateFontFromStockObject(int index)
 {
     wxFont font;
@@ -232,6 +239,7 @@ wxFont wxCreateFontFromStockObject(int index)
         {
             wxNativeFontInfo info;
             info.lf = lf;
+            wxScaleStockFont(info.lf);
 #ifndef __WXWINCE__
             // We want Windows 2000 or later to have new fonts even MS Shell Dlg
             // is returned as default GUI font for compatibility
@@ -283,7 +291,20 @@ wxFont wxSystemSettingsNative::GetFont(wxSystemFont index)
             return *gs_fontDefault;
     }
 
-    wxFont font = wxCreateFontFromStockObject(index);
+    wxFont font;
+    if ( isDefaultRequested && wxFont::GetGlobalFontScale() != 100 )
+    {
+        NONCLIENTMETRICS metrics = { sizeof(NONCLIENTMETRICS) };
+        if ( ::SystemParametersInfo(SPI_GETNONCLIENTMETRICS, sizeof(metrics), &metrics, 0) )
+        {
+            wxNativeFontInfo info;
+            info.lf = metrics.lfMessageFont;
+            wxScaleStockFont(info.lf);
+            font.Create(info);
+        }
+    }
+    if ( !font.IsOk() )
+        font = wxCreateFontFromStockObject(index);
 
     if ( isDefaultRequested )
     {

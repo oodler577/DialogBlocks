@@ -434,11 +434,18 @@ void wxNativeFontInfo::Init()
 #endif
 }
 
+int wxFont::sm_globalFontScale = 100;
+
+static int wxApplyGlobalFontScale(int value)
+{
+    return wxRound(value * (wxFont::GetGlobalFontScale() / 100.0));
+}
+
 int wxNativeFontInfo::GetPointSize() const
 {
     // FIXME: using the screen here results in incorrect font size calculation
     //        for printing!
-    const int ppInch = ::GetDeviceCaps(ScreenHDC(), LOGPIXELSY);
+    const int ppInch = wxApplyGlobalFontScale(::GetDeviceCaps(ScreenHDC(), LOGPIXELSY));
 
     return (int) (((72.0*(double)abs((int) lf.lfHeight)) / (double) ppInch) + 0.5);
 }
@@ -521,7 +528,7 @@ void wxNativeFontInfo::SetPointSize(int pointsize)
 {
     // FIXME: using the screen here results in incorrect font size calculation
     //        for printing!
-    const int ppInch = ::GetDeviceCaps(ScreenHDC(), LOGPIXELSY);
+    const int ppInch = wxApplyGlobalFontScale(::GetDeviceCaps(ScreenHDC(), LOGPIXELSY));
 
     lf.lfHeight = -(int)((pointsize*((double)ppInch)/72.0) + 0.5);
 }

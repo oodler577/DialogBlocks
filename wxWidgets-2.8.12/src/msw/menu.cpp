@@ -354,6 +354,14 @@ bool wxMenu::DoInsertOrAppend(wxMenuItem *pItem, size_t pos)
     UpdateAccel(pItem);
 #endif // wxUSE_ACCEL
 
+#if wxUSE_OWNER_DRAWN
+    if ( pItem->GetKind() != wxITEM_SEPARATOR &&
+         wxFont::GetGlobalFontScale() != 100 && !pItem->GetFont().IsOk() )
+    {
+        pItem->SetFont(wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT));
+    }
+#endif
+
     // we should support disabling the item even prior to adding it to the menu
     UINT flags = pItem->IsEnabled() ? MF_ENABLED : MF_GRAYED;
 

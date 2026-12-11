@@ -21,6 +21,10 @@
 class WXDLLEXPORT wxFont : public wxFontBase
 {
 public:
+    // Application-wide display scale in percent.
+    static int GetGlobalFontScale() { return sm_globalFontScale; }
+    static void SetGlobalFontScale(int scale) { sm_globalFontScale = scale > 0 ? scale : 100; }
+
     // ctors and such
     wxFont() { }
 
@@ -142,6 +146,7 @@ protected:
     void Unshare();
 
 private:
+    static int sm_globalFontScale;
     DECLARE_DYNAMIC_CLASS(wxFont)
 };
 
