@@ -1,0 +1,17 @@
+# Project history
+
+## DialogBlocks and Julian Smart
+
+Julian Smart created DialogBlocks at Anthemion Software as a visual builder for wxWidgets applications. It lets developers design windows and dialogs and generate C++ or XRC. Its C++ generator uses comment markers so developers can regenerate a design while keeping their own code outside the generated sections.
+
+In 2026, Julian shared the DialogBlocks 5.21 source with Brett Estrade, along with supporting libraries and the modified wxWidgets 2.8.12 kits used for Windows and Linux. Julian gave Brett permission to preserve DialogBlocks and carry the project forward. Brett is maintaining the continuation, with Perl generation for wxPerl as its first planned major extension. The original source files retain their copyright and contributor notices, including those for the supporting components.
+
+## The DialogBlocks 5.21 preservation snapshot
+
+The [archive branch](https://github.com/oodler577/wxPerl-GUI/tree/archive/original-5.21) and the [annotated archive tag](https://github.com/oodler577/wxPerl-GUI/tree/archive-5.21) both point to [the reviewed import](https://github.com/oodler577/wxPerl-GUI/commit/eb4de492835066f73c1e042aaa06f9457ca12ff7) (`eb4de492835066f73c1e042aaa06f9457ca12ff7`). Keep both refs at that commit. Build fixes, documentation, and new development belong on `main`. The reviewed import records the original source baseline. The [README](README.md) lists the source archives, their checksums, and the scope of the import.
+
+The historical Windows installer is `DialogBlocks-5.21-Setup.exe`. The copy supplied with the handoff measures 8,096,106 bytes and has SHA-256 `ea333f50a6fe0a0409b2d5198abe9e63548dfdb446ab0f8689379fcb327205b7`. The original installer is retained with the private handoff. Its distribution is a separate decision from distribution of the source and CI builds.
+
+## First builds from the maintained repository
+
+The first maintenance work reproduced the 5.21 build and tested C++ and XRC generation with no registration key. The [Linux x86-64 GTK2 package](https://github.com/oodler577/wxPerl-GUI/releases/tag/v5.21-linux-ci-4) and [Windows x86 installer and ZIP](https://github.com/oodler577/wxPerl-GUI/releases/tag/ci-windows-5.21-1) are private CI rebuilds from the maintained branch. Each release identifies the revision used to build it.

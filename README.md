@@ -1,6 +1,10 @@
 # DialogBlocks 5.21
 
-This private repository contains the reviewed portions of Julian Smart’s DialogBlocks 5.21 source and modified Windows wxWidgets and Linux wxGTK 2.8.12 kits. The pinned import is available at `archive-5.21` and `archive/original-5.21`. Keep the original downloads under restricted access.
+Julian Smart created DialogBlocks at Anthemion Software and supplied the 5.21 source as the basis for this continuation. Brett Estrade maintains this repository and plans to extend DialogBlocks with Perl generation for wxPerl. See the [project history and credits](HISTORY.md).
+
+The [archive branch](https://github.com/oodler577/wxPerl-GUI/tree/archive/original-5.21) and [annotated tag](https://github.com/oodler577/wxPerl-GUI/tree/archive-5.21) preserve the reviewed 5.21 import. Development takes place on `main`.
+
+This private repository contains the reviewed portions of the DialogBlocks source and the modified Windows wxWidgets and Linux wxGTK 2.8.12 kits. The original downloads are held under restricted access.
 
 | Original file | SHA-256 |
 | --- | --- |
