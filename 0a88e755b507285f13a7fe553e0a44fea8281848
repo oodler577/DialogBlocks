@@ -1,0 +1,7 @@
+Run: https://github.com/oodler577/wxPerl-GUI/actions/runs/48839188000
+Linux: skipped
+Windows: skipped
+Release: skipped
+Target: https://github.com/oodler577/wxPerl-GUI/actions/runs/48837967152
+{"conclusion":null,"id":150169783348,"name":"windows","status":"in_progress","steps":[{"conclusion":"success","name":"Set up job"},{"conclusion":"success","name":"Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"},{"conclusion":null,"name":"Build, install, and exercise the Windows package"},{"conclusion":null,"name":"Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"},{"conclusion":null,"name":"Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"},{"conclusion":null,"name":"Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"}]}
+{"conclusion":"skipped","id":150169786795,"name":"linux","status":"completed","steps":[]}
