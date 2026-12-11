@@ -1,0 +1,561 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UIButton Class Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UIButton Class Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UIButton_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UIButton_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIButton_files/scriptaculous.js"></script><script type="text/javascript" src="UIButton_files/builder.js"></script><script type="text/javascript" src="UIButton_files/effects.js"></script><script type="text/javascript" src="UIButton_files/dragdrop.js"></script><script type="text/javascript" src="UIButton_files/controls.js"></script><script type="text/javascript" src="UIButton_files/slider.js"></script><script type="text/javascript" src="UIButton_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIButton_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIButton_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006815-CH3" title="UIButton"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Controls</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/index.html" target="_top">UIButton Class Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIButton_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/cl/UIButton" title="UIButton"></a><a name="//apple_ref/doc/c_ref/UIButton" title="UIButton"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW24" title="UIButton"></a><h1>UIButton Class Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span style="white-space: nowrap;">Inherits from</span></strong></td><td><div style="margin-bottom: 1px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/occ/cl/UIControl" target="_top">UIControl</a> : <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/cl/UIView" target="_top">UIView</a> : <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/occ/cl/UIResponder" target="_top">UIResponder</a> : <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/Reference/Reference.html#//apple_ref/occ/cl/NSObject" target="_top">NSObject</a></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding (UIView)</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject (NSObject)</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UIButton.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/avTouch/index.html#//apple_ref/doc/uid/DTS40008636" target="_top">avTouch</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BubbleLevel/index.html#//apple_ref/doc/uid/DTS40007331" target="_top">BubbleLevel</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/HeadsUpUI/index.html#//apple_ref/doc/uid/DTS40007998" target="_top">HeadsUpUI</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TheElements/index.html#//apple_ref/doc/uid/DTS40007419" target="_top">TheElements</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">The <code>UIButton</code> class is a <code>UIControl</code>
+subclass that implements a button on the touch screen. A button
+intercepts touch events and sends an action message to a target object
+when it’s tapped. Methods for setting the target and action are
+inherited from <code>UIControl</code>. This class provides methods for
+setting the title, image, and other appearance properties of a button.
+By using the set methods, you can specify a different appearance for
+each button state.</p><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_3" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006815-CH3-SW37" title="Creating Buttons"></a>
+		<h3 class="tasks">Creating Buttons</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/clm/UIButton/buttonWithType:">+&nbsp;buttonWithType:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Creates and returns a new button of the specified type." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006815-CH3-SW25" title="Configuring Button Title"></a>
+		<h3 class="tasks">Configuring Button Title</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/buttonType">&nbsp;&nbsp;buttonType</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The button type. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/font">&nbsp;&nbsp;font</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The font used to display text on the button." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/lineBreakMode">&nbsp;&nbsp;lineBreakMode</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The line break mode to use when drawing text." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/titleShadowOffset">&nbsp;&nbsp;titleShadowOffset</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The offset of the shadow used to display the receiver’s title." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/reversesTitleShadowWhenHighlighted">&nbsp;&nbsp;reversesTitleShadowWhenHighlighted</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether the title shadow changes when the button is highlighted." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/setTitle:forState:">–&nbsp;setTitle:forState:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Sets the title to use for the specified state." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/setTitleColor:forState:">–&nbsp;setTitleColor:forState:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Sets the color of the title to use for the specified state." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/setTitleShadowColor:forState:">–&nbsp;setTitleShadowColor:forState:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Sets the color of the title shadow to use for the specified state." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/titleColorForState:">–&nbsp;titleColorForState:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Returns the title color used for a state." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/titleForState:">–&nbsp;titleForState:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Returns the title used for a state." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/titleShadowColorForState:">–&nbsp;titleShadowColorForState:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Returns the shadow color of the title used for a state." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006815-CH3-SW30" title="Configuring Button Images"></a>
+		<h3 class="tasks">Configuring Button Images</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/adjustsImageWhenHighlighted">&nbsp;&nbsp;adjustsImageWhenHighlighted</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether the image changes when the button is highlighted." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/adjustsImageWhenDisabled">&nbsp;&nbsp;adjustsImageWhenDisabled</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether the image changes when the button is disabled." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/showsTouchWhenHighlighted">&nbsp;&nbsp;showsTouchWhenHighlighted</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether tapping the button causes it to glow." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/backgroundImageForState:">–&nbsp;backgroundImageForState:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Returns the background image used for a button state." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/imageForState:">–&nbsp;imageForState:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Returns the image used for a button state." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/setBackgroundImage:forState:">–&nbsp;setBackgroundImage:forState:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Sets the background image to use for the specified button state." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/setImage:forState:">–&nbsp;setImage:forState:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Sets the image to use for the specified state." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006815-CH3-SW31" title="Configuring Edge Insets"></a>
+		<h3 class="tasks">Configuring Edge Insets</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/titleEdgeInsets">&nbsp;&nbsp;titleEdgeInsets</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The title inset or outset for each edge." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/imageEdgeInsets">&nbsp;&nbsp;imageEdgeInsets</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The image inset or outset for each edge." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/contentEdgeInsets">&nbsp;&nbsp;contentEdgeInsets</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The content inset or outset for each edge." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006815-CH3-SW33" title="Getting the Current State"></a>
+		<h3 class="tasks">Getting the Current State</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentTitle">&nbsp;&nbsp;currentTitle</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The current title that is displayed on the button. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentTitleColor">&nbsp;&nbsp;currentTitleColor</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The color used to display the title. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentTitleShadowColor">&nbsp;&nbsp;currentTitleShadowColor</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The color of the title’s shadow. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentImage">&nbsp;&nbsp;currentImage</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The current image displayed on the button. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentBackgroundImage">&nbsp;&nbsp;currentBackgroundImage</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="The current background image displayed on the button. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006815-CH3-SW34" title="Getting Dimensions"></a>
+		<h3 class="tasks">Getting Dimensions</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/backgroundRectForBounds:">–&nbsp;backgroundRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Returns the rectangle where the receiver draws its background." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/contentRectForBounds:">–&nbsp;contentRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Returns the rectangle where the receiver draws its entire content." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/titleRectForContentRect:">–&nbsp;titleRectForContentRect:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Returns the rectangle where the receiver draws its title." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/imageRectForContentRect:">–&nbsp;imageRectForContentRect:</a></code>
+                    
+                    			
+                        <img src="UIButton_files/info_icon.jpg" class="tooltipicon" abstract="Returns the rectangle where the receiver draws its image." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_4" title="Properties"></a><h2>Properties</h2><p>For more about Objective-C properties, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/Articles/ocProperties.html#//apple_ref/doc/uid/TP30001163-CH17" target="_top">“Properties”</a></span> in <em><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/index.html#//apple_ref/doc/uid/TP30001163" target="_top">The Objective-C 2.0 Programming Language</a></em>.</p><a name="//apple_ref/occ/instp/UIButton/adjustsImageWhenDisabled" title="adjustsImageWhenDisabled"></a><a name="//apple_ref/occ/instm/UIButton/setAdjustsImageWhenDisabled:" title="adjustsImageWhenDisabled"></a><a name="//apple_ref/occ/instm/UIButton/adjustsImageWhenDisabled" title="adjustsImageWhenDisabled"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW22" title="adjustsImageWhenDisabled"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_7"></a><h3 class="verytight">adjustsImageWhenDisabled</h3><p class="spaceabove">A Boolean value that determines whether the image changes when the button is disabled.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL adjustsImageWhenDisabled</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>, the image is drawn darker when the button is disabled. The default value is <code>YES</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/adjustsImageWhenHighlighted">&nbsp;&nbsp;@property&nbsp;adjustsImageWhenHighlighted</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BubbleLevel/index.html#//apple_ref/doc/uid/DTS40007331" target="_top">BubbleLevel</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/adjustsImageWhenHighlighted" title="adjustsImageWhenHighlighted"></a><a name="//apple_ref/occ/instm/UIButton/setAdjustsImageWhenHighlighted:" title="adjustsImageWhenHighlighted"></a><a name="//apple_ref/occ/instm/UIButton/adjustsImageWhenHighlighted" title="adjustsImageWhenHighlighted"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW23" title="adjustsImageWhenHighlighted"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_8"></a><h3 class="verytight">adjustsImageWhenHighlighted</h3><p class="spaceabove">A Boolean value that determines whether the image changes when the button is highlighted.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL adjustsImageWhenHighlighted</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>, the image is drawn lighter when the button is highlighted. The default value is <code>YES</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/adjustsImageWhenDisabled">&nbsp;&nbsp;@property&nbsp;adjustsImageWhenDisabled</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BubbleLevel/index.html#//apple_ref/doc/uid/DTS40007331" target="_top">BubbleLevel</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/buttonType" title="buttonType"></a><a name="//apple_ref/occ/instm/UIButton/buttonType" title="buttonType"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW39" title="buttonType"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_9"></a><h3 class="verytight">buttonType</h3><p class="spaceabove">The button type. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/doc/c_ref/UIButtonType">UIButtonType</a> buttonType</code><br></pre><h5 class="tight">Discussion</h5><p>See <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/c/tdef/UIButtonType">UIButtonType</a></code> for the possible values.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/contentEdgeInsets" title="contentEdgeInsets"></a><a name="//apple_ref/occ/instm/UIButton/setContentEdgeInsets:" title="contentEdgeInsets"></a><a name="//apple_ref/occ/instm/UIButton/contentEdgeInsets" title="contentEdgeInsets"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW32" title="contentEdgeInsets"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_10"></a><h3 class="verytight">contentEdgeInsets</h3><p class="spaceabove">The content inset or outset for each edge.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitDataTypesReference/Reference/reference.html#//apple_ref/doc/c_ref/UIEdgeInsets" target="_top">UIEdgeInsets</a> contentEdgeInsets</code><br></pre><h5 class="tight">Discussion</h5><p>If
+the values for each edge are positive, specifies the inset; otherwise,
+specifies the outset. An inset is a margin around the drawing
+rectangle; each side (left, right, top, and bottom) can have a
+different value. Use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitFunctionReference/Reference/reference.html#//apple_ref/c/func/UIEdgeInsetsMake" target="_top">UIEdgeInsetsMake</a></code> function to set this property. The default value is <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitConstantsReference/Reference/reference.html#//apple_ref/c/data/UIEdgeInsetsZero" target="_top">UIEdgeInsetsZero</a></code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/imageEdgeInsets">&nbsp;&nbsp;@property&nbsp;imageEdgeInsets</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/currentBackgroundImage" title="currentBackgroundImage"></a><a name="//apple_ref/occ/instm/UIButton/currentBackgroundImage" title="currentBackgroundImage"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW1" title="currentBackgroundImage"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_11"></a><h3 class="verytight">currentBackgroundImage</h3><p class="spaceabove">The current background image displayed on the button. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *currentBackgroundImage</code><br></pre><h5 class="tight">Discussion</h5><p>This value can be <code>nil</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentImage">&nbsp;&nbsp;@property&nbsp;currentImage</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/currentImage" title="currentImage"></a><a name="//apple_ref/occ/instm/UIButton/currentImage" title="currentImage"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW2" title="currentImage"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_12"></a><h3 class="verytight">currentImage</h3><p class="spaceabove">The current image displayed on the button. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *currentImage</code><br></pre><h5 class="tight">Discussion</h5><p>This value can be <code>nil</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentBackgroundImage">&nbsp;&nbsp;@property&nbsp;currentBackgroundImage</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/currentTitle" title="currentTitle"></a><a name="//apple_ref/occ/instm/UIButton/currentTitle" title="currentTitle"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW5" title="currentTitle"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_13"></a><h3 class="verytight">currentTitle</h3><p class="spaceabove">The current title that is displayed on the button. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, retain) <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *currentTitle</code><br></pre><h5 class="tight">Discussion</h5><p>This value may be <code>nil</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentTitleColor">&nbsp;&nbsp;@property&nbsp;currentTitleColor</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentTitleShadowColor">&nbsp;&nbsp;@property&nbsp;currentTitleShadowColor</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/currentTitleColor" title="currentTitleColor"></a><a name="//apple_ref/occ/instm/UIButton/currentTitleColor" title="currentTitleColor"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW3" title="currentTitleColor"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_14"></a><h3 class="verytight">currentTitleColor</h3><p class="spaceabove">The color used to display the title. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIColor_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIColor" target="_top">UIColor</a> *currentTitleColor</code><br></pre><h5 class="tight">Discussion</h5><p>This value is guaranteed not to be <code>nil</code>. The default value is <code>white</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentTitle">&nbsp;&nbsp;@property&nbsp;currentTitle</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentTitleShadowColor">&nbsp;&nbsp;@property&nbsp;currentTitleShadowColor</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/currentTitleShadowColor" title="currentTitleShadowColor"></a><a name="//apple_ref/occ/instm/UIButton/currentTitleShadowColor" title="currentTitleShadowColor"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW4" title="currentTitleShadowColor"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_15"></a><h3 class="verytight">currentTitleShadowColor</h3><p class="spaceabove">The color of the title’s shadow. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIColor_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIColor" target="_top">UIColor</a> *currentTitleShadowColor</code><br></pre><h5 class="tight">Discussion</h5><p>The default value is <code>white</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentTitle">&nbsp;&nbsp;@property&nbsp;currentTitle</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/currentTitleColor">&nbsp;&nbsp;@property&nbsp;currentTitleColor</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/font" title="font"></a><a name="//apple_ref/occ/instm/UIButton/setFont:" title="font"></a><a name="//apple_ref/occ/instm/UIButton/font" title="font"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW26" title="font"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_16"></a><h3 class="verytight">font</h3><p class="spaceabove">The font used to display text on the button.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIFont_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIFont" target="_top">UIFont</a> *font</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>nil</code>, a system font is used. The default value is <code>nil</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/imageEdgeInsets" title="imageEdgeInsets"></a><a name="//apple_ref/occ/instm/UIButton/setImageEdgeInsets:" title="imageEdgeInsets"></a><a name="//apple_ref/occ/instm/UIButton/imageEdgeInsets" title="imageEdgeInsets"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW21" title="imageEdgeInsets"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_17"></a><h3 class="verytight">imageEdgeInsets</h3><p class="spaceabove">The image inset or outset for each edge.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitDataTypesReference/Reference/reference.html#//apple_ref/doc/c_ref/UIEdgeInsets" target="_top">UIEdgeInsets</a> imageEdgeInsets</code><br></pre><h5 class="tight">Discussion</h5><p>If
+the values for each edge are positive, specifies the inset; otherwise,
+specifies the outset. An inset is a margin around the drawing
+rectangle; each side (left, right, top, and bottom) can have a
+different value. Use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitFunctionReference/Reference/reference.html#//apple_ref/c/func/UIEdgeInsetsMake" target="_top">UIEdgeInsetsMake</a></code> function to set this property. The default value is <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitConstantsReference/Reference/reference.html#//apple_ref/c/data/UIEdgeInsetsZero" target="_top">UIEdgeInsetsZero</a></code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/titleEdgeInsets">&nbsp;&nbsp;@property&nbsp;titleEdgeInsets</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/lineBreakMode" title="lineBreakMode"></a><a name="//apple_ref/occ/instm/UIButton/setLineBreakMode:" title="lineBreakMode"></a><a name="//apple_ref/occ/instm/UIButton/lineBreakMode" title="lineBreakMode"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW27" title="lineBreakMode"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_18"></a><h3 class="verytight">lineBreakMode</h3><p class="spaceabove">The line break mode to use when drawing text.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/Reference/Reference.html#//apple_ref/doc/c_ref/UILineBreakMode" target="_top">UILineBreakMode</a> lineBreakMode</code><br></pre><h5 class="tight">Discussion</h5><p>This property is one of the constants described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/Reference/Reference.html#//apple_ref/c/tdef/UILineBreakMode" target="_top">UILineBreakMode</a></code>. The default value is <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/Reference/Reference.html#//apple_ref/c/econst/UILineBreakModeMiddleTruncation" target="_top">UILineBreakModeMiddleTruncation</a></code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/reversesTitleShadowWhenHighlighted" title="reversesTitleShadowWhenHighlighted"></a><a name="//apple_ref/occ/instm/UIButton/setReversesTitleShadowWhenHighlighted:" title="reversesTitleShadowWhenHighlighted"></a><a name="//apple_ref/occ/instm/UIButton/reversesTitleShadowWhenHighlighted" title="reversesTitleShadowWhenHighlighted"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW29" title="reversesTitleShadowWhenHighlighted"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_19"></a><h3 class="verytight">reversesTitleShadowWhenHighlighted</h3><p class="spaceabove">A Boolean value that determines whether the title shadow changes when the button is highlighted.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL reversesTitleShadowWhenHighlighted</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>, the shadow changes from engrave to emboss appearance when highlighted. The default value is <code>NO</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/showsTouchWhenHighlighted" title="showsTouchWhenHighlighted"></a><a name="//apple_ref/occ/instm/UIButton/setShowsTouchWhenHighlighted:" title="showsTouchWhenHighlighted"></a><a name="//apple_ref/occ/instm/UIButton/showsTouchWhenHighlighted" title="showsTouchWhenHighlighted"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW36" title="showsTouchWhenHighlighted"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_20"></a><h3 class="verytight">showsTouchWhenHighlighted</h3><p class="spaceabove">A Boolean value that determines whether tapping the button causes it to glow.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL showsTouchWhenHighlighted</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>,
+the button glows when tapped; otherwise, it does not. The image and
+button behavior is not changed by the glow. The default value is <code>NO</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/adjustsImageWhenHighlighted">&nbsp;&nbsp;@property&nbsp;adjustsImageWhenHighlighted</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/titleEdgeInsets" title="titleEdgeInsets"></a><a name="//apple_ref/occ/instm/UIButton/setTitleEdgeInsets:" title="titleEdgeInsets"></a><a name="//apple_ref/occ/instm/UIButton/titleEdgeInsets" title="titleEdgeInsets"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW20" title="titleEdgeInsets"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_21"></a><h3 class="verytight">titleEdgeInsets</h3><p class="spaceabove">The title inset or outset for each edge.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitDataTypesReference/Reference/reference.html#//apple_ref/doc/c_ref/UIEdgeInsets" target="_top">UIEdgeInsets</a> titleEdgeInsets</code><br></pre><h5 class="tight">Discussion</h5><p>If
+the values for each edge are positive, specifies the inset; otherwise,
+specifies the outset. An inset is a margin around the drawing
+rectangle; each side (left, right, top, and bottom) can have a
+different value. Use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitFunctionReference/Reference/reference.html#//apple_ref/c/func/UIEdgeInsetsMake" target="_top">UIEdgeInsetsMake</a></code> function to set this property. The default value is <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitConstantsReference/Reference/reference.html#//apple_ref/c/data/UIEdgeInsetsZero" target="_top">UIEdgeInsetsZero</a></code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instp/UIButton/imageEdgeInsets">&nbsp;&nbsp;@property&nbsp;imageEdgeInsets</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instp/UIButton/titleShadowOffset" title="titleShadowOffset"></a><a name="//apple_ref/occ/instm/UIButton/setTitleShadowOffset:" title="titleShadowOffset"></a><a name="//apple_ref/occ/instm/UIButton/titleShadowOffset" title="titleShadowOffset"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW28" title="titleShadowOffset"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_22"></a><h3 class="verytight">titleShadowOffset</h3><p class="spaceabove">The offset of the shadow used to display the receiver’s title.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGSize" target="_top">CGSize</a> titleShadowOffset</code><br></pre><h5 class="tight">Discussion</h5><p>The horizontal and vertical offset values, specified using the <code>width</code> and <code>height</code> fields of the <code>CGSize</code> data type. Positive values always extend up and to the right from the user's perspective. The default value is <code><!--a target="_top" -->CGSizeZero<!--/a--></code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_5" title="Class Methods"></a><h2>Class Methods</h2><a name="//apple_ref/occ/clm/UIButton/buttonWithType:" title="buttonWithType:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW38" title="buttonWithType:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_23"></a><h3 class="verytight">buttonWithType:</h3><p class="spaceabove">Creates and returns a new button of the specified type.</p><p class="spaceabovemethod">+ (id)buttonWithType:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/doc/c_ref/UIButtonType">UIButtonType</a>)<em>buttonType</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>buttonType</em></dt><dd><p>The button type. See <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/c/tdef/UIButtonType">UIButtonType</a></code> for the possible values.</p></dd></dl><h5 class="tight">Return Value</h5><p>A newly created button.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Accessory/index.html#//apple_ref/doc/uid/DTS40008066" target="_top">Accessory</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BubbleLevel/index.html#//apple_ref/doc/uid/DTS40007331" target="_top">BubbleLevel</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TheElements/index.html#//apple_ref/doc/uid/DTS40007419" target="_top">TheElements</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TouchCells/index.html#//apple_ref/doc/uid/DTS40008062" target="_top">TouchCells</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_6" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/instm/UIButton/backgroundImageForState:" title="backgroundImageForState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW15" title="backgroundImageForState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_24"></a><h3 class="verytight">backgroundImageForState:</h3><p class="spaceabove">Returns the background image used for a button state.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *)backgroundImageForState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>state</em></dt><dd><p>The state that uses the background image. Possible values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/tdef/UIControlState" target="_top">UIControlState</a></code>.</p></dd></dl><h5 class="tight">Return Value</h5><p>The background image used for the specified state.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/setBackgroundImage:forState:">–&nbsp;setBackgroundImage:forState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/backgroundRectForBounds:" title="backgroundRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW19" title="backgroundRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_25"></a><h3 class="verytight">backgroundRectForBounds:</h3><p class="spaceabove">Returns the rectangle where the receiver draws its background.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)backgroundRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver.</p></dd></dl><h5 class="tight">Return Value</h5><p>The rectangle where the receiver draws its background.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/contentRectForBounds:">–&nbsp;contentRectForBounds:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/contentRectForBounds:" title="contentRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW16" title="contentRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_26"></a><h3 class="verytight">contentRectForBounds:</h3><p class="spaceabove">Returns the rectangle where the receiver draws its entire content.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)contentRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle for the receiver.</p></dd></dl><h5 class="tight">Return Value</h5><p>The rectangle where the receiver draws its entire content.</p><h5 class="tight">Discussion</h5><p>The
+content rectangle is the area needed to display the image and title
+including any padding and adjustments for alignment and other settings.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/titleRectForContentRect:">–&nbsp;titleRectForContentRect:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/imageRectForContentRect:">–&nbsp;imageRectForContentRect:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/backgroundRectForBounds:">–&nbsp;backgroundRectForBounds:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/imageForState:" title="imageForState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW13" title="imageForState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_27"></a><h3 class="verytight">imageForState:</h3><p class="spaceabove">Returns the image used for a button state.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *)imageForState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>state</em></dt><dd><p>The state that uses the image. Possible values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/tdef/UIControlState" target="_top">UIControlState</a></code>.</p></dd></dl><h5 class="tight">Return Value</h5><p>The image used for the specified state.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/setImage:forState:">–&nbsp;setImage:forState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/imageRectForContentRect:" title="imageRectForContentRect:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW18" title="imageRectForContentRect:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_28"></a><h3 class="verytight">imageRectForContentRect:</h3><p class="spaceabove">Returns the rectangle where the receiver draws its image.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)imageRectForContentRect:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>contentRect</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>contentRect</em></dt><dd><p>The content rectangle for the receiver.</p></dd></dl><h5 class="tight">Return Value</h5><p>The rectangle where the receiver draws its image.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/contentRectForBounds:">–&nbsp;contentRectForBounds:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/titleRectForContentRect:">–&nbsp;titleRectForContentRect:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/setBackgroundImage:forState:" title="setBackgroundImage:forState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW12" title="setBackgroundImage:forState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_29"></a><h3 class="verytight">setBackgroundImage:forState:</h3><p class="spaceabove">Sets the background image to use for the specified button state.</p><p class="spaceabovemethod">- (void)setBackgroundImage:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *)<em>image</em> forState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>image</em></dt><dd><p>The background image to use for the specified state.</p></dd><dt><em>state</em></dt><dd><p>The state that uses the specified image. The values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/tdef/UIControlState" target="_top">UIControlState</a></code>.</p></dd></dl><h5 class="tight">Discussion</h5><p>In general, if a property is not specified for a state, the default is to use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/econst/UIControlStateNormal" target="_top">UIControlStateNormal</a></code> value. If the <code>UIControlStateNormal</code>
+value is not set, then the property defaults to a system value.
+Therefore, at a minimum, you should set the value for the normal state.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/backgroundImageForState:">–&nbsp;backgroundImageForState:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Accessory/index.html#//apple_ref/doc/uid/DTS40008066" target="_top">Accessory</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BubbleLevel/index.html#//apple_ref/doc/uid/DTS40007331" target="_top">BubbleLevel</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TheElements/index.html#//apple_ref/doc/uid/DTS40007419" target="_top">TheElements</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/setImage:forState:" title="setImage:forState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW14" title="setImage:forState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_30"></a><h3 class="verytight">setImage:forState:</h3><p class="spaceabove">Sets the image to use for the specified state.</p><p class="spaceabovemethod">- (void)setImage:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *)<em>image</em> forState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>image</em></dt><dd><p>The image to use for the specified state.</p></dd><dt><em>state</em></dt><dd><p>The state that uses the specified title. The values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/tdef/UIControlState" target="_top">UIControlState</a></code>.</p></dd></dl><h5 class="tight">Discussion</h5><p>In general, if a property is not specified for a state, the default is to use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/econst/UIControlStateNormal" target="_top">UIControlStateNormal</a></code> value. If the <code>UIControlStateNormal</code>
+value is not set, then the property defaults to a system value.
+Therefore, at a minimum, you should set the value for the normal state.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/imageForState:">–&nbsp;imageForState:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BubbleLevel/index.html#//apple_ref/doc/uid/DTS40007331" target="_top">BubbleLevel</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TouchCells/index.html#//apple_ref/doc/uid/DTS40008062" target="_top">TouchCells</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/setTitle:forState:" title="setTitle:forState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW7" title="setTitle:forState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_31"></a><h3 class="verytight">setTitle:forState:</h3><p class="spaceabove">Sets the title to use for the specified state.</p><p class="spaceabovemethod">- (void)setTitle:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)<em>title</em> forState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>title</em></dt><dd><p>The title to use for the specified state.</p></dd><dt><em>state</em></dt><dd><p>The state that uses the specified title. The values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/tdef/UIControlState" target="_top">UIControlState</a></code>.</p></dd></dl><h5 class="tight">Discussion</h5><p>In general, if a property is not specified for a state, the default is to use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/econst/UIControlStateNormal" target="_top">UIControlStateNormal</a></code> value. If the value for <code>UIControlStateNormal</code>
+is not set, then the property defaults to a system value. Therefore, at
+a minimum, you should set the value for the normal state.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/titleForState:">–&nbsp;titleForState:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BubbleLevel/index.html#//apple_ref/doc/uid/DTS40007331" target="_top">BubbleLevel</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/setTitleColor:forState:" title="setTitleColor:forState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW6" title="setTitleColor:forState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_32"></a><h3 class="verytight">setTitleColor:forState:</h3><p class="spaceabove">Sets the color of the title to use for the specified state.</p><p class="spaceabovemethod">- (void)setTitleColor:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIColor_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIColor" target="_top">UIColor</a> *)<em>color</em> forState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>color</em></dt><dd><p>The color of the title to use for the specified state.</p></dd><dt><em>state</em></dt><dd><p>The state that uses the specified color. The values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/tdef/UIControlState" target="_top">UIControlState</a></code>.</p></dd></dl><h5 class="tight">Discussion</h5><p>In general, if a property is not specified for a state, the default is to use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/econst/UIControlStateNormal" target="_top">UIControlStateNormal</a></code> value. If the <code>UIControlStateNormal</code>
+value is not set, then the property defaults to a system value.
+Therefore, at a minimum, you should set the value for the normal state.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/titleColorForState:">–&nbsp;titleColorForState:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BubbleLevel/index.html#//apple_ref/doc/uid/DTS40007331" target="_top">BubbleLevel</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/setTitleShadowColor:forState:" title="setTitleShadowColor:forState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW8" title="setTitleShadowColor:forState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_33"></a><h3 class="verytight">setTitleShadowColor:forState:</h3><p class="spaceabove">Sets the color of the title shadow to use for the specified state.</p><p class="spaceabovemethod">- (void)setTitleShadowColor:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIColor_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIColor" target="_top">UIColor</a> *)<em>color</em> forState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>color</em></dt><dd><p>The color of the title shadow to use for the specified state.</p></dd><dt><em>state</em></dt><dd><p>The state that uses the specified color. The values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/tdef/UIControlState" target="_top">UIControlState</a></code>.</p></dd></dl><h5 class="tight">Discussion</h5><p>In general, if a property is not specified for a state, the default is to use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/econst/UIControlStateNormal" target="_top">UIControlStateNormal</a></code> value. If the <code>UIControlStateNormal</code>
+value is not set, then the property defaults to a system value.
+Therefore, at a minimum, you should set the value for the normal state.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/titleShadowColorForState:">–&nbsp;titleShadowColorForState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/titleColorForState:" title="titleColorForState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW10" title="titleColorForState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_34"></a><h3 class="verytight">titleColorForState:</h3><p class="spaceabove">Returns the title color used for a state.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIColor_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIColor" target="_top">UIColor</a> *)titleColorForState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>state</em></dt><dd><p>The state that uses the title color. Possible values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/tdef/UIControlState" target="_top">UIControlState</a></code>.</p></dd></dl><h5 class="tight">Return Value</h5><p>The color of the title for the specified state.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/setTitleColor:forState:">–&nbsp;setTitleColor:forState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/titleForState:" title="titleForState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW11" title="titleForState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_35"></a><h3 class="verytight">titleForState:</h3><p class="spaceabove">Returns the title used for a state.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)titleForState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>state</em></dt><dd><p>The state that uses the title. Possible values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/tdef/UIControlState" target="_top">UIControlState</a></code>.</p></dd></dl><h5 class="tight">Return Value</h5><p>The title for the specified state.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/setTitle:forState:">–&nbsp;setTitle:forState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/titleRectForContentRect:" title="titleRectForContentRect:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW17" title="titleRectForContentRect:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_36"></a><h3 class="verytight">titleRectForContentRect:</h3><p class="spaceabove">Returns the rectangle where the receiver draws its title.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)titleRectForContentRect:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>contentRect</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>contentRect</em></dt><dd><p>The content rectangle for the receiver.</p></dd></dl><h5 class="tight">Return Value</h5><p>The rectangle where the receiver draws its title.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/contentRectForBounds:">–&nbsp;contentRectForBounds:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/imageRectForContentRect:">–&nbsp;imageRectForContentRect:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/occ/instm/UIButton/titleShadowColorForState:" title="titleShadowColorForState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW9" title="titleShadowColorForState:"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_37"></a><h3 class="verytight">titleShadowColorForState:</h3><p class="spaceabove">Returns the shadow color of the title used for a state.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIColor_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIColor" target="_top">UIColor</a> *)titleShadowColorForState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>state</em></dt><dd><p>The state that uses the title shadow color. Possible values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/c/tdef/UIControlState" target="_top">UIControlState</a></code>.</p></dd></dl><h5 class="tight">Return Value</h5><p>The color of the title’s shadow for the specified state.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/occ/instm/UIButton/setTitleShadowColor:forState:">–&nbsp;setTitleShadowColor:forState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_2" title="Constants"></a><h2>Constants</h2><a name="//apple_ref/c/tdef/UIButtonType" title="UIButtonType"></a><a name="//apple_ref/doc/c_ref/UIButtonType" title="UIButtonType"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW35" title="UIButtonType"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_38"></a><h3 class="tight">UIButtonType</h3><p class="spaceabove">Specifies the style of a button.</p><p class="spaceabove"></p><pre>typedef enum {
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/doc/c_ref/UIButtonTypeCustom">UIButtonTypeCustom</a> = 0,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/doc/c_ref/UIButtonTypeRoundedRect">UIButtonTypeRoundedRect</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/doc/c_ref/UIButtonTypeDetailDisclosure">UIButtonTypeDetailDisclosure</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/doc/c_ref/UIButtonTypeInfoLight">UIButtonTypeInfoLight</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/doc/c_ref/UIButtonTypeInfoDark">UIButtonTypeInfoDark</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/UIButton/UIButton.html#//apple_ref/doc/c_ref/UIButtonTypeContactAdd">UIButtonTypeContactAdd</a>,
+} UIButtonType;
+</pre><h5 class="tight">Constants</h5><dl class="termdef"><a name="//apple_ref/c/econst/UIButtonTypeCustom" title="UIButtonTypeCustom"></a><a name="//apple_ref/doc/c_ref/UIButtonTypeCustom" title="UIButtonTypeCustom"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW41" title="UIButtonTypeCustom"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_39"></a><dt><code>UIButtonTypeCustom</code></dt><dd><p>No button style.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIButton.h</code>.</p></dd><a name="//apple_ref/c/econst/UIButtonTypeRoundedRect" title="UIButtonTypeRoundedRect"></a><a name="//apple_ref/doc/c_ref/UIButtonTypeRoundedRect" title="UIButtonTypeRoundedRect"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW42" title="UIButtonTypeRoundedRect"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_40"></a><dt><code>UIButtonTypeRoundedRect</code></dt><dd><p>A rounded-rectangle style button.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIButton.h</code>.</p></dd><a name="//apple_ref/c/econst/UIButtonTypeDetailDisclosure" title="UIButtonTypeDetailDisclosure"></a><a name="//apple_ref/doc/c_ref/UIButtonTypeDetailDisclosure" title="UIButtonTypeDetailDisclosure"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW46" title="UIButtonTypeDetailDisclosure"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_41"></a><dt><code>UIButtonTypeDetailDisclosure</code></dt><dd><p>A detail disclosure button.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIButton.h</code>.</p></dd><a name="//apple_ref/c/econst/UIButtonTypeInfoLight" title="UIButtonTypeInfoLight"></a><a name="//apple_ref/doc/c_ref/UIButtonTypeInfoLight" title="UIButtonTypeInfoLight"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW47" title="UIButtonTypeInfoLight"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_42"></a><dt><code>UIButtonTypeInfoLight</code></dt><dd><p>An information button that has a light background.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIButton.h</code>.</p></dd><a name="//apple_ref/c/econst/UIButtonTypeInfoDark" title="UIButtonTypeInfoDark"></a><a name="//apple_ref/doc/c_ref/UIButtonTypeInfoDark" title="UIButtonTypeInfoDark"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW48" title="UIButtonTypeInfoDark"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_43"></a><dt><code>UIButtonTypeInfoDark</code></dt><dd><p>An information button that has a dark background.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIButton.h</code>.</p></dd><a name="//apple_ref/c/econst/UIButtonTypeContactAdd" title="UIButtonTypeContactAdd"></a><a name="//apple_ref/doc/c_ref/UIButtonTypeContactAdd" title="UIButtonTypeContactAdd"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-SW49" title="UIButtonTypeContactAdd"></a><a name="//apple_ref/doc/uid/TP40006815-CH3-DontLinkElementID_44"></a><dt><code>UIButtonTypeContactAdd</code></dt><dd><p>A contact add button.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIButton.h</code>.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIButton.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIButton_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-05-23</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UIButton_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UIButton_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UIButton_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UIButton_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UIButton_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UIButton_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UIButton_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

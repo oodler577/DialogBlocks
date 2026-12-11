@@ -1,0 +1,14 @@
+#include "pagestart.h"
+
+This dialog prompts you for details of the project's application class. This is derived from wxApp and is required in all wxWidgets applications.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Generate application class, If you intend to provide an application class separately\, leave this unchecked.)
+MENUITEM(Application class name, The name of the application class that DialogBlocks will generate.)
+MENUITEM(Application class header file, The name of the header file to contain the application class declaration.)
+MENUITEM(Application class implementation file, The name of the source file to contain the application class implementation.)
+</TABLE>
+
+PAGE_END

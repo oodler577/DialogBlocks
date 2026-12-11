@@ -1,0 +1,13 @@
+#include "pagestart.h"
+
+For more information, please browse the manual in conjunction with using DialogBlocks. Here are some suggested sections to read:<P>
+
+<ul>
+<li><a href="doc-0027.htm">How to...</a> a selection of topics
+including information on wxFrame windows, wxNotebook controls,
+and wxWizard dialogs.
+<li><a href="doc-0028.htm">Reference</a>: excerpts from
+the manual on the subject of sizers; and a description of the various code block types that DialogBlocks uses to annotate code.
+</ul>
+
+PAGE_END

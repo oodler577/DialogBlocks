@@ -1,0 +1,21 @@
+#include "pagestart.h"
+
+This dialog allows you to change the way highlighting is
+shown in the source editor. There is a fixed number of styles available, shared between all the language types supported
+by the editor.
+<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Style, Select a style whose attributes you would like to change.)
+MENUITEM(Preview, Shows a preview of the font for this style. The font's attributes are initially inherited from the global font\, until you make a change to the font size or facename.)
+MENUITEM(Foreground colour, Choose a named colour for the text foreground\, or click on <B>More...</B> to choose an arbitrary colour. You can also type in a six-digit hex number prefixed with a hash.)
+MENUITEM(Background colour, Choose a named colour for the text background\, or click on <B>More...</B> to choose an arbitrary colour. You can also type in a six-digit hex number prefixed with a hash.)
+MENUITEM(Restore all style defaults, Click to restore all styles to their defaults.)
+MENUITEM(Restore selected style defaults, Click to restore the selected style to its defaults.)
+MENUITEM(Apply "Default" background to all, Click to change all style backgrounds to that of the "Default" style.)
+</TABLE>
+
+
+PAGE_END

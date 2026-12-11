@@ -1,0 +1,13 @@
+#
+# file list for sample program using GuIDE (usable for all compilers)
+#
+# Note: before including this file DIR_SEP and OBJ_EXT
+#       must be set
+#
+# Author:      Rolf Ackermann
+# Modified by:
+# Copyright:   (c) 2003 by Rolf Ackermann
+#
+
+OBJECTS = \
+	.$(DIR_SEP)demo.$(OBJ_EXT)

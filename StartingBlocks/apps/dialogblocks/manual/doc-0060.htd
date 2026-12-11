@@ -1,0 +1,17 @@
+#include "pagestart.h"
+
+The image chooser dialog is invoked when you
+click on <B>File | Import Images...</B>.<P>
+
+The dialog shows two tabs: a file selector,
+and a resource selector showing a hierarchy of
+the images in all loaded projects. Each tab
+allows you to view the selected file or resource.
+After making your selection, click on OK and
+the selected file or resource will be inserted
+into the <B>Bitmaps</B> section of the project.<P>
+
+Select <B>Take Copies</B> or <B>Link to Existing Files</B>. DialogBlocks will manage a copied image: that is, it will delete the image file when the image resource is deleted. If you link to an existing file, the image file will not be deleted if the resource is deleted.
+
+
+PAGE_END

@@ -1,0 +1,51 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: propgrid - Win32 Debug 29 Unicode--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP4B71.tmp" with contents
+[
+/nologo /MDd /W3 /GR /GX /Z7 /Od /I "c:\wx2dev\wxWidgets/lib/vc_lib/mswud" /I "c:\wx2dev\wxWidgets/include" /I "../../include" /I "../.." /D pmUSE_AUI=1 /D "_UNICODE" /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "__WINDOWS__" /D "__WXMSW__" /D DEBUG=1 /D "__WXDEBUG__" /D "__WIN95__" /D "__WIN32__" /D WINVER=0x0400 /D "STRICT" /Fo"Debug29Unicode/" /Fd"Debug29Unicode/" /FD /c 
+"C:\projects\StartingBlocks\components\contrib\src\propgrid\advprops.cpp"
+"C:\projects\StartingBlocks\components\contrib\src\propgrid\editors.cpp"
+"C:\projects\StartingBlocks\components\contrib\src\propgrid\extras.cpp"
+"C:\projects\StartingBlocks\components\contrib\src\propgrid\manager.cpp"
+"C:\projects\StartingBlocks\components\contrib\src\propgrid\odcombo.cpp"
+"C:\projects\StartingBlocks\components\contrib\src\propgrid\propgrid.cpp"
+"C:\projects\StartingBlocks\components\contrib\src\propgrid\props.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP4B71.tmp" 
+Creating temporary file "C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP4B72.tmp" with contents
+[
+/nologo /out:"..\..\..\lib\propgrid_wx29ud.lib" 
+.\Debug29Unicode\advprops.obj
+.\Debug29Unicode\editors.obj
+.\Debug29Unicode\extras.obj
+.\Debug29Unicode\manager.obj
+.\Debug29Unicode\odcombo.obj
+.\Debug29Unicode\propgrid.obj
+.\Debug29Unicode\props.obj
+]
+Creating command line "link.exe -lib @C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP4B72.tmp"
+<h3>Output Window</h3>
+Compiling...
+advprops.cpp
+editors.cpp
+extras.cpp
+manager.cpp
+odcombo.cpp
+propgrid.cpp
+props.cpp
+Generating Code...
+Creating library...
+
+
+
+<h3>Results</h3>
+propgrid_wx29ud.lib - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

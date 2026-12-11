@@ -1,0 +1,2291 @@
+Suggestions
+============
+
+Dave Silvia:
+
+A feature that would be nice (at least for Windows, but should
+be feasible on other platforms) would be context menu entries
+for DB (e.g., "Open With", "Send To", etc.).  Especially nice
+would be if you could right click on a folder, select:
+
+     Open With->DialogBlocks
+
+And have DB popup a menu to do one of the following:
+
+     Open Existing Project
+     Create New Project from Files
+     Create New Empty Project
+
+This would greatly enhance navigation and opening of DB for
+these tasks.
+
+1)  Create a command line switch for DB; e.g. -contextmenu
+ 
+2)  On installation of DB, create registry entries in
+ 
+    HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Folder\shell
+    HKEY_CLASSES_ROOT\Folder\shell
+ 
+    with a key name of your choosing; e.g. dbproj.  Below that,
+    create a key called command.  Now the full key in the
+    registry would be:
+ 
+    HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Folder\shell\dbproj\command
+    HKEY_CLASSES_ROOT\Folder\shell\dbproj\command
+ 
+3)  Give the dbproj key a default entry of type REG_SZ and a
+    value of whatever you'd like for a description in the
+    context menu; e.g. Create/Open a DialogBlocks Project.  Give
+    the command key a default entry of type REG_SZ and a value
+    of the command; e.g.
+    C:\Anthemion\DialogBlocks\dialogblocks.exe -contextmenu %1
+ 
+4)  Code DB to recognize the command line switch and to check
+    the argument directory for a .pjd.  Then present the user
+    with a popup giving them the options of:
+    
+      a) open any existing .pjd
+      
+      b) create a new .pjd including the sources in the directory
+         into "Sources" in the Project.
+ 
+      c) create an new empty project in the directory.
+ 
+That's really all there is to it.  No .dll's to register.  No
+intricate interprocess communication.  Just a 'shortcut' way to
+open a project in DB using Windows Explorer (or any GUI directory
+tree on other platforms).
+ 
+thx,
+Dave S.
+
+===========================
+
+Date: Wed, 28 Dec 2005 16:38:58 +0100
+From: Sebastian Ahrens <sahrens@gmx.net>
+User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
+X-Accept-Language: de-DE, de, en-us, en
+MIME-Version: 1.0
+To:  support@anthemion.co.uk
+Subject: Some suggestions concerning DialogBlocks
+
+Dear Mr Smart,
+
+two months ago I bought the book "Cross Platform Programming
+with wxWidgets" and came in contact with your great software
+"DialogBlocks" which now is very useful for me.
+
+Anyway, having used other IDEs in the past, I would like to ask
+you some questions concerning feature I was unable to find in
+DialogBlocks but I liked very much using other IDEs.
+
+The first feature I missed was the so called "code folding",
+which allows the user to fold/unfold source code in a way that
+it is much easier to browse. You can find a picture of this
+here: http://www.orablogs.com/duffblog/archives/2005_03.html
+
+Another thing I missed is to find the definition of a certain
+class or the implementation of a certain method very quickly. In
+Pelles C, for example, I can right-click on any call of a
+function, opening a popup, in which I can choose "Go to
+definition of MyFunction" and "Go to implementation of
+MyFunction", which opens the definition/implementation in a new
+(or existing) editor window. Very useful!
+
+Further more, in the project window, which lists all files of a
+certain project just like DialogBlocks does, it also lists all
+the methods implemented in that file. eg. like this:
+
+MyClass.cpp
++MyClass::Init()
++MyClass::DoSomething()
++MyClass::DoSomethingElse()
+MySecondClass.cpp
++MySecondClass.Init()
+....
+So I can not only browse the files of my project but also the
+methods implemented in the file very quickly.
+
+The last thing I would like to suggest is a kind of help while
+writing calls to other fuctions/methods: For example, I type
+something like this:
+
+mysizer->Add(
+but I forgot the correct order of the arguments, a small helper window poping up showing
+
+wxSizerItem* Add(wxWindow* window, const wxSizerFlags& flags)
+wxSizerItem* Add(wxWindow* window, int proportion = 0,int flag = 0, int border = 0, wxObject* userData = NULL)
+wxSizerItem* Add(wxSizer* sizer, const wxSizerFlags& flags)
+wxSizerItem* Add(wxSizer* sizer, int proportion = 0, int flag = 0, int border = 0, wxObject* userData = NULL)
+wxSizerItem* Add(int width, int height, int proportion = 0, int flag = 0, int border = 0, wxObject* userData = NULL)
+
+would be very useful.
+
+I think, none of these is implemented in DialogBlocks. Of
+course, I would be happy to see one or another of these features
+in the next version of DialogBlock, but DialogBlocks is a great
+software without them, too.
+
+Thanks for being patient enought to read this long email up to
+the end. Sorry for my bad english, as you might have guessed,
+I'm not a native speaker. Keep up the good work.
+
+Yours sincerely,
+Sebastian Ahrens
+
+I just noticed that I forgot to write one point. To explain what
+I mean, I will describe how PellesC does it. Did you have a look
+on PellesC? If you add the win32.hlp to your help files
+(Extras->Anpassen in the German version), you can press F1 and a
+help window opens showing the help page to the word under the
+cursor. This independend modeless window is extremely useful if
+you have two monitors connected to your computer: One monitor
+shows the source code, the other the needed help topic.
+
+I know that using classes, this is much more complex than just
+searching for words. But it would help, if I could e.g. type
+"wxNumberCtrl" in my source code, press F1 and a window with the
+description of wxNumberCtrl opens (on my second monitor). Then i
+can delete the word "wxNumberCtrl" in my code again.
+
+
+===========================
+
+Hi, Julian. I've tried your "DialogBlocks", It's good. But it deals with "dialog units" not good enogh. Maybe code below can do some help:
+ 
+
+static int g_dlgcx = 1;
+static int g_dlgcy = 1;
+ 
+void rc2xml::ConvertDlgUnits(int& x, int& y)
+{
+ x = MulDiv(x, g_dlgcx, 4);
+ y = MulDiv(y, g_dlgcy, 8);
+}
+
+void rc2xml::DlgUnitsInit(const wxChar* font_face, int ptsize)
+{
+ HDC hDC = GetDC(0);
+ LOGFONT lf;
+ memset(&lf, 0, sizeof(lf));
+ lf.lfHeight = ptsize*10;
+ strncpy(lf.lfFaceName, face, sizeof(lf.lfFaceName));
+ 
+ POINT pt;
+ pt.y = ::GetDeviceCaps(hDC, LOGPIXELSY) * lf.lfHeight;
+ pt.y /= 720;    // 72 points/inch, 10 decipoints/point
+ ::DPtoLP(hDC, &pt, 1);
+ POINT ptOrg = { 0, 0 };
+ ::DPtoLP(hDC, &ptOrg, 1);
+ lf.lfHeight = -abs(pt.y - ptOrg.y);
+ 
+
+ HFONT font = CreateFontIndirect(&lf);
+ HFONT oldfont  = (HFONT)SelectObject(hDC, font);
+ 
+ TEXTMETRIC tmc;
+ GetTextMetrics(hDC, &tmc);
+ 
+ g_dlgcx = tmc.tmAveCharWidth;
+ g_dlgcy = tmc.tmHeight;
+ 
+ SelectObject(hDC, oldfont);
+ DeleteObject(font);
+ ReleaseDC(0, hDC);
+}
+
+***
+
+Something for the Wish List, being able to run ASpell
+on the text and code separately.  Running ASpell on
+the project file, via emacs, takes quite a bit of time.
+
+JACS: could integrate spell checker into DB, and only
+check labels.
+
+***
+
+Olaf Lapre wants event handler names to be generated from
+label rather than ID. Also wants no lower-case conversion
+in New Dialog dialog when generating filenames.
+
+***
+
+Suggestions from "Tom Spilman" <tom@pingz.com>
+
+  - File TAB settings (real tabs or spaces and how many spaces).
+  - Being able to customize the constructor arguments for dialogs/panels.
+  - If a panel has a non-blank Title... call SetLabel.
+  - Automatic reload of identifier header if it changes in the background
+(same as reloading C++ files).
+  - Support enum { ID_MINE = 2000, ID_SOMEOTHER = 23333 } style identifiers
+in the identifier files.
+
+***
+
+Code completion
+
+> >
+> Cool!
+> 
+> I´m waiting for it, too.
+> 
+> Best wishes,
+> 
+> Andreas
+> 
+> -- 
+> Andreas Goebel
+> 
+> Visit http://www.raumgeometrie.de to take a look at 
+> Archimedes Geo3D, a program for dynamic geometry 
+> in three dimensions!
+>
+
+Hi!
+
+At the risk of incurring tons of wrath...
+
+I hope you make code completion/doxygen/intellisense or whatever it 
+ends up being a configurable option.  I find it more annoying than 
+helpful.  It usually pops up when/where I don't want it, gives me 
+inaccurate information, and either stays there until I do something 
+to get rid of it or it goes away before I can look and is then of 
+even less help.
+
+If code completion came up when it was explicitly requested (right 
+mouse click or some other trigger) and came up where you wanted it, 
+instead of right on top of the code you're trying to type, I might 
+find it useful.  But in the usual presentation (like Dev-C++, Vim, 
+Visual Studio, et al) its just annoying and I can only see it as 
+useful if I were just learning to program.
+
+I know there are a lot of people out there that don't share this 
+opinion, but I can't help but think I can't be the only person who 
+doesn't particularly care for it.  I don't think I'm that much of an 
+ogre!;)
+
+So, please, if you put it into DB, make it something that can be 
+turned off?:-)
+
+BTW, there are some packages out there (WeBuilder 2006 from 
+Blumenthals, e.g.) that do it as context sensitive help.  You right 
+click on the keyword/function/whatever and select 'Help on current 
+item' and the equivalent of a manpage cum code-completion syntax 
+pops up.  Now that is handy without being intrusive!;)  Also, 
+optionally, there's a markup/code browser which can be opened to the 
+side of the edit window that jumps from keyword/function to 
+keyword/function as you cursor around the editor and in a subwindow 
+it has all the member/attribute info for the current item.  There to 
+look at if you need it, but not splatted over the top of what you're 
+typing.  Either or both of these would be a nice alternative to 
+traditional code completion displays. Grab an eval copy and take a 
+look.  It's rather nice!:-)
+
+thx,
+Dave S.
+
+Also:
+
+I think intellisense, and it's spinoffs, was a good, novel idea at 
+the outset, but not well thought out.  There are _so_ many more and 
+better solutions to the need out there and I think it would be a 
+good idea to explore them before adding to DB.  I know adding 
+something like an open source, free intellisense is probably the 
+path of least resistance and easiest to implement, but, is the 
+annoyance factor worth it?
+
+There's Komodo (ActiveState), PhpED (NuSphere), the already 
+mentioned WeBuilder 2006, and other IDE's that all have alternatives 
+to traditional intellisense that are tunable and optional and much 
+less intrusive and easier, more selective to use.
+
+It's worth the investigation, I think, rather than just putting 
+something in just to say it's there.
+
+thx,
+Dave S.
+
+***
+
+Which brings me to my third, and final, suggestion.  Default set-ups.
+ It would be nice if DB had some default set-ups that you can just
+load-n-go with.  Like About boxes, your basic dialog setup, your basic
+framework set-up (including any higher level dialogs which need to be
+made).  There really are some basic things which could be made
+standard so people do not have to redo them over and over.  Not that
+having to do this is a bad thing - just - it would make life easier
+not to have to create everything from the top down.  I only bring this
+up because wxWidgets is here to make life easier for programmers and
+this is one way to do that.
+
+markem@airmail.net
+
+***
+
+Brian Ellis <firebird@andrew.cmu.edu>:
+
+It's seemed to me that DB would greatly benefit from the ability to  
+create and manage non-wxFrame-derived classes in general.  Rather  
+than having to add blank source files and then construct your classes  
+from scratch, providing some kind of interface to subclass wxWidgets  
+classes, add event handlers, etc. would allow DB to know what classes  
+are available and how to instantiate them.  Taking a page from  
+Apple's Interface Builder, you could then instantiate these classes  
+"at design time" (which would, of course, add code to create and  
+store an instance sometime during application startup) and then use  
+them as the target of events.  I know it's ambitious, but then, DB  
+has already done a lot of things that no one else has even come close  
+to getting right.  :)  I'd love to keep my project in DB all the way  
+through the development process, but since I'm using a separate  
+controller object rather than putting all my handlers in the window,  
+I was forced to take DB's code and alter it in Visual Studio, which  
+is much less satisfying.  It'd be nice not to have to do that. :)
+
+***
+
+César Blecua <cesarmensajes@yahoo.es>
+
+  A) I'd need more actions (at least enable/disable, show/hide, and  
+update validators -update the transfer to/from variables-, although  
+it would be nice that the user was able to also create his custom  
+actions calling any method of the proper wx class, thus making the  
+list of available actions virtually unlimited)
+
+  C) I'd need to associate any number of actions with a single event  
+handler, and not just one (example: a menu item that, when invoked,  
+has to disable three widgets, show a dialog, and then call code from  
+an external source file).
+
+=====
+
+Louis Barman wants to be able to edit id name + label by double-clicking
+on an item in the project tree.
+
+=====
+
+Request from Bob Margolis <bob.margolis@ntlworld.com>: also have .h/.cpp tabs for non-visual
+files.
+
+=====
+
+Request from Lorinc <paplorinc@yahoo.com>:
+
+Automatically generate button/menu event event handler.
+
+=====
+
+Ake Storck:
+
+> Using DialogBlocks a lot lately I find myself missing some sort of
+To-Do list. I have used Borland Builder in the past. There's this very
+nice list with To-Do items. The items are linked to locations in the
+code where a comment is inserted, like / * TODO: Fix missing error
+check */. It works the same way in CodeBlocks. I realize that this kind
+of request isn't exactly priority one - still it could be very useful.
+So maybe you would consider putting this request somewhere at the
+bottom of your own To-Do list. If I put it at the bottom it would sink
+without trace...
+
+JACS: I like the idea. One problem is that DB normally writes comments on
+a one-off basis, so they wouldn't automatically appear, although they
+could of course be written as additional comments within code blocks...
+someone already wanted a notes field, so it could be the same feature.
+Notes or ToDos could be associated with so many different aspects,
+though - dialogs, controls, event handlers, etc. so I'd have to figure
+out the important places notes would be needed. I guess one notes field
+for an event handler, and another for each window which could be an
+additional tab.
+
+=====
+
+YANTH:
+
+Something similar to the Variables tab, but instead it's helper functions. The 
+user inputs the function name, return value, and argument list and DB simply 
+makes them part of the class by declaring them in the .h file and placing a stub 
+in the .cpp file.
+
+The stub might be something like:
+
+////@begin <function-name> open stub
+<function-return-value> <class-name>::<function-name>(<function-arguments>)
+{
+////@end <function-name> open stub
+
+////@begin <function-name> close stub
+    return(<function-return-value>);
+}
+////@end <function-name> close stub
+
+With <function-return-value> being "bool", "int", "void", etc., in the return 
+statement in the close also as a reminder. <class-name> would be whatever class 
+the file defined. <function-name> would be the supplied function name. And 
+<function-arguments> would be the supplied arguments list (with types, of 
+course).
+
+For example, let's say you have several input wxTextCtrl's and you want to store 
+the values from them in variables under different circumstances. Rather than 
+repeat that code several times, currently one might hand code a function, 
+including it's declaration in the .h, something which might frequently be 
+forgotten giving an "oh, yeah!:-<" compiler error for the function not being 
+part of the class. Or even forgetting to place <class-name>:: in front of the 
+definition of the function. Hand coding would be placing:
+
+void StoreTextCtrlValues();
+
+after the DB comment markers in the .h. And coding in the .cpp the function:
+
+void SomeClass::StoreTextCtrlValues()
+{
+// store your wxTextCtrl->GetValue()'s in variables.
+    return;
+}
+
+With Helper Functions in DB, the common pitfalls, i.e., forgetting to declare in 
+the .h and forgetting the class prefix and a return in the definition in the 
+.cpp. The only thing left would be to code the body, just like with an event 
+handler!;)
+
+What do you think? Not too onerous, is it?
+
+thx,
+Dave S.
+
+=====
+
+Maybe the Power++ method could be applied here: a new user function is created through a wizard
+where the function prototype is defined. The prototype is then implemented in the class definition
+area (generally in the public section) as a prototype and at the same time a skeleton is created in
+the application area. This allows for a coherent C++ organisation, with definitions grouped in the
+definition area and the code in the code area.
+
+Regards,
+
+Raanan
+
+=====
+
+Also, speaking of Runtime linking, could maybe the Setup Wizard allow entry of 
+defaults for things like Runtime linking? And, it would be nice if you changed 
+it in one in Configurations, all you had to do was somehow specify change all to 
+have it change a particular setting in the Property sheet. For example, if I add 
+../include to the Include path Property, and I want to have it for all builds 
+(very likely, almost inevitable!;) I must enter it in each one. For me that's up 
+to 16 configurations now (GCC, MinGW, VC++, VC++ Project, all ANSI and UniCode, 
+Debug and Release). A change in all check box would be nice!;), even if you only 
+have one compiler, but are doing ANSI and Unicode in Debug and Release, that's 
+still 4 configurations to change.
+
+Dave Silvia
+
+======
+
+In the Editor section, beside the "1" (cryptic) , add another tab for event
+handlers. This tab would have 6 columns The first two would be the same as the
+Event handlers section, and the third would be the function name, and the last 3
+would be made up of Action,Parameter and Class (which is in the order of
+frequently used, as I see it).  Lastly, have a button above the colums for
+regenerate and view, which would allow a quick way to go to the code.
+
+The reason I'm suggesting this is that usually when you are maintaining a project
+(which is 90% of the time) you need to add a new function or feature. It would be
+useful to have the component selected, fill in the properties, and then start
+working on the events right away. One beside the other.
+
+I've been able to use your system, (I'm new to this program but I've used plenty
+of other ide's), and although it's very functional, I think it would be more user
+friendly with the addition of the events column. (I'm not suggesting removing the
+events page you currently have, just adding a method to access it's components).
+
+Chris Bruner
+Compulife Software Inc.
+
+=======
+
+Raanan suggestions:
+
+This incident illustrates, however, the issue I have raised a number of times. It seems to me that a user of DB should not
+have to worry about this type of things - inserting user code in a DB-generated code space - but should dispose of
+a separate space to write code.
+
+This space should contain markers defined by DB:
+
+// Includes below this line
+
+// Global Variables & Function definitions below this line
+// public below this line
+
+// private below this line
+
+// protected below this line
+
+// Code below this line
+
+The Function wizard will insert the Function definition in the definition section and the skeleton in the code section.
+User-selected Event handler skeletons will be inserted in the code section. No need for for block markers to remove -
+it is clear that the user will write code there.
+
+DB will dispatch the different portions of that space to the appropriate locations in .h and .cpp before compiling.
+
+It all comes up to a front-end designed for the programmer, leaving all that is generated in the background.
+
+Aside from this, some remarks on user friendliness:
+
+1. During project creation, the user is invited to choose a compiler configuration; if Standard is selected, the different
+   boxes are ticked, but these same boxes are unticked on the next screen. This is somewhat confusing, but no harm.
+2. The Edit/Replace does not offer the option to replace within a selection. This is very disturbing when a replacement
+   must be done in a limited number of lines.
+3. It would be nice if the code editor started the line after a '{' with one Tab.
+
+========
+
+In article <46B62957.70903@anthemion.co.uk>,
+    Julian Smart <julian@anthemion.co.uk>  writes:
+
+> > Richard wrote:
+>> > > DialogBlocks 4.14
+>> > >
+>> > > When I try to navigate any of the dialogs in DB with the keyboard,
+>> > > i.e. TAB to move the focus forward a control and Ctrl+TAB to move
+>> > > backwards, nothing happens.
+>> > >
+>> > > Is this a known bug in DB 4.14?
+>> > >   
+> > Which platform? Can you give an example of a dialog?
+
+Sorry, I'm on Windows XP SP 2.
+
+Its kinda broken all over the place and not just TAB/Ctrl+TAB
+navigation.
+
+For instance, the property grid doesn't navigate the way Windows
+look-and-feel property grids navigate.  Click on a property name and
+press TAB.  The keyboard focus is lost.
+
+1) click on the Application node with the Editor tab open
+2) click on the "Event Sources" property name in the property grid.
+	The control highlights blue.  No text cursor is shown in the
+	value control.
+3) press TAB.  The control loses focus and is rendered gray and the
+	keyboard focus is lost.
+
+To reproduce this, you have to click on another node, then click back
+on the application node, then click on the first property name in the
+property grid.
+
+If a text cursor appears blinking in the value portion of the property
+grid, then the TAB key navigates through the properties one by one.
+However, if you then Shift+TAB to navigate backwards through the
+properties and navigate *past* the first property, then the "Event
+sources" property name is again highlighted in gray and the keyboard
+focus is lost.
+
+Another example, in the View / Settings... dialog, the focus initially
+comes up on the Settings tree node.  Press TAB, the focus is gobbled
+somewhere on a static text control.  Press TAB again.  Still gobbled.
+Press TAB again.  Now the keyboard focus is on the OK button.
+
+Now navigate down to the Templates node.  Press TAB.  The keyboard
+focus is lost and doesn't come back.
+
+Anywhere in the application, try Alt+V to bring up the view menu.
+Nothing happens.  Ditto for all the other menu accelerators.
+
+On modal dialogs, typing ESC to cancel the drop-down of a drop-down
+list box, cancels the whole dialog instead of just the drop-down,
+losing any changes made.
+
+Alt+SPACE doesn't show the system menu, so you can't quickly maximize
+the application with Alt+SPACE+X, like any other Windows application.
+
+View / Settings... / Help doesn't have any defined tab order on the
+detail controls on the right.
+
+View / Settings... / C++ Generation: TAB forward through "External
+symbol filenames:" to the OK button.  Shift+TAB to go back to the text
+control for external symbol filenames.  The keyboard focus is lost.
+Pressing TAB again brings the focus back to the first detail control.
+
+View / Settings... / XRC Generation: Highlight the tree node and press
+TAB.  The focus is lost.  There is no defined tab order on the
+controls on the right.  Highlight the tree node and press Shift+TAB to
+move the focus backward from Help, Cancel, OK and one more time to
+lose the focus.
+
+View / Settings... / Resources: similar to above; focus is lost if
+TAB/Shift+TAB is pressed appropriately.
+
+View / Settings... / Custom Controls: ditto
+View / Settings... / Custom Commands: ditto
+View / Settings... / Templates: ditto
+View / Settings... / Formatting: ditto
+View / Settings... / Code Editor: ditto
+View / Settings... / Code Editor / Styles: ditto
+View / Settings... / Configurations: ditto
+View / Settings... / Paths: ditto
+View / Settings... / Global Defaults.
+
+File / New Project...: the tab order is wrong on the bottom line of
+controls.  Tab order should go left to right, top to bottom.  The
+controls are left to right Help, Back, Next, Cancel, but the tab order
+goes Next, Cancel, Help.
+
+On the 2nd page of File / New Project...: the tab order is wrong for
+the bottom line of controls which are Help, Back, Next, Cancel.  The
+tab order goes Next, Cancel, Help, Back.
+
+On the 3rd page of File / New Project...: ditto
+
+On all pages of the File / New Project... wizard, the keyboard
+accelerators for Help, Back, Next and Cancel don't work.  The
+accelerators also conflict with accelerators for controls in the page
+of each wizard, although the page control accelerators work.
+
+File / Import Images...:
+	You can't get the focus into the tree control with the TAB key.
+	The best you can do is get the focus on the tab containing the
+	name "Files".
+
+	Press Alt+I to get the focus on the Images to import list.  Press
+	Shift+TAB.  The focus is lost.  Keyboard accelerators for the
+	various controls (Alt+I, Alt+V, etc.) no longer work.
+
+	Click the "Files" tab.  Press TAB once.  The focus is lost.  Press
+	Shift+TAB repreatedly until the Files tab is highlighted again.
+	The focus never went through any of the other controls on the
+	dialog.
+
+On the Variables tab, click the tab name.  Press TAB to tab through
+the controls.  The key focus gets stuck at the Add button (assuming
+there are no variables currently defined).  Shift+TAB works properly.
+
+On the Event handlers tab, click the tab name.  Press TAB to tab
+through the controls.  The key focus gets stuck at the Parameter text
+box.  Shift+TAB works properly.
+
+There's probably some more hiding in other dialogs.  I only started
+using this eval version of DialogBlocks today.
+
+======
+
+Hello Julian,
+
+I have been busy up to now to get my new laptop to work as I wish (even though it is a Vista Home
+Premium machine).
+
+After installing everything I think I need (and getting rid of the constructor-provided flab) I tested
+what I found out yesterday, and which may be of interest to you too:
+
+OpenWatcom 1.6 comes with an interactive debugger which can obviously be used to debug appplications
+built with it, but probably built with other compilers too. It is very similar to Power++ debugger,
+except that it is standalone.
+
+The debugger is a little bit rough and a little tricky to get to work, since it does not seem to work
+well with paths. Once you realise that, the rest is pure vanilla.
+
+The debugger itself is wdw.exe in the WATCOM\binnt folder.
+
+What needs to be done is to copy it into the folder with the debug executable. Any file which the
+application accesses (icons, bitmaps, data files, etc.) must also be in the same folder.
+
+When you launch wdw you should set the paths for the source files.
+
+Once you do that, when you launch the executable, you find a list of modules at the lower right corner.
+Click on the source you want to debug, and it is displayed in the main panel. You can now set/unset
+breakpoints at any line (F9), advance to the next breakpoint with F5 or statement by statement with
+F10, go into/over functions etc.
+
+When at a breakpoint, you can consult all the local data, and probably modify it (it could be done in
+Power++) too.
+
+I have no idea yet as to how VC++ debugger operates, but this debugger sure is worth looking at.
+
+Back to my project.
+
+Cheers,
+
+Raanan
+
+=========
+
+From Mike Fahl:
+
+I would like to be able to select multiple items in the outline view or preview pane.
+When doing so, only common properties would appear in the property pane (ie, only properties
+that make sense for *all* selected items. For properties with different values, nothing would
+be shown in edit fields (or some other informative indicator that the values varies in the selection for this property).
+
+This would allow a setting to be changed for multiple items in one go. For instance, I prefer to
+have a different ,argins around most items than the default 5 pixels. Changing this for numerous
+items is quite tedious one by one.
+
+Another nice addition along the same lines would be if such defaults were programmable.
+Perhaps by providing a set of "template items" of variouys kinds, which I could tweak.
+Then ehdn adding a new item of some kind, DB would first look among those templates,
+and - finding one of the desired type - clone that one and use instead of making a new from scratch.
+
+=========
+
+Jason Buk <jason@seriousnetworks.com>:
+
+For what it's worth, our developer wishes that the XRC tab didn't simply
+show the XRC, but also let him run a Find and Replace.  After the replace,
+he'd like to reload the data and see it updated in the main editor window.
+(Today, --as you know-- because the XRC view is not editable, a Find and
+Replace doesn't do anything.)
+JACS - can't be done because the XRC is generated and would overwrite changes.
+*** So DB should have built-in search and replace for properties.
+
+I just mentioned that I was sending this bug report off and my developer
+made a suggestion that could be a potential solution to the time-consuming
+GUI issue.  Often he says, we make a change to a particular control, and
+then we want to make the same change to other controls throughout a project.
+His thought was that it would be nice if there was a 'Copy Attributes'
+option, so that we could then 'Paste Attributes' to common controls.  This
+would be a big time-saver for those big projects where we have so much
+repetitive detail work to do before our projects can take on a consistent
+look and feel.  For example, if we want the same font, border settings and
+alignment for all of our Text_Boxes, we would make one perfect, and then
+copy the attributes to all of the others.  (Ha!  He just added that even
+better would be if we could select multiple controls at once using the CTRL
+key, and THEN hit 'Paste Attributes.'  I suppose that may be a little too
+involved!)
+
+=========
+
+Here is one for the Wish List.
+I'd like DB to fill in the basics needed for dealing with
+the command line when the wxApp class is created,
+and offer a PropertyClassGrid or some such that
+would let you fill in the standard items like:
+
+static const wxCmdLineEntryDesc cmdLineDesc[] =
+{
+    { wxCMD_LINE_SWITCH, "v", "verbose", "be verbose" },
+    { wxCMD_LINE_SWITCH, "q", "quiet",   "be quiet" },
+
+    { wxCMD_LINE_OPTION, "o", "output",  "output file" },
+    { wxCMD_LINE_OPTION, "i", "input",   "input dir" },
+    { wxCMD_LINE_OPTION, "s", "size",    "output block size", 
+wxCMD_LINE_VAL_NUMBER },
+    { wxCMD_LINE_OPTION, "d", "date",    "output file date", 
+wxCMD_LINE_VAL_DATE },
+
+    { wxCMD_LINE_PARAM,  NULL, NULL, "input file", wxCMD_LINE_VAL_STRING, 
+wxCMD_LINE_PARAM_MULTIPLE },
+
+    { wxCMD_LINE_NONE }
+};
+
+At the minimum the wxApp/Command Line would show the usage message.
+
+Other than the table, its always the same stuff, at least until you actually
+want to process them, which would always need to be done by hand.
+
+=========
+
+Hi Julian,
+
+I have recently started using DialogBlocks to generate XRC for Python applications.
+For the most part, it seems to work, but I have run into some issues that are causing
+some difficulty.
+
+1) When the XRC is generated, the 'name' attribute on objects is not populated with
+the value given for 'Name' in the property sheet.  In all cases, the 'name' attribute
+is populated only with the 'Id name' value.  This is problematic because when cutting
+and pasting elements, the ID changes.  It is hard to use Paste Preserving Identifiers
+when trying to move an element between parent and child.
+
+2) As a corollary to #1, it would be great if the XRC generation included the
+following XML:
+
+<XRCED>
+  <assign_var>1</assign_var>
+</XRCED>
+
+after the <object> tag for every object that has a 'Name' in the property sheet.
+That way, the pywxrc.py tool can generate member variables automatically for each
+object that has a 'Name' property.
+
+3) It would be also good if you could support:
+<XRCED>
+  <events>EVT_BUTTON|EVT_LEFT_DOWN</events>
+</XRCED>
+
+for automatic hook-up of callbacks by pywxrc.
+
+4) There is no way to move an element up and down in the tree from the right-click
+menu.  The Cut + {Paste Before, Paste After, Paste as Child) process is a bit clunky.
+I would much prefer if there were two pop-up menu items:  "Move Up" and "Move Down".
+Keyboard shortcuts would be even more convenient.  After some experimentation, I did
+discover the Ctrl+Drag method of moving elements, so I have a workaround for the time
+being.
+
+5) When a drag and drop is "Undone", it takes two undo commands to reverse the
+process.  I presume this is because the drag and drop is actually implemented as a
+Cut+Paste.  However, it would be nice if the "Undo" remembered that it was a drag and
+drop and reversed it in one step.  Same goes for "Redo".
+
+
+The first two issues are more important than the subsequent ones.  Is there any
+possibility of including these in a point release sometime soon?
+
+As always, I enjoy using DialogBlocks and look forward to your improvements.
+
+Thanks,
+Kumaran
+
+=========
+
+Hi, Julian!
+
+I was just doing a cruise through of an older DB project, looking at what
+properties were set and to what. Then I thought (Oh, drat! He's doing THAT
+again!;) it would be nice if there were a context menu selection, either when the
+mouse is on the element in the preview and/or for the context menu for elements
+in the Project tree, that let you see a display of the element and its
+properties. Details of the element instance, if you will. Let's call this context
+menu selection "Element Details" for the sake of discussion.
+
+For example, let's say the user has a wxFrame for the top level window and is of
+the derived class ElementDetailsFrame and wants to see in "quick mode" what the
+details are. The Element Details popup might display:
+
+ElementDetailsFrame (in body or in frame title)
+
+Main: (from the tooltip in DB's Properties list) Id name: ElementDetailsFrame Id
+value: 10000 Title: Element Details Frame Centred Enabled
+
+Class: Class: ElementDetailsFrame Base class: wxFrame Implementation filename:
+ElementDetailsFrame.cpp Header filename: ElementDetaiulsFrame.h
+
+Styles: wxCAPTION wxRESIZE_BORDER wxSYSTEM_MENU wxCLOSE_BOX
+
+Size: X: -1 Y: -1 Width: 400 Height: 300
+
+Sizer: Fit to content
+
+In this way, the user doesn't have to open each individual Property list when all
+they want to know is what are the current details/parameters.
+
+I frequently have elements in an application that are of the same "type" and I
+want them to be uniform across the application. To check this, I must look at
+each page in the Properties list individually, with the attendant moving back and
+forth in properties/elements for comparison.
+
+If there were Element Details dialogs, that would greatly simplify this task.
+Note that it would be desirable to have these dialogs non-modal so that several
+might be opened at the same time for comparison. If something is not in synch, it
+is then a trivial matter to make changes as applicable because the "headings" for
+the various Property lists is in the Element Details display.
+
+Just an idea I had that I would like to see implemented as it would be useful to
+me!;) But I'm sure that I'm not exactly the Lone Ranger, many other users would
+probably find it useful too!;)
+
+jmtcw:
+
+thx, Dave S.
+
+=========
+
+Raanan suggests I look at this for editing features:
+
+http://notepad-plus.sourceforge.net/fr/site.htm
+
+=========
+
+Stefan Csomor:
+
+I’m just enyoing layouting a new window with grid bag sizer, it is quite a loaded window,
+and I will need all the identifiers list again when coding, so I thought: having a print
+command for this panel would be quite nice, like a documentation.
+Blit the window from the designer onto a memdc, add callout-numbers for all fields and append a field list
+
+=========
+
+ Setting DialogBlocks to Multi-Document mode is very nice, however
+it would be even better were you to put a little "[disk]" icon next to
+the documents name (in the little tab) if it has unsaved changes.  I
+typically have 10-20 documents open at once, and dont remember if any
+have changes (yes, I know, I can hit the "Save" toolbar button and be
+sure they are all saved, but it would be nice to know anyway)
+
+3.  The [Save] [Reload] [Copy] buttons (and the text field next to it)
+are a bit a wasted space, if you have to have them, why not make them
+a little smaller and place them as toolbar buttons next to the
+documents name right above where they are now, saving a good deal of
+space.  When I have a source file open (which means I have the output
+window too) I have very little room to edit my source (about 15-17
+lines on average)  anything you can do to free up a couple extra
+lines, would be very helpful.
+
+=========
+
+Recently every app that I use has been slowly converting to a "find"
+system similar to the newer firefox builds, where "search" is not a
+popup, but a little "tool bar" that shows up at the bottom (that can
+be closed with a [X] button).  This is helpful because it doesnt block
+your view of the code you are seaching through.  Have you considered
+using this alternative method, which would also solve your focus
+issue?
+
+=========
+
+Hello Julian,
+
+I have a small feature suggestion if you will have some spare time
+in the future  :-) 
+
+Currently I'm using inline PNGs for the applications graphics, using
+a function like:
+
+--------------------------------------
+#define wxGetBitmapFromMemory(name) _wxGetBitmapFromMemory(name ## _png, 
+sizeof(name ## _png))
+
+inline wxBitmap _wxGetBitmapFromMemory(const unsigned char *data, int length) {
+    wxMemoryInputStream is(data, length);
+    return wxBitmap(wxImage(is, wxBITMAP_TYPE_ANY, -1), -1);
+}
+--------------------------------------
+
+for generating the bitmap, as documented also on the wxWiki at:
+http://wiki.wxwidgets.org/Embedding_PNG_Images.
+
+I just convert the PNGs to C vectors using the "bin2c" utility that I
+published some time ago on the wxWiki and include the files like
+it's usually done with XPMs.
+
+It would be neat if there was some way to tell DialogBlocks
+to (optionally) generate a code similar to:
+
+wxBitmap MainFrame::GetBitmapResource( const wxString& name )
+{
+// ...
+     if (name == _T("icons/folder_document.png"))
+     {
+         return wxGetBitmapFromMemory(folder_document);
+     }
+// ...
+}
+
+instead of the current:
+
+wxBitmap MainFrame::GetBitmapResource( const wxString& name )
+{
+// ...
+     if (name == _T("icons/folder_document.png"))
+     {
+         wxBitmap bitmap(_T("icons/folder_document.png"), wxBITMAP_TYPE_PNG);
+         return bitmap;
+     }
+// ...
+}
+
+perhaps using the already existing "templates" configuration pages in the
+settings dialog.
+
+Best Regards,
+Sandro
+
+
+=========
+
+Dave S. wants the directory browser to use the last path.
+
+=========
+
+Hi, Julian!
+
+I recall bringing this subject up a couple of years ago. At the time you didn't
+feel it was wanted enough for implementation. It would seem from some recent
+queries/requests that possibly that time has come?
+
+If so, might I make a few observations/suggestions?
+
+I'll start right at the top.
+
+1) In the New Project Wizard, a nice feature would be to have the project name
+only that, i.e., just a name for the project with no .pjd associated.
+
+2) Add a text control for Project Filename: [default: <user's-project-name>.pjd]
+
+3) Add a check box for Create Project Directory associated with a text control
+   for the directory name: [default: <user's-project-name> set to read only if
+   Create Project Directory check box is unchecked]
+
+[NOTE: The current text control for the project directory would retain its
+current value unless and until the user checks the Create Project Directory.]
+
+4) Add a text control for Implementation File Directory, which would default to
+the Project Directory.
+
+5) Add a text control for Header File Directory, which would default to the
+Project Directory.
+
+6) Add a multi-line text control associated with a button whose click event
+handler opens a wxDirDialog for Additional Directories, whose initial entry would
+be the Project Directory.
+
+[NOTE: I suggest text control and button because wxDirPicker is, imho, a bit
+limited. With the multi-line text control, long paths would wrap instead of
+shifting off the ends, the user being able to resize the height for viewing. The
+button associated with a wxDirDialog is a bit nicer interface, style-wise, than a
+wxDir!;)]
+
+Of course, all the "New" dialogs for top-level windows (i.e., wxFrame, wxDialog,
+etc.) would need to have a browse button associated with the filename text
+entries to allow the user to modify as needed and the default for these filenames
+would be as they are now (e.g., a frame named "Main Frame" has an implementation
+file named MainFrame.cpp and a header file named MainFrame.h, assuming class name
+case preservation!;), but with the project directory's implementation and header
+file directory names prepended, if any.
+
+Also, any time the "Class" property sheet for an element has its Separate files
+box checked, these directory names would also be inserted, if they exist.
+
+7) A tree control showing the project's directory hierarchy as it develops from
+the user's input above, allowing move, copy, paste, and delete.
+
+8) The ability to save the information in the tree control as either a default, a
+named hierarchy, or both.
+
+9) The ability to load saved information from a previous tree control back into
+the tree control and the appropriate controls above.
+
+I think this would go a long way to helping folks keep their projects organized.
+Of course, once it's there, the door will be opened for requests for similar
+functionality in other areas, but that's a bridge that can be burned after it's
+crossed (if you'll pardon the mixed metaphor!;).
+
+You may like to consider 3 areas that are likely to pop up immediately, thus
+postponing the onslaught.
+
+In the New Project Wizard, add 2 more fields to designate and Images and an XRC
+directory. That would be a relatively painless way to get rid of the first 2.
+
+In the Project tree view, place all 4 "source" types (or 5, if you include
+resource files) under the Source branch. These would be:
+
+Implementation Files Header Files XRC Files Image Files
+
+and, if considered:
+
+Resource Files
+
+Imho, it would make a much trimmer looking area, since technically, everything
+from Sources on down, are source files.
+
+Last, but not least, the user would need to be asked if DB should create any non-
+existent directories (with an option to turn this off as it could get quite
+annoying!;)
+
+I don't really know how high you'd place this on your list, but 't'were it me,
+I'd give it fairly high since it's a clear cut change and design modification
+with little catastrophic impact (i.e., it won't break DB if it's got a couple of
+"oops-es" in it) and with a lot of user utility and satisfaction potential!;)
+
+So, whaddya thingk?:-)
+
+thx, Dave S.
+
+=========
+
+daniel.schmid@ruag.com
+2008-08-28
+
+Hi Julian
+
+Just a short note to say that I just stumbled across DialogBlocks when checking out how to
+port my existing apps to use wxWidgets and heading to a crossplatform solution (PC/Mac). It
+really is a great piece of work, thank you!
+
+I can do all my GUI stuff in DB, but for business logic and non-GUI classes, it is kinda
+smoother to do in in VS2005. So here is a feature request: - Couldn't you add a possiblity
+in the menu elements to "Add new class" which would give us just a document with the "h" and
+"cpp" tabs, so any kind of class could be directly generated and edited in DB. A wizzard
+kind of dialog could ask us for base class and desired file names - Once we are there, you
+could add the existing "Add Member function" to the above class feature, and maybe even the
+Member Variables tab, so these two domains would also be covered - Maybe add "Add existing
+class" with a dialog asking for the cpp and corresponding h file
+
+=> with this feature(s) added, there wouldn't be anymore need for me to use VS2005, I could
+really do EVERYTHING in DB !
+
+Hope I got your attention with this and looking forward to seeing it in one of the future
+releases ?...
+
+So far, regards and greetings from Switzerland
+
+Daniel
+
+Freundliche Grüsse
+
+Daniel Schmid
+
+
+=========
+
+Also from Daniel Schmid: 
+
+As another feature-request, could you consider adding a plugin-framework, to allow developers to extend it with custom functionality?
+
+
+=========
+
+Dear Sirs and Madams,
+
+I am using DialogBlocks (V4.27 atm) and want to automate the build process of my application. My working
+and destination environment is MS Windows. I can trigger DialogBlocks to generate/update the *.h/*.cpp
+files (--generate) and the (global) *.xrc file (--resource). What I am missing is an option to also
+generate the *.vcproj/*.sln files AND the *.xrs/*.zip files. Alternatively (or even complementary) it
+would also be helpful if one could trigger a complete build from the command-line.
+
+Is there something like this on your roadmap for DialogBlocks? If not could you please add this or
+something similar?
+
+Maybe I am not able to see the obvious and there is already a way to fully automate a build process even
+where DialogBlocks is involved. If this is the case, could you please point my in the right direction?
+
+Kind regards Michael Dietschi
+
+=========
+
+Suggestion from Dave:
+
+I think I've mentioned this before, but here goes again!;)
+ 
+It would be useful to have copy/cut/paste capability for the Variables tab
+entries.
+ 
+Frequently, one has a series of variables that change names only, all other
+specifics being the same. It would be nice to be able to just copy/paste, then
+edit the name in these instances.
+ 
+Similarly, one may have a project that needs a set of variables that closely match
+those in another project. Having the option to copy from one project into another
+would save a lot of work!;)
+ 
+Cut/paste would be useful in projects where one has placed variables in a certain
+class and then has realized they more properly belong in another class in the same
+project.
+ 
+Of course, it would be most efficient if the copy/cut could be applied via an
+Extended Selection property paradigm!;)
+ 
+Is this worth implementing, do you think? 
+
+=========
+
+Marco wants custom Connect functionality in DB.
+
+Hi  Julian,
+would be possible to manage a custom connet to a widget using DB into
+::CreateControls() ?
+
+Xxx::CreateControls()
+{
+...
+// this is added by DB
+    m_pBtnAuto = new wxTglBmpButton( itemPanel1, IDB_AUTO,
+itemPanel1->GetBitmapResource(wxT("res/Roll1.xpm")), wxDefaultPosition,
+wxSize(80, 190), wxBU_AUTODRAW );
+...
+// this is added manually
+	m_pBtnAuto->Connect(IDB_AUTO, wxEVT_COMMAND_TOGGLEBUTTON_CLICKED,
+wxCommandEventHandler(PnlMotor::MyOnAutoClicked),NULL, this);
+}
+
+// this is added manually
+PnlMotor::MyOnAutoClicked()
+{
+}
+
+Thank you
+
+
+=========
+
+robert.pollak@jku.at
+
+Hello group,
+
+I am using DialogBlocks 4.25.
+In the C++ code, a typical project creates a lot of local variables in
+the CreateControls() method,
+e.g.
+...
+wxBoxSizer* itemBoxSizer22
+...
+wxStaticText* itemStaticText23
+...
+wxButton* wxButton24
+...
+
+When I now add another UI item in front, all the variables are
+renumbered. This makes the corresponding version control diffs very
+large and unreadable, and can cause a lot of manual work when merging
+version control branches.
+
+As a workaround one can define the names of member variables - but this
+pollutes the class definition.
+
+I suggest that these automatically generated variable names should not
+change, once they are assigned to an UI element. Or at least one should
+be able to define the local variable name manually.
+
+Best regards,
+Robert
+
+
+=========
+
+I made some major name changes to a rather large project's files, so, to keep things tidy, I just
+deleted all .cpp and .h files and performed an Element > Regenerate All > Overwrite. It hummed right
+along, but had one error. (???) It could not find the xxxApp.cpp file. No biggie, I just selected
+the App in the Project tree and there it was.
+ 
+But then I started thinking, ("Oh, no, not again!", you're thinking!;) should not the xxxApp.[cpp|h]
+be regenerated when the top level window it has been assigned is regenerated? Similarly, any app
+resources files?
+ 
+Dave S.
+
+=========
+
+Dave wants some functions to be optional, e.g. GetBitmapResource.
+
+Could add them on demand. See behaviour for ShowToolTips.
+
+=========
+
+thedevilsjester@gmail.com
+
+I have a project with over a hundred dialogs in it, and for various  
+reasons I need to remove just one of them, and add it back in at a  
+later date.  I do not want to delete the dialog, just remove it from  
+my project.
+
+I have looked but havent seen an Import/Export function that would  
+allow this, does such exist?  If not, it would be very handy...
+
+=========
+
+Dave suggests different default naming conventions for GCC makefiles
+instead of Makefile, e.g.:
+ 
+Linux:          GNUmakefile
+XP (Win32):     Win32makefile
+XP (Win64):     Win64makefile
+Solaris:        SunMakefile
+FreeBSD:        GCCMakefile
+ 
+=========
+
+I'd like to request a couple of small additions/changes to makefiles for Linux, if I may.
+ 
+The first deals with naming convention. Using 'makefile.gcc' is just not practical for those of us who write for
+multiple platforms, and after all, a major impetus to use wxWidgets and DialogBlocks is for multiple platform
+development. This problem is amplified if one uses a central source and develops via a virtual machine paradigm.
+For example, if I keep my central source on a Windows Vista host, and have Ubuntu, Windows XP, Solaris, and
+FreeBSD as guest systems under Sun xVM VirtualBox, it becomes a fair merry-go-round of directories and switches
+and hand coding in project property sheets in DB to keep the various 'makefile.gcc'-s sorted out. It would be
+much simpler if there were a global option in DB to set default names and/or extensions for the makefile on each
+platform one uses. One might choose:
+ 
+Linux:          GNUmakefile
+XP (Win32):     Win32makefile
+XP (Win64):     Win64makefile
+Solaris:        SunMakefile
+FreeBSD:        GCCMakefile
+ 
+and so on. Since it is easy for DB to 'know' which system it is installed and running on, selecting the correct
+makefile naming convention should be no problem, yes?
+ 
+The next request is for content change. It's nice to have the comment markers at the top and the bottom of the
+makefile delimiting what part of the file will be regenerated by DB, but it does have some very real problems.
+ 
+The first is that, no matter how careful one is, one is likely to lose the 'special' code before and/or after
+these markers. This is a major calamity, of course, and a real schedule killer!;) It would be much handier and
+more 'modular' if these 'special' instructions for make were held within the DB project itself. There are several
+ways of accomplishing this, but, by far, I believe the easiest would be using the make include directive and
+having a 'before' and 'after' include makefile. At first these would be simple stubs that are essentially 'NOOP'
+files, placeholders in the makefile. As the user sees fit to employ them and edit them from within DB, his
+changes would be incorporated into the project file in place of the 'stub' coding. It would, of course, be nice
+if DB allowed these files to be changed at anytime anywhere and just compared the timestamp and/or content to its
+current 'picture' of what should be and made changes accordingly, but that might be a bit more involved. So,
+requiring changes to be made from within DB itself, although restrictive, would not be out of line.
+ 
+As a generic stub, all makefiles, regardless of naming convention or platform, would use the same file/filename.
+Only when a user made specific changes from within a specific configuration would the file/filename change,
+perhaps prepending the full name of the makefile to the existing name. Should the user change the name
+specifically, then all bets are off and the name sticks as the user has chosen unless and until it is reverted to
+the generic default stub, effectively 'going back to square one', and subsequent changes to content made.
+ 
+Quite simply, the change from within the makefile proper, as generated by DB for the generic stub would look like
+this:
+ 
+### Begin DialogBlocks generated body
+################################################################################
+# Makefile generated by DialogBlocks
+#
+# Available configurations:
+# debug
+# release
+################################################################################
+include DoFirst.incl
+ 
+CONFIG=debug
+ 
+# debug
+ifeq ($(CONFIG),debug)
+WXWIN=/home/dave/wxWidgets/wxGTK-2.8.9
+TOOLCHAINNAME=gtk2d
+WXVERSION:=$(shell echo `$(WXWIN)/GCCBuildDebugGTK2/wx-config --version`)
+CXX=g++
+CC=gcc
+ 
+...
+ 
+ 
+ 
+.PHONY: all clean
+ 
+include DoLast.incl
+ 
+### End DialogBlocks generated body
+ 
+ 
+The body of the DoFirst.incl stub might be:
+ 
+>>>>>>>>>>
+ 
+all: DoFirst
+ 
+DoFirst:
+    echo Did First
+ 
+<<<<<<<<<<
+ 
+Similarly with the DoLast.incl stub:
+ 
+>>>>>>>>>>
+ 
+all: DoLast
+ 
+DoLast:
+    echo Did Last
+ 
+<<<<<<<<<<
+ 
+ 
+This would be great not only from the standpoint of not losing important code, but it would also go a long way
+toward helping those who are not that 'savvy' in how to go about modifying makefiles for such purposes. It would
+give them a starting point to set off from that shows them a beginning with proper format. And, after all, that's
+what many people purchase DialogBlocks for, its ability to generate the various forms/files for building
+applications on a variety of platforms without their having to become 'expert' on any, save possibly their own
+'native' platform. And, a significant number of these users are Windows developers, many of whom are completely
+unfamiliar with make and makefiles of any sort, having only used Visual Studio generated build tools and files.
+This makes it a great plus for Windows developers to be able to use DB to 'spread' their applications to the
+Linux and other communities without the added burden of having to learn yet another build format!;)
+
+There is one final change that I'd like to request. One that is precipitated by this last. Frequently, one might
+use these included makefiles as vehicles to generate or copy support files (help, images, documents, etc.) into
+various areas. Often, too, when wishing to build a system from scratch, it would be helpful if these additional
+files could be purged along with all other files which are removed when one selects Build > Clean Project.
+Unfortunately, the special target, clean, does not allow multiple instances of itself within a single given
+iteration of make. Only one clean target's commands are executed and all others are superseded, 'ignored'.
+
+So, to make the enhancement 'comprehensive', the ability to add commands to the existing clean target would need
+to be added to DialogBlocks. Something in the same vein of how variables are added, only to a makefile instead of
+a class. Some way to allow the user to input commands, one to a line, to be appended to the commands in the clean
+target's list.
+
+If you would like more input on this, please, let me know and I'll make a 'demo' of the minimal sample as a DB
+project and forward it to you.
+
+thx, Dave S.
+
+avast! Antivirus: Outbound message clean.
+
+Virus Database (VPS): 090301-0, 03/01/2009 Tested on: 3/8/2009 6:32:44 PM avast! - copyright (c) 1988-2009 ALWIL
+Software.
+
+
+=========
+
+Dave Silvia:
+
+Today a thought occurred to me (yet another destined to die of loneliness!;). What if
+the Variables tab in DB had 2 alternative fields for initializing variables. One would
+be just as the current 'Default', i.e., simple assignment, most suited to arithmetic and
+pointer types. The other could be a specific coding to effect the initialization. For
+example, if one has a wxArrayString (or other wxArray type) variable and prefers not to
+have it be a pointer, the various fields would be:
+
+Name: myArrayString Type: wxArrayString Default value: Initializing code:
+myArrayString.Clear()
+
+Perhaps, to make the mutual exclusivity apparent, radio buttons or check boxes could be
+employed?
+
+It would be a nice feature to have which would insure that any variable were
+initialized. As it stands, for variables that cannot be initialized by simple
+assignment, one must either establish the variable in DB, then hand code an
+initialization outside of the DB markers, or both establish and initialize outside DB
+markers. IMHO, I like neither option as I prefer to have the DB project take care of as
+much setup housekeeping as possible!;)
+
+=========
+
+Stephen Kellett <stephen@softwareverify.com>, April 26th 2009:
+
+Suggestion #1
+For the flex grid, rather than having the Delphi inspired properties panel where
+you can only type numbers or text or choose a combo box,  if you could specify 
+the growable columns/rows by clicking the appropriate column on an image representing
+the flex grid, that would be much more intuitive and more friendly.
+
+Suggestion #2
+I appreciate that the whole UI is splitter/sash based so that I can move things out
+of the way, but a lot of the dialogs I'll be coding up are quite large. Easily
+large enough to make using Dialog Blocks painful because of the large
+amount of horizontal space taken by the icons at the top of the property
+window (sizer, alignment, etc 15 icons in total).
+Would it be possible for those icons to overflow onto
+additional lines below if the lefthand pane was too small to display them all?
+
+=========
+
+Stephen Kellett <stephen@softwareverify.com>, May 9th 2009:
+
+Suggestion:
+In previous email I've suggested modifications to the right hand splitter so that I can see more
+of the window I'm editing. I work on a multi-monitor system. I think it would be much better if I
+could edit in one window and have the palette of controls in another window and the properties of teh
+current window being edited in another window. This would allow lots of real-estate for editing the dialog/frame
+and I could put the palette and properties windows on a different screen, out of the way.
+
+Would also be nice to have in-situ editing of menus/menu-items as in Visual Studio. Adding menus/menu items
+in dialog blocks is really slow in comparison (add menu, go to properties, change its label, back to add
+menu item, go to properties, change its label...).
+
+=========
+
+Dear Julian,
+
+
+the command line used by DialogBlocks to build wxWidgets might be improved
+a little bit:
+
+
+sh -c "if test ! -f <path_to_wxWidgets>/GCCBuildDebugGTK2/config.log ; then <path_to_wxWidgets>/configure .... ; fi ; make"
+
+
+Use case:
+The user (one of my colleagues) has forgotten to install gtk2-devel prior to
+building wxWidgets. Now he tries to build the sample project and DialogBlocks
+asks for building wxWidgets...
+
+
+Result:
+When DialogBlocks tries to build wxWidgets for the first time, a comprehensive
+error message is generated by configure:
+
+
+> checking for GTK+ - version >= 2.0.0... no
+> *** Could not run GTK+ test program, checking why...
+> *** The test program failed to compile or link. See the file config.log for the
+> *** configure: error:
+> *** exact error that occured. This usually means GTK+ is incorrectly installed.
+> *** The development files for GTK+ were not found. For GTK+ 2, please
+> *** ensure that pkg-config is in the path and that gtk+-2.0.pc is
+> ...
+
+
+By experience I know that some users tend to ignore such complex messages
+when they appear for the first time and try again... In this case, the file config.log
+already exists, so make is called directly:
+
+
+> *** make: *** No targets specified and no makefile found. Stop.
+
+
+The same happens also if the user (maybe an "advanced" user) has really
+read (and understood) the previous error and installed the gtk develop
+packages. The only way to get around this is either manually deleting
+the build directory or executing "Build->Clean wxWidgets".
+
+
+Proposal:
+You may change the command line above so that it test for the existence of
+"Makefile" instead of "config.log". This file will be generated only, if configure
+was really successful. In all other cases, configure will be called again so
+that all checks (and eventually error messages) will be repeated.
+
+
+sh -c "if test ! -f <path_to_wxWidgets>/GCCBuildDebugGTK2/Makefile ; then <path_to_wxWidgets>/configure .... ; fi ; make"
+
+
+
+regards
+Christian
+
+
+=========
+
+Hello,
+
+My company has recently decided to move from Visual Basic 6 to a more powerful programming language. We've been testing wxWidgets and we find that it's very powerful. We also need a RAD tool so we were searching on internet and we found your application. We think that you've a good tool and we presume it takes a lot of time and a big effort to maintain it. By my own experience as a software designer I appreciate a lot the suggestions of the customers, that help me everyday to develop best and more useful applications. So I think I can give to you some ideas about things that can be improved in your software.
+
+- you should implement a code completion system. we now that the program has an embedded help file which is very useful but anyway it'll speed up the process a lot to have a code completion system
+- it will also be useful to have a way to search & add automatically the header file for a function (Codelite)
+- would also be very useful, when you double click on a control to go to its part of code (events, functions, etc)
+- possibility to set the application ICON easily
+- spacings are not focused when you click in the form editor
+- elements can not be dragged around the form editor to change its placement
+- when you select an object in the form editor and you press del, the element should be deleted and if any code is associated, it should ask to you to delete all the functions/events belonging to it
+- it would be very useful to have a right click popup menu for all the controls in the form editor with options like: delete, go to code (this will show the available functions/events), generate function/event (this can show all the available events for this control)
+- a resource manager would be also useful to add pictures, texts documents, etc
+- The controls toolbar  is perfect (the best organised I've ever seen)
+- The right part of the screen would need a bit more space for the code. I personally think that there are too much tabs. Maybe you can remove the tabs "Documents, Reference, Support" and remove as well the name of the frame/dialog (this could be positioned besides the tabs)
+- It would be very useful to have the reference/help in another window, so you can easily jump from one window to another (CTRL+TAB).
+- You also could reduce the size of the icons of the main toolbar, or maybe give some options: 16x16, 22x22, 32x32, enable/disable button text,
+- about the code editor would also be very useful to have the posibility of view all the code or view only the code for the current function. You could also add a pair of listboxes: one for frame/form objects  and the other one with the list of classes/functions/events/belonging to that object.
+- Would also be very useful to have the button Find/find in files in the main toolbar
+- Congratulations about the automatic option to compile wxWidgets.
+- possibility to accelerate the compiling/debugging using precompiled headers
+- In order to accelerate the creation of a project it also would be useful to have a wizard to generate the proper structure of the project: number of forms, templates, program description, application icon, copyrights, etc.
+
+I attach to you a picture with some of these ideas.
+
+I can translate the program for you into Spanish and Catalan for free, would you like it?
+
+Thanks very much in advance for your time, answer (I hope so!) and your daily effort.
+
+Best regards,
+Carles
+
+-- 
+--------------------------------------------
+Carles Martinez Rius
+Feasa Valencia SLU
+E-mail: carlos.martinez@feasavalencia.com
+Tel: +34 963 267 456
+
+
+=========
+
+After reading the ‘Debug report’ I would not be upset if someone addressed the following as well:
+
+Any text related element that has a color associated with it should have the option of changing that color.
+In this case the color used for text selection, ‘CodeLite’ use to have the same problem. I prefer to set
+my windows (and Linux) background color to ‘light grey’ (easier on my eyes), but, since 
+the default (unchangeable) selection color is the same, I can not do that in your code editor.
+I also noted that the color scheme used to show the start and end braces (‘()’) is hard-coded,
+that is it uses a default and there is no option to change that either.
+
+DONE
+
+=========
+
+
+Here's a good YANTH (Yet Another Nice To Have). It would be
+useful if one could move variables from one class to another
+(copy would be good, too!;). Let's say you have just changed
+a contained class element of wxNotebook. In the notebook you
+have controls which use certain variables in the containing
+class, say, a wxFrame. Now, you've decided you wish to change
+the wxNotebook to a wxAuiNotebook. To do this, and use a
+wxAuiManager, you need to contain the wxAuiNotebook in a
+derived class. You are using the wxNotebook's original
+parent, a wxPanel, for this purpose and have changed the
+wxPanel to, say, AuiManagerPanel as a derived class and in
+separate files. All the variables the wxNotebook referenced
+are now opaque as they are in the application's wxFrame top
+level element. The easiest thing to do is to change move the
+variables to the AuiManagerPanel derived class. The problem
+is you must now manually duplicate these variables in the
+AuiManagerPanel, then delete them from the wxFrame, an
+extremely tedious process. One could, of course, go outside
+of DB and use, say, EditPad Pro to make use of it's powerful
+macro facility to make the move. But, although easier, it is
+still somewhat of an onerous task.
+
+Any chance of getting this move/copy capability placed on the
+TODO list?
+
+thx, Dave S.
+
+=========
+
+Hi, Julian!
+ 
+DB is quite 'persnickety' about how a derived class in a separate file is set up.  It _must_ be set up immediately on entering the element.
+If it is not, then the code (as you know) is generated in the parent implementation/header files.  Once one has missed this initial
+chance to get it 'right', it becomes an every man for himself situation, in that changing to separate files once the code has been generated
+in the parent's files, it becomes incumbent on the user to manually remove the code from the parent files.
+ 
+For example, I want a class, DerivedTextCtrl, based on wxTextCtrl.  I create a project, DerivedTextCtrl.pjd, with a wxFrame, DummyFrameTopLevel,
+as the parent.  If I do it 'properly', and immediately uncheck 'External implementation' and check 'Separate files' (accepting the default of 
+DerivedTextCtrl as the base name for the .[cpp|h] files), all is well.  If I'm distracted, deep in thought about some implementation detail 
+I wish to particularly address, just plain daydreaming, or decide to make it external as an afterthought (which would be in a 'real' project,
+ not a 'dummy'), I've passed the point of no return.  I must now remove all references in the parent files by hand.
+ 
+Another case would be, after deciding to make a separate files derived class, I do everything correctly in the dummy project and have my files
+for this derived class, I then run into problems with retro-fitting this 'new' code into the project (existing) for which it was made.  
+Going into the Class property sheet in DB and changing the derived class to 'External implementation' won't quite cut the mustard.  
+I must go into the derived class's original parent files to delete it's header/implementation details.
+ 
+It seems it wouldn't be too much effort to have DB flag itself when derived class coding has changed from internal to external 
+and/or from parent files to separate files and do a popup routine, similar to the one it does for removal of Event handlers, 
+and prompt the user that the code is now redundant and does the user wish it deleted (and possibly, for a simpler implementation 
+in DB, from which place).  Or am I being my typical naïve self?!;)
+
+Dave
+
+=========
+
+Hi, Julian!
+
+> No problem, sleep well :-)
+
+Thank you, I did!:-)
+
+Well, it looks like the vc_lib vs. vc_[amd|ia]64_lib hump has been gotten over!:)
+
+It would seem that the next, easiest, and most 'diff' generating thing to tackle would be to flesh out the
+
+<Configuration Name="[Release|Debug]|x64 ...>
+   <Tool Name="..."
+       ...
+   />
+   ....
+
+   <Tool Name="..."
+       ...
+   />
+</Configuration>
+
+elements in the generated .vcproj file.  It appears that the same elements as those for the corresponding [Release|Debug]|Win32 Tools
+will be fine for now.  Of course, wherever vc_lib is, it would have to be replaced by vc_[amd|ia]64_lib!;)  I don't imagine that's
+a lot of effort, but, of course, not being privy to the internal design of DB, I could be grossly mistaken...   The ROI of the
+change would be that there would be fewer diff's to deal with, _and_ fewer property sheet %AUTO% entries replaced/modified.
+Which all, of course, brings one closer to a 64-bit build with DB without intervention!:-)
+
+If you're of a mind to, and have the time, that would be great!;)  If not, that's cool, too!:)  We all have priorities!;)
+
+thx,
+Dave S.
+
+
+
+----- Original Message ----- From: "Julian Smart" <julian@anthemion.co.uk>
+To: "Dave Silvia" <dsilvia@mchsi.com>
+Sent: Saturday, June 13, 2009 11:33 AM
+Subject: Re: Show Stopper: was Re: How 'bout that!
+
+
+> No problem, sleep well :-)
+>
+> Thanks,
+>
+> Julian
+>
+> Dave Silvia wrote:
+>> Hi, Julian!
+>>
+>> Got it!:-)  Thank you very much!  The installer isn't corrupted and the installation went okay.  Also, it seems to be setting the right thing for the vc_lib directory/folder name...
+>>
+>> That's as far as I got...  I've been going for something like 42 hours now, and I'm running on fumes!!%~}  I'll look at it tomorrow with a clearer eye toward what I still need to do.
+>>
+>> I'll keep you posted!
+>>
+>> Again, thank you so much!;)
+>>
+>> thx,
+>> Dave S.
+>>
+>> ----- Original Message ----- From: "Julian Smart" <julian@anthemion.co.uk>
+>> To: "Dave Silvia" <dsilvia@mchsi.com>
+>> Sent: Saturday, June 13, 2009 11:15 AM
+>> Subject: Re: Show Stopper: was Re: How 'bout that!
+>>
+>>
+>>> Hi Dave,
+>>>
+>>> Sorry about that, here it is again:
+>>>
+>>> http://www.dialogblocks.com/DialogBlocks-4.33-Setup.exe
+>>>
+>>> I've re-uploaded it and downloaded it, and it seems OK now.
+>>>
+>>> Ciao,
+>>>
+>>> Julian
+>>>
+>>> Dave Silvia wrote:
+>>>> Hi, Julian!
+>>>>
+>>>> Hey, I appreciate the fast response!:-)
+>>>>
+>>>> The problem I'm having now is, I've downloaded 3 times and I still get an "installer process corruption error - please download again" message. Could you maybe doublecheck the installer package and refresh it?
+>>>>
+>>>> Also, I know you sent me the link in the first message, but I'm such a meshugener, I don't save it.  Could you maybe include the download address again each time, just for completeness? (and to make sure I've backtracked to the right location?  I'm a bit on the fallible edge in that respect!;).
+>>>>
+>>>> thx,
+>>>> Dave S.
+>>>>
+>>>> ----- Original Message ----- From: "Julian Smart" <julian@anthemion.co.uk>
+>>>> To: "Dave Silvia" <dsilvia@mchsi.com>
+>>>> Sent: Saturday, June 13, 2009 9:14 AM
+>>>> Subject: Re: Show Stopper: was Re: How 'bout that!
+>>>>
+>>>>
+>>>>> Hi Dave,
+>>>>>
+>>>>> Phew! Thanks. I've uploaded 4.33 again with a "Processor type" switch - hopefully it's a bit closer to what's wanted but I expect there will be some more iterations required...
+>>>>>
+>>>>> Regards,
+>>>>>
+>>>>> Julian
+>>>>>
+>>>>> Dave Silvia wrote:
+>>>>>> Hi, Julian!
+>>>>>>  I've run into a show stopper with DB.  It would seem that regardless of what is set in Library path in Build > Configurations, DB has the notion 'hard coded' somewhere that the base library will be "$(WXWIN)/lib/vc_lib", which is, unfortunately, not true!%~{  In the paradigm chosen by wx-dev to indicate binary type, the following is used:
+>>>>>>  # The target processor architecture must be specified when it is not X86.
+>>>>>> # This does not affect the compiler output, so you still need to make sure
+>>>>>> # your environment is set up appropriately with the correct compiler in the
+>>>>>> # PATH. Rather it affects some options passed to some of the common build
+>>>>>> # utilities such as the resource compiler and the linker.
+>>>>>> #
+>>>>>> # Accepted values: AMD64, IA64.
+>>>>>> TARGET_CPU = $(CPU)
+>>>>>> Ref: $(WXWIN)/build/msw/config.vc
+>>>>>>  TARGET_CPU is used to later define DIR_SUFFIX_CPU (a dangerous choice for a name, for a couple of reasons) as either "_amd64" or "_ia64". For my system, with CFG defined as ".VS90.Unicode.x64", this produces:
+>>>>>>  C:\wxWidgets-2.8.10\build\msw\vc_mswud.VS90.Unicode.x64_amd64
+>>>>>>  and:
+>>>>>>  C:\wxWidgets-2.8.10\lib\vc_amd64_lib.VS90.Unicode.x64
+>>>>>>  As you can see, DB's 'internal' knowledge of what the base path will always be is mistaken.
+>>>>>>  Additionally, DB does not provide for what Visual Studio calls "solution platform", which can be either "Win32" (the one internal to DB that is always used) or "x64".  Not being able to indicate this to DB results in the .sln ConfigName.[0|1]=[Release|Debug]|Win32 always. It also sets only one <Platform Name=... />, i.e. <Platform Name="Win32" />, in the .vcproj.  An additional <Platform Name="x64" /> is needed.  This is not as much of a show stopper, however, as one can write a .vsprops and modify Project [build|rebuild|clean|debug] command with an override.
+>>>>>>  Changes for the .sln and .vcproj are quite minimal:
+>>>>>>  SLN:
+>>>>>> Add 2 ConfigNames, [Release|Debug]|x64
+>>>>>>  VCPROJ:
+>>>>>> Add <Platform Name="x64" />
+>>>>>> Add <Configuration Name="[Release|Debug]|x64" ...  />
+>>>>>>  Since I have no way of affecting DB internals, it constitutes a show stopper for building within DB when the vc_lib name change cannot be specified.
+>>>>>>  Might I suggest, Build > Configurations around the general area of the Build Mode/Unicode Mode properties, a new property:
+>>>>>>  Build Mode:
+>>>>>> Unicode Mode:
+>>>>>> Binary Type:  32-bit
+>>>>>>  Binary Type would have a default of 32-bit (for the present, until 32 bit becomes rarer than 64 bit) and pull down choices:
+>>>>>>  32-Bit
+>>>>>> 64-Bit
+>>>>>>  DB could then specify for Visual Studio either Win32 or x64 (or whatever names µ$ might decide on in future!;) and for other platforms specification would be 'as required'.  For the most part, I would imagine µ$ would be about the only concern right now.  But one never knows about other platforms, so at least the hooks would be in place for unforeseen needs!:-)  That's probably the best reason for not having the new property named "Platform" with values of "Win32" and "x64" as that would make it all _very_ µ$ specific!;)
+>>>>>>  I'm attaching 2 zip archives which contain diffs of .sln/.vcproj as DB generated vs. what will run in Visual Studio.  There are 5 flavors of diffs, Unix style for edit script, surrounding context, and unified (a.k.a. 'patch') format, as well as html and xml, so I hope one of them is of a form you are comfortable with!;)
+>>>>>>  This is not my final on the subject, just a heads up.  I will still submit a fully workable (in as many areas a possible, which should be 'all' if you can implement a way to tell DB that vc_lib may not be the directory/folder name in another 'pre-release'!;) application project to you for information and/or action when I've completely exhausted all methods I have for making it work!;)
+>>>>>>  As to the issue of DIR_SUFFIX_CPU being a 'poor' choice for a name, it tacitly implies that the value contained should be the last member of the directory/folder name in question.  Indeed, it is used specifically that way under build\msw!:-<   Additionally, it is not 'used' in a consistent manner, i.e., it is the last part of the build\msw directory/folder name and in the _middle_ of the current vc_lib base, i.e., vc_[amd|ia]64_lib, which I think was a most poorly advised change to make since it breaks so many 'conventions'.  As you yourself pointed out when I first suggested using CFG, you had reservations in that it would 'look' different to users, which is/was a good point.  But since it's elective and only trailing after current convention, only those who choose to use it will see it, so use of CFG is not a point of confusion.  This use of DIR_SUFFIX_CPU, however, is 'breaking' things _massively_ in the land of user expectation.  I would strongly suggest it be moved to another location for both build\msw and lib\vc_lib, so as not to break either convention, i.e.,
+>>>>>>  1) CFG is the last element of any directory/folder name which keeps the 'user' portion of the name well separated from the 'wx-dev' portion of the name,
+>>>>>>  and
+>>>>>>  2) users have come to 'expect' that \lib\vc_lib, as a bare core, is inviolable with new paradigms/changes/methods following.
+>>>>>>  After all, DialogBlocks is representative of a large number of users and their expectations, and, indeed, the choice of placing the value of DIR_SUFFIX_CPU (ugh! that name just rankles! sounds like someone had a tough time coming up with it. A choice between 'CPU_THIGAMAJIG_VALUE' and 'DIR_SUFFIX_CPU', with the latter barely winning out due to 'best description'!;) right in the middle of a long standing name like 'vc_lib' does upset user expectations!  Not to mention it did break DB (although, admittedly, DB should probably have been a bit more prepared, defensively coding speaking, for such an 'unexpected'.  But, after all, we're all human and make mistakes, even DB!;).
+>>>>>>  From looking at the whole thing from the stand point of make variable name down through make variable value use in implementation, DIR_SUFFIX_CPU really reeks of hack coding, not well planned, thought out, and submitted for general approval designing. It's more of a patchwork, hastily placed for someone's personal use (and that may well be it's origin, I don't know!8-o  ). But that's jmmomp, don't you know!;)
+>>>>>>  thx,
+>>>>>> Dave S.
+>>>>>>  ----- Original Message -----
+>>>>>> From: "Julian Smart" <julian@anthemion.co.uk <mailto:julian@anthemion.co.uk>>
+>>>>>> To: "Dave Silvia" <dsilvia@mchsi.com <mailto:dsilvia@mchsi.com>>
+>>>>>> Sent: Friday, June 12, 2009 9:56 AM
+>>>>>> Subject: Re: How 'bout that!
+>>>>>>
+>>>>>> > Dave Silvia wrote:
+>>>>>> >> Hi, Julian!
+>>>>>> >>
+>>>>>> >> ¡Mira, hombre!
+>>>>>> >>
+>>>>>> >> Image name        File
+>>>>>> >> Location                                                      User
+>>>>>> >> Name       CPU Affinity   Binary Type
+>>>>>> >> AUInotebook.exe | c:\Users\dsilvia\Projects\64bit\AUI
+>>>>>> >> doodle\UnicodeVCProjectDebug | Blunt\dsilvia |   0x0000000F |
+>>>>>> 64 Bit
+>>>>>> >>
+>>>>>> >>
+
+
+=========
+
+This is perfect timing.  I had thought about asking for this feature, but I was just about to
+do it within my build system, as I have with other projects.  I tried it out this morning, and it worked fine.  I have a couple of ideas about it though...
+
+I'd like to be able to include images that aren't in controls but will use manually in the code.
+
+....which leads to the other idea:  loading the images into the memory filesystem
+(with wxMemoryFSHandler::AddFile()) and adding them to the application resources so they can be easily
+referenced anywhere.
+
+I have images that I use in more than one place, and it makes sense to have them all come from
+one place (app. res.).  :-)
+
+I also have images that I use to load a wxListCtrl, and having them in the memory filesystem
+(I think) means that I would be able to continue to use wxDirTraverser to add them to my
+list (which is what I currently do for both my images and user-specified images).
+It also means that I could refer to them that way in my HTML code for a wxHTMLWindow.
+
+If they were in the memory filesystem, you could also refer to them that way
+("memory:" + name) in AppResources::GetBitmapResource() instead of having a series of if
+statements, which might be more efficient (I haven't looked at the internals of the memory filesystem).
+
+Phillip Seaver <gtflip@gmail.com>
+
+=========
+
+Hi, Julian!
+ 
+I'm putting together a new tutorial that consists of several DB projects.
+It's an effort to update the aging tutorials already done.  In the process, I try to
+think like a user/student when putting the pieces together.
+My very first impression was, if I were a student, my question would be,
+"But, why do I have to put in my compilers for each and every project?".
+Answer: "Just because that's the way it works!"
+ 
+How hard would it be to have compiler selection added to DB setup?  That would
+allow users to specify their "core" default compiler(s) at the same time that
+they tell DB where they want their projects and where they have wxWidgets and
+which wxWidgets version they have?  It would also be helpful if the
+Settings > Paths could be set at this time, too.  As a matter of pure fact,
+it would be great if the basics of Settings could be set at the time DB is
+being set up, i.e., General, Project, C++ Generation, XRC Generation,
+Formatting and Code Editor (gives one a chance to tell DB whether or not
+to use tabs!:), Configurations, Paths, and Global Defaults, although most
+of the Globals would be set elsewhere.  Perhaps this one could be left out
+since the majority of its content is in Project, C++ Generation, XRC Generation,
+and Configurations?  As a matter of fact, is there anything there which is not elsewhere?
+I guess it's more of a convenience for tabulation and quick sets?
+ 
+What do you think?  Easy? (Sure it is!!:-)
+ 
+thx,
+Dave S.
+
+=========
+
+Hi
+
+> > You can fix this by setting the base identifier for an element in C++
+> > Generation Settings, and then clicking on Reassign Ids. Not as automated
+> > as perhaps it might be; but at least you can check for clashes with the
+> > Analyze Project tool.
+
+Right, and that sounds like a solution. It took a couple of attempts
+yesterday before guesswork was correct  :) 
+
+I'll try to build up a suspected bugs, usability suggestions, quirks etc.
+list together.
+
+Maybe there are other tools that can do this already, but some more
+automated code generation tools for some common scenarios would be nice.
+For example, data exchange. You've got the validator support, but as a
+minimum, one still has to create a struct or class for the members, add an
+== and != operator, plus a public member variable in the dialog or private
+with set/get methods, which is all rather tedious and error prone.
+
+Would be nice if the data structure and associated bits could be auto
+generated. The code generation could be templated to give users the chance
+to design exactly what the code looks like, but even one or two fixed ways
+of doing things would be great. DnD support is another example where at
+least a good starting point could be auto generated. Application
+preferences/settings are another, where you could define the symbolic
+names and types for elements, and structures/classes plus wxConfig related
+code gets auto generated. Basically, if you analyse any given non-trivial
+app, there are going to be certain elements that are common, tedious to
+do, and where code generation could speed development and reduce the
+chance of errors when elements are renamed, added or removed over the
+lifetime of the app.
+
+Anyway, just a thought  :) 
+
+Nick
+
+=========
+
+User frustrated that DB didn't 'just work' (no configurations) after
+downloading the Developer Bundle - also Dave has suggested default
+configurations for new projects.
+
+=========
+
+Ed March
+
+Another suggestion -  Show the Panel Tab Label in the  Projects Tree as  wxPanel: MyName ID_PANEL1
+much like Menus and other items.
+
+
+=========
+
+Hello Julian,
+
+After a few years without using wxWidgets, I am using it again, and I am still enjoying DialogBlocks (I was the "author" of the quote you have on your front page).
+
+So I trying to learn again wxWidgets and from that I might suggest a few things that could make DialogBlocks even easier to use:
+
+ - in the property editor, it would be nice to have the modified properties highlighted in bold (this is how it is done in Netbeans for example).
+
+ - I find the use of the validator quite painfull. Would be nice if there was a small dialog that would also create the variable at the same time.
+   Otherwise you keep switching from the editor to the variables tab. If in top of that, that dialog would be intelligent enough to propose
+   suitable default for the variable based on the control type (wxArrayInt for a listbox, wxString for a TextCtrl,...) that would be even better.
+
+- I can probably say the same thing for the event handler tabs. It would be much easier if that tab was inside the property editor for each control.
+
+-  one thing that hit me initially was in the property editor for properties with multiple values (for example GrowableColumns in the wxGridBagSizer),
+  I did put brackets in the value (ie "(1, 2)" instead of "1,2") as in the description. There was no error, but it seems that the first value
+   was always 0... It took me a while to find that one and to understand why my dialog was not resizing probably. So an error would be nice here.
+
+- Something completely unrelated to DialogBlocks, is there any validator for double, float ???
+
+Thank you
+
+Nicolas
+
+
+========
+
+Bob Paddock 2010-11-19
+
+In some future version of DB I'd like to see control identifiers that
+end in a '?' replace the '?' with an incrementing number.
+
+ ID_SC_SEND_BUTTON? -> ID_SC_SEND_BUTTON0 on copy/first paste.
+
+The idea here is I have a H.Sizer with lots of children.  I need to
+make six more copies and changing all these IDs
+by hand is a pain.  I'd only have to append the '?' to the first one
+that I'm copying from.
+
+Also for member variable.
+
+========
+
+I am using DialogBlocks to create the dialogs for a large project.
+I have a "Settings" dialog that handles user settings, the settings are 
+stored in an external class and that class is coded in its own .cpp and 
+.h files.
+In DialogBlocks I set "Data class name", "Data class implementation 
+filename" and Data class header filename" to use the external class. 
+"Data class manager window" is empty.
+
+Everything works well and I can use data transfer with the controls, but 
+when I save the dialog the header file of the external class is updated 
+to the current time. The file content does not change (DB never changes 
+it) but it seems like it is written again with the same content.
+
+As you can guess that header file is referenced by many other source 
+files (it contains the application settings) so saving the dialog causes 
+a massive recompilation that takes a lot of time.
+
+It looks like the same happens when saving a dialog: even if the header 
+file does not change it is still written, causing more recompilation 
+than it is really needed. This is a minor problem, of course, because 
+there are few files referencing the header of a dialog.
+
+It would be nice if DialogBlocks could keep a copy of the original 
+include files, so when saving it could check for changes and write the 
+the header file only if it is changed.
+At least, this would be very nice for the data class for data transfer.
+
+Thanks in advance.
+
+Fulvio Senore
+
+========
+
+Hello Anthemion,
+
+Hope all is well.
+
+I was wondering if you folks could put into the request pipeline, two small
+additions:
+
+First, if several project files are modified external to DialogBlocks, could they
+all be detected and displayed in the same dialog?  So that we only get one dialog
+saying that the following files: HelloWorld.cpp, HelloWorld.h and MyWorld.cpp have
+changed instead of having three different dialogs to which users need to press OK
+before hitting compile?  Or alternatively let the user set a setting where DB only
+notifies on external modifications and does not wait for OK to be pressed?
+
+Second, could you make it possible to assign a keyboard short cut to custom
+commands?  So we could say assign say alt-f1 to emacs and alt-f2 to vim or
+something similar?  Please, please oh please!!
+
+Thanks,
+
+Paul
+
+-- 
+Paul Kuriakose
+203.305.9840 (mobile)
+203.393.9044 (home)
+pkuriakose4@gmail.com
+
+========
+
+aindrabudi@micropilot.com 2012-02-15
+
+Hi DialogBlocks,
+
+I must say that your software rocks!!
+
+May I give a suggestion on what the next update should contain or maybe if it is already implemented?
+
+If you can somehow add a search for control based on its name and direct user to that control it will be great.
+
+Thank you,
+
+Asadilan
+
+========
+
+Request for docview support, wxRTC control classes.
+
+========
+
+Editor improvements:
+
+a) Adding combo/choice controls CPP and H tabs such that it becomes
+easier to move to a function (selecting a function name in the combo
+brings that function into view. (or perhaps Julian has a vision of an
+easier method of moving to a specific function)
+
+b) Adding a Find Results pane much like Notepad++ for displaying the
+results of a FindAll search
+
+c) Add a FindAll search
+
+d) adding a code beautifier (currently I use astyle on windows) such
+that I don't need to add an external tool,
+
+e) on the subject of external tools, add options to save and reload
+the file/project (currently I need to save the current file, apply the
+tool, then reload into the editor to see the changes).
+
+========
+
+jecxz113@telus.net wants to be able to copy and paste from the
+error log in DB.
+
+========
+
+Erik Sperling Johansen <erik@sperling.no> 2012-04-29
+
+Here's a few wishes for later versions:
+
+- When I add a new element, DB converts my mixed case class name to 
+lowercase for the filename. Please make this optional.
+
+- Let me navigate with up/down/tab and shift tab throughout the property 
+editor. Tab/Shift Tab doesn't work for some properties (e.g. those 
+implemented as a dropdown), Up/Down doesn't move up/down. Some 
+PageUp/PageDown combination, or Alt Left/Right, would also be great for 
+navigating between the different property editor pages.
+
+- Sometimes it seems that DB remembers which of the property editor 
+pages I'm on for some controls. I can't reproduce this reliably (and I 
+just upgraded, so it may already be fixed). I'd prefer that when I 
+select a specific property editor page/element, the selection stays 
+there even when I select another element in the project view.
+
+JACS: done already
+
+- Is it possible to have control identifiers (not the top-level element, 
+but the rest) generated in the CPP? Would that mess up some wx/DB 
+feature that I apparently don't use? I keep getting constant naming 
+conflicts for these, and I don't use them outside the relevant CPP file.
+
+- Can I have a copy/paste which removes event handler references from 
+the pasted control?
+
+- Can I have a right-click option on top-level elements in the project 
+view, to optionally assign a new base window ID, and then regenerate all 
+identifiers?
+
+Thanks for a great product, you've saved me countless hours of tedious 
+GUI work!
+
+
+--Erik
+
+========
+
+When you want to delete some files from the Sources folder you now must 
+highlight them one at a time and delete.  You are then returned to the 
+top of the Source folder.
+
+Suggestions:
+
+1. Allow multiple files to be selected at once
+
+2. Return to the point in the list of files just after the file you just 
+deleted.
+
+
+Thanks,
+Ralph Pass
+
+========
+
+
+Hello, all,
+
+I thought about sending this directly to Julian, but decided it might be better to get other
+opinions on it as well.
+
+I'm getting one of my applications ready to be translated into other languages, and I've read
+several web pages about gettext and wxWidgets I18N support.
+
+My application has several short strings in the UI (especially in menus, of course), and after
+reading about the possibility of the same English text being translated differently in
+different places, I was trying to think of how to make it easier for the translators.
+
+I should be able to use the domain argument for wxGetTranslation as the message context in
+gettext (the "msgctxt" keyword), and I can use special comments in the code to add comments to
+the .po files for the translators (via the -c/--add-comments argument).  The problem is that I
+use generated C++ code instead of XRC files, so DialogBlocks would remove any of my changes if
+I made a change to those blocks.
+
+So, my suggestion would be to add two fields to controls: a domain field and a comment field.
+The string in the domain field could go as the second argument to the _ macro, and the comment
+field could be placed just before the string with the desired prefix (e.g., "TRANSLATORS:").
+
+Also, the domain field should be able to be inherited from containing objects, like top-level
+windows and sizers, to avoid having to enter it on every single control.  :-)
+
+As an aside, I discovered that Google Translate accepts .po files.  It will automatically run
+their translation on the file and has an editor for fixing the translations.  You can also
+submit it to one of their partners for translation by people.  Obviously, you don't want to use
+the automatic translation for a shipping product, but it's useful for testing your interface.
+
+Phillip
+
+========
+
+Following the development of ProxyIdRenumber, I got to wondering where DB was getting its proxy-Id values for new objects.
+
+I noticed that when a new item is added to a window, it often gets a proxy-Id value that is already in use in a
+different window. Now, if the event handling system of wxWidgets is window-centered, then this should not be a problem,
+and ProxyIdRenumber is an overkill inasmuch as it renumbers proxy-Id values uniquely in a project. The issue here is
+that ProxyIdRenumber leads to unnecessary modification of windows (and the necessity to recompile them) just because a
+previous (alphabetically) window had an object added, shifting all the proxy-Id values in the following windows one place.
+
+If, on the otherhand, the event system requires that objects have a unique proxy-Id values in a project, then DB Should
+keep track of the proxy-Id values it assigns and avoid assigning a value already in use, much like unique keys in a
+data-base system. I would the store the largest assigned proxy-Id value in the pjd file, where ProxyIdNumber could
+ensure the coherence of the system, but then it would not be needed anymore, right?
+
+
+========
+
+Éric <eric@deimos.ca>
+
+Suggests parsing Glade and Qt UI files. (I accidentally lost/deleted the original email.)
+
+Also:
+
+
+1. There seems to be no way to add a wxTreeListCtrl. Perhaps this widget type is newer than the current version of DialogBlocks?
+2. This is more of a feature/change request - an option to map "edit->redo" to shift+ctrl+z instead of ctrl+y.
+
+Also:
+
+Eric would like SetLabelMarkup instead of SetLabel.
+
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+========
+
+

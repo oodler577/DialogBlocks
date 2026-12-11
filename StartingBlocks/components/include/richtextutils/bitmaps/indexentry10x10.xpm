@@ -1,0 +1,19 @@
+/* XPM */
+static char *indexentry10x10_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"10 10 3 1",
+". c #000063",
+"X c #BDBDFF",
+"  c None",
+/* pixels */
+"  ......  ",
+" .XXXXXX. ",
+".XXXXXXXX.",
+".X...XXXX.",
+".XXXXXXXX.",
+".XXX....X.",
+".XXXXXXXX.",
+".XXX...XX.",
+" .XXXXXX. ",
+"  ......  "
+};

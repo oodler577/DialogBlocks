@@ -1,0 +1,35 @@
+/* XPM */
+static char *auinotebook24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 5 1",
+". c Black",
+"o c #C6C6C6",
+"  c None",
+"X c #848484",
+"O c #DEDEDE",
+/* pixels */
+"                        ",
+"                        ",
+" ...................... ",
+" .XXXXXXXXXXXXXXXXXXXX. ",
+" .XooooXooooXooooXoooX. ",
+" .oOOOOoOOOOoOOOOoOOOo. ",
+" .oOOOOoOOOOoOOOOoOOOo. ",
+" .oOOOOoOOOOoOOOOoOOOo. ",
+" .OOOOOooooooooooooooo. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" .OOOOOOOOOOOOOOOOOOOO. ",
+" ...................... ",
+"                        ",
+"                        "
+};

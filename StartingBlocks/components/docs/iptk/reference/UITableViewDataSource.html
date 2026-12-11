@@ -1,0 +1,336 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UITableViewDataSource Protocol Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UITableViewDataSource Protocol Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UITableViewDataSource_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UITableViewDataSource_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITableViewDataSource_files/scriptaculous.js"></script><script type="text/javascript" src="UITableViewDataSource_files/builder.js"></script><script type="text/javascript" src="UITableViewDataSource_files/effects.js"></script><script type="text/javascript" src="UITableViewDataSource_files/dragdrop.js"></script><script type="text/javascript" src="UITableViewDataSource_files/controls.js"></script><script type="text/javascript" src="UITableViewDataSource_files/slider.js"></script><script type="text/javascript" src="UITableViewDataSource_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITableViewDataSource_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITableViewDataSource_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006941-CH3" title="UITableViewDataSource"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Tables</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/index.html" target="_top">UITableViewDataSource Protocol Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UITableViewDataSource_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/intf/UITableViewDataSource" title="UITableViewDataSource"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW1" title="UITableViewDataSource"></a><h1>UITableViewDataSource Protocol Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Companion guide</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UserExperience/Conceptual/TableView_iPhone/index.html#//apple_ref/doc/uid/TP40007451" target="_top">Table View Programming Guide for iPhone OS</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UITableView.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/DrillDownSave/index.html#//apple_ref/doc/uid/DTS40007800" target="_top">DrillDownSave</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableSearch/index.html#//apple_ref/doc/uid/DTS40007848" target="_top">TableSearch</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TheElements/index.html#//apple_ref/doc/uid/DTS40007419" target="_top">TheElements</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">The <code>UITableViewDataSource</code> protocol is adopted by a object that mediates the application’s data model for a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableView" target="_top">UITableView</a></code> object. The data source provides the table-view object with the information it needs to construct and modify a table view. </p><p>As
+a representative of the data model, the data source supplies minimal
+information about the table view’s appearance, The table-view object’s
+delegate—an object adopting the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intf/UITableViewDelegate" target="_top">UITableViewDelegate</a></code> protocol—provides that information.</p><p>The required methods of the protocol provide the cells display to be displayed by the table-view as well as inform the <code>UITableView</code>
+object about the number of sections and the number of rows in each
+section. The data source may implement optional methods to configure
+various aspects of the table view and to insert, delete, and reorder
+rows. </p><div class="notebox"><a name="//apple_ref/doc/uid/TP40006941-CH3-SW14" title="Note"></a><p><strong>Note:</strong>&nbsp;To
+enable the swipe-to-delete feature of table views (wherein a user
+swipes horizontally across a row to display a Delete button), you must
+implement the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:commitEditingStyle:forRowAtIndexPath:">tableView:commitEditingStyle:forRowAtIndexPath:</a></code> method.</p></div><p>Many methods take <code><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/occ/cl/NSIndexPath" target="_top">NSIndexPath</a></code> objects as parameters. <code>UITableView</code> declares a category on <code>NSIndexPath</code> that enables you to get the represented row index (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSIndexPath_UIKitAdditions/Reference/Reference.html#//apple_ref/occ/instp/NSIndexPath/row" target="_top">row</a></code> property) and section index (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSIndexPath_UIKitAdditions/Reference/Reference.html#//apple_ref/occ/instp/NSIndexPath/section" target="_top">section</a></code> property), and to construct an index path from a given row index and section index (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSIndexPath_UIKitAdditions/Reference/Reference.html#//apple_ref/occ/clm/NSIndexPath/indexPathForRow:inSection:" target="_top">indexPathForRow:inSection:</a></code> class method). (The first index in each index path identifies the section and the next identifies the row.)</p><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_2" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006941-CH3-SW3" title="Configuring a Table View"></a>
+		<h3 class="tasks">Configuring a Table View</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:cellForRowAtIndexPath:">–&nbsp;tableView:cellForRowAtIndexPath:</a></code>
+                    
+                    			
+                        <img src="UITableViewDataSource_files/info_icon.jpg" class="tooltipicon" abstract="Asks the data source for a cell to insert in a particular location of the table view." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/numberOfSectionsInTableView:">–&nbsp;numberOfSectionsInTableView:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDataSource_files/info_icon.jpg" class="tooltipicon" abstract="Asks the data source to return the number of sections in the table view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:numberOfRowsInSection:">–&nbsp;tableView:numberOfRowsInSection:</a></code>
+                    
+                    			
+                        <img src="UITableViewDataSource_files/info_icon.jpg" class="tooltipicon" abstract="Tells the data source to return the number of rows in a given section of a table view." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/sectionIndexTitlesForTableView:">–&nbsp;sectionIndexTitlesForTableView:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDataSource_files/info_icon.jpg" class="tooltipicon" abstract="Asks the data source to return the titles for the sections for a table view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:sectionForSectionIndexTitle:atIndex:">–&nbsp;tableView:sectionForSectionIndexTitle:atIndex:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDataSource_files/info_icon.jpg" class="tooltipicon" abstract="Asks the data source to return the index of the section having the given title and section title index. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:titleForHeaderInSection:">–&nbsp;tableView:titleForHeaderInSection:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDataSource_files/info_icon.jpg" class="tooltipicon" abstract="Asks the data source for the title of the header of the specified section of the table view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:titleForFooterInSection:">–&nbsp;tableView:titleForFooterInSection:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDataSource_files/info_icon.jpg" class="tooltipicon" abstract="Asks the data source for the title of the footer of the specified section of the table view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006941-CH3-SW10" title="Inserting or Deleting Table Rows"></a>
+		<h3 class="tasks">Inserting or Deleting Table Rows</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:commitEditingStyle:forRowAtIndexPath:">–&nbsp;tableView:commitEditingStyle:forRowAtIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDataSource_files/info_icon.jpg" class="tooltipicon" abstract="Asks the data source to commit the insertion or deletion of a specified row in the receiver. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:canEditRowAtIndexPath:">–&nbsp;tableView:canEditRowAtIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDataSource_files/info_icon.jpg" class="tooltipicon" abstract="Asks the data source to verify that the given row is editable. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006941-CH3-SW12" title="Reordering Table Rows"></a>
+		<h3 class="tasks">Reordering Table Rows</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:canMoveRowAtIndexPath:">–&nbsp;tableView:canMoveRowAtIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDataSource_files/info_icon.jpg" class="tooltipicon" abstract="Asks the data source whether a given row can be moved to another location in the table view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:moveRowAtIndexPath:toIndexPath:">–&nbsp;tableView:moveRowAtIndexPath:toIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDataSource_files/info_icon.jpg" class="tooltipicon" abstract="Tells the data source to move a row at a specific location in the table view to another location. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_3" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/intfm/UITableViewDataSource/numberOfSectionsInTableView:" title="numberOfSectionsInTableView:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW9" title="numberOfSectionsInTableView:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_4"></a><h3 class="verytight">numberOfSectionsInTableView:</h3><p class="spaceabove">Asks the data source to return the number of sections in the table view. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)numberOfSectionsInTableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>An object representing the table view requesting this information.</p></dd></dl><h5 class="tight">Return Value</h5><p>The number of sections in <em>tableView</em>.The default value is 1. Values less than 1 are not valid and will cause an assertion to fail immediately.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:numberOfRowsInSection:">–&nbsp;tableView:numberOfRowsInSection:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDataSource/sectionIndexTitlesForTableView:" title="sectionIndexTitlesForTableView:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW5" title="sectionIndexTitlesForTableView:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_5"></a><h3 class="verytight">sectionIndexTitlesForTableView:</h3><p class="spaceabove">Asks the data source to return the titles for the sections for a table view. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSArray_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSArray" target="_top">NSArray</a> *)sectionIndexTitlesForTableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this information.</p></dd></dl><h5 class="tight">Return Value</h5><p>An
+array of strings that serve as the title of sections in the table view
+and appear in the index list on the right side of the table view. The
+table view must be in the plain style (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewStylePlain" target="_top">UITableViewStylePlain</a></code>). For example, for an alphabetized list, you could return an array containing strings ”A” through ”Z”.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:sectionForSectionIndexTitle:atIndex:">–&nbsp;tableView:sectionForSectionIndexTitle:atIndex:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDataSource/tableView:canEditRowAtIndexPath:" title="tableView:canEditRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW26" title="tableView:canEditRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_6"></a><h3 class="verytight">tableView:canEditRowAtIndexPath:</h3><p class="spaceabove">Asks the data source to verify that the given row is editable. This method is optional.</p><p class="spaceabovemethod">- (BOOL)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> canEditRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this information.</p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating a row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Return Value</h5><p><code>YES</code> if the row indicated by <em>indexPath</em> is editable; otherwise, <code>NO</code>.</p><h5 class="tight">Discussion</h5><p>The
+method permits the delegate to exclude individual rows from being
+treated as editable. Editable rows display the insertion or deletion
+control in their cells. If this method is not implemented, all rows are
+assumed to be editable. Rows that are not editable ignore the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editingStyle" target="_top">editingStyle</a></code> property of a <code>UITableViewCell</code>
+object and do no indentation for the deletion or insertion control.
+Rows that are editable, but that do not want to have an insertion or
+remove control shown, can return <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewCellEditingStyleNone" target="_top">UITableViewCellEditingStyleNone</a></code> from the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:editingStyleForRowAtIndexPath:" target="_top">tableView:editingStyleForRowAtIndexPath:</a></code> delegate method.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDataSource/tableView:canMoveRowAtIndexPath:" title="tableView:canMoveRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW30" title="tableView:canMoveRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_7"></a><h3 class="verytight">tableView:canMoveRowAtIndexPath:</h3><p class="spaceabove">Asks the data source whether a given row can be moved to another location in the table view. This method is optional.</p><p class="spaceabovemethod">- (BOOL)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> canMoveRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this information.</p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating a row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Return Value</h5><p><code>YES</code> if the row can be moved; otherwise <code>NO</code>.</p><h5 class="tight">Discussion</h5><p>This
+method allows the delegate to specify that the reordering control for a
+the specified row not be shown. By default, the reordering control is
+shown if the data source implements the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:moveRowAtIndexPath:toIndexPath:">tableView:moveRowAtIndexPath:toIndexPath:</a></code> method.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDataSource/tableView:cellForRowAtIndexPath:" title="tableView:cellForRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW6" title="tableView:cellForRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_8"></a><h3 class="verytight">tableView:cellForRowAtIndexPath:</h3><p class="spaceabove">Asks the data source for a cell to insert in a particular location of the table view.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCell" target="_top">UITableViewCell</a> *)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> cellForRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>A table-view object requesting the cell. </p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating a row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Return Value</h5><p>An object inheriting from <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableViewCell" target="_top">UITableViewCell</a></code> that the table view can use for the specified row.  An assertion is raised if you return <code>nil</code>.</p><h5 class="tight">Discussion</h5><p>The returned <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableViewCell" target="_top">UITableViewCell</a></code>
+object is frequently one that the application reuses for performance
+reasons. You should fetch a previously created cell object that is
+marked for reuse by sending a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableView/dequeueReusableCellWithIdentifier:" target="_top">dequeueReusableCellWithIdentifier:</a></code> message to <em>tableView</em>. The identifier for a reusable cell object is assigned when the delegate initializes the cell object by calling the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/initWithFrame:reuseIdentifier:" target="_top">initWithFrame:reuseIdentifier:</a></code> method of <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableViewCell" target="_top">UITableViewCell</a></code>.
+Various attributes of a table cell are set automatically based on
+whether the cell is a separator and on information the data source
+provides, such as for accessory views and editing controls.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDataSource/tableView:commitEditingStyle:forRowAtIndexPath:" title="tableView:commitEditingStyle:forRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW11" title="tableView:commitEditingStyle:forRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_9"></a><h3 class="verytight">tableView:commitEditingStyle:forRowAtIndexPath:</h3><p class="spaceabove">Asks the data source to commit the insertion or deletion of a specified row in the receiver. This method is optional.</p><p class="spaceabovemethod">- (void)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> commitEditingStyle:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellEditingStyle" target="_top">UITableViewCellEditingStyle</a>)<em>editingStyle</em> forRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting the insertion or deletion.</p></dd><dt><em>editingStyle</em></dt><dd><p>The cell editing style corresponding to a insertion or deletion requested for the row specified by <em>indexPath</em>. Possible editing styles are <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewCellEditingStyleInsert" target="_top">UITableViewCellEditingStyleInsert</a></code> or <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewCellEditingStyleDelete" target="_top">UITableViewCellEditingStyleDelete</a></code>.</p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating the row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Discussion</h5><p>When users tap the insertion (green plus) control or Delete button associated with a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableViewCell" target="_top">UITableViewCell</a></code>
+object in the table view, the table view sends this message to the data
+source, asking it to commit the change. (If the user taps the deletion
+(red minus) control, the table view then displays the Delete button to
+get confirmation.) The data source commits the insertion or deletion by
+invoking the <code>UITableView</code> methods <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableView/insertRowsAtIndexPaths:withRowAnimation:" target="_top">insertRowsAtIndexPaths:withRowAnimation:</a></code> or <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableView/deleteRowsAtIndexPaths:withRowAnimation:" target="_top">deleteRowsAtIndexPaths:withRowAnimation:</a></code>, as appropriate.</p><p>To
+enable the swipe-to-delete feature of table views (wherein a user
+swipes horizontally across a row to display a Delete button), you must
+implement this method.</p><p>You should not call <code>setEditing:animated:</code> within an implementation of this method. If for some reason you must, invoke it after a delay by using the <code><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/Reference/Reference.html#//apple_ref/occ/instm/NSObject/performSelector:withObject:afterDelay:" target="_top">performSelector:withObject:afterDelay:</a></code> method.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDataSource/tableView:moveRowAtIndexPath:toIndexPath:" title="tableView:moveRowAtIndexPath:toIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW2" title="tableView:moveRowAtIndexPath:toIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_10"></a><h3 class="verytight">tableView:moveRowAtIndexPath:toIndexPath:</h3><p class="spaceabove">Tells the data source to move a row at a specific location in the table view to another location. This method is optional.</p><p class="spaceabovemethod">- (void)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em>  moveRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>fromIndexPath</em>  toIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>toIndexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this action.</p></dd><dt><em>fromIndexPath</em></dt><dd><p>An index path locating the row to be moved in <em>tableView</em>.</p></dd><dt><em>toIndexPath</em></dt><dd><p>An index path locating the row in <em>tableView</em> that is the destination of the move.</p></dd></dl><h5 class="tight">Discussion</h5><p>The <code>UITableView</code> object sends this message to the data source when the user presses the reorder control in <em>fromRow</em>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:commitEditingStyle:forRowAtIndexPath:">–&nbsp;tableView:commitEditingStyle:forRowAtIndexPath:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDataSource/tableView:numberOfRowsInSection:" title="tableView:numberOfRowsInSection:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW8" title="tableView:numberOfRowsInSection:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_11"></a><h3 class="verytight">tableView:numberOfRowsInSection:</h3><p class="spaceabove">Tells the data source to return the number of rows in a given section of a table view.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> numberOfRowsInSection:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>section</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this information.</p></dd><dt><em>section</em></dt><dd><p>An index number identifying a section in <em>tableView</em>.</p></dd></dl><h5 class="tight">Return Value</h5><p>The number of rows in <code>section</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/numberOfSectionsInTableView:">–&nbsp;numberOfSectionsInTableView:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDataSource/tableView:sectionForSectionIndexTitle:atIndex:" title="tableView:sectionForSectionIndexTitle:atIndex:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW7" title="tableView:sectionForSectionIndexTitle:atIndex:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_12"></a><h3 class="verytight">tableView:sectionForSectionIndexTitle:atIndex:</h3><p class="spaceabove">Asks the data source to return the index of the section having the given title and section title index. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> sectionForSectionIndexTitle:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)<em>title</em> atIndex:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>index</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this information.</p></dd><dt><em>title</em></dt><dd><p>The title as displayed in the section index of <em>tableView</em>.</p></dd><dt><em>index</em></dt><dd><p>An index number identifying a section title in the array returned by <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/sectionIndexTitlesForTableView:">sectionIndexTitlesForTableView:</a></code>.</p></dd></dl><h5 class="tight">Return Value</h5><p>An index number identifying a section.</p><h5 class="tight">Discussion</h5><p>This
+method is passed the index number and title of an entry in the section
+index list and should return the index of the referenced section. To be
+clear, there are two index numbers in play here: an index to an section
+index title in the array returned by <code>sectionIndexTitlesForTableView:</code>,
+and an index to a section of the table view; the former is passed in,
+and the latter is returned. You implement this method only for table
+views with a section index list—which can only be table views created
+in the plain style (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewStylePlain" target="_top">UITableViewStylePlain</a></code>). Note that the array of section titles returned by <code>sectionIndexTitlesForTableView:</code> can have fewer items than the actual number of sections in the table view.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/numberOfSectionsInTableView:">–&nbsp;numberOfSectionsInTableView:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDataSource/tableView:titleForFooterInSection:" title="tableView:titleForFooterInSection:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW4" title="tableView:titleForFooterInSection:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_13"></a><h3 class="verytight">tableView:titleForFooterInSection:</h3><p class="spaceabove">Asks the data source for the title of the footer of the specified section of the table view. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> titleForFooterInSection:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>section</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object asking for the title. </p></dd><dt><em>section</em></dt><dd><p>An index number identifying a section of <em>tableView</em> .</p></dd></dl><h5 class="tight">Return Value</h5><p>A string to use as the title of the section footer. If you return <code>nil</code> , the section will have no title.</p><h5 class="tight">Discussion</h5><p>The
+table view uses a fixed font style for section footer titles. If you
+want a different font style, return a custom view (for example, a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UILabel_Class/Reference/UILabel.html#//apple_ref/occ/cl/UILabel" target="_top">UILabel</a></code> object) in the delegate method <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:viewForFooterInSection:" target="_top">tableView:viewForFooterInSection:</a></code> instead. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:titleForHeaderInSection:">–&nbsp;tableView:titleForHeaderInSection:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDataSource/tableView:titleForHeaderInSection:" title="tableView:titleForHeaderInSection:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-SW13" title="tableView:titleForHeaderInSection:"></a><a name="//apple_ref/doc/uid/TP40006941-CH3-DontLinkElementID_14"></a><h3 class="verytight">tableView:titleForHeaderInSection:</h3><p class="spaceabove">Asks the data source for the title of the header of the specified section of the table view. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> titleForHeaderInSection:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>section</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object asking for the title. </p></dd><dt><em>section</em></dt><dd><p>An index number identifying a section of <em>tableView</em> .</p></dd></dl><h5 class="tight">Return Value</h5><p>A string to use as the title of the section header. If you return <code>nil</code> , the section will have no title.</p><h5 class="tight">Discussion</h5><p>The
+table view uses a fixed font style for section header titles. If you
+want a different font style, return a custom view (for example, a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UILabel_Class/Reference/UILabel.html#//apple_ref/occ/cl/UILabel" target="_top">UILabel</a></code> object) in the delegate method <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:viewForHeaderInSection:" target="_top">tableView:viewForHeaderInSection:</a></code> instead. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:titleForFooterInSection:">–&nbsp;tableView:titleForFooterInSection:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UITableViewDataSource_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-10-15</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UITableViewDataSource_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UITableViewDataSource_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UITableViewDataSource_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UITableViewDataSource_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UITableViewDataSource_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UITableViewDataSource_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UITableViewDataSource_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

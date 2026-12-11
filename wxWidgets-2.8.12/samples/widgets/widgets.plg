@@ -1,0 +1,47 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: widgets - Win32 Unicode Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP2EE5.tmp" with contents
+[
+wxbase28ud_xml.lib wxmsw28ud_adv.lib wxmsw28ud_html.lib wxmsw28ud_core.lib wxbase28ud.lib wxtiffd.lib wxjpegd.lib wxpngd.lib wxzlibd.lib wxregexud.lib wxexpatd.lib kernel32.lib user32.lib gdi32.lib comdlg32.lib winspool.lib winmm.lib shell32.lib comctl32.lib ole32.lib oleaut32.lib uuid.lib rpcrt4.lib advapi32.lib wsock32.lib odbc32.lib /nologo /subsystem:windows /incremental:yes /pdb:"vc_mswud/widgets.pdb" /debug /machine:I386 /out:"vc_mswud/widgets.exe" /libpath:".\..\..\lib\vc_lib" 
+".\vc_mswud\widgets\bmpcombobox.obj"
+".\vc_mswud\widgets\button.obj"
+".\vc_mswud\widgets\checkbox.obj"
+".\vc_mswud\widgets\clrpicker.obj"
+".\vc_mswud\widgets\combobox.obj"
+".\vc_mswud\widgets\datepick.obj"
+".\vc_mswud\widgets\dirctrl.obj"
+".\vc_mswud\widgets\dirpicker.obj"
+".\vc_mswud\widgets\filepicker.obj"
+".\vc_mswud\widgets\fontpicker.obj"
+".\vc_mswud\widgets\gauge.obj"
+".\vc_mswud\widgets\hyperlnk.obj"
+".\vc_mswud\widgets\listbox.obj"
+".\vc_mswud\widgets\notebook.obj"
+".\vc_mswud\widgets\odcombobox.obj"
+".\vc_mswud\widgets\radiobox.obj"
+".\vc_mswud\widgets\searchctrl.obj"
+".\vc_mswud\widgets\slider.obj"
+".\vc_mswud\widgets\spinbtn.obj"
+".\vc_mswud\widgets\static.obj"
+".\vc_mswud\widgets\textctrl.obj"
+".\vc_mswud\widgets\toggle.obj"
+".\vc_mswud\widgets\widgets.obj"
+".\vc_mswud\widgets\sample.res"
+]
+Creating command line "link.exe @C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP2EE5.tmp"
+<h3>Output Window</h3>
+Linking...
+
+
+
+<h3>Results</h3>
+widgets.exe - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

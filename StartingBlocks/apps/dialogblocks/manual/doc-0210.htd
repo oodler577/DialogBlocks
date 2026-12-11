@@ -1,0 +1,11 @@
+#include "pagestart.h"
+
+<IMG SRC="image0214.jpg" BORDER="0"><P>
+
+The output window shows compiler output, as a project is being built.<P>
+
+You can toggle this window on and off from the <B>View | Show Output Window</B>
+menu command.
+
+
+PAGE_END

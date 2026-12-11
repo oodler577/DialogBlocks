@@ -1,0 +1,25 @@
+#include "pagestart.h"
+
+DialogBlocks lets you define <I>custom controls</I>,
+which are definitions for foreign controls implemented externally. Although the true behaviour of a custom control cannot be duplicated in DialogBlocks, you can change the appearance of the control in the editor, and add custom properties and events.<P>
+
+This dialog lists the custom controls that you have previously defined, and lets you add, edit and rename control definitions. The controls listed here will be available from the dialog editor toolbar.<P>
+
+For more information on using custom controls, see <a href="doc-0193.htm">How to work with custom controls</a>.
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Custom controls, Lists the custom controls currently defined.)
+MENUITEM(Add, Click to add a new custom control definition using the <a href="doc-0192.htm">Custom control definition dialog</a>..)
+MENUITEM(Edit, Click to edit the selected custom control definition using the <a href="doc-0192.htm">Custom control definition dialog</a>.)
+MENUITEM(Delete, Click to delete the selected custom control definition.)
+MENUITEM(Rename, Click to rename the selected custom control definition.)
+MENUITEM(Definitions Filename, The name of the current definitions file.)
+MENUITEM(Load, Click to load an alternative definitions file.)
+MENUITEM(Merge, Click to merge a definitions file with the current one.)
+MENUITEM(Save As, Click to save the current definitions to a new file.)
+</TABLE>
+
+
+PAGE_END

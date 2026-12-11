@@ -1,0 +1,245 @@
+///////////////////////////////////////////////////////////////////////////////
+// Name:        htmltipwindow.h
+// Purpose:     A wxHTML tip window
+// Author:      Julian Smart
+// Modified by:
+// Created:     2008-05-29
+// RCS-ID:      $$
+// Copyright:   (c) 2008 Julian Smart
+// Licence:     wxWindows licence
+///////////////////////////////////////////////////////////////////////////////
+
+// ============================================================================
+// declarations
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// headers
+// ----------------------------------------------------------------------------
+
+#include "pch/pch.h"
+
+#include "wx/display.h"
+
+#include "uiutils/htmltipwindow.h"
+#include "uiutils/uiutils.h"
+
+/*!
+ * Floating 'tooltip' window
+ */
+
+#if wxUSE_POPUPWIN
+IMPLEMENT_CLASS(wxHtmlToolTip, wxPopupWindow)
+#else
+IMPLEMENT_CLASS(wxHtmlToolTip, wxFrame)
+#endif
+
+#if wxUSE_POPUPWIN
+BEGIN_EVENT_TABLE(wxHtmlToolTip, wxPopupWindow)
+#else
+BEGIN_EVENT_TABLE(wxHtmlToolTip, wxFrame)
+#endif
+    EVT_CLOSE(wxHtmlToolTip::OnCloseWindow)
+    EVT_TIMER(wxID_ANY, wxHtmlToolTip::OnTimeout)
+    EVT_CHAR(wxHtmlToolTip::OnChar)
+END_EVENT_TABLE()
+
+wxHtmlToolTip::wxHtmlToolTip(wxWindow* window)
+{
+    Init();
+
+    m_callingWindow = window;
+
+    CreateWindow();
+
+    m_htmlWindow = CreateHtmlWindow();
+}
+
+bool wxHtmlToolTip::CreateWindow()
+{
+    // Must be stay on top of frame, because we set the focus back to the old window
+    // and that would hide the tip window.
+    // Check that wxFRAME_FLOAT_ON_PARENT works on other platforms.
+
+#if wxUSE_POPUPWIN
+    Create(wxGetTopLevelParent(m_callingWindow), wxSIMPLE_BORDER);
+#else
+    // long windowStyle = wxFRAME_NO_TASKBAR|wxSTAY_ON_TOP;
+    long windowStyle = wxFRAME_NO_TASKBAR|wxFRAME_FLOAT_ON_PARENT;
+#if defined(__WXMAC__)
+    windowStyle |= wxFRAME_TOOL_WINDOW;
+#endif
+    Create(wxGetTopLevelParent(m_callingWindow), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, windowStyle);
+#endif
+
+    return true;
+}
+
+void wxHtmlToolTip::Init()
+{
+    m_autoDestroy = false;
+    m_htmlWindow = NULL;
+    m_callingWindow = NULL;
+    m_htmlWidth = 150;
+    m_margin = 10;
+    m_showDuration = 5000; // 5 seconds
+    m_timer.SetOwner(this);
+}
+
+wxHtmlToolTip::~wxHtmlToolTip()
+{
+    if (m_timer.IsRunning())
+        m_timer.Stop();
+}
+
+wxHtmlWindow* wxHtmlToolTip::CreateHtmlWindow()
+{
+    wxHtmlWindow* htmlWindow = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(HiDPI::Scale(m_htmlWidth, this), 100), wxHW_SCROLLBAR_NEVER|wxNO_BORDER);
+    htmlWindow->SetBorders(4);
+#if defined(__WXGTK20__)
+    int fontSize = 11;
+    htmlWindow->SetStandardFonts(fontSize);
+#endif
+
+    return htmlWindow;
+}
+
+void wxHtmlToolTip::OnTimeout(wxTimerEvent& event)
+{
+    if (IsShown())
+    {
+        HideTip();
+    }
+}
+
+// Use this to start showing the tip
+void wxHtmlToolTip::StartShowing()
+{
+    if (m_timer.IsRunning())
+        m_timer.Stop();
+    m_timer.Start(m_showDuration, true /* oneShot */);
+    Show(true);
+}
+
+// Hide tip
+void wxHtmlToolTip::HideTip()
+{
+    if (m_timer.IsRunning())
+        m_timer.Stop();
+
+    Hide();
+
+    if (GetAutoDestroy())
+        Destroy();
+}
+
+void wxHtmlToolTip::OnCloseWindow(wxCloseEvent& event)
+{
+    HideTip();
+}
+
+void wxHtmlToolTip::OnChar(wxKeyEvent& event)
+{
+    if (event.GetKeyCode() == WXK_ESCAPE)
+    {
+        HideTip();
+    }
+    else
+        event.Skip();
+}
+
+void wxHtmlToolTip::SetTip(const wxString& tip)
+{
+#if 1
+    // To find the minimum display size, we start off
+    // with a maximum size and gradually reduce the window size until wrapping starts to change
+    // the height. Then we know we've reached the mininum size to display the content.
+
+    wxSize actualSize;
+    m_htmlWindow->SetPage(tip);
+    //m_htmlWindow->SetPage(wxT("<html><body>Sample</body></html>"));
+    m_htmlWindow->SetSize(HiDPI::Scale(m_htmlWidth, this), HiDPI::Scale(100, this));
+    wxSize sampleSize = wxSize(m_htmlWindow->GetInternalRepresentation()->GetWidth(), m_htmlWindow->GetInternalRepresentation()->GetHeight());
+
+    int w = HiDPI::Scale(m_htmlWidth, this);
+    int oldW = w;
+    //m_htmlWindow->SetPage(tip);
+    bool broke = false;
+    while (w > 40)
+    {
+        m_htmlWindow->SetSize(w, HiDPI::Scale(100, this));
+        actualSize = wxSize(m_htmlWindow->GetInternalRepresentation()->GetWidth(), m_htmlWindow->GetInternalRepresentation()->GetHeight());
+        if (actualSize.y > (sampleSize.y + 6))
+        {
+            m_htmlWindow->SetSize(oldW, 100);
+            broke = true;
+            break;
+        }
+
+        oldW = w;
+        w -= 5;
+    }
+    if (!broke)
+    {
+        // If it didn't wrap, can't tell how big it is, so use maximum
+        m_htmlWindow->SetSize(HiDPI::Scale(m_htmlWidth, this), HiDPI::Scale(100, this));
+    }
+    actualSize = wxSize(m_htmlWindow->GetInternalRepresentation()->GetWidth(), m_htmlWindow->GetInternalRepresentation()->GetHeight());
+#else
+    m_htmlWindow->SetPage(tip);
+
+    m_htmlWindow->SetSize(HiDPI::Scale(m_htmlWidth, this), HiDPI::Scale(100, this));
+
+#endif
+
+    if (actualSize.x <= m_htmlWidth)
+        actualSize.x = m_htmlWindow->GetSize().x;
+    actualSize.y += 4;
+
+    m_htmlWindow->SetSize(actualSize);
+    m_htmlWindow->SetInitialSize(actualSize);
+    SetClientSize(m_htmlWindow->GetSize());
+}
+
+// Move the tip to a suitable position relative to the object whose size
+// is defined by rect
+void wxHtmlToolTip::MoveToGoodPosition(const wxRect& rect)
+{
+    // Make sure the window doesn't go off the bottom or right of the screen
+    int displayIdx = wxDisplay::GetFromWindow(m_callingWindow);
+    wxDisplay display(displayIdx);
+
+    wxRect currentRect = GetRect();
+
+    wxPoint windowPosition;
+    if (m_callingWindow)
+        windowPosition = m_callingWindow->GetParent()->ClientToScreen(m_callingWindow->GetPosition());
+    else
+        windowPosition = wxPoint(0, 0);
+
+    wxRect clientArea;
+    if (m_callingWindow)
+        clientArea = wxRect(windowPosition, m_callingWindow->GetSize());
+    else
+        clientArea = display.GetClientArea();
+
+    if ((rect.GetRight() + currentRect.GetWidth() + m_margin) > clientArea.GetRight())
+    {
+        // Show to the left of the object
+        currentRect.SetPosition(wxPoint(rect.GetX() - currentRect.GetWidth() - m_margin, rect.GetY()));
+    }
+    else
+    {
+        // Show to the right of the object
+        currentRect.SetPosition(wxPoint(rect.GetRight() + m_margin, rect.GetY()));
+    }
+
+    // Now make sure it doesn't go off the display
+
+    if (currentRect.GetBottom() > clientArea.GetBottom())
+        currentRect.SetTop(clientArea.GetBottom() - currentRect.GetHeight());
+    if (currentRect.GetRight() > clientArea.GetRight())
+        currentRect.SetLeft(clientArea.GetRight() - currentRect.GetWidth());
+
+    SetPosition(currentRect.GetPosition());
+}

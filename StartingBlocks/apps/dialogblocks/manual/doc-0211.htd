@@ -1,0 +1,14 @@
+#include "pagestart.h"
+
+<IMG SRC="image0213.jpg" BORDER="0"><P>
+
+The errors window shows a list of the warnings and errors
+from the current build. You can click on an item to see
+the file at the appropriate line, if the file is in
+the project, as the screenshot above shows.<P>
+
+You can toggle this window on and off from the <B>View | Show Output Window</B>
+menu command.
+
+
+PAGE_END

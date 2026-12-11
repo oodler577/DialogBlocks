@@ -1,0 +1,32 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual C++ Express 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "tts", "tts.vcxproj", "{5620A03C-1713-4E70-AE00-FB87A61D3444}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug 28 Enh Unicode|Win32 = Debug 28 Enh Unicode|Win32
+		Debug 28 Unicode|Win32 = Debug 28 Unicode|Win32
+		Debug 29 Unicode|Win32 = Debug 29 Unicode|Win32
+		Release 28 Enh Unicode|Win32 = Release 28 Enh Unicode|Win32
+		Release 28 Unicode|Win32 = Release 28 Unicode|Win32
+		Release 29 Unicode|Win32 = Release 29 Unicode|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Enh Unicode|Win32.ActiveCfg = Debug 28 Enh Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Enh Unicode|Win32.Build.0 = Debug 28 Enh Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Unicode|Win32.ActiveCfg = Debug 28 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Unicode|Win32.Build.0 = Debug 28 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 29 Unicode|Win32.ActiveCfg = Debug 29 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 29 Unicode|Win32.Build.0 = Debug 29 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Enh Unicode|Win32.ActiveCfg = Release 28 Enh Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Enh Unicode|Win32.Build.0 = Release 28 Enh Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Unicode|Win32.ActiveCfg = Release 28 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Unicode|Win32.Build.0 = Release 28 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 29 Unicode|Win32.ActiveCfg = Release 29 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 29 Unicode|Win32.Build.0 = Release 29 Unicode|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Header files">
+      <UniqueIdentifier>{4f0b1646-692e-4e45-ad28-cf5f605992a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files">
+      <UniqueIdentifier>{dd9d183b-1077-405a-8f4b-f7d3f06c8fbf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{cd8ba83e-5f3f-4d2b-b6e1-7cb8d6371e51}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\wx\ribbon\art.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\ribbon\art_internal.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\ribbon\bar.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\ribbon\buttonbar.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\ribbon\control.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\ribbon\gallery.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\ribbon\page.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\ribbon\panel.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\ribbon\toolbar.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\ribbon\art_aui.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ribbon\art_internal.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ribbon\art_msw.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ribbon\bar.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ribbon\buttonbar.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ribbon\control.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ribbon\gallery.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ribbon\page.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ribbon\panel.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ribbon\toolbar.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

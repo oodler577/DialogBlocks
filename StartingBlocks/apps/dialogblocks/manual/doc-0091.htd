@@ -1,0 +1,47 @@
+#include "pagestart.h"
+
+DialogBlocks is an editor to allow you to create dialogs, panels, wizards and frames for wxWidgets applications targetting any supported wxWidgets platform.<P>
+
+DialogBlocks can create windows in two different
+forms:<P>
+
+<OL>
+<LI> C++ code, where each control and sizer is explicitly created;
+<LI> XRC files, the wxWidgets XML-based resource format.
+</OL><P>
+
+DialogBlocks projects consist of a project file (.pjd),
+and associated image files. If you supply appropriate
+filenames, it also generates .h, .cpp and .xrc files.
+<P>
+
+Like most wxWidgets dialog editors, DialogBlocks uses <I>sizers</I>, which allow for
+very attractive and platform-independent windows.
+However some people may initially be confused by
+the fact that you can't drag and drop controls
+onto a window: instead you have to consider
+how they will be contained and aligned within sizers.
+So if you wish to lay out three buttons in a
+horizontal row, you add a horizontal wxBoxSizer,
+and then add the buttons to this sizer. Although
+you can import dialogs using absolute positions,
+you are discouraged from using this facility and
+you cannot drag elements.<P>
+
+It may take a few minutes to get used to, but
+then you'll really appreciate the power of
+sizers.<P>
+
+DialogBlocks uses a 'property editor' to edit
+each element. Although wxWidgets doesn't yet
+support a property mechanism, DialogBlocks
+presents standard accessors and constructor
+parameters as properties. Properties which
+pertain to the sizers they are associated with
+are coloured in yellow to allow you to easily
+distinguish them.<P>
+
+As well as generating code for dialogs, frames and other elements, DialogBlocks can also generate the application class, and makefiles and project files for a variety of compilers.<P>
+
+
+PAGE_END

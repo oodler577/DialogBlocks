@@ -1,0 +1,455 @@
+#include "pagestart.h"
+
+<center>
+<a href="#intro">Introduction</a> |
+<a href="#configs">Configurations</a> |
+<a href="#paths">Paths</a> |
+<a href="#makefiles">Makefiles</a> |
+<a href="#compiling">Compiling your project</a> | 
+<a href="#buildingwx">Building wxWidgets</a> | 
+<a href="#debugging">Debugging your project</a> |
+<a href="#mac">Configurations on Mac OS X</a> |
+<a href="#vs">Microsoft Visual Studio</a> |
+<a href="#trouble">Troubleshooting</a>
+</center>
+<P>
+
+<H3><a name="intro">Introduction</a></H3>
+
+DialogBlocks can generate makefiles for and invoke the compiler for
+a range of compilers. Currently, the following compilers are supported:<P>
+
+<ul>
+<li> MinGW on Windows (using wxWidgets makefiles). wxWidgets 2.5.3 and above is recommended for this compiler, due to some complexities with the wxWidgets 2.4 MinGW makefile. Otherwise, you can use the GCC configuration or compile wxWidgets 2.4 by hand.
+<li> GCC on Windows, Linux and MacOS X (using wxWidgets configure);
+<li> Cygwin on Windows (using wxWidgets configure);
+<li> Borland C++ on Windows;
+<li> Digital Mars C++ on Windows;
+<li> OpenWatcom C++ on Windows;
+<li> Visual Studio 6, 7, 8, 9 and 10 on Windows (using makefiles);
+<li> Visual Studio 6, 7, 8, 9 and 10 on Windows (using project files). For version 10, DialogBlocks invokes MSBuild.exe (in the .Net distribution) to build projects. Older versions use msdev.exe, vcbuild.exe or devenv.exe.
+</ul>
+<P>
+
+On Windows, the distinction between MinGW and GCC is simply the
+method used to compile wxWidgets: straight makefiles, versus configure.
+<P>
+To clarify, if you use MinGW, you can use either the MinGW configuration
+(makefiles) or the GCC configuration (configure). If you want to use Cygwin,
+use the Cygwin configuration, which invokes the wxWidgets configure script for building
+wxWidgets and wx-config for retrieving the appropriate project settings. Pure makefile compilation
+is not supported for Cygwin.
+<p> 
+The makefiles that DialogBlocks generates can also be used
+outside DialogBlocks. The VC++ project
+files can be opened in the VC++ IDE if you prefer it for
+editing, compiling and debugging.<P>
+
+As well as compiling your DialogBlocks project, DialogBlocks can
+compile wxWidgets itself, using suitable settings for your current
+project configuration. DialogBlocks can also run your application,
+with optional command-line parameters specified in the configuration.
+All these facilities are available from the <B>Build</B> menu.<P>
+
+In a nutshell, you can get started compiling and running your project from
+within DialogBlocks like this:<P>
+
+<ol>
+<li> Install a suitable compiler, such as MinGW (<tt>http://www.mingw.org</tt>).
+See also <a href="doc-0203.htm">How to find tools to use with DialogBlocks</a>.
+<li> Set the appropriate path in the Paths Settings dialog: for
+example set MINGWDIR to where you installed Mingw. Also set WXWIN.
+Note that setting a path for GCC on Unix is unnecessary.
+<li> Create standard debug and release configurations, by going to the Configurations Settings
+dialog, clicking on <B>Standard...</B>, then choosing your compiler and pressing
+<B>OK</B>.
+<li> Make sure the version of wxWidgets you are using is specified either
+in the C++ Settings dialog, or in the <B>wxWidgets version</B> setting of your
+configuration.
+<li> Make sure you have an Application element in your project, plus
+any dialogs and frames, and set the Application element's Main Window
+property to the id of a suitable dialog or frame.
+<li> Select a configuration in the combobox on the DialogBlocks toolbar.
+<li> If you need to compile wxWidgets, click <B>Build | Build wxWidgets</B>.
+<li> Now click <B>Build | Build Project</B> to generate the makefile and
+build the project.
+<li> Finally, click <B>Build | Run Project</B> to run your application.
+</ol>
+<P>
+
+Voila! The main window of your application should appear.<P>
+
+These are some of the limitations at present.<P>
+
+<ul>
+<li> Debugging facilities are limited (running gdb in a window). However you can use the
+debugger supplied with your compiler. For MinGW on Windows, you can
+use the GUI debugger 'Insight' (see <tt>http://www.anthemion.co.uk/dialogblocks/insight5.zip</tt>)
+as an alternative to gdb.
+<li> Configurations don't support arbitrary component settings yet, for
+example switching wxHTML on or off.
+<li> wxUniversal builds have not been tested.
+<li> Arbitrary compilers are not supported.
+<li> The error and warning count is sometimes inaccurate.
+</ul>
+
+<H3><a name="configs">Configurations</a></H3>
+
+You can have any number of configurations per project:
+each configuration groups together a number of build settings.
+For each project, you can have configurations that compile
+using different compilers and different versions
+of wxWidgets, for debugging or for release.<P>
+
+To compile your project, you need at least one configuration.
+We recommend you have two: a release and a debug configuration.
+If you go to the Configuration Settings dialog, you can either
+add one configuration at a time, or click on <B>Standard...</B>
+and have DialogBlocks add the debug and release configurations
+for your chosen compiler.<P>
+
+Each configuration is managed by a compiler-specific template
+that knows what the low-level compiler settings should be
+based on the high-level settings. For example, when you change
+the build mode in a configuration from Debug to Release,
+the template will change the libraries and include paths accordingly,
+when the makefile is regenerated. However, you can override this
+behaviour by replacing the %AUTO% keyword with your own setting.
+Or, use %AUTO% in conjunction with your own specific settings.
+For example, you might set the <B>Include path</B> setting to be
+<tt>%AUTO%,c:\\mywidgets\\include</tt>. If you wish to know
+what the automatic setting is going to be, click on <B>Expand...</B>
+from the Configurations Settings dialog.<P>
+
+Each setting can contain variables, by enclosing names in percent signs.
+All the setting and path names can be used as variables, and you
+can also use the following special variables.<P>
+
+<ul>
+<li>%AUTO% is replaced by a dynamically generated setting based on current
+high-level settings.
+<li>%DIALOGBLOCKSDIR% is replaced by the directory containing the
+DialogBlocks executable.
+<li>%PROJECT% is replaced by the root project name, such as <B>myproject</B>.
+<li>%WXVERSION% is replaced by the wxWidgets version currently selected for the project.
+</ul>
+<P>
+
+Lists, such as include paths or libraries, are comma-separated.<P>
+
+<B>Tip:</B> if you want to apply a change to more than just the current
+configuration, check the other configurations before making the edit(s).
+This will simply set the property value to the value being edited
+(it won't preserve any differences between the values).<P>
+
+<H3><a name="paths">Paths</a></H3>
+
+Configurations work in conjunction with paths, and these are
+global to all projects. WXWIN and compiler paths are added
+by DialogBlocks, and you should set these to the roots of
+your wxWidgets source distribution and compilers respectively.
+Note that DialogBlocks usually appends a 'bin' directory
+to the path, so make sure you specify the top-level directory
+of the compiler installation.
+<P>
+The VC++ template looks for the standard bin, lib and include
+directories for VC++ 6 to 10, so only the root path is
+required. If you had to install the Platform SDK separately,
+specify its location by setting the PLATFORMSDK path.
+<P>
+There is a path for each major version of VC++, to avoid switching MSVCDIR
+if you have multiple versions of the compiler. DialogBlocks will look at
+the specific path first, depending on the value of "Compiler version"
+in the configuration, and then MSVCDIR.
+<P>
+
+<H3><a name="makefiles">Makefiles</a></H3>
+
+Unlike the makefiles distributed with wxWidgets samples,
+DialogBlocks generates makefiles with <I>configurations</I>.
+So instead of passing lots of variables to a makefile,
+you just pass a configuration name as the value of the
+special CONFIG variable. The makefile configuration is generated from
+the name you give to a configuration. For example,
+you can invoke a DialogBlocks-generated makefile like this:
+
+<pre>
+make -f makefile.vc CONFIG=debug all
+</pre>
+
+The targets <B>all</B>, <B>clean</B> and <B>help</B> are always provided.
+<P>
+
+The DialogBlocks notion of configuration matches that used by the VC++ IDE.<P>
+
+Configuration names in makefiles may differ from those in DialogBlocks,
+to conform to makefile syntax and also to make them briefer and easier
+to type. If a configuration name contains the compiler template name, then the
+template name is removed, before conversion to lower case.
+For example, <B>MinGW Debug</B> becomes <B>debug</B>.<P>
+
+The standard make utility supplied with Digital Mars C++
+cannot handle conditional preprocessor statements, so
+DialogBlocks generates a separate makefile for each configuration,
+with the name <tt>makefile_&lt;config&gt;.dmc</tt>. Unfortunately
+wxWidgets only has a makefile for the debug versions of
+the libraries, but you can take a copy <tt>msw/build/makefile.dmc</tt> and
+remove the debug defines and switches.<P>
+
+<B>Note:</b> You can add configurations to generate different makefiles
+for the same compiler. For example, you might want to use VC++ 8 in
+the office, and VC++ 6 at home, but you don't want to have to keep changing the compiler version in your configurations. So, add a set of configurations for each makefile or project file you wish to generate, and set a different <B>Project makefile</B> name for each set of configurations. Then you could choose, say, "VC++ 8.0 Project Debug" at work and "VC++ 6.0 Project Debug" at home. When DialogBlocks generates a makefile, it looks at the selected configuration, and then generates the makefile for only the configurations for the same compiler and same makefile name.<P>
+
+<H3><a name="compiling">Compiling your project</a></H3>
+
+Compile your application with <B>Build | Build Project</B>: the results
+of the compilation will appear in the output window. You can
+stop the compile with <B>Build | Stop Current Task</B>.<P>
+
+If there are warnings or errors, click on the message in
+the Errors window.
+The relevant source file should be shown at the correct
+line, assuming the source is in the project.<P>
+
+You can add arbitrary C++ implementation and header files
+to the project under the <B>Sources</B> folder, and these will be
+included in the compile along with your frames and dialogs.<P>
+
+<H3><a name="buildingwx">Building wxWidgets</a></H3>
+
+DialogBlocks can build wxWidgets if required, based on the current
+configuration, just as if you were typing the make command yourself.<P>
+
+On Windows, for all compiler templates except GCC, DialogBlocks
+simply invokes the makefile in the appropriate directory (%WXWIN%/build/msw).<P>
+
+On Windows using GCC, and other platforms, DialogBlocks sets
+%wxWidgets build path% to %WXWIN%/GCCBuildDebug (for example)
+and does the configure and make within this directory. You
+can use a different build path by setting the %wxWidgets build path% to
+a new value, such as /tmp/build. If you wish to use an installed
+version of wxWidgets (for example, if the headers and libraries have been installed from an RPM
+or you used <tt>make install</tt> after building wxWidgets), make sure wx-config is in your path,
+and set the option <b>Use installed wxWidgets</b> to Yes.
+Settings will then be based on the values that the installed wx-config
+command returns.<P>
+
+<H3><a name="debugging">Debugging your project</a></H3>
+
+For MinGW and GCC configurations, you can debug your application using gdb in a DialogBlocks window
+with <B>Build | Debug Project</B>. This will run gdb with your compiled
+project and show it in the <B>Debugger</B> tab. Click on the run button or
+type <tt>run</tt> to run the program. You can set breakpoints,
+(with <tt>breakpoint</tt>) examine variables (with <tt>print</tt>),
+and there are many other commands which you can explore
+by typing <tt>help</tt> in the debugger window, or browsing
+the GDB manual. A version of the GDB manual is included with
+DialogBlocks in the <B>Reference</B> section.<P>
+
+Exit the debugger with <tt>quit</tt> before attempting to
+debug a different program.<P>
+
+For MinGW on Windows, you can use the GUI debugger 'Insight' (see <tt>http://www.anthemion.co.uk/dialogblocks/insight5.zip</tt>)
+as an alternative to gdb.
+For other compilers, see the documentation for your compiler. For
+debugging programs with VC++, generate a project file with the VC++ Project
+configuration and open it in Developer Studio.<P>
+
+<H3><a name="mac">Configurations on Mac OS X</a></H3>
+
+On Mac OS X, you will use GCC configurations to generate an appropriate makefile. If you also have GCC configurations for other platforms, you can use a different name for your Mac configurations, such as <B>GCC Debug Mac</B>.<P>
+
+You will probably want to set <B>Enable universal binaries</B> to <B>Yes</B>, so that your applications work on both PowerPC and Intel Macs. If you need to use a specific SDK, add its path to the <B>SDK path</B> property. You may also wish to set <B>Minimum OS version</B>, for example to 10.3, to ensure the binary will work on at least the latest available release of this OS version (the oldest version is 10.3.9 for wxWidgets 2.8). Note that these settings affect both wxWidgets configuration and your project compilation, so after changing them you may need to rebuild wxWidgets and your application.<P>
+
+By default, DialogBlocks generates a makefile that takes the Info.plist and wxmac.icns file from the wxWidgets distribution. You can substitute your own files by editing the <B>Info.plist location</B> and <B>Icns location</B> properties.<P>
+
+<h3><a name="vs">Microsoft Visual Studio</a></h3>
+
+For Visual Studio 2012, if you are building wxWidgets from a command line, you need
+to set environment variables as follows:
+
+<pre>
+set PlatformSDK=c:\\Program Files (x86)\\Windows Kits\\8.0
+
+rem Root of Visual Developer Studio Common files.
+set VSCommonDir=c:\\Program Files (x86)\\Microsoft Visual Studio 11.0\\Common7
+
+rem Root of Visual Developer Studio installed files.
+rem
+set MSDevDir=c:\\Program Files (x86)\\Microsoft Visual Studio 11.0
+set MSIDEDir=%VSCommonDir%\\IDE
+
+rem Root of Visual C++ installed files.
+set MSVCDir=%MSDevDir%\\VC
+
+PATH=c:\\bin;%PlatformSDK%\\bin;%PlatformSDK%\\bin\\x86;%MSDevDir%;%MSVCDir%\\BIN;%MSIDEDIR%;%VSCommonDir%\\TOOLS\\%VcOsDir%;%VSCommonDir%\\TOOLS;%PATH%
+set INCLUDE=%PlatformSDK%\\include\\um;%PlatformSDK%\\include\\shared;%MSVCDir%\\ATL\\INCLUDE;%MSVCDir%\\INCLUDE
+set LIB=%PlatformSDK%\\lib\\win8\\um\\x86;%MSVCDir%\\LIB
+</pre>
+
+For Visual Studio 2013, if you are building wxWidgets from a command line, you need
+to set environment variables as follows:
+
+<pre>
+set PlatformSDK=c:\\Program Files (x86)\\Windows Kits\\8.1
+
+rem Root of Visual Developer Studio Common files.
+set VSCommonDir=c:\\Program Files (x86)\\Microsoft Visual Studio 12.0\\Common7
+
+rem Root of Visual Developer Studio installed files.
+set MSDevDir=c:\\Program Files (x86)\\Microsoft Visual Studio 12.0
+set MSIDEDir=%VSCommonDir%\\IDE
+
+rem Root of Visual C++ installed files.
+set MSVCDir=%MSDevDir%\\VC
+
+set PATH=c:\\bin;%MSDevDir%;%PlatformSDK%\\bin;%PlatformSDK%\\bin\\x86;%MSVCDir%\\BIN;%MSIDEDIR%;%VSCommonDir%\\TOOLS\\%VcOsDir%;%VSCommonDir%\\TOOLS
+set INCLUDE=%PlatformSDK%\\include;%PlatformSDK%\\include\\um;%PlatformSDK%\\include\\shared;%MSVCDir%\\ATL\\INCLUDE;%MSVCDir%\\INCLUDE
+
+set LIB=%PlatformSDK%\\lib\\winv6.3\\um\\x86;%PlatformSDK%\\lib;%MSVCDir%\\LIB
+</pre>
+
+For Visual Studio 2015, if you are building wxWidgets from a command line, you need
+to set environment variables as follows:
+
+<pre>
+set PlatformSDK=c:\\Program Files (x86)\\Windows Kits\\8.1
+set WINDOWSKIT=c:\\Program Files (x86)\\Windows Kits\\10
+
+rem Root of Visual Developer Studio Common files.
+set VSCommonDir=c:\\Program Files (x86)\\Microsoft Visual Studio 14.0\\Common7
+
+rem Root of Visual Developer Studio installed files.
+set MSDevDir=c:\\Program Files (x86)\\Microsoft Visual Studio 14.0
+set MSIDEDir=%VSCommonDir%\\IDE
+
+rem Root of Visual C++ installed files.
+set MSVCDir=%MSDevDir%\\VC
+
+set PATH=c:\\bin;%PlatformSDK%\\bin\\x86;%MSDevDir%;%MSVCDir%\\BIN;%MSIDEDIR%;%VSCommonDir%\\TOOLS\\%VcOsDir%;%VSCommonDir%\\TOOLS
+set INCLUDE=%PlatformSDK%\\include\\um;%PlatformSDK%\\include\\shared;%WINDOWSKIT%\\include\\10.0.10056.0\\ucrt;%MSVCDir%\\ATL\\INCLUDE;%MSVCDir%\\INCLUDE
+
+set LIB=%PlatformSDK%\\lib\\winv6.3\\um\\x86;%WINDOWSKIT%\\lib\\10.0.10056.0\\ucrt\\x86;%MSVCDir%\\LIB
+</pre>
+
+#if 0
+For Visual Studio 2017, if you are building wxWidgets from a command line, you need
+to set environment variables as follows:
+
+<pre>
+TODO
+</pre>
+#endif
+
+Note that for Visual Studio 2013 and above, we have to use both WINDOWSKIT and PlatformSDK locations. For 64-bit builds, substitute x86 for x64.<P>
+
+For Visual Studio 2017, on setup DialogBlocks tries to find the VC++ command-line tools version, such as 14.10.24629, and the full platform SDK version, such as 10.0.14393.0. They are necessary for determining full paths in the VC++ tools and SDK. If DialogBlocks doesn't find them, please set them in Settings/Global Defaults, in "VC++ tools version" and "Full Platform SDK version".<P>
+
+<H3><a name="trouble">Troubleshooting</a></H3>
+
+<dl>
+<dt><b>Command not found</b><p>
+<dd>If you get an error dialog when building your project or
+wxWidgets, the compiler path (and MSYS path if using the MinGW configuration)
+may not have been set correctly.
+<p>
+
+<dt><b>Missing libraries</b><p>
+<dd>If the build fails due to missing libraries or wx/setup.h not found,
+check the wxWidgets version in the C++ Settings dialog or configuration <B>wxWidgets version</B>
+setting. If you have set the version to 2.4.2 but given wxWidgets 2.5.3 in WXWIN or
+the configuration setting, for example, then wxWidgets will be looking for the wrong paths
+and library names. Regenerate the makefile if you change settings (normally this should
+happen automatically). Also (for GCC) check that the <B>wxWidgets build path</B> is correctly set
+and contains a configured and built set of wxWidgets libraries. If you have extra include paths or libraries, append them after <B>%AUTO%</B> in the <B>Include path</B>
+and <B>Library path</B> settings, separating libraries with commas.
+<p>
+
+<dt><b>Visual C++ issues</b><p>
+<dd>If using Microsoft Visual C++ 2005 with project files, set the <b>Compiler version</b> to 8 in your configurations. You also need to edit your .rc file and add the line <tt>#define wxUSE_NO_MANIFEST 1</tt> before the inclusion of <tt>wx.rc</tt>; otherwise the manifest is included twice and a link
+error occurs.<P>
+
+<dd>If using the free Microsoft Visual C++ Toolkit 2003, you need to set <B>Runtime linking</B>
+to <B>Static</B> and compile wxWidgets and your project with this setting. Also, you cannot
+build a debugging executable with this version of the compiler, but see <a href="http://wiki.wxwidgets.org/wiki.pl?Installing_WxWin_For_MS_Free_Tools">wiki.wxwidgets.org/wiki.pl?Installing_WxWin_For_MS_Free_Tools</a> for workarounds. To generate Visual C++ 7 project files instead of Visual C++ 6, set the <B>Compiler version</B>
+to 7 in each configuration.<P>
+
+<dt><b>MinGW</b><p>
+<dd>
+For some reason, I find that there is a problem compiling wxWidgets with
+MinGW 3.1 from DialogBlocks using the GCC template, although it seems OK when I configure and
+make from a command line. Configure does not seem to detect wide character
+support. However it builds fine from DialogBlocks using MinGW 2.0. Any information
+shedding light on this would be appreciated. The workaround is to copy the configure
+command to an MSYS session in a DOS box, and configure by hand.
+<P>
+
+<dt><b>main not found</b><p>
+<dd>You have probably forgotten to add an Application object. Save the project to make
+sure the source has been written, before building again.
+<p>
+
+<dt><b>On FreeBSD, wxWidgets compilation doesn't terminate successfully</b><p>
+<dd>wxWidgets required GNU make, and not the default make. Either
+replace the standard make with a symbolic link to GNU make,
+or edit your configurations, and for the <B>Make command</B> and <B>wxWidgets build command settings</B>, expand the command and replace 'make' with 'gmake'.
+<p>
+
+<dt><b>BC++ resource compiler crashes</b><p>
+<dd>This sometimes happens when invoked from within DialogBlocks, but not in a normal
+DOS box. The workaround is to build the project once on the command line so
+the resource binary gets built: it will remain until you use <B>Rebuild</B> or <B>Clean</B>.
+<p>
+
+<dt><b>BC++ linker gives error 128</b><p>
+<dd>This can happen when using a debugging configuration. It means that the debugging map (.tds) file
+is over a 16MB limit. One workaround is to remove non-essential
+libraries in the <B>Libraries</B> setting, as follows. Click on
+the <B>Libraries</B> setting in the Configurations Settings dialog,
+then click on the <B>Expand</B> button. Remove libraries you think
+may not be necessary in your application, such as wxmsw25d_html.lib and
+wxmsw25d_xrc.lib, and press <B>OK</B>. Now regenerate the makefile and
+try building again. Repeat until the .tds file is below 16MB and the
+link succeeds.
+Another workaround remedy is to build using DLLs, but this is not
+directly supported by DialogBlocks.
+You can also choose another compiler, such as the free
+VC++ compiler, MinGW, or Digital Mars C++.
+<p>
+
+<dt><b>Link errors</b><p>
+<dd>Sometimes you may see link errors like these:
+
+<pre>
+	link /OUT:DebugMSW\\test.exe /LIBPATH:"c:/wxWidgets-2.5.3/lib/vc_lib" /LIBPATH:"C:/Program Files/Microsoft Visual Studio/vc98/lib"
+ /nologo /SUBSYSTEM:WINDOWS /machine:i386 /DEBUG @C:/DOCUME~1/JULIAN~1/LOCALS~1/Temp/nma04052.
+MSVCRTD.lib(MSVCRTD.dll) : error LNK2005: _free already defined in LIBCMTD.lib(dbgheap.obj)
+MSVCRTD.lib(MSVCRTD.dll) : error LNK2005: _malloc already defined in LIBCMTD.lib(dbgheap.obj)
+MSVCRTD.lib(MSVCRTD.dll) : error LNK2005: _atoi already defined in LIBCMTD.lib(atox.obj)
+...
+LINK : warning LNK4098: defaultlib "MSVCRTD" conflicts with use of other libs; use /NODEFAULTLIB:library
+test.obj : error LNK2001: unresolved external symbol "public: void __thiscall wxStringData::Free(void)" (?Free@wxStringData@@QAEXXZ)
+main.obj : error LNK2001: unresolved external symbol "public: void __thiscall wxStringData::Free(void)" (?Free@wxStringData@@QAEXXZ)
+DebugMSW/test.exe : fatal error LNK1120: 1 unresolved externals
+*** NMAKE : fatal error U1077: 'link' : return code '0x460'
+*** Stop.
+Done.
+</pre>
+
+This is probably due to a conflict between the settings used in your configuration,
+versus the settings used in the wxWidgets library you're linking against. It
+might happen if you use a project file that you've been sent when you
+built the wxWidgets library yourself. In particular, try changing the <B>Runtime linking</B>
+setting and rebuilding the project. You can also try compiling a wxWidgets sample,
+and noting the compile/link settings used; then compare with the settings used
+to build your project, for example using the <B>About</B> button in the configuration
+dialog. Change the yellow high-level configuration settings to match the
+settings used by the wxWidgets sample.
+
+</td>
+<P>
+
+See also the wxWiki at <tt>wiki.wxwidgets.org</tt>.<P>
+
+
+PAGE_END

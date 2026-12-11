@@ -1,0 +1,16 @@
+#include "pagestart.h"
+
+<IMG SRC="image0208.jpg" BORDER="0"><P>
+
+The support window gives you useful links to support for wxWidgets and
+DialogBlocks.<P>
+
+On Windows, the support window is an embedded Internet Explorer browser window.
+On other platforms, it's an HTML window whose links open in the default
+web browser.<P>
+
+The Internet Explorer browser can be switched off from an option in the
+Help Settings page, and the support window will be a plain HTML window
+when DialogBlocks is restarted.
+
+PAGE_END

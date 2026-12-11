@@ -1,0 +1,25 @@
+#include "pagestart.h"
+
+DialogBlocks lets you define <I>custom commands</I>,
+which are definitions for external commands to be invoked when certain events are detected.<P>
+
+For more information on using custom commands, see <a href="doc-0238.htm">How to work with custom commands</a>.<P>
+
+<H3>Dialog controls</H3>
+
+<TABLE>
+MENUITEM(Name, Type the name of the command here. The name will be used in menus and for information in the output window.)
+MENUITEM(Description, Type a short description of the command here. It will appear as menu command help.)
+MENUITEM(Trigger events, A list of events applicable to this command. You may check one or more.)
+MENUITEM(Command, Enter the command to be executed\, minus arguments. Click on <b>&gt;</b> to insert a keyword.)
+MENUITEM(Arguments, Enter arguments to be passed to the external command. Click on <b>&gt;</b> to insert a keyword.)
+MENUITEM(Working directory, Enter the working directory for the command to be executed in. Click on <b>&gt;</b> to insert a keyword.)
+MENUITEM(Synchronous, Check this to continue immediately with program flow instead of waiting for command termination.)
+MENUITEM(Time out, Enter the number of seconds before a synchronous\, non-GUI command is cancelled.)
+MENUITEM(GUI application, Check this if the application is a GUI application (its output should not be directed to the output window).)
+MENUITEM(Show output window, Check this to show the output window (if hidden) just before the command is executed.)
+</TABLE>
+
+<P>
+
+PAGE_END

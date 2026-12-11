@@ -1,0 +1,35 @@
+/* XPM */
+static char *menuitem24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 5 1",
+"O c #FF4242",
+"  c None",
+". c #848484",
+"o c #424242",
+"X c #E7E7DE",
+/* pixels */
+"                        ",
+"                        ",
+"    .........           ",
+"    .........           ",
+"    ..............      ",
+"    .XXXXXXXXXXXX.o     ",
+"    .XXXXXXXXXXXX.o     ",
+"    .XXXXXXXXXXXX.o     ",
+"    .XXXXXXXXXXXX.o     ",
+"    .XX........XX.o     ",
+"    .XXXXXXXXXXXX.o     ",
+"    .XXXXXXXXXXXX.o     ",
+"    .XXXXXXXXXXXX.o     ",
+"    .XXXXXXXXXXXX.o     ",
+"    .XXXXXXXXXXXX.o     ",
+"    .XXXXXXXXXXXX.o     ",
+"    .XX.....O.OXO.o     ",
+"    .XXXXXXXXOOOX.o     ",
+"    .XXXXXXXOOOOO.o     ",
+"    .XXXXXXXXOOOX.o     ",
+"    .XXXXXXXOXOXO.o     ",
+"    ..............o     ",
+"      ooooooooooooo     ",
+"                        "
+};

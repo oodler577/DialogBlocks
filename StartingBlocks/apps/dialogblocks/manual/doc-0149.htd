@@ -1,0 +1,19 @@
+#include "pagestart.h"
+
+If you check the <B>Extract strings</B> in the
+C++ generation settings dialog, DialogBlocks will extract all strings to an additional include file of the form <tt>sourcefile_symbols.h</tt> where <tt>sourcefile</tt> is the root of the C++ filename specified for the current dialog.<P>
+
+Use this syntax in the <B>Label</B> or other displayed string property:
+
+<PRE>
+MY_NAME=Literal string
+</PRE>
+
+You can write just the literal if you don't need to
+give the string a specific name; DialogBlocks will generate a name.<P>
+
+If you wish to use the first equals sign as part of the label, it can be escaped by preceding it with a percentage sign. This will avoid it being parsed as an identifier and value.<P>
+
+See also <a href="doc-0277.htm">How to work with label strings</a> for more on label string syntax.<P>
+
+PAGE_END

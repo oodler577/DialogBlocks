@@ -1,0 +1,70 @@
+
+
+
+<HTML>
+<head><title>How to work with wxWizard dialogs</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0144.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0244.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to work with wxWizard dialogs</H2>
+You can edit the pages of a wizard dialog <I>in
+situ</I>. Add the wxWizard from the <B>Elements</B> menu,
+and then add wxWizardPages from the editor toolbar
+or the <B>Elements | Windows</B> menu.<P>
+
+You add the pages directly to the wizard
+element without intervening sizers, since
+the wizard does its own window layout.
+However you may add a top-level sizer to each page
+and create a complex layout.<P>
+
+In the generated C++ code, a
+a new class is generated for each wizard page.
+If you specify wxWizardPageSimple as the base
+class for your wizard page, DialogBlocks
+uses the wxWizard::Chain function to chain all the
+pages together in the given order. If you use
+wxWizardPage as a base class, DialogBlocks generates
+GetPrev() and GetNext() function stubs for you
+to fill in, to determine the page sequence
+dynamically.<P>
+
+A handler for the EVT_WIZARD_PAGE_CHANGING event
+is generated for each wizard page (if you check
+the <B>Event handler</B> property), and here
+you can elect to veto the page change if necessary.
+
+<H3>Separating out the wizard page code</H3>
+
+If you wish, you can tell DialogBlocks to put wizard page code into separate files from the main wizard files. The best time to do this is just after you have added the page, before saving or clicking on a C++ or H tab, and before DialogBlocks has had a chance to add the wizard page code to the main wizard header and implementation files. Otherwise, you will need to explicitly delete the wizard page code from these files once they have been generated in independent files.<P>
+
+To specify that the page should be in separate files, type file names into the <B>Implementation filename</B> and <B>Header filename</B> properties for the wizard page, and also check the <B>Separate files</B> property.
+
+
+
+</FONT></BODY></HTML>

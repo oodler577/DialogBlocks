@@ -1,0 +1,36 @@
+/* XPM */
+static char *glcanvas24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 6 1",
+". c Black",
+"+ c #9C9CF7",
+"X c #FFFFFF",
+"O c #FFFF00",
+"  c None",
+"o c #C60000",
+/* pixels */
+"                        ",
+"                        ",
+" ...................... ",
+" .XXXXXXXXXXXXXXXXXXXX. ",
+" .XXXXXXXXXXXXXXXXXXXX. ",
+" .XXXXXXXXXXXXXXXXXXXX. ",
+" .XXXXXXX.........XXXX. ",
+" .XXXXXX.ooooooo..XXXX. ",
+" .XXXXX.ooooooo.O.XXXX. ",
+" .XXXX.ooooooo.OO.XXXX. ",
+" .XXX.........OOO.XXXX. ",
+" .XXX.+++++++.OOO.XXXX. ",
+" .XXX.+++++++.OOO.XXXX. ",
+" .XXX.+++++++.OOO.XXXX. ",
+" .XXX.+++++++.OO.XXXXX. ",
+" .XXX.+++++++.O.XXXXXX. ",
+" .XXX.+++++++..XXXXXXX. ",
+" .XXX.........XXXXXXXX. ",
+" .XXXXXXXXXXXXXXXXXXXX. ",
+" .XXXXXXXXXXXXXXXXXXXX. ",
+" .XXXXXXXXXXXXXXXXXXXX. ",
+" ...................... ",
+"                        ",
+"                        "
+};

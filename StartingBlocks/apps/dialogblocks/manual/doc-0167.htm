@@ -1,0 +1,74 @@
+
+
+
+<HTML>
+<head><title>How to import dialog resources</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0250.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0108.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to import dialog resources</H2>
+<center>
+<a href="#xrc">Importing XRC files</a> |
+<a href="#rc">Importing RC files</a>
+</center>
+<P>
+
+<H3><a name="xrc">Importing XRC files</a></H3>
+
+DialogBlocks imports most dialog elements
+from existing XRC files, but not frames.<P>
+
+To import an XRC file, choose <B>File | Import Dialog from XRC</B>. After choosing an XRC
+file, choose from the list of dialog resources
+those that should be imported.
+
+<H3><a name="rc">Importing RC files</a></H3>
+
+In registered copies of DialogBlocks,
+Windows RC files can be imported, although
+the process is imperfect. Only dialogs are
+imported, not menubars or other resources. DialogBlocks
+imports absolute-positioned dialogs with no
+sizers, and therefore to complete the conversion
+to wxWidgets, you should create another sizer-based
+dialog, copying and pasting the old controls into
+the new dialog.<P>
+
+Ideally DialogBlocks would add appropriate
+sizers automatically but working out the implied geometry of a dialog is a hard problem.<P>
+
+To import an RC file, choose <B>File | Import Dialog from RC</B>. After choosing an RC
+file, choose from the list of dialog resources
+those that should be imported.
+
+
+
+
+
+
+</FONT></BODY></HTML>

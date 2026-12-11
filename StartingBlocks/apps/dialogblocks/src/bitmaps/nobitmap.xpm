@@ -1,0 +1,22 @@
+/* XPM */
+static char *nobitmap_xpm[] = {
+"23 13 6 1",
+" 	c None",
+".	c #000000",
+"X	c #008080",
+"o	c #FFFFFF",
+"O	c #FFFF00",
+"+	c #FF0000",
+"                       ",
+"        .......        ",
+"        .XXXXX.        ",
+"        .oXXXX.        ",
+"        .oXXX.......   ",
+"    .....oXXX.OOOOO.   ",
+"    .+++.XXXX.oOOOO.   ",
+"    .o++......oOOOO.   ",
+"    .o++++.  .oOOOO.   ",
+"    .o++++.  .OOOOO.   ",
+"    .+++++.  .......   ",
+"    .......            ",
+"                       "};

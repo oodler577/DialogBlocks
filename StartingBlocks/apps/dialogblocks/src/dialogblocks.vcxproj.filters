@@ -1,0 +1,1413 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source files">
+      <UniqueIdentifier>{1b65a464-1dc0-47ac-846f-5039f51d7392}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Standard proxy files">
+      <UniqueIdentifier>{c503b320-aa9f-4b29-8949-41962b4923d9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Source editing files">
+      <UniqueIdentifier>{f3a409f5-08c9-4230-9c00-6c87b377baf7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Registration files">
+      <UniqueIdentifier>{fa43c39b-e89f-44d2-a8f0-9b0d547365bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Utility files">
+      <UniqueIdentifier>{7a5d2d92-da8c-4c00-8e99-7d2b1b8bcb66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Settings files">
+      <UniqueIdentifier>{03359839-56d1-4b50-9975-a170fd1e9663}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Property editor files">
+      <UniqueIdentifier>{371ad21c-d78e-46ab-a5ca-920648d40240}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Setup wizard files">
+      <UniqueIdentifier>{ee9f3e96-de4d-464b-9507-8d4d01d32c62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Element files">
+      <UniqueIdentifier>{764da317-d1a0-49cc-9453-82e9a80326bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Dialog files">
+      <UniqueIdentifier>{70139d04-a478-4a42-9ebd-0d0efb2d997e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Emulator files">
+      <UniqueIdentifier>{6c32fb43-771a-4785-be6c-7b20801b09e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Panel files">
+      <UniqueIdentifier>{c0f1d88b-741f-4148-a068-eb29ff77d7e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\XRC files">
+      <UniqueIdentifier>{958df673-4151-4e28-aef2-2adbc4c97111}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Task files">
+      <UniqueIdentifier>{5361a663-a288-4a47-8491-734f1fd30fc7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\iPhone proxy files">
+      <UniqueIdentifier>{ce76cc4a-f33d-4980-8d5c-8ff7c649a43b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Snippets">
+      <UniqueIdentifier>{c1aee8da-63e9-4075-98b8-57c87ae94c3b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\Shareware files">
+      <UniqueIdentifier>{3781815e-f813-4ced-8ea1-a6b997d2eb8c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{95ff23a9-b116-4dd7-9ca5-f6076b6a63c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resources">
+      <UniqueIdentifier>{6edb8983-cac6-414d-95e6-1d667824e4d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Distribution">
+      <UniqueIdentifier>{4c6faa70-b940-4583-8012-78cb1d172972}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Web site">
+      <UniqueIdentifier>{6248b6be-c149-47e5-818e-5faac09fb306}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Web site\packaging">
+      <UniqueIdentifier>{ac1e7f9e-20dd-4b22-9a4b-862a36ff2cb7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="CD-ROM">
+      <UniqueIdentifier>{e76d944b-35c7-40ef-8f50-3c998826c1b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="CD-ROM\HelpBlocks">
+      <UniqueIdentifier>{b84479af-a14f-450b-a75f-aba0978a5fd6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities">
+      <UniqueIdentifier>{f87c03cc-f650-4e14-b2b3-c3ebe01df0b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\UI Utilities">
+      <UniqueIdentifier>{89f10f13-6dd1-47f1-829d-22d406a65028}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\Toolbar Customisation">
+      <UniqueIdentifier>{0d175d6e-2975-445b-9106-9e89725fcd18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\File browser">
+      <UniqueIdentifier>{2ed76b29-271f-4d15-9e6a-d1a1afb63a2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\XML utilities">
+      <UniqueIdentifier>{c6db9ce2-28da-431b-99f4-58c1106323ed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\Image Utilities">
+      <UniqueIdentifier>{a5e31905-af9e-4e36-b09b-7f2797e4e764}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\Web Utilities">
+      <UniqueIdentifier>{59b44a45-d7d4-463c-aa11-96c5edfefef8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\Property Editor Utilities">
+      <UniqueIdentifier>{7d8b5669-e0d2-4d57-ad2f-d1dbe85ea988}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\Debugging Utilities">
+      <UniqueIdentifier>{e9f277b4-6354-4e6c-a58d-9a20acde1a23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\Update Utilities">
+      <UniqueIdentifier>{3be63dce-9a9a-4ce2-8d18-4b78a908ffb7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\Internet Utilities">
+      <UniqueIdentifier>{0ace4c56-e326-4ff3-8271-dd43ce88ed4c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\Data Utilities">
+      <UniqueIdentifier>{82404ba6-e766-45fa-9772-a91c6f068f3a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\Language Utilities">
+      <UniqueIdentifier>{67423021-31f3-433d-bceb-ea3ff6330bd4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\File Utilities">
+      <UniqueIdentifier>{f3a9d0c7-3f53-4f6d-9fc6-53c035990ddd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities\Property Grid">
+      <UniqueIdentifier>{6665c0ca-4e62-4b24-bb97-08b1acd703f1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="dbprec.h">
+      <Filter>Source files</Filter>
+    </ClInclude>
+    <ClInclude Include="dialogblocks.h">
+      <Filter>Source files</Filter>
+    </ClInclude>
+    <ClInclude Include="propertystore.h">
+      <Filter>Source files</Filter>
+    </ClInclude>
+    <ClInclude Include="symbols.h">
+      <Filter>Source files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbconfig.h">
+      <Filter>Source files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbcustomcommand.h">
+      <Filter>Source files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbcustomcontrol.h">
+      <Filter>Source files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbdocview.h">
+      <Filter>Source files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbmodule.h">
+      <Filter>Source files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbproxy.h">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbproxyapp.h">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbproxyauitoolbar.h">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbproxybooks.h">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbproxycontrols.h">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbproxycontrolsadv.h">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbproxyframe.h">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbproxypickers.h">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbproxytoolbar.h">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbproxywindowsaui.h">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="codeeditor.h">
+      <Filter>Source files\Source editing files</Filter>
+    </ClInclude>
+    <ClInclude Include="sourcefile.h">
+      <Filter>Source files\Source editing files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbclassmanager.h">
+      <Filter>Source files\Source editing files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbcodeeditorpropdlg.h">
+      <Filter>Source files\Source editing files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbdataexchangeclassmanager.h">
+      <Filter>Source files\Source editing files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbsourceeditor.h">
+      <Filter>Source files\Source editing files</Filter>
+    </ClInclude>
+    <ClInclude Include="regdialog.h">
+      <Filter>Source files\Registration files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbfeatures.h">
+      <Filter>Source files\Registration files</Filter>
+    </ClInclude>
+    <ClInclude Include="datedialog.h">
+      <Filter>Source files\Utility files</Filter>
+    </ClInclude>
+    <ClInclude Include="dbinstallation.h">
+      <Filter>Source files\Utility files</Filter>
+    </ClInclude>
+    <ClInclude Include="importimagedlg.h">
+      <Filter>Source files\Utility files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbutils.h">
+      <Filter>Source files\Utility files</Filter>
+    </ClInclude>
+    <ClInclude Include="customcmddlg.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="customcmdsettingspage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbaddconfigdlg.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbcompilerpathdlg.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbconfigpage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbcustomcontroldlg.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbcustomcontrolpage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbdefaultspage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbeditorsettingspage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbformattingsettings.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbgeneralsettingspage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbhelpsettingspage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbpathsettingspage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbreassigndialog.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbresourcesettingspage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbsettings.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbstandardconfigsdlg.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbstylespage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbtemplatesettingspage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbxrcsettingspage.h">
+      <Filter>Source files\Settings files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbpropeditor.h">
+      <Filter>Source files\Property editor files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbgettingstartedcompilerpage.h">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbgettingstartedfinalpage.h">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbgettingstartedinitialpage.h">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbgettingstartedlocationspage.h">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbgettingstartedversionpage.h">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbgettingstartedwizard.h">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbelementctrl.h">
+      <Filter>Source files\Element files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbelementderivationdlg.h">
+      <Filter>Source files\Element files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbelementdescriptiondlg.h">
+      <Filter>Source files\Element files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbelementdescriptions.h">
+      <Filter>Source files\Element files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbelementselectionpanel.h">
+      <Filter>Source files\Element files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbelementselector.h">
+      <Filter>Source files\Element files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbtoolkit.h">
+      <Filter>Source files\Element files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbtoolkit_iphone.h">
+      <Filter>Source files\Element files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbtoolkit_standard.h">
+      <Filter>Source files\Element files</Filter>
+    </ClInclude>
+    <ClInclude Include="regeneratedialog.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbaddfunctiondialog.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbexpandvariablesdlg.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbimportconfigdlg.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbintegritycheckeroptionsdlg.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbnewappdlg.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbnewdialog.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbnewproject.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbnewprojectwizard.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbremovefunction.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbversionconflictdlg.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="welcomedlg.h">
+      <Filter>Source files\Dialog files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbframeemulator.h">
+      <Filter>Source files\Emulator files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbpropsheetemulator.h">
+      <Filter>Source files\Emulator files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbwizard.h">
+      <Filter>Source files\Emulator files</Filter>
+    </ClInclude>
+    <ClInclude Include="eventeditor.h">
+      <Filter>Source files\Panel files</Filter>
+    </ClInclude>
+    <ClInclude Include="variableeditor.h">
+      <Filter>Source files\Panel files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbdebugger.h">
+      <Filter>Source files\Panel files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbintegritychecker.h">
+      <Filter>Source files\Panel files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbintegritycheckerpanel.h">
+      <Filter>Source files\Panel files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbsupportbrowser.h">
+      <Filter>Source files\Panel files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbrcimporter.h">
+      <Filter>Source files\XRC files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbxrcexporter.h">
+      <Filter>Source files\XRC files</Filter>
+    </ClInclude>
+    <ClInclude Include="wxrc.h">
+      <Filter>Source files\XRC files</Filter>
+    </ClInclude>
+    <ClInclude Include="wbdataexchangewizard.h">
+      <Filter>Source files\Task files</Filter>
+    </ClInclude>
+    <ClInclude Include="iphone_app.h">
+      <Filter>Source files\iPhone proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="iphone_basiccontrols.h">
+      <Filter>Source files\iPhone proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="iphone_containers.h">
+      <Filter>Source files\iPhone proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="iphone_frame.h">
+      <Filter>Source files\iPhone proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="iphone_frameemulator.h">
+      <Filter>Source files\iPhone proxy files</Filter>
+    </ClInclude>
+    <ClInclude Include="snippets.h">
+      <Filter>Source files\Snippets</Filter>
+    </ClInclude>
+    <ClInclude Include="snippetsdialog.h">
+      <Filter>Source files\Snippets</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\shareware\md5.h">
+      <Filter>Source files\Shareware files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\shareware\shareware.h">
+      <Filter>Source files\Shareware files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\utils\src\anthemionutils.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\checktreectrl.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\colourswatch.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\externalcontrollerbook.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\fontctrl.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\htmlaboutdlg.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\multiplechoicedlg.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\scrollingdialog.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\scrollingwizard.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\switcherdlg.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\uicustomization.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\uitheme.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\uiutils.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\toolbarcust\toolbarcust.h">
+      <Filter>Utilities\Toolbar Customisation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\toolbarcust\toolbarcustdlg.h">
+      <Filter>Utilities\Toolbar Customisation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\filebrowser\browseimage.h">
+      <Filter>Utilities\File browser</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\filebrowser\browser.h">
+      <Filter>Utilities\File browser</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\xmlutils\xmlparser.h">
+      <Filter>Utilities\XML utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\imageutils\imageblock.h">
+      <Filter>Utilities\Image Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\imageutils\imagxbm.h">
+      <Filter>Utilities\Image Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\web\IEHtmlWin.h">
+      <Filter>Utilities\Web Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\web\webbrowser.h">
+      <Filter>Utilities\Web Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\web\wxactivex.h">
+      <Filter>Utilities\Web Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\propertyeditor\propertyeditor.h">
+      <Filter>Utilities\Property Editor Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\propertyeditor\propgridextra.h">
+      <Filter>Utilities\Property Editor Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\propertyeditor\wbproperty.h">
+      <Filter>Utilities\Property Editor Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\debugging\debugreport.h">
+      <Filter>Utilities\Debugging Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\update\downloadselectiondlg.h">
+      <Filter>Utilities\Update Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\update\installation.h">
+      <Filter>Utilities\Update Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\internet\download.h">
+      <Filter>Utilities\Internet Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\internet\smapi.h">
+      <Filter>Utilities\Internet Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\datautils\appresources.h">
+      <Filter>Utilities\Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\datautils\datautils.h">
+      <Filter>Utilities\Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\language\encodings.h">
+      <Filter>Utilities\Language Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\fileutils\fileutils.h">
+      <Filter>Utilities\File Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\contrib\include\wx\propgrid\advprops.h">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\contrib\include\wx\propgrid\editors.h">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\contrib\include\wx\propgrid\extras.h">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\contrib\include\wx\propgrid\manager.h">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\contrib\include\wx\propgrid\odcombo.h">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\contrib\include\wx\propgrid\pg_dox_mainpage.h">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\contrib\include\wx\propgrid\propdev.h">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\contrib\include\wx\propgrid\propgrid.h">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\besttoolbar.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\namedimagelist.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\imageutils\imageutils.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\helpwindowenh.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\checklistbox.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\buttonsizer.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\htmlwindowenh.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\colordlgex.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\components\include\uiutils\colrdlgg2.h">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="dialogblocks.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="propertystore.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbconfig.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbcustomcommand.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbcustomcontrol.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbdocview.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbmodule.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxy.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxyapp.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxyauitoolbar.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxybooks.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxycontrols.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxycontrolsadv.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxyframe.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxypickers.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxysizers.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxytoolbar.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxywindows.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbproxywindowsaui.cpp">
+      <Filter>Source files\Standard proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="codeeditor.cpp">
+      <Filter>Source files\Source editing files</Filter>
+    </ClCompile>
+    <ClCompile Include="sourcefile.cpp">
+      <Filter>Source files\Source editing files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbclassmanager.cpp">
+      <Filter>Source files\Source editing files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbcodeeditorpropdlg.cpp">
+      <Filter>Source files\Source editing files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbdataexchangeclassmanager.cpp">
+      <Filter>Source files\Source editing files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbsourceeditor.cpp">
+      <Filter>Source files\Source editing files</Filter>
+    </ClCompile>
+    <ClCompile Include="regdialog.cpp">
+      <Filter>Source files\Registration files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbfeatures.cpp">
+      <Filter>Source files\Registration files</Filter>
+    </ClCompile>
+    <ClCompile Include="datedialog.cpp">
+      <Filter>Source files\Utility files</Filter>
+    </ClCompile>
+    <ClCompile Include="dbinstallation.cpp">
+      <Filter>Source files\Utility files</Filter>
+    </ClCompile>
+    <ClCompile Include="importimagedlg.cpp">
+      <Filter>Source files\Utility files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbutils.cpp">
+      <Filter>Source files\Utility files</Filter>
+    </ClCompile>
+    <ClCompile Include="customcmddlg.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="customcmdsettingspage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbaddconfigdlg.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbcompilerpathdlg.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbconfigpage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbcustomcontroldlg.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbcustomcontrolpage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbdefaultspage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbeditorsettingspage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbformattingsettings.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbgeneralsettingspage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbhelpsettingspage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbpathsettingspage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbreassigndialog.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbresourcesettingspage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbsettings.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbstandardconfigsdlg.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbstylespage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbtemplatesettingspage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbxrcsettingspage.cpp">
+      <Filter>Source files\Settings files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbpropeditor.cpp">
+      <Filter>Source files\Property editor files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbgettingstartedcompilerpage.cpp">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbgettingstartedfinalpage.cpp">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbgettingstartedinitialpage.cpp">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbgettingstartedlocationspage.cpp">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbgettingstartedversionpage.cpp">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbgettingstartedwizard.cpp">
+      <Filter>Source files\Setup wizard files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbelementctrl.cpp">
+      <Filter>Source files\Element files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbelementderivationdlg.cpp">
+      <Filter>Source files\Element files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbelementdescriptiondlg.cpp">
+      <Filter>Source files\Element files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbelementdescriptions.cpp">
+      <Filter>Source files\Element files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbelementselectionpanel.cpp">
+      <Filter>Source files\Element files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbelementselector.cpp">
+      <Filter>Source files\Element files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbtoolkit.cpp">
+      <Filter>Source files\Element files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbtoolkit_iphone.cpp">
+      <Filter>Source files\Element files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbtoolkit_standard.cpp">
+      <Filter>Source files\Element files</Filter>
+    </ClCompile>
+    <ClCompile Include="regeneratedialog.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbaddfunctiondialog.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbexpandvariablesdlg.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbimportconfigdlg.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbintegritycheckeroptionsdlg.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbnewappdlg.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbnewdialog.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbnewproject.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbnewprojectwizard.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbremovefunction.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbversionconflictdlg.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="welcomedlg.cpp">
+      <Filter>Source files\Dialog files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbframeemulator.cpp">
+      <Filter>Source files\Emulator files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbpropsheetemulator.cpp">
+      <Filter>Source files\Emulator files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbwizard.cpp">
+      <Filter>Source files\Emulator files</Filter>
+    </ClCompile>
+    <ClCompile Include="eventeditor.cpp">
+      <Filter>Source files\Panel files</Filter>
+    </ClCompile>
+    <ClCompile Include="variableeditor.cpp">
+      <Filter>Source files\Panel files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbdebugger.cpp">
+      <Filter>Source files\Panel files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbintegritychecker.cpp">
+      <Filter>Source files\Panel files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbintegritycheckerpanel.cpp">
+      <Filter>Source files\Panel files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbsupportbrowser.cpp">
+      <Filter>Source files\Panel files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbrcimporter.cpp">
+      <Filter>Source files\XRC files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbxrcexporter.cpp">
+      <Filter>Source files\XRC files</Filter>
+    </ClCompile>
+    <ClCompile Include="wxrc.cpp">
+      <Filter>Source files\XRC files</Filter>
+    </ClCompile>
+    <ClCompile Include="wbdataexchangewizard.cpp">
+      <Filter>Source files\Task files</Filter>
+    </ClCompile>
+    <ClCompile Include="iphone_app.cpp">
+      <Filter>Source files\iPhone proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="iphone_basiccontrols.cpp">
+      <Filter>Source files\iPhone proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="iphone_containers.cpp">
+      <Filter>Source files\iPhone proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="iphone_frame.cpp">
+      <Filter>Source files\iPhone proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="iphone_frameemulator.cpp">
+      <Filter>Source files\iPhone proxy files</Filter>
+    </ClCompile>
+    <ClCompile Include="snippets.cpp">
+      <Filter>Source files\Snippets</Filter>
+    </ClCompile>
+    <ClCompile Include="snippetsdialog.cpp">
+      <Filter>Source files\Snippets</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\shareware\md5.cpp">
+      <Filter>Source files\Shareware files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\shareware\shareware.cpp">
+      <Filter>Source files\Shareware files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\utils\src\anthemionutils.cpp">
+      <Filter>Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\checktreectrl.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\colourswatch.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\externalcontrollerbook.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\fontctrl.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\htmlaboutdlg.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\multiplechoicedlg.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\scrollingdialog.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\scrollingwizard.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\switcherdlg.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\uitheme.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\uiutils.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\toolbarcust\toolbarcust.cpp">
+      <Filter>Utilities\Toolbar Customisation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\toolbarcust\toolbarcustdlg.cpp">
+      <Filter>Utilities\Toolbar Customisation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\filebrowser\browseimage.cpp">
+      <Filter>Utilities\File browser</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\filebrowser\browser.cpp">
+      <Filter>Utilities\File browser</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\xmlutils\xmlparser.cpp">
+      <Filter>Utilities\XML utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\imageutils\imageblock.cpp">
+      <Filter>Utilities\Image Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\imageutils\imagxbm.cpp">
+      <Filter>Utilities\Image Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\web\IEHtmlWin.cpp">
+      <Filter>Utilities\Web Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\web\webbrowser.cpp">
+      <Filter>Utilities\Web Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\web\wxactivex.cpp">
+      <Filter>Utilities\Web Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\propertyeditor\propertyeditor.cpp">
+      <Filter>Utilities\Property Editor Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\propertyeditor\propgridextra.cpp">
+      <Filter>Utilities\Property Editor Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\propertyeditor\wbproperty.cpp">
+      <Filter>Utilities\Property Editor Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\debugging\debugreport.cpp">
+      <Filter>Utilities\Debugging Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\update\downloadselectiondlg.cpp">
+      <Filter>Utilities\Update Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\update\installation.cpp">
+      <Filter>Utilities\Update Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\internet\download.cpp">
+      <Filter>Utilities\Internet Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\internet\smapi.cpp">
+      <Filter>Utilities\Internet Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\datautils\appresources.cpp">
+      <Filter>Utilities\Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\datautils\datautils.cpp">
+      <Filter>Utilities\Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\language\encodings.cpp">
+      <Filter>Utilities\Language Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\fileutils\fileutils.cpp">
+      <Filter>Utilities\File Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\contrib\src\propgrid\advprops.cpp">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\contrib\src\propgrid\editors.cpp">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\contrib\src\propgrid\manager.cpp">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\contrib\src\propgrid\odcombo.cpp">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\contrib\src\propgrid\propgrid.cpp">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\contrib\src\propgrid\props.cpp">
+      <Filter>Utilities\Property Grid</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\besttoolbar.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\namedimagelist.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\imageutils\imageutils.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\helpwindowenh.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\checklistbox.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\buttonsizer.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\htmlwindowenh.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\colordlgex.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\components\src\uiutils\colrdlgg2.cpp">
+      <Filter>Utilities\UI Utilities</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="dialogblocks.rc">
+      <Filter>Source files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\docs\bugreports.txt">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="..\..\..\docs\debugging.txt">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="..\docs\howtocompile.txt">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="..\docs\linux_distributions.txt">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="..\docs\log.txt">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="..\docs\notes.txt">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="..\docs\suggestions.txt">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="..\docs\todo.txt">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="..\..\..\docs\wxchanges.txt">
+      <Filter>Docs</Filter>
+    </None>
+    <None Include="..\resources\about.htm">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="..\resources\dialogblockslogo.png">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="..\resources\folder.htm">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="..\resources\project.htm">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="..\resources\register.htm">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="..\resources\root.htm">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="..\resources\setupwizardnotes.htm">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="..\resources\Standard.snippets">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="..\resources\support.htm">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="..\resources\welcome.htm">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="..\scripts\builddb">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\debian_control.in">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\debian_postinst.in">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\debian_prerm.in">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\DialogBlocks-Gentoo.ebuild">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="dialogblocks-icons.r">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\dialogblocks.applications">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\dialogblocks.desktop">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\dialogblocks.keys">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\dialogblocks.mime">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="dialogblocks.r">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\dialogblocks.spec">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\eeepc\dialogblocks_eeepc.xml">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\dialogblocks_mime.xml">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\distributions.inf">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\fixwxmakefile.sh">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\Info.plist">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\inno.txt">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\inno_bundle.txt">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\installdb">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\installdb_unicode">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\docs\license.txt">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\makedb">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="Makefile">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\makeinno.sh">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\makemacdist.sh">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\makesetup.sh">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\maketarball.sh">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\docs\readme-after.txt">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\docs\readme-mac.txt">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\docs\readme.txt">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\setup.var">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\setup_mac.var">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\setup_unix.var">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\source.rsp">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\source_translateable.rsp">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\version_inf.in">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\scripts\x-dialogblocks.desktop">
+      <Filter>Distribution</Filter>
+    </None>
+    <None Include="..\website\about.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\aboutus.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\buy.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\changes.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\css\dialogblocks.css">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\download.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\download_old.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\faq.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\features.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\gettingstarted.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\imageblocks.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\index.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\links.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\packaging.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\screenshots.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\support.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\testimonials.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\translations.htm">
+      <Filter>Web site</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\debian_control.in">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\debian_postinst.in">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\debian_prerm.in">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\Info.plist">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\inno.txt">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\installwc_unicode">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\makesetup.sh">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\maketarball.sh">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\setup.var">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\setup_mac.var">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\setup_unix.var">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\writerscafe.desktop">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\writerscafe.mime">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\writerscafe.spec">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\writerscafe_mime.xml">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\website\writerscafepackaging\x-writerscafe.desktop">
+      <Filter>Web site\packaging</Filter>
+    </None>
+    <None Include="..\cdrom\about.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\aboutus.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\autorun.inf">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\buy.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\download.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\faq.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\features.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\feedback.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\front.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\imageblocks.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\index.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\links.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\screenshots.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\support.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\title.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\toolbar.htm">
+      <Filter>CD-ROM</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\about.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\aboutus.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\buy.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\download.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\faq.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\features.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\feedback.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\front.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\index.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\links.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\screenshots.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\support.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\title.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\cdrom\helpblocks\toolbar.htm">
+      <Filter>CD-ROM\HelpBlocks</Filter>
+    </None>
+    <None Include="..\docs\oldwork.txt">
+      <Filter>Docs</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="dialogblocks.exe.manifest">
+      <Filter>Distribution</Filter>
+    </Manifest>
+  </ItemGroup>
+</Project>

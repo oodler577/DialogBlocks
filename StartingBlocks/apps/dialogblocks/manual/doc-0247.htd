@@ -1,0 +1,8 @@
+#include "pagestart.h"
+
+This dialog is shown when you click on <B>Add element</B> or <B>Replace element</B> from
+the outline context menu. It displays the windows and sizers available in DialogBlocks.<P>
+
+You can click on an element, such as <B>wxButton</B>, and then on <B>OK</B>, to choose an element. Or you can double-click on the element name.
+
+PAGE_END

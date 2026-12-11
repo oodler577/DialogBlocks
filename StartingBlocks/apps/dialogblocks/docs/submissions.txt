@@ -1,0 +1,10 @@
+
+Announcement for 1.01 submitted to cola@stump.algebra.com
+(comp.windows.linux.announce) 2002-11-28
+
+Also sent to:
+
+comp.os.ms-windows.programmer.tools.misc,
+comp.os.ms-windows.programmer.win32,
+comp.infosystems.www.authoring.html,
+comp.sys.mac.programmer.tools

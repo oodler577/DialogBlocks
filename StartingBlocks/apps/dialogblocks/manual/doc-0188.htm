@@ -1,0 +1,89 @@
+
+
+
+<HTML>
+<head><title>How to resolve sizer problems</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0241.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0158.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to resolve sizer problems</H2>
+Here are some commonly-encountered problems with the use of sizers, and their solutions.<P>
+
+<H3>Layout is messed up in the editor</H3>
+
+Some layout glitches within the editor can be fixed by pressing F7
+or using <B>Element|Refresh Window</B>.<P>
+
+<H3>A window doesn't size to its contents</H3>
+
+From wxWidgets 2.5.2, the size passed to a panel's constructor is taken to be the initial size. So try setting the size to -1, -1. This also applies to notebooks.<P>
+
+<H3>A dialog with explicit size has content that refuses to size small enough</H3>
+
+If you are setting your dialog's window size and switching off "Fit to content",
+but there seems to be a minimum size somewhere that is messing up layout, try setting the sizes of controls with no natural best size (such as wxTreeCtrl or wxHtmlWindow) to small values, such as 10x10. This problem seems to affect the editor only, and can often be resolved by pressing F7 (refresh).
+
+<H3>I added two sizers to a dialog or frame and the layout doesn't work</H3>
+
+A window should have only <B>one</B> top-level sizer. DialogBlocks will not know which one to use if you have more than one. You can always create further sizers under this one.
+
+<H3>wxScrolledWindow content is not sizing correctly</H3>
+
+If you wish your wxScrolledWindow to simply resize its contents according to the sizer
+the window is a child of, switch off "Fit to content". The width and height now
+represent the initial size of the window.<p>
+
+If you need the wxScrolledWindow to scroll in one direction, but fit to the size of
+the content in the other, switch on "Fit to content". Also, set <i>one</i> of "PPU X"
+or "PPU Y" to a non-zero number such as 1. That orientation will get the scrollbar.<p>
+
+With "Fit to content" on, you will need a positive width and height larger than the size of
+a scrollbar width (say, 100 by 100) or wxWidgets will not be able to calculate the available
+client area correctly. Note that wxWidgets optimizes the generated code according to the current
+wxWidgets version setting, so please make sure that at least the major and minor versions are set correctly
+in the C++ Generation tab (e.g. to 2.6.0 or 2.8.0).<p>
+
+XRC doesn't support pixels per unit and therefore your code will need
+to call SetScrollbars and FitInside even if using XRC. F6 preview
+will be incorrect for fit-to-content scrolled windows.
+
+<H3>When do I <i>not</i> need to use a sizer?</H3>
+
+Sizers are not needed in the following circumstances:<P>
+
+<ul>
+<li> When using a single client window in a frame (excluding menubar, toolbar and status bar). The single window may itself have sizers underneath it, of course. If you need more than one window taking up the client space in a frame, then use sizers.<P>
+<li> Note that the menubar, a single toolbar and the statusbar in a frame are managed by the frame. If you need more than one toolbar, use a sizer to manage the subsequent toolbars in the client area.<P>
+<li> Wizard pages do not need to be contained in a sizer since they are managed by the wizard. However, they should usually <I>contain</I> a sizer. The pages should normally be added to the sizer returned by wxWizard::GetPageAreaSizer, but DialogBlocks does this automatically.<P>
+<li> Notebook pages do not need to be contained in a sizer. The notebook manages the pages itself. From 2.5.2, wxNotebookSizer is obsolete.
+</ul>
+<P>
+
+
+
+</FONT></BODY></HTML>

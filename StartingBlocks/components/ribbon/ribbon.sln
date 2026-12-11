@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual C++ Express 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ribbon", "ribbon.vcxproj", "{DAD9688B-7EA3-45E9-9D09-369F0A851DB0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug 28 Enh Unicode|Win32 = Debug 28 Enh Unicode|Win32
+		Debug 28 Unicode|Win32 = Debug 28 Unicode|Win32
+		Release 28 Enh Unicode|Win32 = Release 28 Enh Unicode|Win32
+		Release 28 Unicode|Win32 = Release 28 Unicode|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DAD9688B-7EA3-45E9-9D09-369F0A851DB0}.Debug 28 Enh Unicode|Win32.ActiveCfg = Debug 28 Enh Unicode|Win32
+		{DAD9688B-7EA3-45E9-9D09-369F0A851DB0}.Debug 28 Enh Unicode|Win32.Build.0 = Debug 28 Enh Unicode|Win32
+		{DAD9688B-7EA3-45E9-9D09-369F0A851DB0}.Debug 28 Unicode|Win32.ActiveCfg = Debug 28 Unicode|Win32
+		{DAD9688B-7EA3-45E9-9D09-369F0A851DB0}.Debug 28 Unicode|Win32.Build.0 = Debug 28 Unicode|Win32
+		{DAD9688B-7EA3-45E9-9D09-369F0A851DB0}.Release 28 Enh Unicode|Win32.ActiveCfg = Release 28 Enh Unicode|Win32
+		{DAD9688B-7EA3-45E9-9D09-369F0A851DB0}.Release 28 Enh Unicode|Win32.Build.0 = Release 28 Enh Unicode|Win32
+		{DAD9688B-7EA3-45E9-9D09-369F0A851DB0}.Release 28 Unicode|Win32.ActiveCfg = Release 28 Unicode|Win32
+		{DAD9688B-7EA3-45E9-9D09-369F0A851DB0}.Release 28 Unicode|Win32.Build.0 = Release 28 Unicode|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

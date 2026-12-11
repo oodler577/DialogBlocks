@@ -1,0 +1,12 @@
+/////////////////////////////////////////////////////////////////////////////
+// Name:        tts_pch.h
+// Purpose:     Precompiled header file for TTS
+// Author:      Julian Smart
+// Modified by:
+// Created:     2009-02-10
+// RCS-ID:
+// Copyright:   (c) Julian Smart
+// Licence:     New BSD License
+/////////////////////////////////////////////////////////////////////////////
+
+#include "wx/wx.h"

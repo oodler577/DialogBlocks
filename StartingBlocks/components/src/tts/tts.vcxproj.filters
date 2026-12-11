@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Header files">
+      <UniqueIdentifier>{ff8fe19b-5fb1-457b-b2f8-a43d84ecef73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files">
+      <UniqueIdentifier>{9045a5d9-9821-4a12-9561-230180716d9f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{d29c9c4c-db90-4545-848e-a4b8539d80e3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\include\tts\mp3encoder.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_batchencoder.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_cepstral.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_custompronunciationdialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_espeak.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_htmlparser.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_mp3settingsdialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_mp3settingspanel.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_pch.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_process.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_property.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_sapi.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_speechsettingsdialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_speechsettingspanel.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_lexicon.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_cerevoice.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_programlocationdialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_cerevoicepropertiesdialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_cerevoicelicencedialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_macosx.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_cerevoice_external.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\tts\tts_cerevoice_common.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="mp3encoder.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_batchencoder.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_cepstral.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_custompronunciationdialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_espeak.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_htmlparser.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_mp3settingsdialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_mp3settingspanel.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_process.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_property.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_sapi.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_speechsettingsdialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_speechsettingspanel.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_lexicon.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_cerevoice.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_programlocationdialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_cerevoicepropertiesdialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_cerevoicelicencedialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_macosx.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_cerevoice_external.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="tts_cerevoice_common.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

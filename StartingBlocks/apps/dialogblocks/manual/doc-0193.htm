@@ -1,0 +1,139 @@
+
+
+
+<HTML>
+<head><title>How to work with custom controls</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0169.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0143.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to work with custom controls</H2>
+DialogBlocks lets you define <I>custom controls</I>,
+which are definitions for foreign controls implemented externally. Although the true behaviour of a custom control cannot be duplicated in DialogBlocks, you can change the appearance of the control in the editor, and add custom properties and events.<P>
+
+A <I>foreign control</I> is similar to a custom control, but you have to
+type in the class name each time, the appearance in the dialog editor 
+always starts off the same, and there are no custom properties or events.
+Custom controls allow you to set up this information in advance and then select
+one from the custom control menu in the editor. Because the custom control
+definition includes information about custom properties and events, the code generated for
+custom controls is likely to be closer to what's required without manual
+editing.<P>
+
+Your custom controls are listed in the <a href="doc-0191.htm">Custom control settings dialog</a>.
+You edit each definition in the <a href="doc-0192.htm">Custom control definition dialog</a>.
+You can choose to display a label, either text that doesn't change or (by using keywords) a reflection of current
+property values; and you can display an optional image. If you tile the image,
+you can combine it with the label to produce a very distinct look for the control.<P>
+
+Custom properties that you define will be added to the basic window properties.
+Similarly, custom events are added to the basic window events in the event handlers
+editor.<P>
+
+If you provide a setter for a property, DialogBlocks will generate code
+to set that property after the control has been created. Of course, the
+real custom control has to have that setter function. Similarly, if you provide
+an XRC tag for a property, the property will appear in the generated XRC,
+to be extracted by an XRC handler that you have written.<P>
+
+If you need to use a custom array type, specify "stringlist" for the Editor
+and DialogBlocks will parse the property value as an array of items.<P>
+
+<B>Please note</B> that changes you make to a definition are not reflected in
+existing custom controls: you will need to delete and recreate the control,
+or close and reopen the project, if you make changes to the definition.
+
+<H3>Basing the control on an existing class</H3>
+
+If you check <B>Base on existing control</B> and choose a class from the drop-down
+list, the custom control will inherit the appearance and properties from
+that base class.<P>
+
+For the generated XRC, if you also check "Generate class from base class", DialogBlocks
+will use the derived class for the <B>subclass</B>
+parameter and the base class for the <B>class</B> parameter, for example:
+
+<pre>
+    &lt;object class="wxListBox" name="ID_MYLISTBOX" subclass="MyListBox"&gt;
+    &lt;style>wxLB_SINGLE&lt;/style&gt;
+    &lt;content&gt;
+        &lt;item>One&lt;/item&gt;
+        &lt;item>Two&lt;/item&gt;
+        &lt;/content&gt;
+    &lt;/object&gt;
+</pre>
+<p>
+
+This means that XRC will use the built-in XRC handler (for wxListBox
+in the example above), but create a class of kind MyListBox before
+calling the listbox's Create function.
+<p>
+If you don't specify an existing base class, or if you clear the
+"Generate class from base class" setting, then the XRC will
+generate code like the following, and will require a custom XRC
+handler to be provided:
+
+<pre>
+    &lt;object class="MyListBox" name="ID_MYCTRL"&gt;
+    &lt;/object&gt;
+</pre>
+
+<H3>XRC handlers</H3>
+
+If you use XRC, you will need an XRC handler to recognise your custom control.
+If you have written the custom control yourself, you will probably want to
+supply the handler in the same library as the control, but if you are
+using a control that someone else has written, you may just want to
+compile the handler in with your code.<P>
+
+DialogBlocks can generate a first cut at a handler implementation.
+After you have filled out the custom properties and each XRC tag and
+C++ setter name, click on the XRC Handler tab and then on Generate.
+Now save the header and implementation to an appropriate place, and add
+it to your project or makefile. Register the handler on application startup
+by passing a new instance of the handler to wxXmlResourceHandler::AddHandler.
+You'll probably want to tweak the handler code to add logic that
+DialogBlocks couldn't generate, say if you have complex types
+that need picking apart (for an example, see xh_combo.cpp in your wxWidgets distribution).
+
+<H3>Custom control definition files</H3>
+
+These files are in wxFileConfig format and so external applications can
+write them. The file is initially called CustomControls.cst, located
+in the same directory as the DialogBlocks executable. Save to a different
+location as required (and to avoid it being deleted when you install a
+new version of DialogBlocks).
+
+<H3>Dealing with unsupported property types</H3>
+
+Some property types used by XRC are not supported directly by custom control definitions, such as size and position (comma-delimited in single XRC properties) and custom style properties. In your definition, assign wxString types to these properties, so you can import and edit them as strings.
+
+
+
+
+
+</FONT></BODY></HTML>

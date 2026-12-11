@@ -1,0 +1,26 @@
+#include "pagestart.h"
+
+This dialog is shown when you click on <B>File | Document Properties</B> when
+an Image Document is being edited.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Title, The title of the document.)
+MENUITEM(Filename, The document filename. You can edit this directly.)
+MENUITEM(Image type, Shows the current type of the image. You can change
+this\, but note that not all image types can be written by DialogBlocks\,
+for example GIF. JPG files are saved with 90% image quality.
+XPM files are saved with the number of colors found in the
+image. PNG and BMP are saved in 24-bit colour.)
+MENUITEM(Width, Change the width if required.)
+MENUITEM(Height, Change the height if required.)
+MENUITEM(Keep aspect ratio, Keeps the current aspect ratio when you
+edit width or height.)
+MENUITEM(OK, Confirms the changes to the document properties.)
+MENUITEM(Cancel, Cancels any changes you made to the document properties.)
+MENUITEM(Help, Shows this help.)
+</TABLE>
+
+
+PAGE_END

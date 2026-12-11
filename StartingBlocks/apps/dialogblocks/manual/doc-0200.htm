@@ -1,0 +1,62 @@
+
+
+
+<HTML>
+<head><title>Compiling your project</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0018.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0142.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0164.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Compiling your project</H2>
+DialogBlocks doesn't force you to use a particular compiler: you
+can use the generated code with most popular compilers and IDEs.
+However, if you wish, DialogBlocks can generate makefiles for a range of
+compilers, and can invoke the makefile and run your project,
+all within DialogBlocks.<P>
+
+The key to doing this is setting up <B>configurations</B>. When you
+create a new project, you are offered the chance of creating
+standard configurations for a selected compiler. Or you can
+go to the Configurations Settings dialog later, and add
+configurations for one or more compilers. As well as choosing
+configurations, you will also need to set the WXWIN variable
+in the Path Settings dialog and (usually) a variable for your compiler.<P>
+
+Also, make sure you have added an application object to your
+project. Tell DialogBlocks which window should be used as
+the main window by entering its identifier name into the <B>Main window</B> propery of the application object. Without this, your application will run, but no window will show. If your main window should be a modal dialog, don't forget to check the <B>wxDIALOG_MODAL</B> property for that dialog.<P>
+
+When this is set up, just choose the desired configuration from
+the toolbar, and click on <B>Build | Build Project</B>. If
+all goes well, your application should be built, and you
+can run it with <B>Build | Run Project</B>.<P>
+
+For more information, please see <a href="doc-0202.htm">How to compile and run your project</a>.
+
+
+
+</FONT></BODY></HTML>

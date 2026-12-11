@@ -1,0 +1,27 @@
+/* XPM */
+static char *wizarddialog_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 5 1",
+". c Black",
+"o c #FFFFFF",
+"X c #C6C6C6",
+"  c None",
+"O c #848484",
+/* pixels */
+"                ",
+"................",
+"................",
+".XXXXXXXXXXXXXX.",
+".XooooX..X.X.XX.",
+".XooooXXXXXXXXX.",
+".XooooXXXXXXXXX.",
+".XooooX.X..XXXX.",
+".XooooXXXXXXXXX.",
+".XooooXXXXXXXXX.",
+".XooooXXXXXXXXX.",
+".XooooXOOOXOOOX.",
+".XooooXOOOXOOOX.",
+".XXXXXXXXXXXXXX.",
+"................",
+"                "
+};

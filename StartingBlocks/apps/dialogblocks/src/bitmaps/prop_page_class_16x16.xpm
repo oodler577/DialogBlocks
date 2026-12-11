@@ -1,0 +1,25 @@
+/* XPM */
+static char *prop_page_class_16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 3 1",
+". c Black",
+"X c #FFFFFF",
+"  c None",
+/* pixels */
+"    .......     ",
+"    .XXXXX.     ",
+"    .XXXXX.     ",
+"    .XXXXX.     ",
+"    .XXXXX.     ",
+"    .......     ",
+"       .        ",
+"      ...       ",
+"     .....      ",
+"       .        ",
+"    .......     ",
+"    .XXXXX.     ",
+"    .XXXXX.     ",
+"    .XXXXX.     ",
+"    .XXXXX.     ",
+"    .......     "
+};

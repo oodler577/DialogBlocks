@@ -1,0 +1,15 @@
+#include "pagestart.h"
+
+Normally DialogBlocks tries to insert code,
+such as XPM inclusion, inbetween specially
+commented sections that are initially
+generated.<P>
+
+You can stop it doing this by deleting the
+section and its special comments, replacing
+it without your own code. For example
+you might have a custom method of
+retrieving images, perhaps from a zip
+archive.
+
+PAGE_END

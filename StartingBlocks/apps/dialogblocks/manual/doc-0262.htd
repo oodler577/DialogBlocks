@@ -1,0 +1,12 @@
+#include "pagestart.h"
+
+<IMG SRC="image0263.jpg" BORDER="0"><P>
+
+DialogBlocks can list errors and other issues with your project, from the analysis window.
+Click on the <b>Analyze Now</b> button to check the project, and then click on an item
+in the list to view details.<p>
+
+You can determine what checks will be done by clicking on <b>Options</b> and choosing from
+errors and error categories.<p>
+
+PAGE_END

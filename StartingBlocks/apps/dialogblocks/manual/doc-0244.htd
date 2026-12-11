@@ -1,0 +1,31 @@
+#include "pagestart.h"
+
+wxPropertySheetDialog is a handy class for showing
+pages of application properties. On most platforms
+this uses a wxNotebook. On Smartphone a wxChoicebook
+is used to conserve space, and on Pocket PC the
+notebook is adjusted to take on the native
+look for property sheets.
+
+Add a wxPropertySheetDialog from the <B>Elements</B> menu,
+and then add wxPanel objects from the editor toolbar
+or the <B>Elements | Windows</B> menu.<P>
+
+You add the pages directly to the dialog
+element without intervening sizers, since
+the property sheet dialog does its own window layout
+via a wxNotebook (or equivalent, depending on
+how wxWidgets interprets wxPropertySheetDialog
+on each platform).
+However you may add a top-level sizer to each page
+and create a complex layout.<P>
+
+You can choose which buttons are displayed on
+the dialog - OK, Cancel, or Help - by checking
+or clearing the wxOK, wxCANCEL and wxHELP properties.
+At present, DialogBlocks doesn't help you add
+handlers for these buttons, but you can add them
+manually or just rely on default behaviour for
+OK and Cancel.
+
+PAGE_END

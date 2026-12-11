@@ -1,0 +1,290 @@
+Using wxTextToSpeech
+
+Julian Smart, Anthemion Software Limited, February 2009
+
+
+1. Using wxTextToSpeech and wxTTSTransformer
+
+Add the wxTextToSpeech source files to your project, and add the include
+path to your project (just the "include" part, not the following "/tts",
+so that files can be included using the form "tts/tts.h"). A library is not
+currently provided.
+
+Typically you will add a wxTextToSpeech member to your application
+class, and initialize it by adding the handlers you need. For example:
+
+#include "tts/tts.h"
+#include "tts/tts_espeak.h"
+#include "tts/tts_cepstral.h"
+
+#ifdef __WXMSW__
+#include "tts/tts_sapi.h"
+#endif
+
+...
+
+bool BlurtApp::OnInit()
+{
+    ....
+
+    m_speech.AddHandler(new wxTTSEspeakHandler);
+    m_speech.AddHandler(new wxTTSCepstralHandler);
+#ifdef __WXMSW__
+    m_speech.AddHandler(new wxTTSSapiHandler);
+#endif
+
+    // Choose a default engine
+#ifdef __WXMSW__
+    m_speechSettingsInfo.m_engine = wxT("Microsoft SAPI");
+#else
+    m_speechSettingsInfo.m_engine = wxT("eSpeak");
+#endif
+
+    // Set the current engine
+    m_speech.SetEngine(m_speechSettingsInfo.m_engine);
+
+    ...
+
+    return true;
+}
+
+Note that m_speechSettingsInfo is a wxTTSSpeechSettingsInfo object,
+which contains global settings such as m_speed, m_pitch, m_engine.
+It's handy to use this since we can pass it directly to the provided
+wxTTSSpeechSettingsPanel and wxTTSSpeechSettingsDialog classes, for editing
+preferences and switching between speech engines.
+
+You should also keep a global wxTTSTransformer object and associate it with
+the wxTextToSpeechEngine object. wxTTSTransformer holds simple pronunciation
+corrections and can also do a few other transformations such as removing
+the <title> tag from an HTML document to avoid it being spoken. You can
+override the TransformString and TransformFile functions if you need to
+do further pre-processing.
+
+Associate the speech object and transformer object thus:
+
+    m_speech.SetTransformer(& m_transformer);
+
+Once the wxTextToSpeech object is set up, you can call wxTextToSpeech::Speak
+or wxTextToSpeech::SpeakFile, specifying whether the speech should
+be synchronous or asychronous. wxTextToSpeech::SpeakFile takes an optional
+waveFilename argument for creating an audio file instead of speaking
+the text.
+
+Each handler maintains a set of properties, both generic properties
+such as speed and pitch, and speech engine-specific properties. This
+allows the application to have access to engine-specific properies using
+a uniform interface, and an application can more easily allow
+the user to edit arbitrary properties.
+
+Here's an example from the 'Blurt' demo, where the GetFilenameForFileOrFragment
+function creates a temporary file from content in the main text control.
+
+void MainFrame::OnSpeakClick( wxCommandEvent& WXUNUSED(event) )
+{
+    if (!wxGetApp().m_speech.IsSpeaking())
+    {
+        wxString filename = GetFilenameForFileOrFragment(wxEmptyString, m_mainPanel->m_textCtrl);
+        if (!filename.IsEmpty())
+        {
+            wxGetApp().m_speech.SetProperty(wxTTS_PROP_INPUT_FORMAT, m_mainPanel->m_inputFormat->GetStringSelection());
+            wxGetApp().m_speech.SetProperty(wxTTS_PROP_SIMPLIFY_PUNCTUATION, true);
+            wxGetApp().m_speech.SpeakFile(filename);
+        }
+    }
+    else
+        wxGetApp().m_speech.Stop();
+}
+
+wxTTS_PROP_INPUT_FORMAT allows you to set one of these values:
+
+#define wxTTS_PROP_INPUT_FORMAT_TEXT            wxString(wxT("Text"))
+#define wxTTS_PROP_INPUT_FORMAT_HTML            wxString(wxT("HTML"))
+#define wxTTS_PROP_INPUT_FORMAT_SSML            wxString(wxT("SSML"))
+#define wxTTS_PROP_INPUT_FORMAT_NATIVE          wxString(wxT("Native"))
+
+SSML is only available for handlers supporting the wxTTS_CAP_SSML capability
+(see wxTextToSpeech::HasCapability); the file is passed straight to
+the engine with only word substitution (if defined in the transformer).
+
+For all handlers (at present), HTML is translated by wxTextToSpeech's
+simple HTML parser, since most engines have limitations when passed
+a raw HTML file. The text contained in the HTML is simply wrapped in
+appropriate XML, with tags removed.
+
+wxTTS_PROP_INPUT_FORMAT_TEXT causes text input to be wrapped in
+SSML or (for SAPI 5) SAPI XML. The text is simply wrapped in
+appropriate XML.
+
+The wxTTS_PROP_INPUT_FORMAT_NATIVE format specifies that the file
+is to be passed to the engine unchanged (except for word
+substitutions).
+
+wxTTS_PROP_SIMPLIFY_PUNCTUATION causes Unicode punctuation (typically created
+by word processor files) to be replaced by simple equivalents, to avoid
+confusing the speech engine.
+
+Note that when speaking asychronously, you must call the function
+wxTextToSpeech::ProcessInput in idle time to make sure that input is
+periodically cleared from the command pipe, if any.
+
+
+2. Using the UI classes
+
+Several UI classes are provided for convenience, though an alternate
+UI can of course be used:
+
+wxTTSSpeechSettingsPanel:          Speech settings editor panel
+wxTTSSpeechSettingsDialog:         Speech settings editor dialog
+wxTTSMP3SettingsPanel:             MP3 encoding settings editor panel
+wxTTSMP3SettingsDialog:            MP3 encoding settings editor dialog
+wxTTSCustomPronunciationDialog:    Pronunciation table editor
+
+Please refer to the demo source for how these are used.
+
+
+3. Using wxMP3Encoder and wxBatchTextToMP3Encoder
+
+These classes makes it easy for an application to process any number of
+text-to-MP3 conversions in the background.
+
+Please see the demo source for usage of these classes.
+
+
+4. Compiling the 'blurt' sample
+
+The wxTextToSpeech sample can be found in:
+
+samples/blurt
+
+and demonstrates speaking selected text, batch converting to MP3,
+and the settings dialogs.
+
+It has been tested on Windows, Linux and Mac; note that the Apple Speech Manager
+engine selection doesn't work since it has not yet been implemented.
+
+Currently the sample uses the DialogBlocks project blurt.pjd to generate
+makefiles and project files. You can use the demo DialogBlocks download
+(http://www.dialogblocks.com/download.htm) to configure these for your
+environment.
+
+
+4.1 WINDOWS
+
+On Windows using Visual C++, either use the "VC++" configurations, which
+generate makefiles, or use the "VC++ Project" configurations for which you
+need select the appropriate VC++ version number - for example 6 for VC++ 6,
+or 8 for Visual Studio 2005. Also set up your compiler path in the Paths 
+page.
+
+Note that if you are using SAPI, you need to install SAPI 5 from Microsoft's
+site. On XP you'll need SAPI 5.1; on Vista you can use SAPI 5.3.
+
+Here's a link for SAPI 5.1, which is quite hard to find on the Microsoft
+site due to broken links:
+
+http://download.microsoft.com/download/speechSDK/SDK/5.1/WXP/EN-US/speechsdk51.exe
+
+You need to add the SAPI SDK include and lib\i386 directories to your
+VC++ or VC++ Project configurations (or at least check that the current
+"Include path" and "Library path" settings are correct for your system).
+
+Now you can build and run the project, if necessary then running and
+debugging the project using the generated project file within
+Visual Studio.
+
+No other Windows compilers have yet been tested with wxTextToSpeech.
+
+
+4.2 LINUX/UNIX/MAC OS X
+
+Using DialogBlocks, select the appropriate configuration and build the
+sample. Currently the configurations are set up to use a local, static
+build of wxWidgets, so you may find DialogBlocks building an appropriate
+configuration of wxWidgets first.
+
+
+5. Setting up Text to Speech engines and the MP3 encoder
+
+
+5.1 Microsoft SAPI
+
+SAPI 5.1 is already installed in Windows XP. However, a user is likely
+to want to get additional voices from a third party, for example from
+Cepstral. eSpeak also installs itself as a SAPI engine. Cepstral and
+eSpeak can both be driven independently, as well as through SAPI.
+
+
+5.2 eSpeak
+
+On Windows, download eSpeak from http://espeak.sourceforge.net/download.html
+and use the installer.
+
+On Linux, check if eSpeak is already installed by running this command:
+
+% espeak "hello"
+
+in a terminal window. If this doesn't work, get the espeak package using your
+favourite package management software. For example:
+
+% sudo apt-get install espeak
+
+Or, you can get a binary or the source code from here from
+http://espeak.sourceforge.net/download.html
+
+On Mac OS X, you can get a zip file containing eSpeak for Mac from
+http://espeak.sourceforge.net/download.html
+
+Once you've unzipped the files, you need to copy the espeak-data files
+to either your home directory, or to /usr/share. So assuming you downloaded
+the zip file to, say, /tmp, you might then do this in a terminal window:
+
+% cd /tmp
+% unzip espeak-1.37.zip
+% cp -r espeak-1.37 /Applications/espeak-1.37
+% cp -r espeak-1.37/espeak-data ~/espeak-data
+
+# Clean up
+% rm -f -r espeak-1.37
+% rm espeak-1.37.zip
+
+Now you can configure eCub in Speech Preferences to use the binary file
+/Applications/espeak-1.37/speak.
+
+
+5.3 Cepstral
+
+Install the software as per the Cepstral instructions, and configure
+the path by selecting the "swift" executable. You may be able to
+configure it on Linux and Mac OS X without specifying the full path.
+
+
+5.3 The LAME MP3 encoder
+
+On Windows, you can get a Windows installer for LAME from:
+
+http://lame.sourceforge.net/links.php#Binaries.
+
+Unzip the files into a suitable place on your hard disk, and specify
+the absolute path of the lame.exe program in the MP3 preferences.
+
+On Mac OS X, you can get a package file containing LAME for Mac from the
+Thalictrum web site, here:
+
+http://www.thalictrum.com/index.php?pageid=2
+
+Run the .pkg file that appears on the desktop. The "lame" command will
+now be available, and you need to set /usr/local/bin/lame as the executable
+in the MP3 preferences page.
+
+On Linux, you can get LAME using your favourite package management software.
+For example:
+
+% sudo apt-get install lame
+
+Or, you can get a binary or the source code from here:
+
+http://lame.sourceforge.net
+
+After installing, the "lame" command will now be available, and you
+just need to set lame as the executable in the MP3 preferences page.

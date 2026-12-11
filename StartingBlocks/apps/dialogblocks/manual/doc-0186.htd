@@ -1,0 +1,22 @@
+#include "pagestart.h"
+
+This dialog allows you to specify paths and settings related to online help.
+<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Use tooltips, Check to show tooltips in dialogs.)
+MENUITEM(Load help on demand, Check to only load help when it is first needed. This speeds up DialogBlocks load times.)
+#if 0
+MENUITEM(Use embedded browser in support tab, On Windows\, this enables or disables the embedded Internet Explorer browser in the support tab. If unchecked\, the browser will be replaced by an HTML window listing support links.)
+#endif
+MENUITEM(wxWidgets help file, Edit the filename for the wxWidgets reference manual. By default\, it is the latest wxWidgets release manual. You can specify a path relative to the DialogBlocks installation\, or an absolute path. If you change this you will need reload DialogBlocks before the settings take effect.)
+MENUITEM(Browse, Click to browse for the wxWidgets manual.)
+MENUITEM(Extra help files, Enter extra help files separated by commas that you wish DialogBlocks to load when it starts. If you change this you will need reload DialogBlocks before the settings take effect.)
+</TABLE>
+<P>
+
+Note that wxWidgets manuals must be in HTB (zipped, wxWidgets Html Help) format and must include pages of the form <tt>wx_wxwindow.html</tt>.
+
+PAGE_END

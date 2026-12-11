@@ -1,0 +1,65 @@
+#include "pagestart.h"
+
+This is a quick guide to some important tools for working
+with DialogBlocks and wxWidgets.<P>
+
+<H3>wxWidgets tools</H3>
+
+<dl>
+<dt><b>poEdit</b><p>
+<dd>
+Essential tool for create translation catalogs, if you're working
+with multiple languages. Get it from <tt>http://poedit.sf.net</tt>.
+<P>
+
+<dt><b>Bakefile</b><p>
+<dd>
+Bakefile is used for generating makefiles within the wxWidgets
+source tree. Get it from <tt>http://bakefile.sf.net</tt>.
+<P>
+
+</dl>
+
+<H3>Windows compilers</H3>
+
+<dl>
+
+<dt><b>MinGW</b><p>
+<dd>
+A good implementation of GCC on Windows. Get it from <tt>http://www.mingw.org</tt>.
+You can get a graphical debugger, Insight, from <tt>http://www.anthemion.co.uk/dialogblocks/insight5.zip</tt>.
+<P>
+
+<dt><b>Microsoft Visual C++</b><p>
+<dd>
+You can get a free version of the command-line compiler from <tt>http://msdn.microsoft.com/visualc/vctoolkit2003/</tt>.
+It's fast and is probably the best optimizing compiler on Windows.
+<P>
+
+<dt><b>Borland C++ 5.5</b><p>
+<dd>
+You can get Borland's command-line compiler from <tt>http://www.borland.com</tt>.
+It's very fast, but lacks a debugger.
+<P>
+
+<dt><b>Digital Mars C++</b><p>
+<dd>
+Digital Mars is an alternative compiler. It is not directly supported by DialogBlocks.
+Get it from <tt>http://www.digitalmars.com</tt>.
+<P>
+
+</dl>
+
+<H3>Commercial tools for use with wxWidgets</H3>
+
+<dl>
+<dt><b>HelpBlocks</b><p>
+<dd>
+Create MS HTML Help and wxHTML Help files with Anthemion HelpBlocks.
+Get it from <tt>http://www.helpblocks.com</tt>.
+<P>
+
+</dl>
+
+
+PAGE_END

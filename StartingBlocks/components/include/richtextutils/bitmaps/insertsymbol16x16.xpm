@@ -1,0 +1,25 @@
+/* XPM */
+static char *insertsymbol16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 3 1",
+". c Black",
+"  c None",
+"X c #FFFF42",
+/* pixels */
+"                ",
+"                ",
+"      ....      ",
+"    ..XXXX..    ",
+"   .XXXXXXXX.   ",
+"   .XXXXXXXX.   ",
+"  .XX..XX..XX.  ",
+"  .XXXXXXXXXX.  ",
+"  .XXXXXXXXXX.  ",
+"  .XX.XXXX.XX.  ",
+"   .XX....XX.   ",
+"   .XXXXXXXX.   ",
+"    ..XXXX..    ",
+"      ....      ",
+"                ",
+"                "
+};

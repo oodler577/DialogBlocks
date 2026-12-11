@@ -1,0 +1,37 @@
+/* XPM */
+static char *htmllistbox24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 7 1",
+". c Black",
+"o c #D6D69C",
+"@ c #C6C6C6",
+"  c None",
+"X c #946B6B",
+"O c #9CCE9C",
+"+ c #B5D6D6",
+/* pixels */
+"                        ",
+"  ....................  ",
+"  .XXXXXXXXXXXXXXXXXX.  ",
+"  .XXXXXXXXXXXXXXXXXX.  ",
+"  .XXXXXXXXXXXXXXXXXX.  ",
+"  ....................  ",
+"  .oooooooooooooooooo.  ",
+"  .oooooooooooooooooo.  ",
+"  .oooooooooooooooooo.  ",
+"  ....................  ",
+"  .OOOOOOOOOOOOOOOOOO.  ",
+"  .OOOOOOOOOOOOOOOOOO.  ",
+"  .OOOOOOOOOOOOOOOOOO.  ",
+"  ....................  ",
+"  .++++++++++++++++++.  ",
+"  .++++++++++++++++++.  ",
+"  .++++++++++++++++++.  ",
+"  ....................  ",
+"  .@@@@@@@@@@@@@@@@@@.  ",
+"  .@@@@@@@@@@@@@@@@@@.  ",
+"  .@@@@@@@@@@@@@@@@@@.  ",
+"  ....................  ",
+"                        ",
+"                        "
+};

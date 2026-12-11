@@ -1,0 +1,33 @@
+/* XPM */
+static char *staticlinehoriz24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 3 1",
+"X c #FFFFFF",
+"  c None",
+". c #848484",
+/* pixels */
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+" ...................... ",
+" XXXXXXXXXXXXXXXXXXXXXX ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        "
+};

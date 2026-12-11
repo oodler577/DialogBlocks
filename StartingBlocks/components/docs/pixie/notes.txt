@@ -1,0 +1,755 @@
+Design notes for Pixie system
+======================================
+
+Thumbnails
+-----------------
+
+Alternatives for storage:
+
+1. In files as per current thumbnail caching. However,
+   since the images are within a project, it seems
+   primitive to use files to store thumbnails, plus
+   it will be timeconsuming to rebuild them if the
+   project is moved or temporary directories cleared.
+
+2. We could use the same mechanism but store the
+   files within the database file in a separate table
+   or in the folder data.
+   Minimal amount of coding, but the thumbnail store will get bigger
+   gradually which will lead to fragmentation.
+
+   Note: can still use the thumbnail cache internally
+   in the folder document, even if we don't use the
+   file I/O parts.
+
+3. Store each thumbnail next to each document in the
+   database. Not all documents save records, but
+   on the other hand, documents without records
+   probably don't need a thumbnail.
+   Could update the thumbnail without fragmentation,
+   though it would use a fair amount of space per
+   record (about 40k for a 100x100 thumbnail uncompressed).
+   How fast would it be to retrieve thumbnails from
+   the db?
+
+4. Each document manages the thumbnail and stores it
+   with the main image. This makes sense because
+   the thumbnail will only need to be saved when
+   the main image is stored. OTOH it doesn't make
+   sense because we'd have to load the whole
+   image in order to load the thumbnail.
+
+Preferred solution for now: for ease of implementation,
+save the thumbnails in the folder data.
+Use and adapt the caching classes.
+
+What are the points where previews must be accessed?
+
+1. When an (image) document is created or the image
+   changed - the document must create a preview
+   image and notify the parent document.
+
+2. When a document is inserted (e.g. paste) or deleted.
+   The parent must be notified.
+
+3. When a folder is shown - must retrieve previews.
+   Could request previews for any that are missing
+   (in idle time) but we could assume that most should
+   be there.
+
+
+Document views
+-----------------
+
+This has to become more sophisticated as we now have large
+documents that can't be automatically saved each time
+we look at another document.
+
+Strategy:
+
+- By default, each view is only saved-on-switch if the
+  document gives permission. Typically auto-save will apply
+  to image files, text scraps, and folders.
+
+  If no save-on-switch is allowed, then the document and view
+  remain associated (and the document unsaved) even when
+  another view is shown. When another document needs to use
+  the view, the user is prompted to save. If the user vetos a
+  save, then the switch away to another document must be cancelled,
+  which may be tricky - the original document must be reselected.
+
+- In addition to the default no-tab view, the user can enable tabs.
+  Initially, each different view will have one tab.
+  The user can show a document in another tab by creating a new
+  blank tab, then clicking on a document. A tab can be closed,
+  thereby saving and deactivating the document.
+  that document type.
+
+- Switching back and forth between, say, a StoryLines window and a notebook
+  will be instant because they have different views which remain
+  active.
+
+- Optional tabs are implemented by having two containers -
+  a wxAuiNotebook and a no-controller notebook. When switching mode,
+  pages are transferred between notebooks as required and the
+  book shown, using Reparent().
+
+- Arbitrary windows may make use of the tabs (or no-controller book).
+  For example the Home Window may use it so that it can integrate
+  with the document UI, especially when tabbed. It makes for
+  consistency when showing a window, such that the tab is selected.
+
+- We also have a way of undocking a window, which will remove the
+  tab. We can do this with non-docview windows too, e.g. Home Window.
+
+We need to rethink how Activate/Deactivate works, since
+now when switching view we want to keep the view
+associated - but we may wish to do other housekeeping.
+So could have ShowView/HideView in addition.
+
+========================
+
+New tab implementation
+------------------------------
+
+Current situation:
+
+Each view is associated with a pxViewContainerWindow.
+pxContainerWindow contains the pxViewContainerWindow,
+and there are multiple pxContainerWindow windows in a 
+pxMultiDocumentContainerWindow. An undocked frame also has
+a pxMultiDocumentContainerWindow for consistency, but I think
+only one document at a time is shown in an undocked frame.
+
+In the main window, the pxMultiDocumentContainerWindow is a child
+of a splitter (if using splitter, with workspace on left).
+
+The tab control is a child of pxDocumentNavigationBar,
+which is a child of the pxMultiDocumentContainerWindow.
+
+pxMultiDocumentContainerWindow is responsible for creating,
+showing and hiding containers.
+
+A transient container is always created, to be used for
+transient documents such as folders that don't need their
+own tab and which can reuse containers, and also
+for single-document mode where we just use the same
+container window.
+
+Note that view caching will have to be changed because
+we don't always want to reuse a view for a given
+container. Or, for a given container, do we always
+want to reuse the view? Yes, when is tabbed, we'll have a new
+container anyway. So we'll still want to reuse views since we
+have a rule that only one of each view class can exist per container.
+However, we need to add logic for allowing the user to cancel
+selection of a document because he cancelled the save, for example.
+And we might be in a mode where new tabs are automatically
+created (the old behaviour in multidoc mode).
+
+Can test this by adding a mode in the text doc template
+for querying before saving and switching view.
+
+NEW REQUIREMENTS:
+  
+Multidoc container window now has:
+
+a) a pxContainerWindow pointer for when showing no tabs
+b) a wxAuiNotebook for when showing tabs.
+   Each tab will be a pxContainerTabWindow (new class)
+   containing a single child, a pxContainerWindow.
+
+* When switching from non-tabbed:
+
+Reparents the single container window to a new pxContainerTabWindow
+and adds that to the wxAuiNotebook. NULLs the single
+container window pointer. Shows the notebook.
+
+NO! We keep the transient container separate, both for
+transient windows (hide notebook) and for all views
+in non-tabbed mode.
+
+So, we undisplay the current document and then in a new
+tab, if current document is not transient, show that document
+again in the new tab. If is transient, simply show blank tab
+and show transient container.
+
+* When switching from tabbed to non-tabbed:
+
+Closes all but the selected tab/document. Reparents
+the last pxContainerWindow to the multidoc window
+and sets the container window pointer.
+
+New commands:
+
+- pxID_CREATE_NEW_TAB
+
+This creates a new pxContainerTabWindow and associated container that has a message e.g.
+"Select or create a document to fill this tab" or similar. Might be customisable.
+
+When selecting a document, Pixie uses the selected tab to create a view,
+which will naturally create a first view in a new tab.
+
+Question - what do we do with the transient window? Is is it necessary now?
+Yes, keep behaviour whereby transient window is not shown in a tab
+even in tabbed view - hide tabbed window when transient window shown.
+
+Might also have a mode whereby there is no view shown - ultra-transient!
+
+Do text and image documents create their tabs?
+
+Problem: we may want to maintain several active views in
+a single container (i.e. keep the doc/view association,
+and not save doc contents). So how do we know which views
+(and windows) belong to a particular container, so that
+we can move them between containers (e.g. from transient
+container to several tabs)? Can use pxView::GetContainerWindow,
+so need a function to get all views for a given container.
+Note that we need to reparent all the view's windows.
+So may need pxView::Reparent in case there are several
+windows. Or could assume that pxView::GetWindow always
+returns the only window. Let's do that.
+
+-----
+
+Questions:
+
+1. Do we want to be able to 'lock' tabs so clicking on
+a document will show it in the current tab, without
+spawning new tab? If so, should it be configurable
+or user-definable?
+
+Should the current document be saved when replacing?
+(See (3)).
+
+2. Do we need heading to be user-definable? Probably.
+Just like e.g. status bar.
+
+3. When we close a tab containing a changed view, should we
+ask to save it? We could have options
+"Save Now", "Discard Changes", "Save Later", "Cancel"
+Could also have option [ ] Save documents of this kind without prompting in future
+
+We have a hint GetPromptToSave for each doc/template - if
+it's false, we never get the above prompt. If true, will
+get the prompt initially. Do we need to save a bitlist,
+e.g. pxALWAYS_PROMPT_TO_SAVE, pmNEVER_PROMPT_TO_SAVE,
+pmDEFAULT_PPROMPT_TO_SAVE (may be overridden by user).
+
+This means the project has to save some template information,
+e.g. in the project index. Or app can save it globally.
+
+4. When changing from multi-doc to single-doc, should
+we close all windows and remove views objects? Otherwise,
+we'll get a stack of views and windows that will
+never be used, because the only the first cached view
+will be found.
+
+---
+
+To Do:
+
+- Auto-save
+
+  Have an auto-save DB table. Save all currently
+  modified documents in this table. Also have a
+  backup index table. Have a table of variables
+  in the DB so we can tell if we need to recover
+  the file. Have date of last save and last auto-save.
+
+  When saving, remove all auto-save information
+  since it will now be identical to real info.
+
+  When opening a project, check for recovery first
+  before loading index.
+  Prompt user.
+  Then if wants to recover, replace blobs of data
+  with auto-saved blob. Same with index.
+
+  What about add and delete lists?
+
+  If we revert to old version, then we need to
+  delete all added objects.
+  If we use new version, we need to delete
+  deleted objects.
+  So, save these lists on auto-save.
+
+  How to make this generic? Have hook for
+  CheckForAutoSave before opening project.
+  Or just do it in pxProjectSQLStorage::OpenProject.
+
+  Database tables:
+
+  ProjectVariables
+    Id TEXT 
+    HasAutoSave INTEGER
+    LastSaveTime TEXT
+    LastAutoSaveTime TEXT
+    AutoSaveAddedObjects TEXT (?) - to delete if reverting to original version
+    AutoSaveDeletedObjects TEXT (?) - to delete if using auto-saved version
+
+    Check limits of TEXT. If limited, may have to use BLOB instead.
+    Seems effectively unlimited.
+
+- Think about unloading documents that aren't being displayed to save memory,
+  but make configurable somehow. In single-doc mode, what happens at present?
+
+
+- Access to objects in current storage system
+
+- Ability to add custom tabs, permanent documents
+
+- Ability for custom code to manipulate tree
+
+- Better New Document dialog, with descriptions.
+
+- Ability to show subsequent documents in current tab.
+  E.g. lock tab in some way. Then we need to
+  check that we manage multiple views for the same
+  tab correctly, especially if several are not saved
+  when closing the tab.
+
+- Docking. Add undock command to tab context menu.
+
+- Defragmenting and cleanup (checking for orphan documents or
+  documents missing from the index). Maybe even extraction
+  of blobs so we could e.g. import a StoryLines file.
+  Say each document can import its data separately.
+  Then we could export a whole directory of data from the
+  database, naming the files appropriately.
+
+  Could defragment by writing to temporary file, then
+  renaming. Could use Save As code assuming that
+  doesn't just do a copy.
+
+- Encryption, to be done at the Pixie level. Encrypt blobs,
+  including index. Can't open index without key.
+  Could lead to some weird legal issues, e.g. court order
+  to decrypt user's files, assuming I have a back-door
+  key for when users forget their password.
+
+- Better search. 
+
+- Possibly - general approach to tagging, between documents
+  and also within documents if supported (using a generic
+  interface that is implemented if possible). For rich text
+  documents/sub-documents, could use styles or colours
+  to denote tags. Do we need to extend wxRTC styles to
+  allow inclusion of tagging info? Could possibly use
+  styles alone. Tags can be included when searching.
+
+------
+
+Possible problem in auto-save - say we add a doc, edit it,
+then auto-save happens. The doc is in the Add list, and
+the content is saved in the auto-save table.
+
+We then we edit it again save it independently - just
+this document, e.g. by closing the tab. The app then crashes.
+
+When recovering the project, the old auto-saved content
+will be written over the most recently saved data.
+
+So we need to synchronize data somehow. Basically
+we have to delete the saved object when we save
+the real one. If we make a note of when we have auto-saved,
+then we only need to do this when we known we have auto-save data.
+
+Also, if we pressed Cancel after closing tab so data was transferred,
+but doc not saved, will this leave the auto-save data
+different from the current data? Yes, but then we expect
+only the most up-to-date autosave to be what we recover.
+
+How come text note Deactivate doesn't call TransferDataToDocument?
+Ah, this is done from pxDocument::Save. However, it's not
+clear that we only want to do this when saving.
+
+In UndisplayDocument we call Deactivate, which will usually
+call Save. Do we actually want to save when the document is
+undisplayed? Or just transfer the data, and keep it loaded?
+But this would lead to memory usage getting out of hand.
+So the policy of saving when we undisplay a view is not
+actually so stupid. So when we have tabs, we know that they're
+only taking up the amount shown by the number of tabs.
+
+--
+
+Will we implement auto-save in main frame? Yes.
+
+--
+
+When preparing for auto-saving, when do we set
+the last auto save time? If we set it before
+we start modifying the doc, we risk triggering
+an auto-save as soon as we've modified the data.
+Not sure why this hasn't happened before.
+
+In modify functions, can check if IsModified
+previously returned true. If so, set the last auto save
+time now so won't immediately call autosave.
+
+--
+
+Must set up a timer for auto-save to kick idle.
+
+--
+
+[Un]docking - want to be able to not save the current
+document. So, don't use UndisplayDocument.
+OTOH, if we use UndisplayDocument it will naturally
+close the current tab, so do this to begin with
+and then see about improving it, by reparenting
+the container.
+
+--
+
+Should have explicit loading/unloading mechanism,
+since at the moment is done in LoadStream/SaveStream
+which doesn't make sense.
+When a view is deactivated, data should be unloaded
+via Unload.
+
+SetLoaded should not be called in SaveStream.
+
+DONE
+
+--
+
+Need project template class, so we can specify project
+behaviour - all document templates will be associated
+with a project template. So we can have Pixie manage
+projects of different types. For example, a StoryLines
+project may simply be a single StoryLines document
+managed in just the same way as usual. The template
+can optionally specify single-document projects, simplifying the
+hierarchy and assigning the appropriate icon.
+
+--
+
+How does StoryLines manage characters (etc.) in the W.C. 3?
+We could have separate sections for these, but a note
+in StoryLines of what characters (etc.) are being
+used in this StoryLines project. In fact this reflects
+reality much better. If the full profiles are available,
+we can do more, but if not, at least we have a list
+of the characters/locations. It means that you could
+store several books and choose to include different
+combinations of characters in each, without repetition
+of the detailed information.
+
+In separate StoryLines files, we could optionally store
+the full profiles. And we can copy profiles between
+files (e.g. W.C./StoryLines).
+
+--
+
+We need a pxObjectStore class that contains the SQL routines,
+and can used for both the project object management and
+by any document for its own purposes, such as managing
+the pages of a journal or notebook.
+
+Obviously this isn't applicable to file-based projects,
+at least not without a lot of work, which we don't really
+need at present.
+
+--
+
+We should have a project maintenance dialog that lists
+all the tables and documents, orphaned documents, etc.
+Use this to compact, clone and export from the file.
+Need a way to iterate through tables in a DB.
+If we can't do this in SQLite then we would need
+another table containing the names of the tables
+added. May be an SQL command that lists the tables
+as rows of data.
+
+--
+
+Should have the ability to export any document or
+subhierarchy from the project as a separate project. This can then
+be opened as a project in its own right. If this
+is built in to Pixie, it'll make life a lot easier.
+
+Any such exported document could be accessed without
+the full Pixie project management by using pxObjectStore
+or similar to extract the data, so we'd have a file
+format that would be easy to exchange with cut-down
+versions of apps e.g. for mobiles.
+
+A global notebook or journal project is simply
+a regular project with just one document/supported document type.
+A global scrapbook would have scrap documents and types.
+
+This should make it trivial to implement standalone
+versions of any document within a W.C. project.
+
+--
+
+Can we implement auto-save generically, for arbitrary data?
+A document acts as its own index for custom subobjects.
+So, suppose we recovered a document object from the auto-save
+area. We would then need to ask the document to recover its
+objects.
+
+However, another approach is for documents to store their
+custom objects in the regular ProjectObjects and ProjectObjectsAutoSave
+tables. They can be marked custom objects (and maybe which
+documents they belong to). Then during auto-save, the custom
+objects are automatically restored during project restore.
+
+The custom data API will need to include:
+
+- allocation of object id;
+- auto-saving a given custom object. This could be a loop
+  in pxProjectSQLStorage::AutoSaveProject to go through
+  all documents and call a function to save custom data.
+
+  Say we have a pxStorageContext object that contains
+  a storage-method-independent name, e.g. SQL table/folder.
+  We call:
+
+  bool pxDocument::LoadCustomData(const pxStorageContext& context);
+  bool pxDocument::SaveCustomData(const pxStorageContext& context);
+
+  and we load from or save to the appropriate table at the appropriate
+  time. However, the document may well want to load data at a time
+  of its choosing e.g. when turning a page. So we may not need to
+  implement LoadCustomData, since we may not be in a position to
+  load all (or any) data at this point. We'll load pages in whatever
+  way appropriate. However, it's useful to provide SaveCustomData
+  just in case the current page is not saved - the auto-save will
+  then happen automatically, and the current page will be saved in
+  the auto-save table. We also need it for regular saving, since
+  SaveStream is only for the main document. We can't provide a stream
+  object since we don't know how many custom objects need to
+  be stored, so the implementation will need to do this within
+  SaveCustomData.
+
+  Should be a way to save the objects generically.
+  Could derive from pxCustomObject and do:
+
+    MyCustomObject customObject(& actualData);
+    customObject.SaveObject(context); // actually calls a fn in context class which is
+                                      // different for each storage type.
+                                      // Or object/context calls function in data storage class.
+    customObject.LoadObject(context);
+
+  where MyCustomObject provides accessors so that the storage
+  management classes can extract appropriate data type, id, and blob data
+  to save using the appropriate storage method. So we just need to
+  make our custom data appear like the data Pixie is expecting.
+
+  Problem with this is that we would need to get blob data all at once
+  when loading and saving. Mind you, when saving, we have to do this
+  already. We need to figure out how best to implement LoadObject
+  to be able to read from stream without loading whole blob at once.
+  MyCustomObject overrides virtual function LoadStream. So the context
+  has a chance to create a stream of the right kind for the data method,
+  then get the object to load from it.
+
+  Could also get a suitable Regular Save context and Auto Save context
+  from the project object to use when saving.
+
+  Basically we want the implementation of custom data I/O to be
+  as generic as possible. Even pxObjectStore is too specific.
+  But the custom data saving can still be implemented in terms of pxObjectStore.
+
+- adding/deleting objects from the add/delete list so they
+  can be deleted on recovery if necesary.
+
+What problems might we have with storing custom data in the
+same table as regular documents? Can't really see any,
+since the index doesn't care about the objects in the table,
+it only needs to retrieve the objects it needs.
+
+--
+
+ToDo on project templates - use them in new, open, save project dialogs.
+
+Also - maybe pxProjectStorageHandler should now be merged into
+project template. OTOH, I suppose you might want several project types
+to have storage created by the same handler.
+
+--
+
+If auto-save is cancelled, can have an inconsistent
+database so that activating the document fails
+(not loaded, but then tries to transfer data).
+
+1. How can we prevent the inconsistency?
+
+I added a note. Presumably the index had been
+saved, but for some reason not the document.
+How so? Say we saved the project index, but
+forgot to reset the Add List. In the next auto-save,
+the Add List is saved and when cancelling auto-save,
+we deleted the added objects - including the one
+referred to in the index.
+
+2. If we detect a problem, can we recreate the document?
+
+In pxProjectSQLStorage::ReadDocument, we need to do
+something sensible if the content could not be read.
+Could notify the user that it could not be read,
+and initialize the document. In this case, we need
+a function that can be called to initialize it
+and save the object.
+
+--
+
+Must adapt Pixie for mobile use. After all, since it's
+a general project framework, we have an oppportunity
+to provide a lot of UI that's appropriate for the
+device.
+
+So, we need a plugin mechanism for the navigation UI.
+Have a pxProjectNavigator base class which implements
+insertion, navigation events etc.
+Can abstract that out before we've fully designed
+an iPhone-like mechanism.
+
+How would it work on the iPhone? Not sure if we
+can use a stack since we may want to go from
+a document view to an arbitrary node. Actually,
+we could have a tabbed UI where the project
+outline stack has a whole tab of its own,
+and views are other tabs. Or you just click
+on a button to get back to the outline view,
+then showing a document gets you to the doc
+container window.
+
+Still, do you need to explicitly pop all
+open navigation windows to get to a higher
+node? Or could you clear them all and start again?
+Should be able to work something out.
+
+Could have another button/view for the current list of
+documents we're working on (instead of a tab for each).
+
+Check how it's done in other apps that have a similar
+kind of hierarchy. For example, choosing book categories
+in an ebook reader is not dissimilar, especially if
+the current category is stored.
+
+For cutting down the app for mobile memory, could
+have simple viewers instead of editors for certain
+things. Or simpler editor. E.g. collage scrap - just
+view a preview, no editing allowed.
+Could build in the concept of preview into Pixie -
+or maybe just a compile mode where the view is much simpler.
+
+Need to make the layout of the navigation pane more
+flexible. But some of this can be done in a mobile compile
+mode. Still, programmatic configuration may be necessary
+to adapt it to different mobile devices.
+
+--
+
+Idea for simplifying import of collage scraps into reimplemented
+version. In later versions of W.C. 2, could start writing
+out a simplified version of the diagrams at the start of
+the scrap, so the rest can be ignored.
+
+Then, W.C. 3 checks if this info is available and
+complains if not.
+
+--
+
+How can we allocate data object ids without causing
+the project index to be written?
+
+Or we could just use the global one for all data objects and ensure it's written
+to the database in the variables. However, that would not work for file-based systems,
+unless we're prepared to write some data to a small non-project file.
+
+Another way is to use an identifier local to the document,
+and then make the key from the document and data object. Much
+better, since we can save the document.
+
+
+--
+
+Could add another plugin to tailor the UI.
+
+class pxUserInterfaceFactory
+
+  CreateNavigatorWindow (default uses existing handler plugin system)
+  CreateMainWindowElements
+  CreateMenuBar
+  CreateToolBar
+  CreateMainSplitterWindow (doesn't have to be used; for non-AUI implementation only)
+
+Also have some flags that can be used mainly with the default implementation:
+
+pxUI_USE_AUI
+pxUI_USE_OUTPUT_WINDOW
+pxUI_USE_SEARCH_WINDOW
+pxUI_USE_TOOLBAR
+pxUI_USE_MENUBAR
+pxUI_USE_STATUSBAR
+pxUI_USE_CLIENT_AREA_NOTEBOOK (top-level notebook so other tabs can be added)
+pxUI_USE_FRAME_MANAGED_TOOLBAR (toolbar is managed by the frame, not separately)
+pxUI_USE_TABBED_WORKSPACE (notebook for project and other tabs - if not specified,
+                           will just create the navigator window)
+
+A mobile implementation would override CreateMainWindowElements
+and perhaps create a tabbed UI where the navigator and a few other elements are in one window,
+and the content is in another.
+
+On the iPhone, you might use a table with some general controls in one section
+followed by the children of the current project in the next section. Drill down
+to show similar screens at different levels, with or without a first section
+for other functions (e.g. Edit, Open, etc.)
+
+--
+
+OK, how are we going to allow documents to manage subbranches of the outline?
+We need to keep it abstracted so we can still swap in different
+outline representations. So we need to extend the API we already have
+for manipulating the outline, only for custom data.
+
+=====
+
+Pasting: in pxDocument::DoAttach, we create a new document and save,
+but if we're pasting we might have already copied the
+content so we don't want to clear it. Need to
+rethink ordering of things here.
+
+We mustn't unload the content when cutting and setting the clipboard.
+The original data in the database or file may disappear.
+This will be a problem if we keep custom data in the DB;
+we would need to duplicate all this when we copy/cut it,
+and create temporary data in the DB. We could store a pointer
+to the original document, but that means we can't paste if
+we delete the original document and save the project.
+So we do need to give the document an opportunity to
+clone itself to the DB/file system.
+
+Or, we could specify that when copied, the document
+should contain all objects in memory, independent of
+file storage. We may need to have a special function
+to call, e.g. CopyToMemory.
+
+Or, have functions in the storage class that can clone
+data objects.
+
+Problem with overriding Save to save all custom data:
+not called sometimes, data storage class can call
+DoSaveDocument from e.g. AutoSaveProject.
+
+Er, silly me, can just use pxNotebookDocument::SaveCustomData.
+
+
+
+IMPORTANT: when we delete a doc with custom object,
+do we also delete the custom data? May need to override
+DeleteDocument.
+
+Problem when allocating new document id when cloning document -
+we do need the receiving project pointer.
+
+=============================
+
+Problem with pxProjectManager::RefreshTitles - will cause views that aren't
+current to be used to refresh the frame title.
+

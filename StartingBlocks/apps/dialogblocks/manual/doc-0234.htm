@@ -1,0 +1,143 @@
+
+
+
+<HTML>
+<head><title>How to work with XRC resources</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0241.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to work with XRC resources</H2>
+<H3>Using XRC</H3>
+
+By default, DialogBlocks will generate C++ code to explicitly create GUI elements using wxWidgets API calls. If you want DialogBlocks to generate C++ code to load and use XRC files
+instead, go to the <B>Settings</B> dialog, click on <B>XRC Generation</B>, and choose the <B>Generate C++ for using XRC</B> option. You can override this option for a particular element by choosing an option from <B>Generation mode for this element</B>.
+<P>
+
+For information on loading XRC files in Python applications, see <a href="doc-0170.htm">How to use DialogBlocks with wxPython</a>.
+<P>
+
+<H3>Storing XRC files in a zip file</H3>
+
+You can ask DialogBlocks to store all your XRC files and bitmaps in a zip file. This is particularly
+handy because the XRC system will load the images from the same archive that contains the XRC file.
+For more information, see <a href="doc-0241.htm">How to put your resources into a zip file</a>.<P>
+
+<H3>Per-element XRC files</H3>
+
+So long as you have set the <B>XRC filename</B> property for an element, an XRC file will be generated for that element whether or not C++ is being generated for XRC use. Even if you haven't entered an XRC filename, the XRC can be seen in the XRC tab.
+<P>
+
+<H3>The global XRC file</H3>
+
+DialogBlocks can put all the XRC code for a project into one global file.
+If you enter a filename (relative to the project, or absolute) in the <B>XRC Generation</B> settings page, this filename will be used in the dialog shown by the <B>File|Export XRC</B> command.
+It will also be regenerated whenever you save the project,
+and when you select <B>Element|Regenerate All</B>.
+<P>
+
+If you check <B>Add all images</B> in the Resources Preferences dialog, all image objects will be written as separate objects in the global XRC file.
+<P>
+
+<H3>Specifying bitmap locations in XRC</H3>
+
+If you would like to specify a location other
+than a file when referring to a bitmap, for example
+in a toolbar button or wxBitmapButton, you can specify
+a prefix that will be placed in front of each bitmap
+filename. Enter a string such as <B>memory:</B> in the <B>Resource filesystem prefix</B> field in the <B>XRC Generation settings</B> page. Then you can load all bitmaps into memory first, for example:<P>
+
+<pre>
+  #include "wx/fs_mem.h"
+  #include "wx/filesys.h"
+  #include "wx/wfstream.h"
+  #include "csquery.xpm"
+
+  wxFileSystem::AddHandler(new wxMemoryFSHandler);
+
+  wxBitmap bitmap(csquery_xpm);
+  wxMemoryFSHandler::AddFile(wxT("csquery.xpm"), bitmap,
+                           wxBITMAP_TYPE_XPM);
+
+  // Load XRC file here
+
+  wxMemoryFSHandler::RemoveFile(wxT("csquery.xpm"));
+</pre>
+<P>
+The relevant XRC fragment might look like this:<p>
+
+<pre>
+  &lt;object class="wxBitmapButton"&gt;
+      &lt;bitmap&gt;memory:csquery.xpm&lt;/bitmap&gt;
+  &lt;/object&gt;
+</pre>
+
+<P>
+
+If you are going to store your XRC files and bitmaps in a zip file,
+you don't need to worry about a resource filesystem prefix. The XRC system
+will load the images from the same archive that contains the XRC file.
+For more information, see <a href="doc-0241.htm">How to put your resources into a zip file</a>.<P>
+
+<H3>XRC and encodings</H3>
+
+By default, the XRC system assumes that you will be translating
+strings using wxLocale, and therefore the default wxXmlResource
+object is created with the flag wxXRC_USE_LOCALE. XRC will
+assume strings are in English (US-ASCII) and will not do encoding
+conversion on the strings. So if you are using a different encoding
+in your XRC file, and you are not using message catalogs, you may wish to do this in your application initialisation:<P>
+
+<pre>
+    delete wxXmlResource::Set(new wxXmlResource(0));
+</pre>
+<P>
+
+This will make XRC convert strings into the current encoding.<P>
+
+Note that this applies only to ANSI (non-Unicode) builds
+of your application.<P>
+
+The reason for the flag is that the gettext routines that map
+strings to their translations assume US-ASCII in ANSI mode and must not themselves
+be in a different encoding.
+
+<H3>XRC restrictions</H3>
+
+The XRC system does not have handlers for all controls supported by DialogBlocks, notably wxGrid. For these, you will need to use a foreign control and create it yourself in your C++ code, or you can write your own resource handler to handle this kind of control. DialogBlocks can help you with this: see <a href="doc-0193.htm">How to work with custom controls</a>. You can define properties of a custom control and how it will be written to the XRC file, and DialogBlocks will generate a first-pass XRC handler to paste into your application. Defining custom controls also helps DialogBlocks to interpret imported XRC properties, which will otherwise be discarded if there is no information about them.
+
+<H3>Opening an XRC file directly</H3>
+
+As well as importing XRC elements into an existing project, you can
+open an XRC file directly from <B>File|Open</B>, if you select XRC in the file type drop-down box. DialogBlocks will first create an accompanying project file to use with the XRC file, and will prompt you to delete any existing project of the same name. Since DialogBlocks doesn't support all controls and control properties in an XRC file, take care to back up your original XRC file if you will be making changes.
+
+<P>
+
+
+
+
+</FONT></BODY></HTML>

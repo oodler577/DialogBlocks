@@ -1,0 +1,19 @@
+#include "pagestart.h"
+
+The settings dialog consists of a hierarchy of settings pages.<P>
+
+<A HREF="doc-0076.htm">General settings dialog</A><BR>
+<A HREF="doc-0186.htm">Help settings dialog</A><BR>
+<A HREF="doc-0077.htm">Project settings dialog</A><BR>
+<A HREF="doc-0079.htm">C++ generation settings dialog</A><BR>
+<A HREF="doc-0147.htm">XRC generation settings dialog</A><BR>
+<A HREF="doc-0175.htm">Resources settings dialog</A><BR>
+<A HREF="doc-0191.htm">Custom controls settings dialog</A><BR>
+<A HREF="doc-0235.htm">Custom commands settings dialog</A><BR>
+<A HREF="doc-0174.htm">Templates settings dialog</A><BR>
+<A HREF="doc-0249.htm">Formatting settings dialog</A><BR>
+<A HREF="doc-0189.htm">Code editor settings dialog</A><BR>
+<A HREF="doc-0194.htm">Configurations settings dialog</A><BR>
+<A HREF="doc-0198.htm">Paths settings dialog</A><BR>
+
+PAGE_END

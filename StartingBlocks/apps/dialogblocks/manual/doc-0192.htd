@@ -1,0 +1,129 @@
+#include "pagestart.h"
+
+DialogBlocks lets you define <I>custom controls</I>,
+which are definitions for foreign controls implemented externally. Although the true behaviour of a custom control cannot be duplicated in DialogBlocks, you can change the appearance of the control in the editor, and add custom properties and events.<P>
+
+This dialog has six tabs containing controls to let you define aspects of your custom control.<P>
+
+<H3>Basics</H3>
+
+This panel lets you define the basic characteristics of a custom control.<P>
+
+<TABLE>
+MENUITEM(Class name, If this is a new control definition\, this is editable. Type the class name of the control here.)
+MENUITEM(Is container, Check this option if the control can contain other controls.)
+MENUITEM(Base on existing control, Check this and choose a base control class. The custom control will inherit the appearance\, behaviour and properties of the base control.)
+MENUITEM(Generate class from base class, Check this option for the XRC to use an existing handler\, by specifying the base class as the XRC class instead of the <B>Class name</B>.)
+MENUITEM(Generate AttachUnknownControl, Clear this option if you provide an XRC handler for this control; otherwise\, DialogBlocks must generate (for XRC) an AttachUnknownControl call each time the custom control is used.)
+MENUITEM(Description, Enter your description of the control here. The description can contain simple HTML.)
+MENUITEM(Ctor/Create arguments, Enter arguments to be passed to the constructor and Create functions\, if different from those passed to a wxWindow. You can include keywords in this string which will be replaced by the appropriate values: %PARENT%\, %ID%\, %POSITION%\, %SIZE%\, and %STYLE%)
+MENUITEM(Ctor arguments, If the constructor takes different arguments from the Create function\, enter the constructor arguments here. This is only useful if two-step creation is switched on\, where the object is created and then Create is called to initialise the control's window. See above for the keywords you can use in this string.)
+MENUITEM(Include file, Enter the include file for this control\, so that DialogBlocks can add it to the generated code.)
+</TABLE>
+
+<P>
+
+<H3>Appearance</H3>
+
+This panel lets you define how the control will initially appear.<P>
+
+<TABLE>
+MENUITEM(Preview, Shows a preview of the control.)
+MENUITEM(Image filename, Contains the filename for an optional image to be shown on the custom control.)
+MENUITEM(Browse, Click to change the control's image filename.)
+MENUITEM(Default width, Specifies the default control width.)
+MENUITEM(Default height, Specifies the default control height.)
+MENUITEM(Default border style, Choose an initial border style for the control.)
+MENUITEM(Colour, Choose a background colour for the control. This is overridden by
+the setting of the control's <B>Background colour</B> property\, if the user specifies one .)
+MENUITEM(Horiz align image, The horizontal alignment for the image. This is one of Left\,
+Right\, Centre\, and Stretch.)
+MENUITEM(Vert align image, The vertical alignment for the image. This is one of Top\,
+Bottom\, Centre\, and Stretch.)
+MENUITEM(Tile image, Check to tile the image (the alignment will be ignored).)
+MENUITEM(Label, Enter an optional one-line label to be shown in the control. Any of the custom property names can be used as keywords if surrounded by percentage characters\, so that when the user changes a property\, the
+control label is updated.)
+</TABLE>
+<P>
+
+<H3>Properties</H3>
+
+This panel lets you define custom properties that will appear
+in addition to the standard foreign control properties.<P>
+
+<TABLE>
+MENUITEM(Properties, Lists the properties currently defined.)
+MENUITEM(Add, Click to add a new property definition.)
+MENUITEM(Delete, Click to delete the selected property definition.)
+MENUITEM(Rename, Click to rename the selected property definition.)
+#if 0
+MENUITEM(Up, Click to move the selected property definition up.)
+MENUITEM(Down, Click to move the selected property definition down.)
+#endif
+MENUITEM(Value type, Select from one of the predefined property value types.)
+MENUITEM(Default value, Type a default value.)
+MENUITEM(Editor, Select from one of the predefined property editor types.)
+MENUITEM(XRC tag, Type an XRC tag name. If this is present\, the property value will be written to generated XRC files.)
+MENUITEM(Setter, Type a name for the C++ function that is used to set this property. If present\, DialogBlocks will generate code to set the property.)
+MENUITEM(Getter, Type a name for the C++ function that is used to get this property. Not currently used.)
+MENUITEM(Kind, Select from Normal property, Window style, Extra window style. If you choose Window style or Extra window style\, the value type must be bool.)
+MENUITEM(Can translate, Check this if the value can be translated (relevant to string properties only).)
+MENUITEM(Description, The property description. It will appear in the property editor description window.)
+</TABLE>
+
+<P>
+
+<H3>Advanced</H3>
+
+This panel lets you define advanced properties.<P>
+
+<TABLE>
+MENUITEM(This control is a book, If checked\, this control will behave like a book\, and will show as a notebook inside DialogBlocks.)
+MENUITEM(XRC notebook class name, This is the class name used to denote a page in XRC. For a standard wxNotebook\, it would be notebookpage.)
+</TABLE>
+
+<P>
+
+<H3>Events</H3>
+
+This panel lets you define custom event types that will appear
+in the control's <B>Event handlers</B> tab in addition to the basic events.<P>
+
+The event name should be the event type name, such as wxEVT_COMMAND_BUTTON_CLICKED.<P>
+
+<TABLE>
+MENUITEM(Events, Lists the events currently defined.)
+MENUITEM(Add, Click to add a new event definition.)
+MENUITEM(Delete, Click to delete the selected event definition.)
+MENUITEM(Rename, Click to rename the selected event definition.)
+#if 0
+MENUITEM(Up, Click to move the selected event definition up.)
+MENUITEM(Down, Click to move the selected event definition down.)
+#endif
+MENUITEM(Event table macro, Type the macro name here. Use the %ID% and %FUNCTION% keywords to stand in for the identifier name and event handler function. For example\, EVT_BUTTON(%ID%\, %FUNCTION%).)
+MENUITEM(Event class, Type the name of the event class used by the event handler. For example\, wxCommandEvent.)
+MENUITEM(Default function name, Type the name to be used as the default event handler function name. Use the keyword %IDNAME% to incorporate a C++-style name derived from the identifier name. For example\, On%IDNAME%DoubleClicked.)
+MENUITEM(Default code, Type default C++ code to be inserted into the event handler function when it is first generated.)
+MENUITEM(Description, The event handler description. It will appear in the event handler editor description window when this event is selected.)
+</TABLE>
+
+<P>
+<H3>XRC Handler</H3>
+
+This panel lets you generate an XRC handler based on the properties
+of the control definition. Click Generate, then copy the code to the appropriate place
+in your custom control or library, making any required modifications.<P>
+
+<TABLE>
+MENUITEM(Header, The XRC handler header code.)
+MENUITEM(Implementation, The XRC handler implementation code.)
+MENUITEM(Generate, Click to generate the handler code.)
+MENUITEM(Save h..., Click to save the header code to a file.)
+MENUITEM(Save cpp..., Click to save the implementation code to a file.)
+</TABLE>
+
+<P>
+
+
+
+PAGE_END

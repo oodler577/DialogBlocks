@@ -1,0 +1,5804 @@
+DIALOGBLOCKS VERSIONS REVAMP 2006
+=================================
+
+- See how we can gracecfully degrade version 2 in new releaes to encourage upgrade but
+  retain most features. Perhaps should put a timestamp on registration so
+  if bought DB recently, upgrades for free. Or say: "If bought DB in the last 3 months,
+  apply for free upgrade." I then generate key.
+
+Do we support the previous feature set, or, downgrade to Personal Edition?
+
+PE is easier to support since it's a clear set of features. However, it may
+have _more_ features than we're willing to give them without upgrading.
+E.g. we might want to give PE users the code snippet tool. Is that fair?
+Otherwise we must define the set of features for each level.
+
+DialogBlocks Demo
+=====================================
+
+Restrictions:
+
+- nags
+- only 1 custom command
+- only 1 custom control
+- only 4 wizard pages
+- no RC import
+- intrusive code comments
+- can't be used for commercial projects
+
+DialogBlocks Personal Edition
+=====================================
+
+Restrictions:
+
+- As for Demo, but with no nags.
+
+DialogBlocks Standard Edition 2005
+=====================================
+
+Standard feature set, no nags.
+
+DialogBlocks Standard Edition 2006
+=====================================
+
+Proposed extra features:
+
+High priority:
+
+- extra classes, e.g. wxPropertySheetDialog
+- code completion
+- batch building
+- class browser
+- 'lint' error checker
+- snippet browser
+- separate files for panels, wizards, notebooks
+- search and replace
+- add arbitrary resources for zip archive
+- check controls-in-scrolled-window bugs
+- wxMenu member variables
+- Init() generation
+- code formatting/line endings customization
+- allow env. variables in configuration settings
+- docview support
+- Find In Files function
+- Allow limiting to single instance, as option (see StoryLines implementation)
+- add Project Notes tab
+
+Lower priority:
+
+- dynamic code ability e.g. DynamicLayout() function to show/hide windows depending
+  on a condition associated with each element
+- auto save
+- better image browser
+- wxTaskBarIcon
+- improve menu editor
+- add PCH as option to configurations
+- namespace support
+
+
+DialogBlocks Professional Edition 2006
+======================================
+
+Proposed extra features:
+
+- bakefile generation
+- gridbagsizer
+- allow for building libraries
+- manual as PDF?
+- wxConfig saving
+- view project tree as HTML report
+- wxListbook support
+- wxStaticPicture support
+- class wizard for creating arbitrary classes
+- command-line switches for automating generation
+
+Later editions or for thinking about:
+=====================================
+
+- ability to reuse code (DB references a hierarchy in a library, which
+  is then read-only/locked when in situ). See Hajo suggestions.
+- paint image on panels, generate OnPaint code to do this in gen code
+- setup.h editor
+- arbitrary text editor tab
+- Intl. support as per poEdit, or maybe invoke poEdit from DB
+- invoke wxrc from DB
+- convert to wxAUI
+- use new property editor
+- icon editor
+
+
+Registration details
+====================
+
+Could we set a date for the change-over, and 3 months before,
+start issuing keys for 2006? Then we don't have to give
+out keys manually (so much). For the first switch-over, may
+make it e.g. 1 month (or however much time is left).
+Could even do it now, before we've finished it.
+We could have separate products, or simply update the
+returned key with RegSoft.
+
+What about Professional Edition? Or do we simply charge
+companies more for the same product and hope they're honest?
+
+Haven't really got resources to implement the extra features,
+but they might be:
+
+- version control commands built-in
+- bakefile generation
+- extra classes
+- gridbagsizer
+
+
+Note that "pro" features could migrate to the standard
+edition in a year, if we come up with more pro features.
+
+Tasks to be done
+================
+
+1) Implement new features, but test for version. Don't
+release new features, only activate when new version has
+been released (or when registration key has been changed).
+
+Could have a function
+
+bool IsFeatureAvailable(wbFEATURE_...);
+
+and also:
+
+wxString GetMinVersionForFeature(wbFEATURE_...);
+wxString GetFeatureName(wbFEATURE_...);
+
+bool ShowRegistrationPromptForFeature(wbFEATURE_...);
+
+which can be used in dialogs to inform the user what
+version of DB they should get. Should really show
+all editions versions of DB that support that feature.
+
+So maybe we need a more sophisticated representation
+for features and editions. We can use it to generate
+HTML describing features available.
+
+2) Work on new features.
+
+3) Update web site: what features are available, what your
+options are.
+
+4) Send RegSoft new codes. We need an upgrade price. This could
+simply use the same algorithm as for the current edition,
+for simplicity. No checking for valid key. Or, use a new
+entry in wxConfig, and check for both this value and
+the old value - then overwrite the old key so is
+the same as a full version. Or when entering upgrade
+key, prompts you for the old one. Tempted to use honesty
+and just issue a new standard key.
+NOTE: must make it possible to invoke registration dialog!
+Currently greyed out.
+
+5) Activate new features in new DB release.
+
+6) Sit back and wait for upgrades!
+
+What buying options should be available?
+==========================================
+
+Options with approximate pricing:
+
+FULL VERSIONS:
+
+DialogBlocks Standard Edition 2006: £45
+DialogBlocks Professional Edition 2006: £95
+DialogBlocks and HelpBlocks Standard Edition 2006: £95
+DialogBlocks and HelpBlocks Bundle Professional Edition 2006: £135
+(increase HelpBlocks price to make bundle look good!)
+
+UPGRADES:
+
+DialogBlocks Standard Edition 2006 Upgrade: £25
+DialogBlocks Professional Edition 2006 Upgrade: £55
+DialogBlocks and HelpBlocks Bundle Standard Edition 2006 Upgrade: £45
+DialogBlocks and HelpBlocks Bundle Professional Edition 2006 Upgrade: £95
+
+Alternative scheme, whereby we don't add features for a Pro edition:
+
+DialogBlocks Standard 2006 (personal, academic organisations and companies with 10 employees or less) : £45
+DialogBlocks Corporate 2006 (corporations with more than 10 employees): £95
+
+
+Edition and Feature management
+==============================================
+
+Problem: what do we do about old editions? Want to degrade gracefully.
+We want to retain the features of DialogBlocks Standard 2005.
+So treat it as a distinct version, in a pecking order.
+
+
+void AddFeature(int featureId, int minEdition, const wxString& name, const wxString& description);
+
+E.g.
+
+AddFeature(wbFEATURE_SNIPPETS, wbEDITION_STANDARD_2006, wxT("Code Snippets"), wxT("A quick way to insert fragments into your code."));
+
+// previousEdition is the last edition in ordering - demo, standard, professional
+void AddEdition(int edition, int previousEdition, const wxString& name, const wxString& description);
+
+E.g.
+
+AddEdition(wbEDITION_DEMO,              wbEDITION_ROOT, wxT("DialogBlocks Demo"), wxT("..."));
+AddEdition(wbEDITION_PERSONAL_EDITION,  wbEDITION_DEMO, wxT("DialogBlocks Personal Edition"), wxT("..."));
+AddEdition(wbEDITION_STANDARD_2005,     wbEDITION_PERSONAL_EDITION, wxT("DialogBlocks Standard Edition 2005"), wxT("..."));
+AddEdition(wbEDITION_STANDARD_2006,     wbEDITION_STANDARD_2005, wxT("DialogBlocks Standard Edition 2006"), wxT("..."));
+AddEdition(wbEDITION_HB_BUNDLE_STANDARD_2006, wbEDITION_STANDARD_2005, wxT("DialogBlocks and HelpBlocks Bundle Standard Edition 2006"), wxT("..."));
+AddEdition(wbEDITION_PROFESSIONAL_2006, wbEDITION_STANDARD_2006, wxT("DialogBlocks Professional Edition 2006"), wxT("..."));
+AddEdition(wbEDITION_HB_BUNDLE_PROFESSIONAL_2006, wbEDITION_STANDARD_2006, wxT("DialogBlocks and HelpBlocks Bundle Professional Edition 2006"), wxT("..."));
+
+Also have an argument specifying whether that edition should be visible to the user,
+e.g. old editions should not.
+
+Also specify key to be used.
+
+Problem: what if we want to incorporate 2006 features into personal edition?
+In other words it's not a distinct hierarchy. Could have new personal edition
+symbol, which happens to have the same registration key, but otherwise
+behaves like a more recent version. But still doesn't belong higher in the
+hierarchy. We could always make exceptions when querying for a particular
+feature. Normally we'd say e.g.:
+
+ if (IsFeatureAvailable(wbFEATURE_SNIPPETS))
+ {
+    ...
+ }
+
+
+If this feature is normally only in the standard edition, but we want to
+add support in personal edition, we could say:
+
+ if (IsFeatureAvailable(wbFEATURE_SNIPPETS, wbEDITION_PERSONAL_EDITION /* also this edition */))
+ {
+    ...
+ }
+
+which first does the normal test for the feature, but if it's excluded,
+then tests if it's the specified edition, and makes an exception.
+You could test for several editions with combining these with ||.
+
+OR, in feature definition, could do this:
+
+GetFeature(wbFEATURE_SNIPPET)->AddSupportedEdition(wbEDITION_PERSONAL_EDITION);
+
+so it knows it's also supprted by that edition. Much better, and supports
+automatic generation of description of all editions.
+
+Could also have:
+
+GetFeature(wbFEATURE_SNIPPET)->AddExcludedEdition(wbEDITION_HB_BUNDLE_PROFESSIONAL_2006);
+
+How do we describe nags?
+
+    GetEdition(wbEDITION_DEMO)->Nag(true);
+
+// Only nag for this edition if there's a newer release available
+#ifdef ACTIVATED_2006_EDITIONS
+    GetEdition(wbEDITION_STANDARD_2005)->Nag(true);
+#endif
+
+if (ShouldNag())
+{
+  ...
+}
+
+Thoughts about wxWidgets-related book/product
+=============================================
+
+How about a how-to-build-a-X-platform-shareware kit?
+
+- e-book (perhaps later, real book) with advice on programming
+  and how to sell
+- DialogBlocks, IDE (e.g. Dev-C++, Code::Blocks)
+- wizards
+- extra classes e.g. wxShareware
+- try to give people what they're missing from
+  wxWidgets, existing book, etc. - binaries, better examples
+  and advice
+
+But is there a market for this compared with, say, concentrating
+on better professional features or other programming languages?
+Could slant it at both individuals and companies (another word
+other than shareware?)
+
+"Secret of my success" type of book(!) ugh but could be
+a money spinner.
+
+
+==============================================
+NOTE: on Solaris, edit wx-config in each build directory
+and change /bin/sh to /usr/bin/bash at the top of the file,
+or there will be syntax error when invoking wx-config.
+
+Thoughts on debugging GTK+ crash on Solaris
+==============================================
+
+- use mdb to try to gather more info. Get other debuggers/tools?
+
+- Home in on exact location where GTK+ starts complaining
+  (possibly in conjunction with use of --sync).
+  in wbDialogView::Deactive, is the problem that I hide
+  the windows before calling doc->DestroyElements()? Try
+  varying the ordering.
+
+
+****************
+
+We want to give people these alternatives when using
+XRC files:
+
+- add to a zip file
+- convert to xrs
+- convert to C++ resources and link to the app
+
+Hm, don't really need xrs, this is pretty much identical
+to our zip.
+
+Problem: how to remove elements from sizer
+dynamically. Change DB - new feature! However this
+must take into account that wxSizer::Show doesn't work
+for some sizers, such as wx[Flex]GridSizer. Can we remove
+the elements and destroy the windows? Yes, this works
+for now.
+
+Can solve the image finding problem by passing a mapping
+(e.g. 2 arrays) from resource as specified in the XRC/proxy,
+to the location on disk. Or simply pass the project as a root
+path to add the filename to in addition to the XRC root.
+
+Add Equivalent option to each edition so that e.g.
+if we're not ready to show DialogBlocks 2006 version
+status yet, we downgrade the status to DialogBlocks 2005,
+even though when the same user downloads the official
+first 2006 release (without the Equivalence), it will instantly
+get the new features, but those with genuine DB 2005 registrations,
+won't. So if we give out the 2006 registrations in advance,
+we can (say) allow those who have been using it for 3 months
+or less to get the new features rather than having to upgrade.
+
+
+****************
+
+Getting wxGridBagSizer to work.
+
+We need to make sure it can be placed on other sizers,
+and the grid lines need to take into account the offset
+from the parent sizer, which it doesn't currently.
+So need to find rectangle containing grid bag sizer(s)
+and only draw these grids. So we probably need to
+iterate through sizers finding GB sizers and drawing grids.
+The hittesting/moving code needs to change too, but this
+is a lesser priority - turn this off for now. Hm, that
+would be a shame since this rather effective now.
+Only allow moving between cells in same grid bag sizer.
+
+Could also draw coordinates in grid cell e.g. (0, 4) as an
+option.
+
+Need menu to allow inserting/deleting rows and columns (shifting
+elements accordingly). Ah - I already have this menu.
+Must make it do something.
+
+
+
+
+
+
+
+
+
+
+
+
+DialogBlocks notes (2005 and earlier)
+=====================================
+
+- Add bitmap editor:
+
+  * Grid of pixels with preview
+  * Palette
+  * Basic tools, initially just painting
+  * Implement as completely separate, self-contained class
+    under components folder.
+
+- Eventually - add wxWizard editor. Design
+  wxNotebook and wxWizard editors together since they
+  both involve multiple pages.
+
+  This will need changes in the way the dialog editor
+  handles the window hierarchy, since each page
+  is effectively a separate dialog. Therefore we need
+  to rethink the concept of a top-level proxy. Does
+  this refer to the wxNotebook/wxWizard, or the
+  dialog? Need to have GetNearestDialogParent().
+  Code generation for individual elements of a dialog
+  will have to stop recursing when getting to sub-dialog,
+  and and will need to collect all sub-dialogs to
+  generate them separately.
+
+  How do we specify the route through the wizard?
+  We need to specify variables in the dialog,
+  and write tests for expressions including the
+  variables. Find expression evaluator.
+  
+  Each page has an editor for each event or overridable
+  that can be intercepted:
+
+  GetNext()
+    A list of expressions, each containing code
+    of the form:
+
+    if <expr> return <page>
+
+    E.g.
+    if TRUE return SelectFilenamePage
+    if (m_isChecked) return FinishPage
+
+    The variables $PREVIOUSPAGE$ and $NEXTPAGE$
+    could be used to denote previous or next
+    in the default sequence, and the default
+    action can be
+    if TRUE return $NEXTPAGE$
+    
+  GetPrev()
+
+    Similar to GetNext()
+
+  EVT_WIZARD_PAGE_CHANGED
+    <Code> ; Written out to the event handler
+  EVT_WIZARD_PAGE_CHANGING: can be vetoed
+    
+    Veto if: <expr>
+    <Code> ; Written out to the event handler
+
+  EVT_WIZARD_CANCEL
+    <Code> ; Written out to the event handler
+  EVT_WIZARD_HELP
+    <Code> ; Written out to the event handler
+  EVT_WIZARD_FINISHED
+    <Code> ; Written out to the event handler
+
+
+Each event handler or virtual function
+has a code editor that handles a list
+of statements, of the following forms:
+
+<statements>: <statement>*
+<statement>: <if> | <action>
+<if>: if <expr> then <action>
+<action>: <return> | <set>
+<return>: return <expr>
+<set>: set <variable> to <expr>
+<expr>: <arithmetic expression> | <variablename>
+
+So, a very restricted language is used, which
+is converted to C++ (or other language) in
+the code generation, and evaluated at run-time
+when testing a dialog.
+
+The editor for a list of statements looks
+something like this.
+
+A listbox of statements.
+Add, Delete buttons.
+
+When a statement is selected, an area below
+the listbox is used to edit the statement:
+
+A wxChoice of statement types. Selecting this
+causes the panel to change to e.g.
+
+IF <expr> THEN <action>
+
+Flatten the options as:
+
+SET <variable> = <expr>
+RETURN <expr>
+IF <expr> THEN SET <variable> = <expr>
+IF <expr> THEN RETURN <expr>
+
+This flattening means that we don't have to
+have a fiddly tree for editing, and
+it's easy to fill in the templates.
+
+The <variable> and <expr> cases can be
+combined by having a combobox filled with
+variable names and dialog names, but you can
+type an expression instead.
+
+Expression parser can use variants with
+some custom types, or new treelike structure.
+In this structure, expressions are stored
+as strings and (optionally) with parsed
+structure.
+
+A CodeTemplate has a list of
+parameters, and a string specifying
+the template. The template is used both
+to specify the available templates, and
+to store instances of the templates.
+
+class CodeTemplate
+{
+    // This specifies to the app
+    // how to display the code line,
+    // and the types
+    wxString m_templateText;
+    wxArrayParam m_params;
+
+    // Executes the statement in the given
+    // context. ???
+    virtual wxVariant Execute(Context* context);
+}
+
+class CodeParam
+{
+    CodeType m_type;
+    wxString m_contentsText;
+    Expr*    m_expr; // Optional parse tree
+}
+
+
+In making DialogBlocks able to edit subpanels:
+
+- need to investigate where FindTopLevelProxy
+is used;
+
+- need method of adding top-level sizer to selection;
+
+- need to stop recursion in some functions at
+wxPanel, and collect up all wxPanels, generating
+classes for these in the same file.
+
+Note that a nested panel needs to have a minimum
+size or it will be invisible. This is because unlike
+controls, it has no default size.
+
+Now we need to figure out why a nested panel
+doesn't layout properly on first showing
+the panel. I guess normally you'd do that
+explicitly with a Fit() for each subpanel.
+
+So probably we need to generate code
+for that, and simulate it when showing the
+dialog.
+
+This will be controlled by the fit to content
+property. Hm, doesn't seem to work.
+
+Switching on wxADJUST_MINSIZE makes it almost
+work when previewing, although it doesn't
+take margins into account.
+
+========================
+
+2003-05-14
+----------
+
+Steps to add further sophistication
+
+1. Add ability to specify member variables,
+creating accessors automatically as an option.
+
+This could be another tab on the dialog editor,
+with a list of members, Add, Delete, Edit.
+
+For each member, specify name, type (from a list,
+or custom type), getter, setter, initial value.
+
+2. For each control, specify a validator:
+could have a template for each validator,
+e.g. wxTextValidator($style$, & $variable$);
+where style is specified with another editor
+that knows about combinable styles for various validators
+(well, initially just wxTextValidator).
+Could this be done with another property sheet?
+This is starting to need another level of nesting
+in terms of data storage. May need to rethink
+Guidelib data model.
+When you change validator type, need to remove
+all existing validator style properties and
+insert new ones relevant to this validator.
+
+Validation could be a tab on the property
+sheet. In fact, we could have several
+tabs for different kinds of property
+since it's getting to be quite lengthy.
+Basic/Sizer/Validation. So each property
+can have a Group associated with it,
+such that they show on a different tab.
+
+Would member variables & functions be a tab next to
+h, cpp, XRC or under the property sheet?
+Probably ought to be next to the property sheet
+since in a sense it's more properties for the
+selected item (dialog, subpanel, etc.)
+
+How would you select pages in wizard,
+given that they overlap? Well, you could
+use the tree to navigate. This would hide/show
+panels. You could also use the Next/Previous
+buttons, which would simply navigate from
+first to last ignoring the event handlers.
+These hard-wired buttons shouldn't have any
+proxies associated with them. In fact the
+whole top-level dialog is hard-wired, but
+may have member functions and event handlers
+we wish to tailor, plus member variables.
+
+Event handlers -- we need to eventually
+allow the user to create arbitrary event
+handlers for controls and dialogs/panels/
+scrolled windows etc. So could have the
+default one as a simple way to do it,
+then have a more detailed member functions/
+event handler editor that adds to this
+(or overrides it). Or, in later version,
+we eliminate the default event handler
+concept, instead converting it into the
+particular event handler specification.
+Can in fact implement some member functions
+as if they were event handlers.
+
+So if we implement this for normal dialogs,
+and indeed notebooks, we'll have a lot
+of the UI we need for wxWizards.
+
+Could there be an easy way to sketch
+out wizard behaviour?
+
+1) We can get DialogBlocks to generate
+the wizard page handlers with default
+functionality. Then it'll be easier
+to add 'code'.
+
+2) Could we use a diagrammatic representation?
+UML? :-)
+
+Further into the future -- more IDE
+capabilities -- could have one or more
+app wizards, and add code to Source Files
+folder.
+
+
+2003-08-07
+==========
+
+Adding wxFrame capabilities. We can simply
+have a mock-frame window, just like the wbWizard
+wizard emulator. We have preset components
+such as wxMenuBar, wxToolBar, wxStatusBar,
+Client area. One problem is that the editing toolbar
+needs to switch according to what kind of
+window we're editing. We can arrange for this
+when activating a window: just hide one, show
+the other. Or rather (since we'll need to have
+all the usual controls and sizers available)
+show an extra toolbar for adding menus, tools,
+statusbar panes, or just change the popup menu
+for one of the existing buttons.
+
+Menu bars, menu items, toolbar items etc.
+can all derive from wbProxy as usual.
+
+We'll need a New Frame dialog.
+
+For XRC creation, we could have checkboxes
+to only write the chosen resources: for
+example you might want to just write out
+a toolbar resource, or a menubar resource.
+Therefore the user could have several
+'frames' which are really toolbars,
+menubars etc.
+
+2003-09-02
+==========
+
+wbMenuBar needed. It can render the title
+of each popup menu. Do we have an array of strings
+and of wxMenus? Then we can pop up the menu
+when clicking on each one. It can recreate
+the menus from the associated wbMenuBar proxy.
+Or could just contain a menubar, since it doesn't
+have to be associated with a frame.
+
+Unicode conversion:
+
+Example converting to UTF-8 before writing, from wxSVG:
+
+	wxWX2MBbuf buf = s.mb_str(wxConvUTF8);
+	m_outfile->Write(buf, strlen((const char *)buf));
+
+2003-10-21
+==========
+
+How to delete event handlers when they're cut.
+Go through the event handlers of the item.
+Have to add them back when pasted, but if the
+paste happens before code regeneration,
+should be back where we started. So long
+as we remove the remove-me changes
+when we paste.
+
+2003-11-20
+==========
+
+Have different popup menus according to whether
+it's a dialog or frame being edited. Very simple,
+no need to change toolbar. Disadvantage: overloading
+meaning of buttons.
+
+We will need:
+
+- wxMenuBar
+- wxStatusBar
+- wxToolBar
+- Toolbar button, toggle button, spacer, controls
+- Menu, menu item, submenu, separator
+- Status field
+
+Could maybe use right-click menu on toolbar, menubar,
+status bar. Then only 3 new items are necessary
+on the toolbar buttons. Disadvantage: right click
+awkward on some platforms. But could also
+use left click on blank area.
+
+Or use right-click on tree, as per wxDesigner.
+Or use menubar (again as per wxDesigner).
+wxDesigner also has menubar editing toolbar,
+and view for the menubar items.
+
+Should we change the view for menubar items,
+or have a popup dialog? Will obscure frame
+if we have a separate view, and also may not
+mesh with wbProxy hierarchy.
+
+So... probably best in fact to have
+items on Elements menu, and also on 3
+buttons normally disabled - wxMenuBar,
+wxStatusBar, wxToolBar.
+
+====
+
+Todo on menubar implementation:
+
+[- implement bitmaps]
+[- underscores on menu labels]
+- better icons
+- XRC reading
+- Manual
+- Make 'new dialog' Help button
+  go to appopriate manual section.
+- Update web site.
+
+Todo on frame implementation:
+
+- statusbar
+- assign icon?
+
+wxWizard        0
+wxWizardPage    1
+wxButton        2
+
+=====
+
+How to cope with image lists...
+
+Alternatives:
+
+1. Have a separate resource type, and have images under this.
+2. Or, auto-generate image list. Say, one per control
+that needs it.
+
+======
+
+Have conditionals in all windows and sizers;
+currently, just a list of qualifying symbols
+__WXMSW__,__WXGTK__
+
+Plus a combobox in the dialog editor to choose
+a platform.
+
+Problem is: if the IDs are the same, how to:
+
+(1) Make sure ID numbers are the same (check in
+dialog and assign same number);
+(2) Make sure that event handlers/member vars are not
+duplicated. Need to collate and make unique the
+list of event handlers, member vars etc.
+
+When elements are recreated (e.g. because a style change)
+need to go up hierarchy to make sure the element is
+applicable in the context.
+
+Need to destroy or create element hierarchy and re-layout
+dialog if change the Platform element.
+
+Need to unify with context help button.
+
+In XRC: "platform" property, pipe-separated,
+mac, unix, win, os2.
+Suggest extending with __WXMSW__ etc.
+
+mac:
+
+__WXMAC__
+__WXMAC_CARBON__
+__WXMAC_CLASSIC__
+__WXCOCOA__
+
+unix:
+__WXX11__
+__WXMOTIF__
+__UNIX__
+
+win:
+__WXMSW__
+__WXWINCE__
+
+Also allow globally setting an emulated platform.
+
+SetPlatform(const wxString& str);
+
+which overrides the actual current platform.
+The empty string means, use the actual platform.
+
+RPM:
+
+"I prefer having all software being installed using the platform's native 
+package management, so i re-packaged dialogblocks for my Linux-Distro (Fedora 
+Core 2). Package format for this is RPM. The .nosrc.rpm is attached. So just 
+in case you want to provide RPM's Here's how to build:
+
+ - Install the .nosrc.rpm:	rpm -ivh dialogblocks-<version>.nosrc.rpm
+   (It's called .nosrc.rpm, because i left out the tar from it)
+ - Copy your dialogblocks-<version>.i386.tar.gz to /usr/src/redhat/SOURCES
+ - Edit /usr/src/redhat/SPECS/dialogblocks.spec and modify the the definition
+   of the version at the first line
+ - Build it: rpmbuild -ba /usr/src/redhat/SPECS/dialogblocks.spec
+   (Or on older pre rpm-4): rpm -ba /usr/src/redhat/SPECS/dialogblocks.spec
+
+The resulting rpm, installs some .desktop files and icons in addition to 
+dialogblocks itself. There should appear a menu-entry in the Depelopment 
+Group of the start menu and double-clicking on .pjd files in the file-manager
+launches dialogblocks (tested only with KDE but should also appear on GNOME)"
+
+(Fritz Elfert)
+
+Dynamic UI
+===========
+
+Each element (windows and sizers) can have the name of a boolean variable
+associated with it, e.g. m_fullUI. A function is generated:
+
+void MyDialog::DoDynamicLayout()
+{
+   m_sizer->Show(m_myButton, GetFullUI());
+   Layout();
+}
+
+This implies that each element, and its sizer, must have
+a member function. Although, elements with identifiers
+could be found with FindWindow. But the parent sizer
+must have a variable. When we add a Condition variable,
+it adds member variables if needed and not already there.
+
+Actually, have "Show" property which can be true, false,
+or a variable name.
+
+NOTE: For toolbars and menu items, we need a different way to
+show or not show these items. We would need to fall back
+on code that conditionally added them according to the
+current state of the variable.
+
+Using prefix for control ids
+============================
+
+(1) Implement prefix for dialog
+(2) New 'New element' dialog, with dialog identifier,
+prefix, and checkbox for use prefix
+
+Prototyping as per Brian Schmidt's suggestion
+=============================================
+
+Need to have a set of actions (with associated windows)
+for each event. The default generated code for the
+handler then wouldn't be empty, it would do the action.
+Might have to assume just one instance of each dialog,
+so there can be a static pointer e.g.
+
+static MyDialog* sm_self;
+
+so we know how to dismiss a dialog.
+
+Also: must have app class files.
+
+===================
+
+For reallocating: problem about creating a hash map is
+that we may find 'ourself' (can't null the identifier
+each time we search the pre-calculated hashmap).
+
+So we need to hash a list of ids and find all elements
+with the same identifier. Or, don't add any elements
+that are children of a specific node, but that also
+involves inefficient search.
+
+===================
+
+We need to rejig the proxy hierarchy so we can add non-window
+elements such as files, menus etc.
+
+Standalone wxMenu: how do we present it?
+Could use frame emulator, maybe in a different
+mode. Or use a component that's in wxMenuBar/wxFrame,
+so split code up. Just use wbMenuBar on its own.
+
+What about having several menus aggregated in
+the object? Any point?
+
+Where do we actually _put_ the menus? How
+do we generate code? Use a function?
+E.g. MyCreateMenu().
+
+Should really put all functions in the same
+file, e.g. menus.cpp. But might have separate
+toolbars, image lists etc., so let's use
+a single file by default e.g. resources.cpp.
+
+What about having a class per menu? Or one
+class that has static functions for menu creation?
+The class name/filename gets set at the project level.
+
+class MyResources
+{
+public:
+  static wxMenu* CreateContextMenu();
+};
+
+This way, we can use much the same code for inserting
+member functions. Since we edit only one class at a time,
+we can treat the file much as we do the per-dialog files.
+
+Hmm. What about event handlers... how do we relate the identifiers
+to event handlers? Perhaps we should have a class per menu after
+all. Or... link arbitrary menus with a window ID. Maybe a
+window identifier associated with the menu, indicating where
+the event table should be created. Needs to be backward pointing
+too so that the event table/functions are generated by the
+dialog or frame. Or just do a search for all menu items that
+refer to this window. Maybe call it "Also handles". This way, 
+multiple windows can have handlers for a single context menu,
+for example.
+
+Code generation: need different way to create files.
+
+When we change a resource, e.g. the name of the constructor
+function, we may need to iterate through whole project
+if all these are in a block. Actually this should be
+very fast, so OK.
+
+When we replace a function body within the cpp, this
+only needs to be done for a single function. But
+when the file is first created, need to iterate through
+all resources to create all functions.
+
+
+Need new Resources folder!! A wxMenu is more of a resource
+than a window. Other resources can include image lists,
+icon bundles, HTML files, ...
+Eventually there will be a Source folder, including
+an App class.
+
+Should also have wxMenuBar resource, which will make
+it easy to import XRC resources.
+
+==========
+
+Must sort out mess with updating tree items/doc title.
+
+wbProxy::UpdateTreeItem() probably shouldn't
+be appending stuff to GetTreeTitle().
+
+See also wbMenuItemProxy::UpdateTreeItem().
+
+Must analyze where things get updated, for
+top-level and other items.
+
+- initialization: should set tree title and doc name
+  after id allocation. But top-level dialogs, wizards
+  etc. should use the user-defined title initially.
+
+- changing Id name, Label
+
+Must store title of doc so gets displayed after
+loading. Currently sets doc name to empty string in some cases,
+_after_ ApplyProperty.
+
+
+=======
+
+New Project Wizard
+
+First page
+----------
+
+Please enter some details for your new project.
+
+Select a filename for the project, with extension .pjd. You may\nwish to create a new folder for the project, since DialogBlocks\nwill generate a number of files.
+
+Filename:
+[                   ] [Browse]
+
+Your name. This is optional.
+[                   ]
+
+A copyright string for your generated code. This is optional.
+[                   ]
+
+Second page
+-----------
+
+You can choose to generate code that uses the XRC system,
+placing window specifications into a dynamically loadable
+file instead of generating all window creation in code.
+Some DialogBlocks features are not supported by XRC.
+
+Leave this option unchecked if you don't intend
+to use XRC. You can always enable it later.
+
+[x] Generate C++ for XRC
+
+Choose a filename to contain the XRC definitions for
+all windows in the project. Leave this blank if you're not using XRC.
+
+Global XRC filename:
+[                                ]
+
+Third page
+----------
+
+DialogBlocks can generate a skeleton application class,
+which you'll need for compilation of a wxWidgets application.
+Clear this option if you already have an application class
+or wish to write it separately. You can always add it later,
+using Elements | Add Application Class.
+
+[x] Generate application class
+
+Application class name:
+[                      ]
+
+Application class header file:
+[                      ]
+
+Application class implementation file:
+[                      ]
+
+
+====
+
+Prototyping: TODO
+
+1. Store neutral strings for action names. Change
+code that uses the names, accordingly.
+2. Must generate the event handler code and replace the comment
+block (currently no comment block for each function).
+3. Implement application preview; this could
+simply set off the top-level window preview but
+the other stuff could now be included with all
+previews: buttons do the appropriate actions.
+In fact F5 preview could simply be app-preview
+when the app object is selected. And/or have another
+command for app preview.
+
+How to implement live actions. Could override ProcessEvent
+in event handler object. Find matching event in
+corresponding proxy. But the source object may be
+different from the proxy where the event is defined,
+so may need to find the proxy by identifier. But may
+be ambiguity for e.g. menu item/toolbar item.
+Should be able to detect that from window source.
+
+TODO:
+
+1) provide list of preview proxies associated with
+dialog docs (may be more than one preview per proxy).
+
+2) When destroying windows, must destroy ancestor if
+possible in code (and in prototype mode) since there
+may be several and finding the window may find
+the wrong one. DONE
+
+3) If destroying document, must destroy
+preview window(s) first.
+
+
+
+=============
+
+Possibly useful code from Dimitri
+
+static int GetBuildYear()
+{
+        wxDateTime dt;
+        wxCHECK_MSG(dt.ParseDate(__TDATE__), wxDateTime::Now().GetYear(),
+                wxT("Unable to parse date"))
+
+        return dt.GetYear();
+}
+
+======
+
+Getting member variable references right...
+If this is an independent class, don't refer to
+member variables.
+
+======
+
+Layout problems.
+
+1) Panel layout is different from scrolled window layout
+(panel should expand) but panel uses scrolled window...
+should separate out implementations, probably, or
+override wbDialogPanel::Layout or something.
+
+2) Layout() calls SetSize for a panel in a dialog,
+but if the panel size is the same, no further layout
+will be done in the panel, and therefore new items
+won't be laid out correctly. If the panel sized
+change that would help, but we may also have to
+lay out recursively -- because the panel size may not
+necessarily change to trigger layout changes.
+
+
+Sizer visualisation tool: would like a snapshot
+at each time point of how windows are being sized
+(and the state of internal variables).
+How would we represent this? Could show a tree view
+of windows (which would dynamically change as
+windows were added). Say a breakpoint function is added
+to each significant layout function. This calls back
+into a DB instrumentation function to refresh all
+variables. You should be able to look at how the
+variables for a particular window or sizer changed
+over time, and collapse/expand the tree of calls
+(but this might need knowledge of the call stack...
+or, we hard-wire this knowledge in in some way)
+
+====================
+
+import wx
+
+
+class ButtonPanel(wx.Panel):
+    def __init__(self, parent):
+        wx.Panel.__init__(self, parent)
+
+        sizer = self.sizer = wx.BoxSizer(wx.VERTICAL)
+        sizer.Add(wx.Button(self, -1, "button 1"), 0, wx.ALL, 5)
+        self.count = 1
+        self.SetSizer(sizer)
+        
+        self.Bind(wx.EVT_BUTTON, self.OnButton)
+
+    def OnButton(self, evt):
+        self.count += 1
+        self.sizer.Add(wx.Button(self, -1, "button %d" % self.count),
+                       0, wx.ALL, 5)
+        self.Layout()
+        print self.GetMinSize(), self.GetBestSize()
+        self.GetParent().Fit()
+        
+        
+
+class MyDialog(wx.Dialog):
+    def __init__(self):
+        wx.Dialog.__init__(self, None, -1, "Testing",
+                           style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER)
+
+        sizer1 = wx.BoxSizer(wx.VERTICAL)
+        for txt in "Here are some items... Click a button:".split():
+            sizer1.Add(wx.StaticText(self, -1, txt), 0, wx.ALL, 5)
+
+        sizer2 = wx.BoxSizer(wx.HORIZONTAL)
+        sizer2.Add(sizer1, 1)
+        p = ButtonPanel(self)
+        sizer2.Add(p, 1, wx.EXPAND)
+
+        self.SetSizerAndFit(sizer2)
+
+
+
+app = wx.PySimpleApp()
+dlg = MyDialog()
+dlg.ShowModal()
+dlg.Destroy()
+app.MainLoop()
+
+====
+
+Latest reading of the problem.
+
+ApplyProperty sets the min size through the sizer,
+which calls wxWindow::SetMinSize.
+
+For (-1, -1) we shouldn't do this.
+So don't convert -1, -1 into best size:
+simply set -1, -1 as min size.
+Seems to work.
+
+Problem with notebook pages: they
+shrink to fit their contents, but don't
+get centred etc. Notebook doesn't lay
+out the pages properly.
+
+====
+
+Looking at external IDEs to bundle
+with DB. Also for wxBook!!
+
+wx-Devcpp: doesn't reload changed files,
+which is a major disadvantage. Otherwise
+quite nice. Built-in form designer quite
+tricky to use, doesn't seem to have a widget
+hierarchy so could be hard to select sizers
+etc. (Built with Delphi.) Windows only.
+Can add DB as a tool (from menu) but should
+make DB single-instance only so it shows
+the previous instance.
+
+Mingw Developer Studio: not actively developed
+since 2003. Windows and Linux.
+Comes with 2.4.2, need to find out how to
+easily integrate 2.5.3 (and above).
+No project templates, but can use DB to
+generate files. ***NOTE*** DB should also
+generate .rc file!!!
+Could add a breakpoint but couldn't see
+details of a variable, for example.
+The fold marks in the editor are a bit
+irritating and I couldn't find a way to
+switch them off.
+Again, doesn't autoload externally modified
+files, and no easy way to reload, so
+not very suitable for use with DB in that
+respect. Not open source so can't
+change source. Only suitable for Mingw.
+
+Chinook - not open source, but free.
+Bit of a hassle to download (login:
+Julian, hattie2000). Doesn't appear
+to install shortcuts.
+Fails initial check with
+'Can't read value of HKCU\Environment\path'
+Seems to work OK after that.
+No configurations: so can't switch between
+debug and release easily. Can't see how
+to query variables. Doesn't seem to show
+correct app source when click on filename
+in debugger. Seemed to use wrong project
+path (not what was specified: defaults
+to c:/home/cxprojects. Doesn't allow multiple
+file import, doesn't start from the project
+dir. Again, doesn't reload file, no command
+to do so.
+
+Visual MinGW: not very actively developed,
+a bit primitive, doesn't come with gcc/gdb
+(must be installed). Does seem to be a ReOpen
+command, but not automatic.
+
+GPS (Gnat Programming System): includes GVD
+(Gnu Visual Debugger) Horrible UI (GTK+).
+
+OpenWatcom C++ IDE: UGH!!! awful. Display glitches,
+top-level windows instead of child windows,
+unintegrated editor, ...
+
+What would it take to make DB into an IDE?
+
+1. Generate makefiles for popular compilers.
+2. Add arbitrary source files, rc files etc.
+   to project.
+3. Invoke makefile and output process to
+   window.
+4. Configuration editor: multiple configs,
+   could also include choice of compiler.
+   See other IDEs for required fields.
+5. Editor improvements: fonts etc. (see other
+   tools and wxGuide).
+
+Approx implementation time: 1-2 weeks for basics.
+
+- Would make DB more appealing for novices.
+- Would make wxWidgets more appealing for novices.
+- Great for the wxBook.
+
+Disadvantages:
+
+- no debugger, though could use Tk-based Insight for gcc.
+  Eventually, see how it's done in other tools
+  E.g. CodeDragon, DevC++, ...
+- people will clamour for more features e.g.
+  CVS. Will be engaged in battle with other IDEs
+  and may lose focus on GUIs and other projects.
+
+Need to figure out the prospect of other IDEs becoming
+much better. If they started having good dialog editors,
+then maybe I need to compete on the IDE front also.
+Is there a better front-end to gdb??
+Would VC++ users care about the IDE features??
+Maybe the makefile/project file generation.
+
+Note: reuse as much as possible from CodeDragon.
+Sort out CVS access problem/use anonymous CVS to
+grab stuff.
+
+========
+
+Configurations: could either do in the Settings
+dialog, or in a Configurations section. If
+in the project tree, easier to save the data
+as it's reasonably complex.
+
+
+Configurations
+
+   MinGW Debug
+   MinGW Release
+   BC++ Debug
+   BC++ Release
+   VC++ Debug
+   VC++ Release
+
+Could possibly show the makefile underneath the
+property sheet (or as a different tab)
+
+Let's do it in a Settings page as other apps do it.
+
+
+Configurations
+ --------------------
+|                    | 
+|                    | New...
+|                    | Delete
+|                    | Move up
+|                    | Move down
+|                    |
+|                    |
+|                    |
+ --------------------
+
+Options
+
+ ------------------------------------
+| Debug flags| -D__WXDEBUG__         |
+| Link flags |                       |
+| Includes   |                       |
+|            |                       |
+|            |                       |
+|            |                       |
+|            |                       |
+|            |                       |
+|            |                       |
+|            |                       |
+|            |                       |
+|            |                       |
+|            |                       |
+|            |                       |
+|            |                       |
+ ------------------------------------
+
+How will the configuration property editor work?
+Try to make it as generic as possible.
+
+Object representing the data and responding to
+changes in the editor (and supplying info such as
+colours)
+
+wbPropertyEditorData
+
+wbPropertyEditorWindow
+
+wbProperties
+
+=============================
+
+Storing structured info in pmProject is a problem
+at present. We need to be able to store a
+hierarchy of objects separate from the documents.
+Or, could it be a hidden hierarchy of documents?
+This would allow a lot of code reuse. Or a separately
+rooted hierarchy of documents, for project data.
+
+This could eventually replace the 'client data'
+approach.
+
+=========
+
+Configuration data: could have wbConfigDataDocument
+as a child of the root data node. Or assume config
+may be a hierarchy. Have wbConfigDataDocument node,
+then further nodes under that. Then it won't get
+confused with other data for the project. We just
+need to recursively collect all the wbConfigDataDocument
+data that have > 0 properties.
+
+
+When a project is created, should have the option
+to create default configurations for as many compilers
+as required. E.g. Select MinGW, BC++, VC++ 6.
+Debug and Release configs will be generated for each.
+
+From the Configurations dialog, adding a configuration
+allows the user to either:
+
+- choose a compiler and generate Release and Debug configs.
+
+or,
+
+- choose an existing configuration (if any) and create
+a new configuration based on that.
+
+Each configuration is based on a particular compiler.
+What if we want to use a different compiler? Can't!
+Since makefiles must be provided.
+
+The compiler name should be hardwired in a property,
+but the user can choose any name.
+
+NOTE: we should have global compiler path settings
+and be able use e.g.
+%CPPBINPATH% %CPPLIBPATH% %CPPINCLUDEPATH%
+What about multiple compilers? We could assume the
+compilers have different binary names, and set
+the whole path. For now, just set the path explicitly
+in the configs.
+
+=====
+
+
+Crash if newly created notebook (child of another notebook
+which is on a splitter) is cut.
+
+To reproduce:
+
+Create dialog with sizer and notebook under it.
+Create a panel under the notebook.
+Create a notebook under the notebook.
+Cut the 2nd notebook
+-> Crash.
+
+Only seems to happen for a notebook child of notebook.
+
+The parent notebook's OnRemovePage is called -> Reinitialise
+-> wxNotebook::RemovePage in for loop.
+
+Initially len is 2 (2 pages to remove).
+
+pmDocument::Unlink, called earlier, has called
+DestoryElements. So I suspect the page was destroyed
+without the notebook being aware of it.
+
+So in theory we should be able to reproduce this by
+deleting any notebook child.
+
+Hm, but in wbWindowProxy::DestroyElement we
+recreate the notebook without that page, then
+destroy the window, which should remove the page
+cleanly.
+
+So why in the 2nd Reinitialise is the page count 2?
+It should be only 1 since the page was removed in
+DestroyElement.
+
+REASON - wbNotebookProxy::DestroyElement is being
+called, not that for wbWindowProxy, so the removal
+from parent isn't being done. Need to execute
+same code in this function.
+
+====
+
+Working out how style settings work in wxSTC.
+In the wxSTC demo, g_LanguagePrefs/LanguageInfo gives 
+the styles in order expected by the C++ lexer.
+Then the types stored in LanguageInfo/styles can
+index into the actual styles structures (g_StylePrefs)
+which have nothing to do with the ordering of styles
+in wxSTC. The demo's style ids go from 0 - 29, but
+not all these styles are used in g_LanguagePrefs.
+
+So for DialogBlocks we need the following
+structures:
+
+wbLanguageInfo for each file type holding the name, filepattern,
+lexer, styles, folds(?)
+
+wbStyleInfo containing style info. Style name,
+colours, font settings.
+
+So our dialog will need:
+
+General:
+
+[x] Syntax highlighting
+[x] Folding
+[x] Indenting
+[x] Readonly initial(?)
+[x] Overtype
+[x] Wrapping
+[x] Display EOL
+[x] Indent guide
+[x] Line numbers
+[x] Long lines(?)
+[x] White space(?)
+
+Default font (global)
+
+Language:
+[ wxChoice  ]
+
+Styles:
+[ wxListBox/choice ]
+
+Style:
+
+Foreground colour
+Background colour
+
+[x] Possibly - whether to use the font for this style.
+(need to be able to specify 'use defaults')
+
+All these could be specified by clicking on the preview
+and selecting the appropriate font:
+
+Face name
+Point size
+Bold
+Italic
+Underlined
+Upper case
+
+Hidden
+
+[ Preview ] (use font previewer selection control: may need to
+extend to set foreground/background colour)
+
+How are we going to store these settings? Not in project
+file. Could store in registry, but there's a lot. So store
+e.g. in Documents and Settings or HOME, in
+wxFileConfig file. See how much of code in guidelib can be
+reused, but I think it scattered settings rather too
+liberally. Should be able to use hierarchical nature of
+wxFileConfig to stuff everything in one file.
+
+====
+
+Custom controls window
+
+Custom controls:
+
+[  wxListBox   ]  Add/Rename/Delete
+
+Derived from:
+
+[              ]  [ x ] Show properties from this class
+
+Description:       
+
+[              ]   
+
+
+Image:
+
+[ Image preview ] [ Browse...]
+[   Filename                 ]
+
+Include filename:
+[                             ]
+
+Hmm, do we need the below?? We're not going to be
+creating an independent class for this.
+
+Custom constructor parameters:
+
+[ wxWindow* parent, int id, const wxString& author ]
+
+Custom constructor arguments:
+
+[ %PARENT%, %ID%, $Author: anthemion $                           ]
+
+Default width:  Default height:
+[           ]   [           ]
+
+
+Properties:
+
+(Grid control)
+
+Name     | Type   | Editor    | Default |  Setter    | Getter    | XRC tag  | Description
+-----------------------------------------------------------------------------------------
+Author   | String | multiline | wxT("") | SetAuthor  | GetAuthor | author   | The author.
+
+Add/Rename/Delete/Up/Down
+
+If the Setter is non-null, the initial properties
+will be set using this.
+
+Styles:                    Extra styles:
+
+[ wxCC_HORIZ,wxCC_VERT ]   [                      ]
+
+Generated XRC handler filename:
+
+[                             ] [ Browse... ]
+
+
+Could we generate the XRC handler?? We know
+about styles, extra styles, setters, so should be possible.
+May need an extra window since there's so much info.
+The main settings window can summarise the function
+in an HTML window. The documentation can also be converted
+into an HTB file for reference in the HTML window. Nice!!
+
+Might need tabbed window to get everything in.
+
+Also: have Class Gallery browser, for classes categorised
+by:
+
+Lists
+Buttons
+...
+Sizers
+Advanced
+
+Could use a tree (as per Settings dialog). Show description,
+and image. Could also link to modal help for that class.
+Have list of links to related classes.
+Other info:
+Whether supported by XRC.
+
+Store in wxFileConfig classes so can be shared;
+have file management so can merge or load specific files.
+
+For simplicity, could not bother with grid, and have a list
+of properties.
+
+================
+
+How to generalise property editor class.
+
+Split data class into base and WithProperties version,
+to eliminate dependence on wbProperty.
+
+======
+
+How to use properties.
+
+Derive from foreign window proxy. Need a function
+to create a proxy of the desired base class, then initialise,
+copy the properties, then delete.
+
+Add custom properties.
+
+Code generation has to know about the base constructor:
+or add that to the custom class definition.
+
+CPP generation: generate calls for Setters.
+But can't generate code for base class :-(
+E.g. image setting etc. Will have to be done
+by custom code, constructor, or setters.
+
+XRC generation: generate tags where specified.
+
+Another thought: each proxy class could be
+custom-class aware. Simply call the relevant
+function for doing additional code-gen etc.
+
+ALSO: allow specification of event handlers.
+
+We need:
+
+Event type id
+Event macro
+Event class
+Default code
+Default function name
+Comment
+
+This could be a separate dialog, or maybe a tab.
+Could have tab for properties, too, and image.
+
+======
+
+For StartingBlocks (successor to DialogBlocks):
+
+Free for non-commercial use. Registered version
+gives you:
+
+- Ability to use for commercial projects
+- wxWizard editor
+- RC import
+- XRC import (or limit XRC import in some way)
+- Custom controls
+- No nag screens
+
+Also maybe (later):
+
+- code snippets
+- auto-complete
+- [wxPython generation]
+- extra controls, such as wxDockIt or rebar or...
+- help with MFC porting
+
+To make it an app that promotes wxWidgets and
+helps the beginner, we need to add:
+
+- tutorial (perhaps with PDF version)
+- makefile generation and building
+- building wxWidgets and samples
+- Friendly welcome screen, perhaps combined with
+  tools page
+- Tools page: can edit tools database
+- bundle various tools, e.g. poEdit, bakefile, wxCRP
+- Internet page with forum, list archives, bug tracker, etc.
+- XML specification of other components and
+  also wxWidgets distributions
+- Another page with showcase of applications. Again, can
+  be generated from XML. Can install with known apps/components,
+  then offer to go to web to update the list. Have searchable
+  page (by topic, platform, description, etc.)
+  Must have free standalone editor for this to encourage people
+  to submit their stuff.
+  Could have panel at top, scrolling HTML window below.
+- Have a MinGW edition, with compiler and Insight debugger
+- Have a VC++ edition, with precompiled libs and perhaps bundled
+  with wxVisualSetup (as a 2nd version of the bundle)
+
+Also need to replace the icons and revamp the UI a
+bit, to look much more sexy. And redo web site.
+
+Must be able to detect common setup problems and suggest
+changes, e.g. check include paths such as setup include path
+against existing include paths, maybe looking for alternatives
+or suggesting to build wxWidgets.
+
+Can consider using compoments from here: http://homepage.mac.com/codonnell/
+for e.g. getting files from ftp sites.
+
+Introductory page could have:
+
+- What compiler do I need?
+
+- What other tools do I need?
+
+- How do I install wxWidgets?
+
+- How do I start writing my own app?
+
+- How do I get help on wxWidgets?
+
+- How do I get help on StartingBlocks?
+
+linking into manual, or may be to an in-situ page
+with explanation + list of further topics (web or
+manual)
+
+
+====
+
+Put high and low-level settings in config. Use %AUTO%
+to represent auto-generated settings.
+Have "Show expanded property" to show what the
+actual thing would look like. Implement using
+GetExpandedProperty or similar virtual function.
+
+To compile wxWidgets: further functions for
+each template that know how to invoke wxWidgets
+for the current app configuration. So, select
+app configuration, compile wxWidgets. Can also
+have "Compile wxWidgets for all configurations."
+
+Could have extra property: "wxWidgets invocation"
+which is normally %AUTO% but could be e.g.
+%AUTO% EXTRATHING=1
+
+=====
+
+Need new Settings page for paths.
+Or, combine it with external tools page.
+
+Need:
+
+wxWidgets path
+MinGW path
+VC++ path
+...
+
+DB could auto-search the computer for all tools.
+But may take too long. Just specify.
+Could use another property list.
+
+Have Paths with property list, for wxWidgets
+and predefined compilers. Can add paths
+and use them as variables in settings, for
+example global Include paths. Store in wxConfig.
+
+AUTO-CHECKING: have button to check that the
+current configuration matches the settings in
+the wxWidgets config.* file. User can adjust
+setting to match. Can be overridden on command
+line though, so maybe if invoked via DB, there
+shouldn't be any mismatch.
+
+Notes on using MinGW
+====================
+
+Must use MinGW's make, and NOT have MSYS in
+the path.
+
+-------------------
+
+The bin dir should be enough for MinGW (plus the
+DialogBlocks bin dir). E.g.
+
+c:\apps\mingw2.0.0-3\bin
+
+We need a strategy for how we gather the appropriate
+paths for compilers.
+
+Could have a dialog for 'find compiler path'
+and the template is responsible for checking
+correctness for this compiler.
+
+Please browse for the root path for the
+compiler MinGW.
+
+[                    ] Browse...
+
+[OK]
+
+Then calls template function:
+
+bool CheckPath(const wxString& path);
+
+Could have
+
+wxString SuggestPath();
+
+=====
+
+How do we know when to regenerate the makefile?
+
+Every time we build? Or if the save time on the project
+is newer than the makefile? The real cases are:
+
+- the configurations changed;
+- files were added or removed.
+
+So, with each configuration, can keep a list of
+the files at the last makefile generation point.
+Also if a configuration changes, 'dirty' a flag in
+the configuration. So if any of these have changed,
+regenerate the makefile.
+
+====
+
+TODO: put VC++ compiler include paths in makefile.
+
+====
+
+TODO: gcc/MSW: note that a reason for failure may be existing
+tools on the path, e.g. old sed.exe. Particularly
+when executing a further configure/make, which presumably
+shells out and gets the current env values.
+
+Actually, this seems not to be the problem: the /c/... syntax
+seems to cure it. So apply this syntax properly.
+
+=====
+
+Need standard configuration chooser.
+
+How do we specify combinations of options?
+
+wbConfigOption
+  wxString m_name
+  wxString m_value
+
+wbConfigPermutation
+  wbConfigOption x N
+  wxString m_name;
+
+List of permutations
+
+So we set up the permutations and associate each
+with a checklistbox item. For each in list, if
+checked, create the permutation, prepending the template
+name. So, create the doc, then apply all the config options.
+
+====
+
+Adaptations for Personal Edition
+=================================
+
+Names:
+
+1) DialogBlocks Personal
+2) DialogBlocks Professional
+
+Differences:
+
+Can distribute commercial apps with it;
+Wizards can have > 5 pages
+Custom control facility: can add more than one custom control
+REMOVE RESTRICTION OF 30 ELEMENTS
+Can create > 30 top-level elements per project (?)
+RC import
+ImageBlocks
+Occasional nag screens removed (make them less frequent)
+
+Could also:
+
+- generate 'DialogBlocks personal' in each header
+- remove some classes, e.g. wxSashWindow, wxGrid
+- implement 'find in files', only in Pro
+- allow multiple project files only in Pro (and therefore
+  copy and paste between projects)
+- restrict number of elements per dialog to 100?
+
+Pros and Cons
+-------------
+
+Pros:
+
+1. Because a productive tool is more readily available, more people will
+   end up using wxWidgets, expanding the market for DB and others.
+   It will help to eliminate some of the severest criticisms of wxWidgets
+   (no free dialog editor, no makefile generation).
+
+2. More people will use DialogBlocks and may be tempted to upgrade. In
+   the long term, people will recommend what they're familiar with,
+   so going to a company, will recommend DB.
+
+Cons:
+
+1. Will lose sales from non-commercial customers, e.g. Universities
+   (although some Uni work may count as commercial and so they may pay).
+
+2. Detraction from wxDesigner, unless wxDesigner does the same.
+
+3. More of an honour system: commercial users may end up not paying.
+
+Need ideas for ensuring people upgrade.
+
+1. Ensure 'for non-commercial use' is prominently displayed, e.g.
+in the titlebar or status bar.
+
+2. Ensure very attractive (but not essential) features are in the Pro.
+
+3. Give something away. E.g. raise price to say, £60 (the price of
+   the DB/HB bundle) and give HB away. How about free copy of W.C.
+   download too?
+
+
+
+
+======
+
+1 distribution = package*
+package = component*
+component = configuration*
+
+Package specification:
+
+Name: string
+Release number: string
+Description: string
+Screenshots: urls (comma-separated)
+Type: string. Application|Library|Fragment|Document
+Binary: string yes|no
+Source: string yes|no
+Language: C++, Python, ...
+License: string
+License type: string. Free|Commercial|Shareware
+Domain: string. E.g. Graphics, Commerce (comma-separated)
+Keywords: string. (comma-separated)
+Cost: string.
+Authors: string (comma-separated)
+State: string. alpha/beta/final
+Organisation: string
+Organisation web site: string
+Bundle web site: string
+Bundle RSS feed: string
+Component download locations: string (comma-separated list)
+OS: string (comma-separated list). One of: Windows,Linux,MacOS
+Supported wxWidgets versions: string, e.g. 2.4-2.5.4
+Platforms: string (comma-separated list). One of Any, __WXMSW__, __WXGTK__,
+  etc.
+
+Make method: string (comma-separated for alternatives). Can be:
+  configure, makefile
+Install location Unix: string (comma-separated for alternatives). E.g. %WXWIN%/contrib,%CUSTOM%
+Install location Windows: string (comma-separated for alternatives). E.g. %WXWIN%/contrib,%CUSTOM%
+Install location Mac: string (comma-separated for alternatives). E.g. %WXWIN%/contrib,%CUSTOM%
+Install command Unix: string. A command (Python? shell?) executed after unarchiving.
+Install command Windows: string. A command (Python? shell?) executed after unarchiving.
+Install command Mac: string. A command (Python? shell?) executed after unarchiving.
+Compile commands
+  Linux gcc: string. E.g. cd %INSTALLDIR%/%BUILDDIR%; configure; make 
+  VC++: string. E.g. cd %INSTALLDIR%/src; make %WXMAKEOPTIONS%
+  ...
+
+The compile commands can be executed any time, in order to compile
+for a particular configuration. Lots of variables can be used,
+to specify e.g. a unique build dir for a particular configuration.
+E.g.
+%TOOLKIT%: msw
+%DEBUGLETTER% d (absent if release)
+%DEBUGWORD% debug, release
+%UNICODELETTER% u (absent if ANSI)
+%UNICODEWORD% unicode, ansi
+
+Bakefile path: string (empty if not using bakefile). Comma-separated to indicate several bakefile
+  locations. Each location can contain .bkl files.
+Makefile path: string
+Makefile type: string (gmake, nmake, wmake, bmake, etc.)
+Include path:
+Source path:
+
+Documentation: string. e.g. %INSTALLDIR%/docs/thing.pdf,%INSTALLDIR%/docs/thing.htb,%INSTALLDIR%/docs/thing.html
+
+FOR EACH COMPONENT WITHIN THE LIBRARY/BUNDLE:
+
+Component name: string (human-readable name)
+Component class: string (optional name[s] of class[es])
+Component language: C++, Python, ...
+Component description: string
+Component screenshots: urls (comma-separated)
+Component location: string (executable location, or library dir name)
+Component filename: library or executable filename (no path). With variables for current configuration.
+Component include path: e.g. %INSTALLDIR%/mycomponents/include
+Component include file: e.g. thing.h
+Component source files: e.g. %INSTALLDIR%/src/thing.cpp
+Component documentation: e.g. %INSTALLDIR%/docs/thing.pdf,%INSTALLDIR%/docs/thing.htb,%INSTALLDIR%/docs/thing.html
+
+FOR EACH CONFIGURATION IN COMPONENT
+
+Configuration name: string, e.g. Debug Ansi DebugUnicode DebugAnsi
+Configuration build dir
+Configuration output file: e.g. library, executable: with variables for options e.g. %BUILDSUFFIX%%UNICODESUFFIX%
+Configuration options: string, e.g. BUILD=debug,UNICODE=1,WXUNIV=0
+Which wxWidgets version??? Range?
+Compiler?
+Location?
+Configuration description:
+Compile commands (either one per configuration, or multiple compiler commands per configuration,
+as preferred by the package author):
+  Linux gcc: string. E.g. $CHANGEDIRECTORY %INSTALLDIR%/%BUILDDIR%; $CONFIGURE; $MAKE
+  VC++: string. E.g. $CHANGEDIRECTORY %INSTALLDIR%/src; $MAKE %WXMAKEOPTIONS%
+
+Minimize number of configurations:
+
+Specify compiler, platform
+and then within these, options: BUILD, UNICODE, ... are supplied
+by the tool.
+Could have 'acceptable options'.
+
+N.B. two phases: configure/bake, then makefile invocation.
+
+
+(Note: commands are semi-colon separated and are composed into suitable
+scripts or sequences according to platform. There are standard commands so
+the tool can interpret them itself without needing a real script. The above
+suggest using $ to prefix a standard command. This needs further thought.)
+
+Later, add dependency specification. Should packages have unique identifiers,
+as opposed to just names? E.g. AnthemionDialogBlocks (case insensitive).
+
+================
+
+Further standards required:
+
+- Have a standard path for putting components, that can be adjusted by
+  IDE tool.
+
+- Names for compilers, platforms, etc.
+
+- Central registry independent of IDE/whatever tool; so an installer
+  can write the component info, or the IDE:
+
+  - name
+  - download site: XML file, OR the bundle
+
+  Optionally (since may not be installed):
+
+  - where installed
+  - how to uninstall (or in XML file)
+
+Tool can poll XML files on web and notify user of new releases.
+Tool can write RSS file, with link to itself.
+Must update itself from the web site before downloading something.
+Allow to download different versions of the component/bundle.
+Maybe backup previous version... undo.
+
+%INSTALLDIR%/bundlename/%VERSION%/component
+%INSTALLDIR%/install/
+
+Component archive types:
+
+zip
+.tar.gz
+.tar.bz2
+.exe -> copied to install, then run. Tool waits for completion,
+then reads info. Could find changed installs by reading
+registry or reading XMLs (or both).
+
+
+RSS HTML could have link to file format to download
+package.
+
+Example components:
+
+wxWidgets source with several standard configurations. Is each configuration
+a component? Or single component, multiple configurations.
+
+===============
+
+Implementation  of packager
+---------------------------
+
+Package Manager first screen:
+------------------------------
+
+Left side: URL/folder for retrieving package defs.
+Controls for filters: keywords, wxWidgets version,
+platform, license type. Button: [Get packages] for
+downloading package files, filtering, and displaying
+them in the check listbox.
+
+Check listbox for the filtered results, and
+under it, buttons: [Edit...] [Refresh] [New Package...]
+Refresh button downloads/redisplays the selected
+package(s).
+
+On right side: description window on top,
+web browser window underneath. Can click on
+[Web site] button to show web site: or on
+non-Windows/Mac platforms, show web site in
+new browser window.
+
+The package manager GUI is implemented as classes
+that can be used in any app, and uses the lower-level
+package management classes.
+
+Also need settings dialog for:
+
+- specifying package folder
+- specifying preferred location to download package definitions
+
+From menubar, can:
+
+- import from PAD file
+- export to PAD file
+- upload definition(s)
+
+Package Editor
+--------------
+
+
+
+
+===============
+
+Generating dependency information: should it be included from makefile,
+or generated in makefile? Probably the latter.
+Problem: if dependencies change, makefile must be regenerated.
+So, need to keep track of dependencies and when they change.
+Could examine makefile, or just keep list of dependencies for each
+file and check them before each build.
+
+Limit dependencies to project hierarchy. Later, add dependency
+path to configuration (or project) so anything that is in the
+search path _and_ dependency path gets included.
+
+
+====
+
+How to interrupt gdb's child process:
+
+This is how I made it work. It may not be the only way, and may not even be
+the best way to do it, but it worked for me. Disclaimer: I don't know
+whether this will work on Cygwin or not - I used the mingw gdb on Windows
+and that has to be handled differently.
+
+You need to create a pseudo-tty and connect gdb's I/O to the slave side of
+it. Your program will attach to the master side. You also need to use the
+tty command (or the -tty command-line option) to set the terminal for the
+inferior to the pseudo-tty. You may need to set some terminal options via
+tcsetattr() to get everything to work right. For one, you'll probably want
+to disable echoing of input. Before execing gdb, the child part of your
+fork() will need to set up the pseudo-tty as the controlling terminal for
+the process, and become the process group leader.
+
+See the xemacs sources (process-unix.c) for more details.
+
+Regards
+Arnab
+
+> From: Marco Zandonadi
+> Subject: How to interrupt GDB from outside?
+>
+> Hello,
+> I'm writing a C program that drives GDB 5.3 under
+> Linux and Cygwin. I succesfully execv'd GDB and
+> redirected its I/O using dup2 (): my program can now
+> send commands to GDB and parse their output.
+
+> My problem is that I didn't succeed in having my
+> program interrupt GDB (like a human would with ^C). I
+> tried sending a SIGINT signal from my program to GDB
+> with kill () but it didn't help: GDB does not stop
+> running the debugged program, it simply ignores the
+> SIGINT. The behavior is the same under Linux and
+> Cygwin.
+
+JACS: possibly another way is to find the child processes
+of gdb and kill the child. Not very important since can
+quit app (or gdb) and set breakpoints.
+
+
+====
+
+To decompile CHM file just use
+
+hh -decompile <folder> <chm>
+
+====
+
+wxGridBagSizer
+Presumably, add spacers to initialise grid, then replace spacers with
+controls when dragging.
+
+In DialogBlocks, need to specify an item's position (x,y) and
+span (sx, sy). Problem: How to do this? Presumably add these
+properties to the proxy when adding under a grid bag sizer,
+and delete them when removing (or copying to a different sizer).
+
+=====
+
+Need to check for clashes when changing span.
+Use CheckForIntersection.
+
+
+======================
+
+makefile notes: the following is an example of a tailored
+DB makefile to reduce hard-wiring. Can use WXWIN external variable.
+Might also have WXBUILDDIR variable.
+
+# debug
+ifeq ($(CONFIG),debug)
+WXWIN:=$(shell echo $(WXWIN))
+TOOLCHAINNAME=gtk2d
+WXBUILDDIR=$(WXWIN)/GCCBuildDebugGTK2
+WXVERSION:=$(shell echo `$(WXBUILDDIR)/wx-config --version`)
+CXX=g++
+RESCOMP=windres.exe
+RCFILE=sample
+RESOURCEOBJECT=
+MACRESOURCECMD=
+MACPACKAGEINFO=
+OUTPUTPATH=DebugGTK2
+OBJECTPATH=DebugGTK2
+PROGRAM=sample
+LIBS=`$(WXBUILDDIR)/wx-config --inplace --exec-prefix="$(WXBUILDDIR)" --libs`
+LINKERFLAGS=
+WARNINGFLAGS=
+OPTFLAGS=
+DEBUGFLAGS=
+LIBPATH=
+CPPINC=`$(WXBUILDDIR)/wx-config --inplace --cxxflags`
+LDFLAGS=$(LIBS) $(LIBPATH) $(LINKERFLAGS)
+GCCFLAGS=-ggdb
+CPPFLAGS=$(CPPINC) $(GCCFLAGS) $(DEBUGFLAGS) $(OPTFLAGS) $(WARNINGFLAGS)
+LIBDIRNAME=$(WXBUILDDIR)/lib
+RESPATH=--include-dir "$(WXWIN)/include" --include-dir "$(WXWIN)/contrib/include" --include-dir "$(WXBUILDDIR)/lib/wx/include/gtk2-ansi-debug-static-2.5"
+
+# release
+else
+
+=============================
+
+Useful link for STC stuff (matching braces, autocomplete etc.):
+
+http://www.flamerobin.org/dokuwiki/doku.php?id=wiki:stc
+
+=============================
+
+Fixing non-layout of deeply embedded panels in a frame:
+
+DOESN'T SIZE THE PANEL because the size is the same as before
+i.e. even if you resize the frame, it doesn't guarantee that the
+panels inside will change size. Recursively laying out seems to
+fix it.
+
+Trying to fix sash position problem:
+
+The sash position is not being honoured because at the time
+the splitter window is created, it's not big enough (about 100
+high). We don't know when the windows will have resized.
+
+The ordering of idle-time checks in a nested splitter could affect
+the splitter setting.
+
+OnSize is causing the sash position to be set again,
+overwriting the previous value.
+The outer splitter is setting the size (once the inner
+splitter has been created) but the outer splitter doesn't
+have its full height yet. So we need to split the window
+(causing the resize of inner splitter) only when this splitter
+has achieved its full height. But how to do that? It won't get the
+full height until layout is complete. So... as a workaround,
+create windows at a large size initially. This still doesn't work.
+Need to think of another solution, e.g. freezing sash pos,
+or applying the sash positions recursively when a hierearchy
+has been laid out. But this won't work for user code though.
+
+==============================================================
+
+Further wxGridBagSizer support
+
+- Moving. We can move windows by dragging now, but need to be able
+  to easily move sizers/spacers within cells. One possibility is
+  copy and paste. Right-click and cut, then right-click and paste
+  elsewhere. However, we need to be able to choose to cut either
+  the window that the mouse is over, or the top-level element within
+  the grid cell.
+
+- Cell span. Have menu items for increasing or decreasing the cell span
+  in each direction.
+
+- Inserting space. Allow for inserting a blank column or row by moving all
+  items to the right or down.
+
+- Changing size. Could use menu, but easier if there's some other method
+  e.g. keyboard shortcuts plus toolbar buttons. Could have drop down menu
+  with Increase Width, Decrease Width, Increase Height, Decrease Height.
+  But even better would be dragging handles or similar method. Say
+  Shift-Drag; also shift-up, shift-down, shift-left, shift-right.
+  Shift +/- could be used for changing size in both directions.
+
+- What about dragging a group of items? Tricky, especially w.r.t.
+  finding an unoccupied cell. Would be handy to do e.g. Ctrl-arrow
+  to move one or more items around.
+
+- Choosing a new item for a cell. Could have a modal selector
+  with all available items, say in a tree, with an HTML description on the right
+  or underneath. Would need to know which were valid for the current
+  context. Could also click on a cell to select it, then choose
+  an item from the usual menus (or use shortcut). Would be simpler
+  to do this initially.
+
+Problem for doing operations with multiple items, such as
+inserting or deleting columns/rows. However, we could implement
+it as a separate command. Or, we could implement separate
+states, which would be more flexibility.
+
+===
+
+Crash on exit bug.
+
+Not wxIE related, since switching this off doesn't
+eliminate the crash.
+
+Is it related to the combination of windows?
+Or maybe the uxtheme change?
+
+We could try CVS snapshots in a binary chop.
+Set WXWIN to e.g. wx2snapshot/wxWindows
+and make a plan. Start with (say) 3 weeks
+before 2.6.1, then go up to 2.6.1.
+
+Fixed (helpchm.cpp)
+
+====
+
+Bug - nested sizers wrong within editor (OK in preview)
+OK if the inner notebook has a page whose size is
+determined by one of its own pages. So it looks like
+we're always doing a fit to contents in notebook pages.
+
+It's also OK if the top-level dialog is _not_ fit to content,
+i.e. a fixed size.
+
+The trouble seems to be here:
+
+void wbNotebookProxy::DoLayout()
+{
+    wbWindowProxy::DoLayout();
+
+    if (GetWindow())
+    {
+        wxSize specifiedSizeRaw = GetSize(false); // no unit conversion
+        wxSize specifiedSize = GetSize(); // unit conversion
+
+        wxSize actualSize(GetWindow()->GetSize());
+        wxSize szBest(GetWindow()->GetBestSize());
+        
+        wxSize sz;
+        if (specifiedSizeRaw == wxSize(-1, -1))
+            sz = szBest;
+        else
+            sz = specifiedSize;
+
+The actual size is 199, 299, specified size is -1, -1, and best size
+is 27, 45 (clearly too small). But it's the best size that's
+used, even though we may well be wanting to adjust the page according
+to the parent's size. How do we know whether we want to use best
+or parent size?
+
+=====
+
+Supporting wxStdDialogButtonSizer
+
+Need to regenerate whole sizer when changing button flags since
+has to call Realize().
+Consider how future potted sizers/fragments can work in
+similar way.
+
+Must push button handlers after Realize() is called.
+Do we have separate proxies for buttons, or do we simply
+treat it as a black box? Having proxies might cause
+unnecessary code generation.
+
+OK, this approach was wrong for these reasons:
+
+- we need to be able to customize buttons, incl. help and even member variables
+- user may wish to add further buttons
+- we need to be able to add event handlers to buttons
+- we need to be able to specify which is affirmative, negative, apply etc.
+  (but this could be done with separate properties in the std button sizer,
+  or indeed not at all)
+- we need to be able to select a default button.
+
+So instead, we could either:
+
+(a) make the user create all the buttons,
+(b) create the buttons automatically but let them be customized.
+
+Hm. We could disallow addition of different buttons
+(since I don't think this is really intended anyway,
+although could do it in code after Realize is called).
+Need to be able to specify that controls are 'locked'
+for some kinds of editing, e.g. deletion, id name change,
+dragging, while can be edited for event handlers.
+
+So. When we recreate the sizer on e.g. checking wxID_CANCEL,
+we need to see whether button proxies need deleting.
+Do button proxy generation as usual, BUT don't generate
+the addition to sizer. Could do this in wxButton code
+checking the sizer's parent.
+
+Hm. What if we want bitmap buttons? Could support this later
+with a single property (use ALL bitmap buttons).
+
+Must make sure that creating proxies doesn't cause a button
+to get the selection every time it's recreated.
+
+Now we have locked deletion and dragging, how about
+editing Id name and Id value? Can simply check for
+parent sizer again. Or, in OnAddChild, make Id name
+read-only.
+
+
+
+
+=====
+
+Other controls to support: wxMediaCtrl, wxListbook, wxPropertySheetDialog,
+(wxSTC)
+
+===
+
+Problems with refresh.
+
+- Add a frame, splitter window, then notebook.
+  The notebook won't be resized to the splitter window
+  until refresh the frame.
+
+Problem may be in wbFrameProxy::Layout, where children
+of client are laid out. I.e. notebook is laid out
+after splitter, so doesn't know its size. What if we
+were to lay out children first, then frame?
+
+We do the layout to e.g. make sure buttons are
+repositioned on a panel.
+
+If we remove the recursive layout of items in wbFrameProxy::Layout,
+then if we have
+  frame -> vbox -> splitter -> notebook -> panel -> vbox -> various buttons
+
+the buttons in the panel are not laid out correctly when adding
+or deleting, unless it changes the size of the panel (forcing layout).
+(N.B. splitter window must be set to -1, -1 or keeps to 100, 100)
+
+The basic problem is that wxWidgets layout doesn't always work
+after the initial size, since the resize is relied on to trigger
+layout, and if the size doesn't change, layout doesn't happen because
+further sizing is optimized out for windows whose size is already
+the requested size. Maybe it's time we added a no-optimize mode
+inside wxWidgets, so sizing always happens. Of course, this
+must be switchable for a particular time or hierarchy.
+
+Hm. That doesn't help either when switching optimization off in wxWidgets.
+May or may not be related to deferred moving.
+
+Restored layout for client of frame. Works OK for fit-to-content,
+but not if we have fixed size. Trouble is that we do this:
+
+- fit the notebook -- goes small
+- layout the splitter above -- done by setting size, but
+  the size is the same so no layout. Need to explicitly
+  do the layout (hm, don't we do this anyway?)
+
+Hm. Why does wbWindowProxy::DoLayout do nothing if there is
+no fit-to-content? It gets called by wbProxy::RecursivelyLayout.
+For wbSplitterWindow it should call SizeWindows, or UpdateSize().
+
+This helps, but now get refresh problems do to outline being
+painted, then the panel resizing (being fit to content), then
+being resized again by splitter. Could simply refresh the
+whole thing again. Doesn't work. Trouble is that the
+splitter is resized in OnIdle, after the dialog panel's
+OnPaint has drawn the outline, and a refresh isn't
+done by the resize. Why not? Should definitely repaint
+on size. Make sure correct flag is passed. Doesn't work.
+
+But we need to prevent quite so much spurious resize,
+i.e. the whole hierarchy being sized to fit and then
+sized back again if being sized to the top level.
+
+Refresho caused probably by parent of sizer changing
+size of splitter window and its contents _after_
+sizer has had chance to update its size. Could update
+all splitter sizes after doing layout, before
+paint event gets processed. Yay! This does seem to work.
+
+Next problem: splitter inside splitter.
+Inner nested splitter doesn't split.
+Now fixed in editor and C++ preview using
+recursive sash setting code. Need to apply this
+to XRC and also code generation, whenever there
+are nested splitters, after Fit is called.
+
+===
+
+Strange behaviour of variable editor. Not only
+does the type selection event sometimes not trigger,
+but then when clicking on another item, the
+value is not correct (old value instead of selection)
+
+Possibly we need to set the combobox selection
+as well as set the text when we set the type value.
+Otherwise theoretically the selection could be
+the same as before and therefore no event is
+sent -- try to reproduce. Doesn't really
+explain why the wrong value is obtained from
+the combobox.
+Aha -- could probably cure it by resetting the
+combobox internal selection variable when
+a text value is set.
+E.g.
+                    
+                    // Suggested fix for not receiving selection event
+                    // after have set the text explicitly
+                    if (param == CBN_EDITCHANGE)
+                        m_selectionOld == -1;
+
+but should this be in SetValue or in event HandleCommand?
+
+OK, to reproduce, select m_customColours with erroneous
+wxString. Then select m_restrictHTMLSize with correct bool.
+Then switch to m_customColours and select bool. Should
+produce no event. Then switching back to m_restrictHTMLSize
+shows that wxString was obtained from the control, when
+it showed bool.
+To reproduce, may need to click on combobox first.
+Ah... so might possibly be my custom event handling.
+
+===
+
+Problem. We want to allow items to be dropped into
+sizers, and pasted as children, but in HelpBlocks
+and other apps we don't want the item to be a child
+by default. So need to reverse the default behaviour.
+Could introduce a concept of preference:
+check it is *possible* to put A into B and A before/after
+B, but if both are true, call virtual function to determine
+default behaviour. Should this function be in the project,
+or parent doc? Latter.
+
+===
+
+Saving as better XML. If we can save as binary attributes,
+we should be able to save as XML.
+
+Start of project:
+
+<?xml ...?>
+<project>
+
+<project-settings>
+    <attribute name="title" type="string">Blah</attribute>
+</project-settings>
+
+<documents>
+    <document>
+        <attribute name="title" type="string">hello</attribute>
+        <attribute name="filename" type="string">blah</attribute>
+        <document>
+            <attribute name="title" type="string">hello</attribute>
+            <attribute name="filename" type="string">blah</attribute>
+        </document>
+    </document>
+</documents>
+
+</project>
+
+Alternatives:
+
+        <attribute name="title" type="string">hello</attribute>
+        <string-attribute name="title">hello</>
+        <int-attribute name="id">123</>
+
+For speed, could use wxBufferedOutputStream.
+Must distinguish between old and new XML types.
+Check how other XML files are marked.
+
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<resource xmlns="http://www.wxwidgets.org/wxxrc" version="2.3.0.1">
+
+
+</resource>
+
+Could load whole thing into wxXmlDocument first, and see
+whether it's an old-style XML file.
+
+***
+
+Andreas Goebel:
+
+Hi Julian,
+
+thanks for the new version.
+
+One thing I am missing for ages (because I use DB as an IDE, I use 
+nothing else anymore...) is brace matching.
+
+In one of your posts you wrote that you are using the Scintilla 
+Framework anyway, so this would be not so very difficult, I think, 
+wouldn´t it?
+
+In one of my apps I use the
+
+EVT_STC_UPDATEUI ( wxID_ANY, MySTC::OnUpdateUI)
+
+event, with this simple function
+
+void MySTC::OnUpdateUI(wxStyledTextEvent &event){
+    //wxString blah(event.GetText() );
+    //wxMessageBox(blah);
+    int p = GetCurrentPos();
+    char brace = (char) GetCharAt(p);
+    if ( (brace ==  '(') || (brace == ')') || (brace == '[') || (brace 
+== ']') || (brace == '{') || (brace == '}')   )
+    {
+        wxString message;
+        int pos = p;
+        message << pos;
+        //wxMessageBox(message);
+        int match = BraceMatch(pos);
+        if (match == wxSTC_INVALID_POSITION)
+            BraceBadLight(pos);
+        else
+            BraceHighlight(pos, match);
+    }
+    else if (p>0){
+        p--;
+        brace = (char) GetCharAt(p);
+        if ( (brace ==  '(') || (brace == ')') || (brace == '[') || 
+(brace == ']') || (brace == '{') || (brace == '}')   )
+        {
+            wxString message;
+            int pos = p;
+            message << pos;
+            //wxMessageBox(message);
+            int match = BraceMatch(pos);
+            if (match == wxSTC_INVALID_POSITION)
+                BraceBadLight(pos);
+            else
+                BraceHighlight(pos, match);
+        }
+    }
+   
+}
+
+***
+
+How to execute a command. Asynchronous is easy since
+is already done by wbApp::Execute.
+
+What about Synchronous?
+
+I think we should still call wxExecute with ASYNC,
+but only continue when OnTerminate is called.
+But how we do we manage that? Especially if
+we're just about to write to a file, or save
+a project. So we need to go into an event loop,
+with a time-out. Put time-out in command definition.
+If a process is already running, must go into
+a loop first waiting for it to finish, or ask
+user. E.g. "Wait for existing process to end?" Yes/Cancel
+
+Note that wxMac doesn't have wxEventLoop;
+use:
+
+    while ( test )
+    {
+        wxTheApp->MacDoOneEvent() ;
+        // calls process idle itself
+    }
+
+So we have something like
+
+...
+do loop while existing process still executing (or timeout)
+while find applicable custom cmd
+    execute custom cmd
+    do loop while this process still executing (or timeout)
+continue
+
+***
+
+Linking statically with specific libs:
+
+gcc test.c -o test ... -Wl,-static [gtklibs] -Wl,shared [other libs] 
+
+Try linking statically with GTK+, X11.
+
+***
+
+Resources section of project file. Allow user to add images, text files, XRC files
+and will be zipped up when project is built, either using makefile or just whenever
+build is invoked. DB generates code to access this zip (see AnthemionApp).
+
+Anything else needed? If specify resource prefix, should just work.
+_But_ how does one specify absolute dir of zip file? See previous correspondence
+about this on anthemion-devtools.
+
+-----
+From: Tom Palan <smirnov@gmx.at>
+Sender: anthemion-devtools@yahoogroups.com
+Date: Sat, 01 Oct 2005 05:02:34 +0200
+Subject: Re: [anthemion-devtools] howto use XRC with bitmap-resources  in
+ zip-file
+
+hi julian,
+
+i went another route solving this problem, and i think it is the most 
+elegant for now:
+
+i derived a class from wxZipFSHandler, handling URL's with a "ziprel" type.
+the new url's (which i set in DialogBlocks as resource prefix) have the 
+form: "file:/unusedpath#ziprel:"
+the new handler class substitutes the location with the 
+resource-file-path supplied by my wxApp-class,
+like: "file:/home/tom/APP/res/res.dat#zip:"
+then the original OpenFile function from wxZipFSHandler is called to 
+load the file, etc.
+
+the "substitution" is currently a little sloppy, but it works for me.
+you could add some real substitution mechanism, with placeholders like 
+"$RESFILE1", etc.
+
+the downside of this method is that it has to be implemented for every 
+handler-type seperatly, so i have no idea if something like this would 
+integrate smoothely into wxWidgets.
+
+here's the source:
+
+Implementation:
+
+bool wxNewZipFSHandler::CanOpen(const wxString& location)
+{
+    wxString p = GetProtocol(location);
+    return (p == wxT("ziprel"));
+}
+
+wxFSFile* wxNewZipFSHandler::OpenFile(wxFileSystem& WXUNUSED(fs), const 
+wxString& location)
+{
+  wxString newLocation;
+  wxFileSystem fs;
+
+  newLocation = wxGetApp().GetAppResFile() + GetRightLocation(location);
+
+  return wxZipFSHandler::OpenFile(fs,newLocation);
+}
+
+------
+
+What about instead, doing a substitution when the XRC file is loaded?
+Could have a list of substitutions in wxXmlResource, either static
+or non-static. If not present, substitutions will not be made, so
+should not significantly slow it down. Substitutions will be done in
+all bitmap/icon specifications.
+
+AHA - wxXmlResource has a filemask parameter, which may be the
+zip file to use.
+
+
+***
+
+Loading .vcproj when converting from 7 to 8:
+
+The following error has occurred during XML parsing:
+
+File: C:\Program Files\DialogBlocks 2.05\Samples\Acme\Acme.vcproj
+Line: 17
+Column: 45
+Error Message:
+System error: -2147154677.
+
+The file 'C:\Program Files\DialogBlocks 2.05\Samples\Acme\Acme.vcproj' has failed to load.
+
+At line 17 we have:
+
+			ATLMinimizesCRunTimeLibraryUsage="FALSE">
+
+Try removing this attribute in the project file.
+
+OK, can now generate valid vcproj for 8.
+
+Linking fails with this:
+
+------ Build started: Project: Acme, Configuration: Debug Win32 ------
+Linking...
+CVTRES : fatal error CVT1100: duplicate resource.  type:MANIFEST, name:1, language:0x0409
+LINK : fatal error LNK1123: failure during conversion to COFF: file invalid or corrupt
+Build log was saved at "file://c:\Program Files\DialogBlocks 2.05\Samples\Acme\DebugMSW\BuildLog.htm"
+Acme - 2 error(s), 0 warning(s)
+========== Build: 0 succeeded, 1 failed, 0 up-to-date, 0 skipped ==========
+
+It must be automatically including the manifest.
+
+Adding:
+
+#define wxUSE_NO_MANIFEST 1
+
+before #include "wx/msw/wx/rc"
+
+does it. Check wx-dev for correspondence on this. Aha - wxWidgets CVS cures it;
+so need to add notes about how to fix it in earlier versions.
+
+***
+
+Hi Julian!
+
+There is one more problem with the DB 2.07 Beta Unicode.
+
+DB doesn't work properly with source files if their encoding differs from "Settings->Project::Source Encoding"
+Situations, in which the problem occurs, are listed below:
+1. Creating a new project (for example. A project contains russian strings, but user has forgotten to set up "Settings->Project::Source Encoding" to "windows-1251")
+2. Migrating a project from DB 2.05 (or lower)  to DB 2.06 (or higher).
+Possible solutions (in my opinion):
+1. Use default OS locale for source encoding as default value of the "Settings->Project::Source Encoding".
+2. Let user to choose desired encoding in the Create Project Wizard during new project creation or through dialog after loading an old project file and before loading sources .
+3. Automatically detects an encoding by analyzing sources while open an old project. (The worst way)
+
+***
+
+OK, at what point do we generate the zip file? When we save the project file? When we're about
+to run the project? When we've edited a resource?
+
+What about working directory: need to specify it for configurations, defaulting
+to the project directory.
+Also need to specify arguments.
+AH! we already having working path. So ought to work.
+
+***
+
+Dragging an item on a panel that contains a grid bag sizer.
+How do we determine whether we're dragging a window within
+a parent panel, or maybe the window we're dragging is a panel?
+Use the first panel that has a grid bag sizer.
+
+Dialog
+
+   Panel
+      GridBagSizer
+         Button
+         Panel
+
+Problem: on wxGTK, dragging a button, we capture the wxButton
+but the drag event still appears on the dialog. LeftUp is also
+for dialog (sometimes). Weird. Maybe we can't rely on native
+widgets accepting mouse capture (combobox messes up too)
+so can we redirect capture to parent panel? What about left up?
+Don't rely on it being the same window. So, we set a variable
+in LeftClick for the item to drag.
+
+***
+
+Converting Guidelib to wxAUI.
+
+Current hierarchy is:
+
+Main Frame
+
+  TopLevelSplitterWindow
+
+    MainSplitterWindow
+
+      WorkspaceWindow (project tree etc.)
+
+      MultiDocContainerWindow (or ClientAreaNotebook, containing a MultiDocContainerWindow)
+
+        DocumentNavigationBar // shown for tabs, or hidden
+        ContainerWindow
+
+    OutputWindow
+
+So the easiest thing would be simply to have the workspace window,
+multidoc container window and output window as separate wxAUI panes.
+But ultimately we want items such as property window and dialog
+editor to be free-standing. This will require a lot of changes, and
+may not necessarily make for a better UI.
+
+Also we want to make individual views to be independent, and
+then remove current way of floating views. If we can make
+individual views separate already, then shouldn't be hard
+(in theory) to adapt to wxAUI. How? The problem is we want
+it to be tabbed OR floating, so maybe wxAUI can't manage
+this case automatically. However might combine current method
+with wxAUI, extracting independent window. So then
+three ways of viewing a document:
+
+- in container, as now
+- in wxAUI docked window
+- in wxAUI undocked frame
+
+Say when a view is dragged out now: could become a wxAUI
+window. then can be docked, and a further menu item/button on
+the title could click it back into the container.
+But we have duplicated/non-editable titlebar.
+Hm. Say a wxAUI docked window can be a multidoc container,
+containing any number of docs... could get confusing.
+
+***
+
+How to edit a wxPropertySheetDialog. The emulator uses
+a notebook. Should really be able to switch between
+several looks - but for now, use notebook. Creating
+a new panel inserts the panel into the notebook.
+Trouble is we must manage the tab label/icon ourselves
+for these children.
+
+***
+
+Trying to resolve display corruption Win98/ME.
+Moving to 2.6.3 helped sizing (it includes a size bug
+fix related to deferred sizing) but the grid control
+doesn't repaint. So trying (a) switching off deferred
+sizing and (b) switching DestroyClippingRegion to
+set a null region instead of a large region. This
+is with 2.6.3.
+
+Seems to work better with 2.6.3 + deferred sizing switched
+off and no-clipping switched off:
+
+    wxSystemOptions::SetOption(wxT("msw.window.no-clip-children"), 1);
+
+However there is still an initial size problem.
+
+***
+
+Dealing with system font spec. The system font name is not
+mutually exclusive with other parameters.
+
+Code gen: use wxSystemSettings
+
+***
+
+Splitting file generation up. What do we need to do?
+
+- each class that can be subclassed needs to have header, cpp, XRC fields.
+- when traversing, only generate code down to the point where
+  there's a filename. Then generate from that point.
+  Need to gather a list of objects for separate generation.
+
+At present we find a list of all independent classes,
+and loop through them generating class declaration/implementation
+for each. Now we need to first find a list of all objects that
+have filenames, then for each of those, find a list of independent
+classes _in that file only_. So stop looking for classes when
+you get to a class with its own filename.
+
+Perhaps we should have a checkbox for 'separate file', rather than
+relying on looking for a filename? Especially if we do a recursive
+copy, we don't want the generated code to suddenly appear in
+the top-level file if we want to then change filenames.
+Or we may not have chosen a filename yet.
+
+N.B. don't forget the #include the separate files where required.
+
+Problem: GenerateCPP returns a single string. Need to call GenerateCPP
+for each one, and show it in code editor when we click on that element.
+Needs further thought/rearrangement.
+
+At present, there is one view object per top-level proxy,
+and therefore one text editor. However, Variables and Event Handlers
+get changed to reflect the current object, so the same should be
+done for text.
+
+Say we don't return the string from GenerateCPP. When we start viewing
+the code for an object, we either load from disk, or regenerate
+for that object only, if necessary. So we should separate out the
+GenerateCPP code so it applies to one object.
+
+What's the difference between GenerateCode and InitialLoadOrGenerate?
+
+InitialLoadOrGenerate loads the file if it exists, and
+generates it otherwise.
+
+GenerateCode saves the file if modified, before regenerating
+and setting the text in the editor.
+In other words, InitialLoadOrGenerate doesn't take into account
+any changes done to the text: it just loads the file if
+possible, whereas GenerateCode saves text before loading.
+
+===
+
+Code changes problem. I think we keep the code change list at
+the top level, but when applying, check that this one
+applies to the current source file. This means that when
+adding a code change, the relevant proxy pointer must
+be stored to. Then, when code change is to be applied,
+it is checked for relevance first - i.e. the source-parent of
+the changed proxy is the source proxy being generated.
+
+===
+
+What's the difference between DoSave and SaveIfModified?
+SaveIfModified calls DoSave after testing for modification.
+
+===
+
+Cases where we may want to sync files and doc:
+
+1) Initial display. We want to load the files in the editors if
+available, otherwise we need to regenerate the code and display.
+
+2) Saving. We want to save any text changes if necessary, and
+then, if the document itself was modified, regenerate and implicitly
+rewrite the files.
+
+3) Switching between one document and another. Equivalent to
+(2) followed by (1).
+
+4) Selecting an editor tab: want to generate the code and
+resync with display.
+
+So in (2), we want the option of not generating code
+if there was nothing to generate.
+
+===
+
+If we change the "Separate files" property, then
+we should dirty the parent, since it'll need regenerating.
+We should make sure, then, that regenerating regenerates
+affected files. We should also (at some point) try deleting
+the class from the original header, if possible.
+
+Also, when we change this property, we should immediately
+show the appropriate file in the editor.
+
+===
+
+- Check whether timestamp is recorded properly in SyncDocument.
+  YES, done in wbProxy::GenerateCPP
+- Check XRC generation.
+  SEEMS OK
+- Check file reloading
+  WORKS
+
+====
+
+Changing file ending: do via wbWriteText.
+DONE
+
+====
+
+Tabs and indents. Indents are obvious, but where are
+tabs used? For now can just assume they're the same.
+
+wbCodeGen gen(project);
+gen << wxT("{\n\tThing thing;\n}");
+
+
+=====
+
+Problem with scrolled window preview for scrolled window with children.
+
+It seems that HandleSize is called prematurely during preview,
+as the scrolled window is created, and because the size
+is the same later, no size event is generated.
+The question is why, during real app execution, 
+the HandleSize is _not_ called during wxScrolledWindow
+creation.
+
+In the real app, the HandleSize is generated from within
+the dialog's ::EndDeferWindowPos()
+
+TODO: check if we need to call Fit() AND SetSizeHints(),
+since SetSizeHints calls Fit.
+
+===
+
+In:
+
+bool wbDialogPanel::Layout()
+{
+    if (m_proxy && !m_proxy->IsKindOf(CLASSINFO(wbScrolledWindowProxy)))
+        return wxPanel::Layout();
+    else
+        return wxScrolledWindow::Layout();
+}
+
+we're doing Layout regardless of whether we've specified
+this should be an absolute size or not.
+
+Hm. Width keeps increasing because wxGenericScrolledWindow::DoGetBestSize()
+gets the size using existing GetSize(), including scrollbar, whereas
+presumably we need to get the without-scrollbar size. Check
+wx-dev for thread on this. Also, we should be taking into account
+the fact that we specified the size using absolute width/height,
+but maybe this was wiped out during layout process by invalidating
+best sizes.
+
+Could override wxGenericScrolledWindow::DoGetBestSize() in DB.
+Must check why GetMinSize() is not fully specified.
+Hm. Why no DoGetBestSize in CVS version? Refactored into
+wxScrollHelper.
+
+Increasing size only happens when there's a scrollbar,
+confirming this diagnosis (full size being used to set client size).
+
+Unfortunately setting the min size if set to an absolute size
+doesn't work if you're assuming that the scrolled window size
+will be determined by other elements, e.g. in a notebook
+where the min size depends on other pages.
+
+New bug: when deleting a panel after pasting notebook dialog
+from Elements sample, panel's document doesn't seem to have
+a project -> crash when deleting it. Make sure when pasting,
+that all documents have project. Actual problem is that
+detaching causes SwitchSourceFiles to be called on
+doc that's just being deleted, so we need to make sure
+we reset this ptr beforehand.
+FIXED.
+
+See whether updating wxWindowBase::Fit to use client size
+instead of size fixes scrollbar problem at least for preview.
+However, will it work for people's apps? Probably not.
+
+===
+
+OK, so the compiled app (notebook with scrolled window) works
+as expected. Need to see what's going on in preview and
+editor. I suspect we're calling Fit() when we shouldn't be.
+
+===
+
+When calling Fit just before showing the dialog,
+wxBookCtrlBase::DoGetBestSize is called, which should size
+the page, which should then cause Layout to be called for
+the scrolled window. But the scrolled window is being
+set too large for the page (scrollbar off the window), even
+if it sizes its contents OK.
+
+However, if we remove this calculation, a simple scrolled
+window dialog fails to lay out its children, presumably
+because the scrolled window fails to get resized after
+its initial size. So if a fixed size, use FitInside _after_ items have been
+added. Need to test non-fixed size cases.
+
+==
+
+Removing initial Layout in wbDialogProxy::DoLayout
+seems to fix this, because it no longer resizes stuff
+to a false dimension before trying to fit to content.
+
+In preview, sizing tab dialog causes scrolled window
+to not shrink after sizing (preview only). So somehow
+minimum size has been set in layout, and then not
+reset. Have to find out why it can shrink in normal
+app and not preview.
+
+Seems to be because wxWindowBase::DoGetVirtualSize() is
+using cached m_virtualSize. Why?
+
+However, if we replace wbDialogPanel with wxPanel,
+works OK, so it's something to do with the fact
+we're using a scrolled window, which has different
+virtual size / onsize behaviour.
+
+===
+
+So, to-do now: make wxWidgets fix to wxScrolledWindow::DoGetBestSize,
+2.6 (2.7 seems not to have this client conversion).
+Also generate code for FitInside after
+adding children to a scrolled window of fixed size.
+Need to add fix for all Linux versions used.
+And do FitInside in preview code.
+
+Longer term: figure out why using wbDialogPanel instead
+of wxPanel makes window shrinking not work when
+scrolled window is a child of a panel inside a notebook.
+
+Gr. Calling FitInside in editor doesn't work because we
+have:
+
+void wxSizer::FitInside( wxWindow *window )
+{
+    wxSize size;
+    if (window->IsTopLevel())
+        size = VirtualFitSize( window );
+    else
+        size = GetMinClientSize( window );
+
+    window->SetVirtualSize( size );
+}
+
+GetMinClientSize is not going to find the correct size.
+
+No! we shouldn't be using FitInside in this case, we
+should simply call Layout.
+
+===
+
+If open XRC directly, instead of importing, should
+set a flag such that the project should not be
+saved, only the XRC. Or somehow make XRC the project
+file. Would need to make Guidelib aware of custom
+file formats that it doesn't write. However, we
+need to be aware that any custom stuff added
+cannot be written to XRC file. So would need
+to prompt user before saving and give opportunity
+to save as proper project.
+
+Quicker solution: when opening XRC, create new
+project, prompting to overwrite existing one
+of same name. Then when save project, XRC also
+gets saved.
+
+===
+
+Docview: specify
+
+single-window
+SDI
+MDI
+
+User specifies:
+
+Main window details: normal frame or MDI
+If not single-window, child frame details
+Document class, type name, extension, filenames
+View class, filenames
+
+In app element, could have a string for
+"Document details": doc class, type name, extension
+and have a specialised dialog edit this.
+For app generation, this only affects generation
+of template code. The generation of the doc/view
+files is done separately.
+
+Could simply generate the doc/view files as
+one-off files.
+
+Should be able to specify non-docview app:
+dialog-based, frame-based, or plain.
+
+====
+
+Problem: updating the tree title is a mess. We
+need to make sure that each object is capabable
+of clearly stating what its text should be, without
+using the pmDocument name.
+
+Need to provide GetTreeTitle for menu, menubar etc.
+
+=========================================================
+
+Sizer Adviser!
+
+Rules such as:
+
+If frame fit to content is on, and no sizer under frame,
+then advise: "You must use a sizer in the frame for fit to content to work."
+
+=====================
+
+Problem when generating independent splitter.
+
+* When not independent, we want to put add child/splitting
+  code in parent's CreateControls.
+* When independent, we want to put this code into the splitter's
+  CreateControls.
+
+How/when do we differentiate?
+
+
+==============================================================
+
+Debugging the initial reference window help contents size problem.
+
+When Layout is called from wxHtmlHelpWindowEx::OnSize,
+the help window is 200x100 (from GetVirtualSize in wxWindowBase::Layout).
+Then we have:
+
+GetSizer()->SetDimension()
+wxSizer::Layout()
+RecalcSizes()
+
+item->SetDimension() // with child_size.x = 200
+wxSizerItem::SetDimension() calls m_window->SetSize()
+which causes wxSplitterWindow::OnSize to be called.
+
+At this point OnSize calls SetSashPositionAndNotify
+with 200 - 40 = 160 (because the current sash position is 222
+which is greater than the available size, 200).
+
+DoSetSashPosition calls AdjustSashPosition.
+
+AdjustSashPosition finds that the left window width is -1
+but the right window width is 173. The maximum size the sash
+can be is calculated to be the splitter width (200) minus
+the right window width (173) minus borders, i.e. a small number.
+Since the sash position is much greater than this, it is
+reduced to the max pos calculated above.
+
+So, the problem is that the splitter window and content windows
+don't tally with the sash position and its the sash position
+that 'suffers'.
+
+We set the RHS window via UpdateSize, where it gets set to 173
+as one would expect (but why is the minimum size also set in this
+window, but not the LHS?).
+
+The trouble is that the saved sash position will be set before
+the splitter is an appropriate size to receive that sash position.
+
+Question: how come this worked before on wxGTK?? And how come it works on
+Windows?
+
+Could it be that OnSize is called later on Windows?
+The window size just seems to be bigger, and therefore will
+accept the sash position.
+
+
+==
+
+In UpdateSize(), splitter is 400 wide and sash divides it into
+173 + 222 (+ borders). At some point the splitter must be sized
+smaller.
+
+The problem seems to happen in wxHtmlHelpWindowEx::OnSize
+which calls Layout() and this resizes the splitter to a width
+of 200. So we need to put a breakpoint here to find out why
+the overall help window only seems to have a width of 200.
+It gets it from GetClientSize() (for the overall help window),
+which is just 200, so this is going to be used to size the
+splitter.
+
+Have worked around it by increasing the size of the help window
+created in dialogblocks.cpp, and also the splitter needs to be
+created quite big in helpwinex.cpp (made it 600x300).
+But really needs  solution to the temporarily-wrong-splitter-size-making-
+sash-position-wrong problem.
+
+======================================
+
+Strategies for finding out why DB hangs (for others) on wxGTK when compiled
+with latest 2.6, and not when compiled with 2.6.3.
+
+1. Try using generic wxTreeCtrl implementation from 2.6.3.
+
+2. Find out what other 2.6 changes might be responsible: look in changes.txt
+   and CVS logs. Some sizing change? Perhaps the same change that
+   caused the reference window to be the wrong size.
+
+   sizer.cpp: nothing obvious
+   wincmn.cpp: ditto
+   src/gtk/window.cpp:
+        http://cvs.wxwidgets.org/viewcvs.cgi/wxWidgets/src/gtk/window.cpp.diff?r1=1.548.2.21&r2=1.548.2.22
+        (this is a process_updates call which might be relevant)
+
+        http://cvs.wxwidgets.org/viewcvs.cgi/wxWidgets/src/gtk/window.cpp.diff?r1=1.548.2.18&r2=1.548.2.19
+        (this is an extra scrollbar event)
+   
+        http://cvs.wxwidgets.org/viewcvs.cgi/wxWidgets/src/gtk/window.cpp.diff?r1=1.548.2.17&r2=1.548.2.18
+        (another scrolling fix)
+
+        http://cvs.wxwidgets.org/viewcvs.cgi/wxWidgets/src/gtk/window.cpp.diff?r1=1.548.2.15&r2=1.548.2.16
+        (scrolling fix)
+
+        http://cvs.wxwidgets.org/viewcvs.cgi/wxWidgets/src/gtk/window.cpp.diff?r1=1.548.2.14&r2=1.548.2.15
+        (allow size event for windows without scrollbars)
+
+3. Failing that, try different points in 2.6 CVS (binary chop), assuming
+   users willing to keep trying binaries.
+   wxWidgets 2.6.3 was released April 2nd, 2006 (2006-04-02)
+
+
+Versions:
+
+DB 3.07b is the version compiled against the straight 2.6 snapshot.
+DB 3.07c has the generic wxTreeCtrl implementation from 2.6.3.
+DB 3.07d has the GTK+ window.cpp implementation from 2.6.3.
+DB 3.07e has the GTK+ scrolwin.cpp implementation from 2.6.3.
+DB 3.07f is built with latest 2.7.0 CVS snapshot.
+
+================
+
+Generating code for scrolled window - problem is that we're generating
+some code (SetScrollbars, FitInside) outside the CreateControls of the
+actual user-defined window. I.e. if the scrolled window is independent,
+we want to do this stuff within CreateControls, otherwise outside of it.
+So we need to factor this out. See wxSplitterWindow for how this is
+done already.
+
+================
+
+To generate Connect code:
+
+1. Need a list of those events that are not propagating (command) events.
+2. Add low-level events to all windows.
+3. If the event is non-propagating, check the window is independent. If so,
+just add the event. If not, find class above, and generate Connect in CreateControls(),
+and Disconnect in destructor of class.
+
+TODO: where should we generate Connect/Disconnect code?
+See where GenerateValidators is called: have a GenerateConnectCalls there.
+Need to generate destructor, which we don't currently do.
+
+======
+
+We need to hit-test for sizers and spacers that cannot otherwise be
+selected.
+
+Also have option for showing sizer outlines. Don't show in preview.
+Show grid in flex/grid sizer too.
+
+Now need to make sure right-click also finds sizer under mouse.
+Check for scrolling.
+
+======
+
+Reworking mouse handling. Need to factor out code for detecting
+a window or sizer under mouse, so we can (a) sensibly select
+an item on right click as well as left and (b) clean up the
+spaghetti code. Also need to ensure hit-testing is flexible
+enough to detect an item in a panel, or the panel itself
+(if outside a child on that panel).
+
+Note: we will need to replace the bounding box drawing code eventually
+for Mac OS X with CoreGraphics.
+
+To simplify code, we need a function that will return the object
+under the mouse, and the kind of object it is.
+
+/*
+ Returns one of wbHITTEST_NONE, wbHITTEST_WINDOW, wbHITTEST_SIZER, wbHITTEST_SPACER, wbHITTEST_GRIDBAGCELL
+ wbHITTEST_WINDOW means that proxyUnderMouse is m_windowProxy and parentWindowProxy is its parent (if any)
+ wbHITTEST_SIZER means that proxyUnderMouse is a sizer proxy and parentWindowProxy is m_windowProxy
+ wbHITTEST_SPACER means that proxyUnderMouse is a spacer proxy and parentWindowProxy is m_windowProxy
+ wbHITTEST_GRIDBAGCELL means that proxyUnderMouse is a grid bag proxy and parentWindowProxy is m_windowProxy,
+   and m_pos is the position of the cell
+
+ Or-ed with:
+ wbHITTEST_CHILD_OF_GRIDBAGSIZER: the immediate parent of the window or sizer is a grid bag sizer
+ */
+
+class wbHitTestInfo
+{
+public:
+    wbHitTestInfo();
+
+    wxGBPosition            m_pos;
+    wbProxy*                m_proxyUnderMouse;
+    wbWindowProxy*          m_parentWindowProxy;
+    wbGridBagSizerProxy*    m_gbSizer;
+    int                     m_flags;
+};
+
+int HitTest(const wxPoint& pt, wbHitTestInfo* hitTestInfo);
+
+Left down:
+
+
+
+
+======
+
+Problem: we want to set the AUI name to a unique string when a new element is created.
+However, we don't want to do this if we're only reading stuff in.
+
+How about we add a parameter to CreateElement? So we know if we're creating
+an element for an existing element, or new element?
+
+Or perhaps, add the parameter to AddProperties. But that's too early.
+Could add parameters to Create(): parent, so we can determine uniqueness.
+
+
+
+======
+
+Need to see whether Aui in general has a problem when there is only one window:
+it still calls DoLayout which tries to size the single child window. Meanwhile,
+override OnSize and have it do nothing if managed.
+
+======
+
+TODO to finish AUI support:
+
+ - document in DB manual. Possibly enhance wxWidgets manual as well.
+ - consider further AUI manager options, such as gradient style, dockart colour
+   (see tabmdi.cpp code for setting dockart colour).
+ - add wxAuiManagerEvents to AUI manager window and children - permanently,
+   or try to vary event enumeration (caching may mess this up).
+ - support wxAuiMDIParentFrame, wxAuiMDIChildFrame. Note no conventional toolbars supported.
+   As far as I can see, these classes don't supply any further management facilities
+   over the normal MDI frame classes - they just give an AUI-consistent, tabbed appearance.
+   The client window is a wxAuiNotebook, and wxAuiMDIChildFrame is a panel.
+   DONE (not visually)
+ - test
+
+======
+
+To Do list for enhanced DB features:
+
+- Create new menu buttons for book controls and pickers
+- wxTreebook
+- selectors
+- debug output window showing bug in AUI mode
+
+
+====
+
+Pickers seem broken because they use wxControl::DoGetBestSize:
+
+wxSize wxControl::DoGetBestSize() const
+{
+    return wxSize(DEFAULT_ITEM_WIDTH, DEFAULT_ITEM_HEIGHT);
+}
+
+Seems to be because normally doesn't return the default size for GetMinSize(),
+but in DB it does. Need to see why.
+
+Found it - DB set min size explicitly. Unfortunately, without this,
+setting the size no longer works. Perhaps need to invalidate size or something.
+
+=====
+
+Changed in property grid:
+
+- On wxGTK, set tbHeight to -1 in RecalculatePositions, or the toolbar height is
+  too small.
+- Need to include wx/frame.h in propgrid.cpp.
+- In manager.cpp, set tbHeight to 25 and called
+	m_pToolbar->SetToolBitmapSize(wxSize(16, 16));
+  after wxToolBar creation.
+
+- casts to (wxWindow*) required for Mac compilation, in propgrid.cpp
+  (wxRenderer calls) e.g.
+                      wxRendererNative::Get().DrawTreeItemButton(
+                            (wxWindow*) this,
+                            dc,
+                            r,
+                            0
+                        );
+
+
+- set ALLOW_FAKE_POPUP to 0 for Mac at top of odcombo.cpp,or crashes 2nd time
+  the popup is shown.
+
+- In odcombo.cpp, wxPGVListBoxComboPopup::GetAdjustedSize, need:
+
+#ifdef __WXMAC__
+  height = wxMax(50, height);
+#endif
+
+  or scrollbar doesn't draw properly.
+
+=====
+
+
+TODO for 2.8 version of DB
+--------------------------
+
+1) When click on Reference tab, show reference - change wxNotebook to wxAuiNotebook
+   page change code.
+   DONE
+
+2) Bundle 2.8 manual.
+
+3) Implement/test further controls e.g. wxTextCtrl, wxAnimationCtrl
+
+4) Document new UI and features
+
+5) Fix wxPropertyGrid on wxMac:
+
+   (a) Bad refresh (goes grey initially or on resize, sometimes)
+       DONE
+   (b) Edit controls too big (perhaps use small controls style on wxMac?)
+   (c) controls don't scroll. So perhaps make sure editing has finished
+       when scrolling begins. Sort of fixed by clearing selection first
+	   in OnScroll, but scrolling the DB editor window still doesn't work.
+	   Check it used to work on 2.7.x.
+	   DONE
+
+6) Fix title colour on Mac - horrible grey clashing with lighter stripey grey.
+   Perhaps don't set a colour at all to let it be normal background? Introduce
+   new style for that. Might need to make the window a wxPanel in that case.
+   DONE
+
+7) AUI: when pasting, need to choose a new pane name, or it doesn't get updated.
+   DONE
+
+8) Support toolbook etc. for wxPropertySheetDialog.
+   DONE (not yet tested)
+
+
+==============
+
+How to implement class generation for arbitrary controls?
+
+Need to make GenerateCPPConstructor and GenerateCreationDetails more generic since can't
+duplicate whole thing for each control.
+
+GenerateCustomDefines, GenerateCreationDetails have to go into wbWindowProxy instead of wbDialog/PanelProxy.
+
+Preview will show a dialog containing the control.
+
+Top-level controls will be added to the list of custom controls. ?? Or
+a separate list?
+
+[Hm. Should be possible to create a custom control as a top-level element,
+based on an existing control. So in effect, each control becomes a customisable
+control. Maybe do that as a later refinement.]
+
+
+We will need to factor out code that sets properties as done for wxScrolledWindow::SetScrollbars,
+so that if it's an independent class it will be set in the Create() function, otherwise
+it's done in the function that creates the control. So could introduce
+
+wbProxy::GenerateCPPSetProperties(int codeStyle);
+
+Add Base class to each control.
+
+Possibly have a separate tab for Class features: Class, Base class, filenames, separate files, use external,
+Window kind
+
+Let's focus on GenerateCreationDetails. So we need to vary the Create call according to
+to each control. We can have a function for each control that returns
+"Create( parent, id, pos, size, style )" or equivalent if different from the base one.
+
+
+/// Generate e.g. call to Create() in ctor
+void wbPanelProxy::GenerateCreationDetails(wxString& str, int genStyle)
+{
+    wxString className = GetPropertyString(wxT("Class"));
+    wxString baseClassName = GetCPPBaseClassName();
+    wxString exStyleList = m_properties.CombineStylesString(wxT("window-style-ex"), GetTargetVersion());
+
+    if (!exStyleList.IsEmpty())
+        str << wxT("\tSetExtraStyle(") << exStyleList << wxT(");\n");
+    
+    if (genStyle & wbCODE_CPP)
+        str << wxT("\t") << baseClassName << wxT("::Create( parent, id, pos, size, style );\n\n");
+    else
+        str << wxT("\tSetParent(parent);\n");
+
+    str << wxT("\tCreateControls();\n");
+
+    if (HasTopLevelSizer() && (GetPropertyBool(wxT("Fit to content")) ||
+                               GetPropertyBool(wxT("wxADJUST_MINSIZE"))))
+    {
+        // Test necessary in case XRC, non-top-level window that does nothing
+        // in CreateControls
+        str << wxT("\tif (GetSizer())\n");
+        str << wxT("\t\tGetSizer()->Fit(this);\n");
+    }        
+}
+
+Assume ctor and Create function have same arguments. Each class returns a wxArrayString
+of ctors, and matching array of implementation prototypes (or DB uses the declaration and
+strips out the default values). Actually we could have this:
+
+%CTORFUNCTION%(wxWindow* parent, wxWindowID id = wxID_ANY, const wxPoint& pos = %POSITION%, const wxSize& size = %SIZE%, long style = %STYLE%): \
+ %BASECLASS%(parent, id, pos, size, style)
+
+
+And DB can generate these from it:
+
+(1)
+	MyButton(wxWindow* parent, wxWindowID id = wxID_ANY, const wxPoint& pos = %POSITION%, const wxSize& size = %SIZE%, long style = %DEFAULTSTYLE%);
+
+	bool Create(wxWindow* parent, wxWindowID id = wxID_ANY, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = 0);
+
+(2)
+	MyButton::MyButton(wxWindow* parent, wxWindowID id, const wxPoint& pos, const wxSize& size, long style)
+	{
+		Init();
+	}
+
+	bool MyButton::Create(wxWindow* parent, wxWindowID id = wxID_ANY, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = 0)
+	{
+		Init();
+
+		wxButton::Create(parent, id, pos, size, style);
+
+		...
+
+		return true;
+	}
+
+So we just need to do this more generic thing in GenerateCPPConstructor, GenerateCreationDetails.
+
+
+Problem: if we have an independent wxButton class, say, and then add an event handler,
+it will always go in the new class. We need to be able to specify which is the target class.
+
+Say we have extra drop-down control in event editor with a list of classes all the way up
+to the top-level element. E.g.
+
+MyDialog
+MyButton
+
+What happens if the class name changes? Then we have to look in all event handler specs below
+this class, and change them if necessary.
+This won't exactly work if reusing classes in various situations, since event handlers
+are currently stored with the controls. So we would need a different method in that case.
+
+
+====
+
+TODO LIST
+-----------------------
+
+1) Also implement:
+
+wxHtmlHelpWindow
+wxVListBox
+wxVScrolledWindow
+wxSTC
+
+DONE:
+wxHyperlinkCtrl
+wxMediaCtrl
+wxBitmapComboBox
+
+2) Change code gen to use wxArrayString for list controls.
+DONE
+
+3) Check we save the DB layout properly; maybe do what we do for StoryLines.
+
+4) Update manual.
+
+5) Test, and upload beta version.
+
+
+====
+
+Blue gradient: 
+
+#527BE7 (82, 123, 231) to white
+
+====
+
+Notebook custom control issues.
+
+1. the On*PageChanging() and On*PageChanged() event functions;
+2. the EVT_*_PAGE_CHANGING and EVT_*_PAGE_CHANGED event table macros; and
+3. the class attribute of the object tag of both the main notebook and the notebook pages in the XRC.
+
+One method would be to have these customisable on a per-notebook basis.
+
+Or could have new tab in custom control:
+
+  [x] Is a notebook
+  Page changing event
+     Table event name: [     ] Event macro: [        ] 
+  Page changed event
+     Table event name: [     ] Event macro: [        ] 
+
+  XRC object tag name:
+
+Then when the custom control is created, it checks what kind of CC it is
+and creates a wbCustomBookProxy.
+
+========
+
+wxScrolledWindow bug.
+
+First, we need to ascertain how we intend a wxScrolledWindow to behave
+when it has a sizer and children. How should we be determining the
+wxScrolledWindow size, considering that it could either (a) fit
+to the contents, or (b) have a minimum size and scroll its children
+(a more useful behaviour).
+
+For a start I think it should have an initial minimum height, e.g. 100.
+
+Let's try to figure out why:
+
+1) The dialog gets bigger every time it's laid out,
+but ONLY if we specify a default size.
+
+The answer may be here:
+
+wxSize
+wxScrollHelper::ScrollGetWindowSizeForVirtualSize(const wxSize& size) const
+{
+    // Only use the content to set the window size in the direction
+    // where there's no scrolling; otherwise we're going to get a huge
+    // window in the direction in which scrolling is enabled
+    int ppuX, ppuY;
+    GetScrollPixelsPerUnit(&ppuX, &ppuY);
+
+    wxSize minSize = m_win->GetMinSize();
+    if ( !minSize.IsFullySpecified() )
+        minSize = m_win->GetSize(); <-- if not specified, gets the current size
+
+    wxSize best(size);
+    if (ppuX > 0)
+        best.x = minSize.x;
+    if (ppuY > 0)
+        best.y = minSize.y;
+
+    return best;
+}
+
+
+2) The minimum width is not calculated correctly.
+Although, it's better in F5 preview than in the editor,
+but it still doesn't give another width to avoid a horizontal
+scrollbar.
+
+Aha, interesting. If you specify a small minimum width for
+the wxScrolledWindow, e.g. 50, then it allows sufficient space
+for the items *in the compiled app* but not in DB. -1 doesn't do that.
+
+3) Scrollbars disappear if specify width and height
+(may need to press F7 or F5 to see this behaviour.)
+Actually, the scrollbar appears again if you resize,
+so maybe we need to call FitInside or something.
+
+
+Problem in wxSizerGetMinWindowSize. In CalcMin, the scrolled window
+is still returning (50, 100) despite the earlier FitInside call,
+which used ScrollGetBestVirtualSize called from GetBestVirtualSize.
+Then when Layout is called, it gets the virtual size and calls
+SetDimension.
+
+But FitInside doesn't change the window size, it only lays out
+the children and sets the scrollbars correctly, I think. So
+where should the actual size of the window be calculated and
+set?
+
+GetMinSize is returning (50, 100) when it should be fitting the
+width to the items. This is presumably because we supplied absolute
+values. Yet it works in the running app.
+
+Aha. In the app, GetMinSize returns (-1, -1) for the wxScrolledWindow
+so it uses GetBestSize. So we may be setting min size explicitly in DB.
+
+====
+
+wxWindowBase::DoGetBestSize() converts client size to window size by
+adding the difference between client and window size. So it gets bigger
+by around 4 pixels in each direction (presumably the window border is
+2 pixels wide). But if DoGetBestSize took its value from the
+actual window size (as opposed to best child size or client size), then
+this is definitely the wrong thing to do.
+
+wxSizer::GetMinWindowSize first calls GetMinSize() which converts
+client to window size by adding the diff; but it then repeats the
+process. Are we sure we're looking at the same windows?
+
+However, if we are looking at the calculated min size, which should
+it keep incrementing, instead of simply always being off by the same
+amount?
+
+The problem is in wxScrollHelper::ScrollGetWindowSizeForVirtualSize;
+it uses the window size as the min size, since at this point
+the min size isn't fully specified (we invalidated it in DB during layout
+but maybe we should reset it to the actual window size instead.)
+This might still work if only we could stop it from incrementing
+the size. So why does this happen? Let's follow through what happens
+to the current size (in overall window coordinates).
+
+We return this best/window size to best in DoGetBestSize. But
+when adding the diff, we're assuming it's in client coordinates.
+
+So, let's check the meaning of GetWindowSizeForVirtualSize. Probably
+it will always return the outer dimension.
+
+====
+
+FitInside will only work properly if we pass a reasonable size, e.g. 100x100,
+to the constructor. Using -1 doesn't work, and neither does 10. Must be
+related to how window and client size calculations work on small windows,
+when there is a vertical scrollbar.
+
+=====
+
+Preview for 2.6.3-based dialog is still sizing to the absolute size
+for fit-to-content, although generated code is OK. So don't break
+2.8 stuff again when fixing it for 2.6...
+
+=====
+
+TIPS On wxWidgets 2.8 and above:
+
+
+- always pass a value to both width and height of a scrolled window
+  whose content you want to fit in one direction. E.g. 100x100.
+  The direction with a zero pixels per unit value will be sized
+  according to content, and the direction with a positive pixels per unit
+  value will be a fixed size.
+
+- XRC doesn't support pixels per unit and therefore your code will need
+  to call SetScrollbars and FitInside even if using XRC. F6 preview
+  will be incorrect for fit-to-content scrolled windows.
+
+  
+========
+
+Problem with wxFrame and AUI. First, we must stop AUI managing the built-in menubar,
+status bar and toolbars. Secondly, we must distinguish between managed by AUI,
+and managed by the frame. May need an extra property. Or, just assume that
+all toolbars WILL be managed by AUI. Hmm. Better - have AUI managed
+property that is on by default, but can be cleared to have DB/the app
+manage the toolbar. So in general we can stop things being managed
+by AUI.
+
+
+=====
+
+Making an integrated installation.
+
+1) Make a wxWidgets installer that adds the installed path to a registry entry
+which can be read by DialogBlocks in the Setup Wizard. Should modify Chris'
+script so future versions will already do this. Set this:
+HKCU\Software\wxWidgets\InstallDir
+
+[Registry]
+; The last location wxWidgets was installed, so that other tools can query the location
+Root: HKCU; SubKey: Software\wxWidgets\InstallDir; ValueType: STRING; ValueData: {app}; Flags: uninsdeletevalue
+
+
+2) Make a MinGW installer that does the same thing, so we can auto-configure it.
+
+3) Add an option to makesetup.sh that uses different innotop/bott.txt to make full
+installer. Use [Run] section and add ; Components: wxWidgets and Components: MinGW
+to the sections e.g.
+
+[Run]
+Filename: "{tmp}\wxWidgets-2.8.3-Setup.exe"; Description: "Install wxWidgets"; Components: wxWidgets
+Filename: "{tmp}\MinGW-3.0.0-Setup.exe"; Description: "Install MinGW Compiler"; Components: MinGW
+
+[Components]
+Name: "DialogBlocks"; Description: "DialogBlocks"
+Name: "wxWidgets"; Description: "wxWidgets 2.8.3"; Types: full compact
+Name: "MinGW"; Description: "MinGW 3.0.0 Compiler"; Types: full compact
+
+What shall we call this version?
+DialogBlocks QuickStart/All In One/Starter/Max/Comprehensive Edition
+DialogBlocks Starter Pack
+
+-> DialogBlocks 3.18 Developer Bundle
+
+MinGW downloads:
+http://www.mingw.org/download.shtml
+
+MinGW registry path:
+
+HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Uninstall\MinGW\InstallLocation
+ = c:\MinGW-5.1.3
+
+wxWidgets registry path:
+
+HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Uninstall\wxWidgets_is1\InstallLocation
+ = c:\MinGW-5.1.3
+
+===
+
+VC++ downloads:
+
+http://msdn.microsoft.com/vstudio/express/visualc/usingpsdk/
+
+===
+
+VC++ 2005 Express:
+
+	HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Visual C++ 2005 Express Edition - ENU\
+	  InstallLocation = C:\Program Files\Microsoft Visual Studio 8\
+
+	Can search for "Microsoft Visual C++ 2005 Express Edition" at the start of keys in this dir
+
+	HKEY_LOCAL_MACHINE\Software\Microsoft\VisualStudio\8.0\Setup\Dbghelp_path =
+	  C:\Program Files\Microsoft Visual Studio 8\Common7\IDE\
+
+	May not be so reliable, but quicker than a search.
+
+Platform:
+
+	HKEY_CURRENT_USER\Software\Microsoft\MicrosoftSDK\InstalledSDKs\<random name>\Install Dir =
+	  C:\Program Files\Microsoft Platform SDK\
+
+===
+
+OpenWatcom:
+
+(Could also be in HKEY_CURRENT_USER, according to install option)
+
+    HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Control\Session Manager\Environment\WATCOM =
+	  c:\OpenWatcom
+
+	Or, probably more reliable, query WATCOM environment value.
+
+
+
+====
+
+To get toolbar to resize to full width - override DoGetBestSize()?
+No, have used frame's OnSize for now. Ben recommends using a large
+control in the toolbar.
+
+====
+
+In e.g. C++ code generation, how does the implementing proxy
+(within a custom control proxy) deal with finding the correct
+name, parent panel, etc.?
+
+====
+
+Double generation bug
+
+Say AuiNotebook is a separate class/file. GenerateCPP calls
+therefore calls wbWindowProxy::GenerateCPPCreateControls, which in turn
+creates its children.
+
+But when the AuiNotebook is created in the frame, it creates the
+controls and calls AddPage.
+
+(1) GenerateCPPCreateControls should be redefined for notebooks
+so if the notebook control has its own class, the children
+are created within CreateControls and not above.
+
+(2) The code that generates notebook object creation shouldn't
+also add the pages - it should know that it's an independent
+class and will add its own pages.
+
+That's assuming that an independent class should automatically
+also contain its own page creation code. What if you want to
+reuse the notebook class for other purposes?
+
+But in general, independent panels do indeed create their own
+children. So emulate this for notebooks.
+
+====
+
+Further issues with custom controls:
+
+1. Testing for whether a control can be a child of another control
+should be done against the implementing control(s) class if it exists,
+not the custom control class. Check also other places where an
+explicit test is made against the proxy class - e.g. XRC code.
+Whole scheme may not work with XRC.
+
+
+=====
+
+New XRC-only editing mode
+
+In client data, replace m_generateCPPForXRC with m_workingMode with values
+
+wbWORKING_MODE_CPP
+wbWORKING_MODE_CPP_FOR_XRC
+wbWORKING_MODE_XRC
+
+In document, replace m_useXRC with m_workingMode as above.
+
+TODO: don't generate C++ if XRC mode
+Document!
+
+=====
+
+Data exchange class facility in DB.
+
+Properties in top-level element:
+  "Data exchange class": <None>/empty or user-supplied name
+  Possibly: "Use external data exchange class" If true, the class itself won't be
+    managed by DB, but SetData/GetData will still be generated.
+
+Properties in each window:
+  "Use data exchange class"
+  "Data variable" - as before, but use separate class if necessary. Also, could use "..." button to
+    have a special editor so type/name can be added without having to go to Variables tab.
+	Note that if Data exchange is on, then Variables refer to the data class variables.
+	However  must allow window variables to also be referenced, because you might
+	use intermediate variables before transferring to real data variables.
+	So we have a further control in the Variables window to allow specification
+	of window/data class.
+  "Data validator" - as before
+
+Probably need new property sheet tab, "Data exchange".
+This will have old validator properties as well as new stuff.
+
+When setting a name for "Data exchange class", DB generates initial
+class and adds to Sources.
+
+Declaration:
+
+class MyData: public wxObject
+{
+	DECLARE_CLASS(MyData)
+	friend class MyWindow;
+public:
+	MyData();
+	MyData(const MyData& exchange);
+
+	void Init();  // implementation will be generated by DB
+	void operator =(const MyData& exchange);  // implementation will be generated by DB
+	bool operator ==(const MyData& exchange) const;  // implementation will be generated by DB
+
+	void Copy(const MyData& exchange); // implementation will be generated by DB
+
+	// Accessors
+////@begin MyData function declarations
+////@end MyData function declarations
+
+////@begin MyData member variables
+////@end MyData member variables
+
+
+};
+
+
+DB also adds TransferDataFrom/ToWindow functions to window, to be customized
+by developer
+
+DB adds SetData, GetData functions to window, and data member variable.
+Could always expect developer to use 2-step creation if data is involved,
+or could add data to ctor (or developer could do this).
+
+When things change, the data class must be regenerated. Also, renaming
+must be done in the data class if the data class was renamed.
+
+
+Next steps:
+
+1) add "Data exchange" property page, and add properties - DONE
+2) when data class change is detected, create wbDataExchangeClassManager object
+   and create class. - DONE
+3) when C++ is regenerated, and we're doing data exchange, also regenerate
+   data class. - DONE
+4) add UI to Variables to specify whether window or data class - DONE
+5) when generating list for Data variable, prepend "m_data." to variable
+   for those using data class - DONE
+6) Generate SetData()/GetData() in window class, and m_data. - DONE
+7) Generate TransferDataTo/FromWindow
+7.1) Add data class to includes - DONE
+7.2) In handlers/OnInit(), generate 2-step creation for data exchange-aware
+   class so SetData can be called. Actually NO, we can generate it before showing
+   the dialog.
+
+Refinements:
+
+8) Apply code changes e.g. class name
+9) Wizard for adding variables etc. Could have a series of wizards. Or
+   even mega task wizard.
+
+Wizard for data exchange needs to this information:
+
+- class name
+- base class name (?) - default to wxObject
+- Impl. filename
+- Header filename
+[- whether to suggest variables. If so, generate list of windows and suggested
+  types. Advanced.]
+- Whether to convert existing variables to data class (if there are any variables
+  that have validators associated with them).
+- Whether to generate TransferDataTo/FromWindow. Or, ALWAYS generate these.
+
+
+Need extra properties:
+
+Data class manager window - normally <This> but could be <None> or another window
+  class, the one that's maintaining the class
+
+Data location - normally m_data but can be arbitrary code. This will be prepended
+  to the variables list in "Data variable" - so the variables must found from
+  the window in "Data class manager window".
+
+The wizard should be able to generate the suggested "Data location" from the
+value of "Data class manager window" if it's an ancestor. So how do we
+get the ancestor? We need a helper function, which could be added to each
+class with a valid data class name. Say MyParentWindow is the top class,
+referenced by "Data class manager window". We'll assume that the manager
+window and the window containing the data are the same thing.
+
+/// Gets the window managing the data class, if it's an ancestor
+MyParentWindow* GetDataManagerWindow() const { wxWindow* w = this; while (w && !w->IsKindOf(CLASSINFO(MyParentWindow))) { w = w->GetParent(); }; return (MyParentWindow*) w; }
+
+
+So then in the variables we can have:
+
+GetDataManagerWindow()->GetData().m_thing
+
+If the data manager window is <This> or <None>, generate GetDataManagerWindow as
+
+ThisWindow* GetDataManagerWindow() const { return this; }
+
+to simplify the generated code. Then variables can be referenced as
+
+GetDataManagerWindow()->GetData().m_thing
+
+even if we change the source of the data.
+
+
+=====
+
+Creating arbitrary top-level windows.
+
+We need to get the parent of an arbitrary window - should be the view window
+if there's no actual window. wbProxy::FindParentWindow should use this fallback.
+
+wbDialogProxy::CreateElement does this:
+
+    view->GetDialogScrolledWindow()->SetDialogPanel(panel);
+
+so we need to allow arbitrary classes to be passed.
+
+Next problem: how to ensure this is set/nulled when element is created/destroyed.
+
+DONE
+
+======
+
+StartingBlocks Code Pack #1
+
+Contents:
+
+ALREADY EXIST:
+
+- toolbar customization
+- wxRichTextCtrl toolbar/container window, style I/O
+- wxConfig utilities: initialisation, validator
+- shareware utilities
+- resource utilities
+- encodings utilities, safe file reading/writing
+- enhanced wizard
+- wxIE-based web browser
+- font control (alternative to font picker), colour swatch
+- tree-based settings dialog
+- image browser with caching and background image reading (requires wxImageBlock)
+- online help utilities - modal help etc.
+- timer control
+- extended message box
+- zip archive creation, copy from zip
+- file utilities: recursive copy, recursive mkdir, IsReadOnly, stGetShortCutTarget
+- HTML utilities - handler for underling-less text, HTML scrambling
+- variant I/O handlers
+- checked tree control
+- date dialog
+- auto-save class (see anthemionutils.h)
+
+FURTHER CODE:
+
+- rewrite image import dialog to be generic and use thumbnails/caching/background reading
+- make process control classes independent, with hooks to output window, error window etc.
+  Compiler output could be subclass. But don't want to give away too much IDE code...
+- generic/MSW version of Vista's command links
+
+
+====
+
+From http://www.flamerobin.org/dokuwiki/doku.php?id=wiki:stc
+
+Autocomplete
+
+The most important feature and the hardest to setup. I used AutoCompSetIgnoreCase(true) and AutoCompSetAutoHide(true),
+but you may want it to work differently. Autocomplete stuff is handled in EVT_STC_CHARADDED event handler. Here is a
+simple version (read the comments in code):
+
+int pos = sql_edit->GetCurrentPos();
+int start = sql_edit->WordStartPosition(pos, true);
+if (pos - start > 2 && !sql_edit->AutoCompActive())    // require 3 characters to show auto-complete
+{
+    // GTK version crashes if nothing matches, so this check must be made for GTK
+    // For MSW, it doesn't crash but it flashes on the screen (also not very nice)
+    if (HasWord(sql_edit->GetTextRange(start, pos), keywordsM))
+        sql_edit->AutoCompShow(pos-start, keywordsM);
+}
+
+HasWord is a very simple function:
+
+//! returns true if there is a word in "wordlist" that starts with "word"
+bool HasWord(wxString word, wxString &wordlist)
+{
+    word.MakeUpper();   // entire wordlist is uppercase
+
+    wxStringTokenizer tkz(wordlist, wxT(" "));
+    while (tkz.HasMoreTokens())
+    {
+        wxString token = tkz.GetNextToken();
+        if (token.StartsWith(word))
+            return true;
+    }
+    return false;
+}
+
+Calltips
+
+Using calltips is easy. I’ll extend the examples shown above. First, in CharAdded event handler, add something like this:
+
+int pos = styled_text_ctrl_sql->GetCurrentPos();
+if (pos > 0)
+{
+	int c = styled_text_ctrl_sql->GetCharAt(pos-1);
+	if (c == '(')
+	{
+		int start = styled_text_ctrl_sql->WordStartPosition(pos-2, true);
+		if (start != -1 && start != pos-2)
+		{
+			wxString word = styled_text_ctrl_sql->GetTextRange(start, pos-1).Upper();
+			wxString calltip = some_function_to_get_calltip(word);
+			styled_text_ctrl_sql->CallTipShow(start, calltip);
+			styled_text_ctrl_sql->CallTipSetHighlight(0, pos-1-start);
+		}
+        }
+}
+
+This will show the calltip. Of course, you need to implement some_function_to_get_calltip. It takes function name as a parameter, and should return the calltip. You also might want to check if it didn’t return anything (unknown function) and not show the calltip then.
+
+Calltip will stay on the screen until we remove it. I did it in STC_UPDATE_UI event handler. This is relevant part of code:
+
+int p = styled_text_ctrl_sql->GetCurrentPos();
+int row = styled_text_ctrl_sql->GetCurrentLine();
+int col = p - styled_text_ctrl_sql->PositionFromLine(row);
+
+int c1 = styled_text_ctrl_sql->GetCharAt(p);
+int c2 = (p > 1 ? styled_text_ctrl_sql->GetCharAt(p-1) : 0);
+
+if (c2==')' || c1==')')
+{
+	int sp = ( c2==')' ? p-1 : p);
+	int q = styled_text_ctrl_sql->BraceMatch(sp);
+	if (styled_text_ctrl_sql->CallTipActive() && q == styled_text_ctrl_sql->CallTipPosAtStart() - 1)
+		styled_text_ctrl_sql->CallTipCancel();
+}
+
+Now, we can cobmine brace matching and calltip code together. The final UPDATE_UI handler looks like this:
+
+int p   = styled_text_ctrl_sql->GetCurrentPos();
+int row = styled_text_ctrl_sql->GetCurrentLine();
+int col = p - styled_text_ctrl_sql->PositionFromLine(row);
+int c1  = styled_text_ctrl_sql->GetCharAt(p);
+int c2  = (p > 1 ? styled_text_ctrl_sql->GetCharAt(p-1) : 0);
+
+if (c2=='(' || c2==')' || c1=='(' || c1==')')
+{
+	int sp = (c2=='(' || c2==')') ? p-1 : p;
+	int q = styled_text_ctrl_sql->BraceMatch(sp);
+	if (q == wxSTC_INVALID_POSITION)
+		styled_text_ctrl_sql->BraceBadLight(sp);
+	else
+		styled_text_ctrl_sql->BraceHighlight(sp, q);
+
+	// remove calltip if needed
+	if (styled_text_ctrl_sql->CallTipActive() && (c1==')' || c2==')') 
+                && q == styled_text_ctrl_sql->CallTipPosAtStart() - 1)
+		styled_text_ctrl_sql->CallTipCancel();
+}
+else
+	styled_text_ctrl_sql->BraceBadLight(wxSTC_INVALID_POSITION);	// remove light
+
+Brace matching
+
+I needed to experiment a while until I got this one right. Version 2.4.0 has a bug and multiline brace highlighting (i.e. the open and close braces aren’t in the same line of text) doesn’t work properly. Sometimes it works when you click the mouse. I guess there could be a workaround, but it doesn’t matter anymore since it is fixed and works propery in 2.4.2. Here’s how I made it work…
+
+// setup the colors and bold font
+sql_edit->StyleSetBackground(wxSTC_STYLE_BRACELIGHT, wxColour(0xff, 0xcc, 0x00));        // brace highlight
+sql_edit->StyleSetBackground(wxSTC_STYLE_BRACEBAD, wxColour(0xff, 0x33, 0x33));        // brace bad highlight
+sql_edit->StyleSetBold(wxSTC_STYLE_BRACELIGHT, TRUE);
+sql_edit->StyleSetBold(wxSTC_STYLE_BRACEBAD, TRUE);
+
+You should use EVT_STC_UPDATEUI event to handle brace highlighting: Here’s the code of event handler:
+
+int p = sql_edit->GetCurrentPos();
+int c1 = sql_edit->GetCharAt(p);
+int c2 = (p > 1 ? sql_edit->GetCharAt(p-1) : 0);
+
+if (c2=='(' || c2==')' || c1=='(' || c1==')')
+{
+    int sp = (c2=='(' || c2==')') ? p-1 : p;
+
+    int q = sql_edit->BraceMatch(sp);
+    if (q == wxSTC_INVALID_POSITION)
+        sql_edit->BraceBadLight(sp);
+    else
+        sql_edit->BraceHighlight(sp, q);
+}
+else
+    sql_edit->BraceBadLight(wxSTC_INVALID_POSITION);    // remove light
+
+==============
+
+Folding
+
+From CodeBlocks (Google Code Search for wxSTC folding):
+
+in src/plugins/contrib/codesnippets/edit.cpp
+
+// set margin as unused
+    SetMarginType (m_DividerID, wxSCI_MARGIN_SYMBOL);
+    SetMarginWidth (m_DividerID, 8);
+    SetMarginSensitive (m_DividerID, false);
+
+    // folding
+    SetMarginType (m_FoldingID, wxSCI_MARGIN_SYMBOL);
+    SetMarginMask (m_FoldingID, wxSCI_MASK_FOLDERS);
+    StyleSetBackground (m_FoldingID, wxColour (_T("WHITE")));
+    SetMarginWidth (m_FoldingID, 0);
+    SetMarginSensitive (m_FoldingID, false);
+    if (g_CommonPrefs.foldEnable) {
+        SetMarginWidth (m_FoldingID, curInfo->folds != 0? m_FoldingMargin: 0);
+        SetMarginSensitive (m_FoldingID, curInfo->folds != 0);
+        SetProperty (_T("fold"), curInfo->folds != 0? _T("1"): _T("0"));
+        SetProperty (_T("fold.comment"),
+                     (curInfo->folds & FOLD_TYPE_COMMENT) > 0? _T("1"): _T("0"));
+        SetProperty (_T("fold.compact"),
+                     (curInfo->folds & FOLD_TYPE_COMPACT) > 0? _T("1"): _T("0"));
+        SetProperty (_T("fold.preprocessor"),
+                     (curInfo->folds & FOLD_TYPE_PREPROC) > 0? _T("1"): _T("0"));
+        SetProperty (_T("fold.html"),
+                     (curInfo->folds & FOLD_TYPE_HTML) > 0? _T("1"): _T("0"));
+        SetProperty (_T("fold.html.preprocessor"),
+                     (curInfo->folds & FOLD_TYPE_HTMLPREP) > 0? _T("1"): _T("0"));
+        SetProperty (_T("fold.comment.python"),
+                     (curInfo->folds & FOLD_TYPE_COMMENTPY) > 0? _T("1"): _T("0"));
+        SetProperty (_T("fold.quotes.python"),
+                     (curInfo->folds & FOLD_TYPE_QUOTESPY) > 0? _T("1"): _T("0"));
+    }
+    SetFoldFlags (wxSCI_FOLDFLAG_LINEBEFORE_CONTRACTED |
+                  wxSCI_FOLDFLAG_LINEAFTER_CONTRACTED);
+
+
+...
+
+void Edit::OnFoldToggle (wxCommandEvent &WXUNUSED(event)) {
+    ToggleFold (GetFoldParent(GetCurrentLine()));
+}
+
+EVT_SCI_MARGINCLICK (-1,           Edit::OnMarginClick)
+
+void Edit::OnMarginClick (wxScintillaEvent &event) {
+    if (event.GetMargin() == 2) {
+        int lineClick = LineFromPosition (event.GetPosition());
+        int levelClick = GetFoldLevel (lineClick);
+        if ((levelClick & wxSCI_FOLDLEVELHEADERFLAG) > 0) {
+            ToggleFold (lineClick);
+        }
+    }
+}
+
+======
+
+Another folding setup chunk:
+
+// folding margin
+    control->SetProperty(_T("fold"), mgr->ReadBool(_T("/folding/show_folds"), true) ? _T("1") : _T("0"));
+    control->SetProperty(_T("fold.html"), mgr->ReadBool(_T("/folding/fold_xml"), true) ? _T("1") : _T("0"));
+    control->SetProperty(_T("fold.comment"), mgr->ReadBool(_T("/folding/fold_comments"), false) ? _T("1") : _T("0"));
+    control->SetProperty(_T("fold.compact"), _T("0"));
+    control->SetProperty(_T("fold.preprocessor"), mgr->ReadBool(_T("/folding/fold_preprocessor"), false) ? _T("1") : _T("0"));
+    if (mgr->ReadBool(_T("/folding/show_folds"), true))
+    {
+        control->SetFoldFlags(16);
+        control->SetMarginType(2, wxSCI_MARGIN_SYMBOL);
+        control->SetMarginWidth(2, 16);
+        control->SetMarginMask(2, wxSCI_MASK_FOLDERS);
+        control->SetMarginSensitive(2, 1);
+
+        control->MarkerDefine(wxSCI_MARKNUM_FOLDEROPEN, wxSCI_MARK_BOXMINUS);
+        control->MarkerSetForeground(wxSCI_MARKNUM_FOLDEROPEN, wxColour(0xff, 0xff, 0xff));
+        control->MarkerSetBackground(wxSCI_MARKNUM_FOLDEROPEN, wxColour(0x80, 0x80, 0x80));
+        control->MarkerDefine(wxSCI_MARKNUM_FOLDER, wxSCI_MARK_BOXPLUS);
+        control->MarkerSetForeground(wxSCI_MARKNUM_FOLDER, wxColour(0xff, 0xff, 0xff));
+        control->MarkerSetBackground(wxSCI_MARKNUM_FOLDER, wxColour(0x80, 0x80, 0x80));
+        control->MarkerDefine(wxSCI_MARKNUM_FOLDERSUB, wxSCI_MARK_VLINE);
+        control->MarkerSetForeground(wxSCI_MARKNUM_FOLDERSUB, wxColour(0xff, 0xff, 0xff));
+        control->MarkerSetBackground(wxSCI_MARKNUM_FOLDERSUB, wxColour(0x80, 0x80, 0x80));
+        control->MarkerDefine(wxSCI_MARKNUM_FOLDERTAIL, wxSCI_MARK_LCORNER);
+        control->MarkerSetForeground(wxSCI_MARKNUM_FOLDERTAIL, wxColour(0xff, 0xff, 0xff));
+        control->MarkerSetBackground(wxSCI_MARKNUM_FOLDERTAIL, wxColour(0x80, 0x80, 0x80));
+        control->MarkerDefine(wxSCI_MARKNUM_FOLDEREND, wxSCI_MARK_BOXPLUSCONNECTED);
+        control->MarkerSetForeground(wxSCI_MARKNUM_FOLDEREND, wxColour(0xff, 0xff, 0xff));
+        control->MarkerSetBackground(wxSCI_MARKNUM_FOLDEREND, wxColour(0x80, 0x80, 0x80));
+        control->MarkerDefine(wxSCI_MARKNUM_FOLDEROPENMID, wxSCI_MARK_BOXMINUSCONNECTED);
+        control->MarkerSetForeground(wxSCI_MARKNUM_FOLDEROPENMID, wxColour(0xff, 0xff, 0xff));
+        control->MarkerSetBackground(wxSCI_MARKNUM_FOLDEROPENMID, wxColour(0x80, 0x80, 0x80));
+        control->MarkerDefine(wxSCI_MARKNUM_FOLDERMIDTAIL, wxSCI_MARK_TCORNER);
+        control->MarkerSetForeground(wxSCI_MARKNUM_FOLDERMIDTAIL, wxColour(0xff, 0xff, 0xff));
+        control->MarkerSetBackground(wxSCI_MARKNUM_FOLDERMIDTAIL, wxColour(0x80, 0x80, 0x80));
+    }
+    else
+        control->SetMarginWidth(2, 0);
+
+bool cbEditor::SaveFoldState()
+{
+	bool bRet = false;
+	if(m_foldBackup = CreateEditor())
+	{
+		ApplyStyles(m_foldBackup);
+		m_foldBackup->SetText(m_pControl->GetText());
+		int count = m_pControl->GetLineCount();
+		for (int i = 0; i < count; ++i)
+		{
+			m_foldBackup->SetFoldLevel(i,m_pControl->GetFoldLevel(i));
+		}
+		bRet = true;
+	}
+	return bRet;
+} // end of SaveFoldState
+
+bool cbEditor::FixFoldState()
+{
+	bool bRet = false;
+	if(m_foldBackup)
+	{
+		int backupLength = m_foldBackup->GetLineCount();
+		int realLength = m_pControl->GetLineCount();
+		if(backupLength == realLength) //It is supposed to be the same, but you never know :)
+		{
+			ConfigManager* mgr = Manager::Get()->GetConfigManager(_T("editor"));
+			if (mgr->ReadBool(_T("/folding/show_folds"), true)) //Only fix the folds if the folds are enabled
+			{
+				m_pControl->Colourise(0, -1); // the *most* important part!
+				m_foldBackup->Colourise(0, -1); // " Not so sure here.. but what the hell :)
+				int count = m_pControl->GetLineCount();
+				for (int i = 0; i < count; ++i)
+				{
+					int oldFoldLevel = m_foldBackup->GetFoldLevel(i);
+					int newFoldLevel = m_pControl->GetFoldLevel(i);
+					if(oldFoldLevel != newFoldLevel)
+					{
+						if(m_pControl->GetLineVisible(i) == true)
+						{
+							m_pControl->SetFoldExpanded(i, true);
+						}
+						else
+						{
+							int parent = m_foldBackup->GetFoldParent(i);
+							while(parent != -1)
+							{
+								m_pControl->ToggleFold(parent);
+								parent = m_foldBackup->GetFoldParent(parent);
+							}
+							m_pControl->ShowLines(i, i);
+							parent = m_foldBackup->GetFoldParent(i);
+							while(parent != -1)
+							{
+								m_pControl->ToggleFold(parent);
+								parent = m_foldBackup->GetFoldParent(parent);
+							}
+						}
+					}
+				}
+			}
+			bRet = true;
+		}
+		m_foldBackup->Destroy();
+		m_foldBackup = 0;
+	}
+	return bRet;
+} // end of FixFoldState
+
+void cbEditor::AutoComplete()
+{
+    MessageManager* msgMan = Manager::Get()->GetMessageManager();
+    AutoCompleteMap& map = Manager::Get()->GetEditorManager()->GetAutoCompleteMap();
+    cbStyledTextCtrl* control = GetControl();
+    int curPos = control->GetCurrentPos();
+    int wordStartPos = control->WordStartPosition(curPos, true);
+    wxString keyword = control->GetTextRange(wordStartPos, curPos);
+    wxString lineIndent = GetLineIndentString(control->GetCurrentLine());
+    msgMan->DebugLog(_T("Auto-complete keyword: %s"), keyword.c_str());
+
+    AutoCompleteMap::iterator it;
+    for (it = map.begin(); it != map.end(); ++it)
+    {
+        if (keyword == it->first)
+        {
+            // found; auto-complete it
+            msgMan->DebugLog(_T("Match found"));
+            control->BeginUndoAction();
+
+            // indent code accordingly
+            wxString code = it->second;
+            code.Replace(_T("\n"), _T('\n') + lineIndent);
+
+            // look for and replace macros
+            int macroPos = code.Find(_T("$("));
+            while (macroPos != -1)
+            {
+                // locate ending parenthesis
+                int macroPosEnd = macroPos + 2;
+                int len = (int)code.Length();
+                while (macroPosEnd < len && code.GetChar(macroPosEnd) != _T(')'))
+                    ++macroPosEnd;
+                if (macroPosEnd == len)
+                    break; // no ending parenthesis
+
+                wxString macroName = code.SubString(macroPos + 2, macroPosEnd - 1);
+                msgMan->DebugLog(_T("Found macro: %s"), macroName.c_str());
+                wxString macro = wxGetTextFromUser(_("Please enter the text for \"") + macroName + _T("\":"), _("Macro substitution"));
+                code.Replace(_T("$(") + macroName + _T(")"), macro);
+                macroPos = code.Find(_T("$("));
+            }
+
+            // delete keyword
+            control->SetSelection(wordStartPos, curPos);
+            control->ReplaceSelection(_T(""));
+            curPos = wordStartPos;
+
+            // replace any other macros in the generated code
+            Manager::Get()->GetMacrosManager()->ReplaceMacros(code);
+            // add the text
+            control->InsertText(curPos, code);
+
+            // put cursor where "|" appears in code (if it appears)
+            int caretPos = code.Find(_T('|'));
+            if (caretPos != -1)
+            {
+                control->SetCurrentPos(curPos + caretPos);
+                control->SetSelection(curPos + caretPos, curPos + caretPos + 1);
+                control->ReplaceSelection(_T(""));
+            }
+
+            control->EndUndoAction();
+            break;
+        }
+    }
+}
+
+void cbEditor::DoFoldAll(int fold)
+{
+    cbAssert(m_pControl);
+    if (m_SplitType != stNoSplit)
+        cbAssert(m_pControl2);
+    cbStyledTextCtrl* ctrl = GetControl();
+    ctrl->Colourise(0, -1); // the *most* important part!
+    int count = ctrl->GetLineCount();
+    for (int i = 0; i <= count; ++i)
+        DoFoldLine(i, fold);
+}
+
+void cbEditor::DoFoldBlockFromLine(int line, int fold)
+{
+    cbAssert(m_pControl);
+    if (m_SplitType != stNoSplit)
+        cbAssert(m_pControl2);
+    cbStyledTextCtrl* ctrl = GetControl();
+    ctrl->Colourise(0, -1); // the *most* important part!
+    int i, parent, maxLine, level, UnfoldUpto = line;
+    bool FoldedInside = false;
+
+    parent = ctrl->GetFoldParent(line);
+    level = ctrl->GetFoldLevel(parent);
+    /* The following code will check if the child is hidden
+    *  under parent before unfolding it
+    */
+    if (fold == 0)
+    {
+        do
+        {
+            if (!ctrl->GetFoldExpanded(parent))
+            {
+                FoldedInside = true;
+                UnfoldUpto = parent;
+            }
+            if (wxSCI_FOLDLEVELBASE == (level & wxSCI_FOLDLEVELNUMBERMASK))
+                break;
+            parent = ctrl->GetFoldParent(parent);
+            level = ctrl->GetFoldLevel(parent);
+        }
+        while (parent != -1);
+    }
+
+    maxLine = ctrl->GetLastChild(line, -1);
+
+    for (i = UnfoldUpto; i <= maxLine; ++i)
+        DoFoldLine(i, fold);
+}
+
+bool cbEditor::DoFoldLine(int line, int fold)
+{
+    cbAssert(m_pControl);
+    if (m_SplitType != stNoSplit)
+        cbAssert(m_pControl2);
+    cbStyledTextCtrl* ctrl = GetControl();
+    int level = ctrl->GetFoldLevel(line);
+    if (level & wxSCI_FOLDLEVELHEADERFLAG)
+    {
+        bool expand = false;
+        if (fold == 2) // toggle
+        {
+            ctrl->ToggleFold(line);
+            return true;
+        }
+        else
+            expand = fold == 0;
+        bool IsCurLineFolded = ctrl->GetFoldExpanded(line);
+        /* -------------------------------------------------------
+        *  fold = 0 (Unfold), 1 (fold), 2 (toggle)
+        *  So check if fold = 0 then GetFoldExpanded(line) = false
+        *  before toggling it and vice-versa
+        *  -----------------------------------------------------*/
+        if ((!IsCurLineFolded && expand) || (IsCurLineFolded && !expand))
+        {
+            ctrl->ToggleFold(line);
+            return true;
+        }
+    }
+    return false;
+}
+
+void cbEditor::FoldAll()
+{
+    DoFoldAll(1);
+}
+
+void cbEditor::UnfoldAll()
+{
+    DoFoldAll(0);
+}
+
+void cbEditor::ToggleAllFolds()
+{
+    DoFoldAll(2);
+}
+
+void cbEditor::FoldBlockFromLine(int line)
+{
+    if (line == -1)
+        line = GetControl()->GetCurrentLine();
+    DoFoldBlockFromLine(line, 1);
+}
+
+void cbEditor::UnfoldBlockFromLine(int line)
+{
+    if (line == -1)
+        line = GetControl()->GetCurrentLine();
+    DoFoldBlockFromLine(line, 0);
+}
+
+void cbEditor::ToggleFoldBlockFromLine(int line)
+{
+    if (line == -1)
+        line = GetControl()->GetCurrentLine();
+    DoFoldBlockFromLine(line, 2);
+}
+
+void cbEditor::GotoLine(int line, bool centerOnScreen)
+{
+    cbStyledTextCtrl* control = GetControl();
+    if (centerOnScreen)
+    {
+        int onScreen = control->LinesOnScreen() >> 1;
+        control->GotoLine(line - onScreen);
+        control->GotoLine(line + onScreen);
+    }
+    control->GotoLine(line);
+    UnfoldBlockFromLine(line); // make sure it's visible (not folded)
+}
+
+// Creates a submenu for a Context Menu based on the submenu's specific Id
+wxMenu* cbEditor::CreateContextSubMenu(long id)
+{
+    cbStyledTextCtrl* control = GetControl();
+    wxMenu* menu = 0;
+    if(id == idInsert)
+    {
+        menu = new wxMenu;
+        menu->Append(idEmptyMenu, _("Empty"));
+        menu->Enable(idEmptyMenu, false);
+    }
+    else if(id == idEdit)
+    {
+        menu = new wxMenu;
+        menu->Append(idUndo, _("Undo"));
+        menu->Append(idRedo, _("Redo"));
+        menu->AppendSeparator();
+        menu->Append(idCut, _("Cut"));
+        menu->Append(idCopy, _("Copy"));
+        menu->Append(idPaste, _("Paste"));
+        menu->Append(idDelete, _("Delete"));
+        menu->AppendSeparator();
+        menu->Append(idSelectAll, _("Select All"));
+
+        bool hasSel = control->GetSelectionEnd() - control->GetSelectionStart() != 0;
+
+        menu->Enable(idUndo, control->CanUndo());
+        menu->Enable(idRedo, control->CanRedo());
+        menu->Enable(idCut, hasSel);
+        menu->Enable(idCopy, hasSel);
+
+        if(platform::gtk) // a wxGTK bug causes the triggering of unexpected events
+            menu->Enable(idPaste, true);
+        else
+            menu->Enable(idPaste, control->CanPaste());
+
+        menu->Enable(idDelete, hasSel);
+    }
+    else if(id == idBookmarks)
+    {
+        menu = new wxMenu;
+        menu->Append(idBookmarksToggle, _("Toggle bookmark"));
+        menu->Append(idBookmarksPrevious, _("Previous bookmark"));
+        menu->Append(idBookmarksNext, _("Next bookmark"));
+    }
+    else if(id == idFolding)
+    {
+        menu = new wxMenu;
+        menu->Append(idFoldingFoldAll, _("Fold all"));
+        menu->Append(idFoldingUnfoldAll, _("Unfold all"));
+        menu->Append(idFoldingToggleAll, _("Toggle all folds"));
+        menu->AppendSeparator();
+        menu->Append(idFoldingFoldCurrent, _("Fold current block"));
+        menu->Append(idFoldingUnfoldCurrent, _("Unfold current block"));
+        menu->Append(idFoldingToggleCurrent, _("Toggle current block"));
+    }
+    else
+        menu = EditorBase::CreateContextSubMenu(id);
+
+    return menu;
+}
+
+void cbEditor::Print(bool selectionOnly, PrintColourMode pcm, bool line_numbers)
+{
+    // print line numbers?
+    m_pControl->SetMarginType(0, wxSCI_MARGIN_NUMBER);
+    if (!line_numbers)
+    {
+        m_pControl->SetPrintMagnification(-1);
+        m_pControl->SetMarginWidth(0, 0);
+    }
+    else
+    {
+        m_pControl->SetPrintMagnification(-2);
+        m_pControl->SetMarginWidth(0, 1);
+    }
+    // never print the gutter line
+    m_pControl->SetEdgeMode(wxSCI_EDGE_NONE);
+
+    switch (pcm)
+    {
+        case pcmAsIs:
+            m_pControl->SetPrintColourMode(wxSCI_PRINT_NORMAL);
+            break;
+        case pcmBlackAndWhite:
+            m_pControl->SetPrintColourMode(wxSCI_PRINT_BLACKONWHITE);
+            break;
+        case pcmColourOnWhite:
+            m_pControl->SetPrintColourMode(wxSCI_PRINT_COLOURONWHITE);
+            break;
+        case pcmInvertColours:
+            m_pControl->SetPrintColourMode(wxSCI_PRINT_INVERTLIGHT);
+            break;
+    }
+    wxLogNull ln;
+    InitPrinting();
+    wxPrintout* printout = new cbEditorPrintout(m_Filename, m_pControl, selectionOnly);
+    if (!g_printer->Print(this, printout, true))
+    {
+        if (wxPrinter::GetLastError() == wxPRINTER_ERROR)
+        {
+            cbMessageBox(_("There was a problem printing.\n"
+                            "Perhaps your current printer is not set correctly?"), _("Printing"), wxICON_ERROR);
+            DeInitPrinting();
+        }
+    }
+    else
+    {
+        wxPrintData* ppd = &(g_printer->GetPrintDialogData().GetPrintData());
+        Manager::Get()->GetConfigManager(_T("app"))->Write(_T("/printerdialog/paperid"), (int)ppd->GetPaperId());
+        Manager::Get()->GetConfigManager(_T("app"))->Write(_T("/printerdialog/paperorientation"), (int)ppd->GetOrientation());
+    }
+    delete printout;
+
+    // revert line numbers and gutter settings
+    ConfigManager* mgr = Manager::Get()->GetConfigManager(_T("editor"));
+    if (mgr->ReadBool(_T("/show_line_numbers"), true))
+        m_pControl->SetMarginWidth(0, 48);
+    else
+        m_pControl->SetMarginWidth(0, 0);
+    m_pControl->SetEdgeMode(mgr->ReadInt(_T("/gutter/mode"), 0));
+}
+
+
+void cbStyledTextCtrl::OnKillFocus(wxFocusEvent& event)
+{
+    // cancel auto-completion list when losing focus
+    if (AutoCompActive())
+        AutoCompCancel();
+    if (CallTipActive())
+        CallTipCancel();
+    event.Skip();
+}
+=====================
+
+
+Printing:
+
+//----------------------------------------------------------------------------
+// EditPrint
+//----------------------------------------------------------------------------
+
+EditPrint::EditPrint (Edit *edit, wxChar *title)
+              : wxPrintout(title) {
+    m_edit = edit;
+    m_printed = 0;
+
+}
+
+bool EditPrint::OnPrintPage (int page) {
+
+    wxDC *dc = GetDC();
+    if (!dc) return false;
+
+    // scale DC
+    PrintScaling (dc);
+
+    // print page
+    if (page == 1) m_printed = 0;
+    m_printed = m_edit->FormatRange (1, m_printed, m_edit->GetLength(),
+                                     dc, dc, m_printRect, m_pageRect);
+
+    return true;
+}
+
+bool EditPrint::OnBeginDocument (int startPage, int endPage) {
+
+    if (!wxPrintout::OnBeginDocument (startPage, endPage)) {
+        return false;
+    }
+
+    return true;
+}
+
+void EditPrint::GetPageInfo (int *minPage, int *maxPage, int *selPageFrom, int *selPageTo) {
+
+    // initialize values
+    *minPage = 0;
+    *maxPage = 0;
+    *selPageFrom = 0;
+    *selPageTo = 0;
+
+    // scale DC if possible
+    wxDC *dc = GetDC();
+    if (!dc) return;
+    PrintScaling (dc);
+
+    // get print page informations and convert to printer pixels
+    wxSize ppiScr;
+    GetPPIScreen (&ppiScr.x, &ppiScr.y);
+    wxSize page = g_pageSetupData->GetPaperSize();
+    page.x = static_cast<int> (page.x * ppiScr.x / 25.4);
+    page.y = static_cast<int> (page.y * ppiScr.y / 25.4);
+    m_pageRect = wxRect (0,
+                         0,
+                         page.x,
+                         page.y);
+
+    // get margins informations and convert to printer pixels
+    int  top = 25; // default 25
+    int  bottom = 25; // default 25
+    int  left = 20; // default 20
+    int  right = 20; // default 20
+    wxPoint (top, left) = g_pageSetupData->GetMarginTopLeft();
+    wxPoint (bottom, right) = g_pageSetupData->GetMarginBottomRight();
+    top = static_cast<int> (top * ppiScr.y / 25.4);
+    bottom = static_cast<int> (bottom * ppiScr.y / 25.4);
+    left = static_cast<int> (left * ppiScr.x / 25.4);
+    right = static_cast<int> (right * ppiScr.x / 25.4);
+    m_printRect = wxRect (left,
+                          top,
+                          page.x - (left + right),
+                          page.y - (top + bottom));
+
+    // count pages
+    while (HasPage (*maxPage)) {
+        m_printed = m_edit->FormatRange (0, m_printed, m_edit->GetLength(),
+                                       dc, dc, m_printRect, m_pageRect);
+        *maxPage += 1;
+    }
+    if (*maxPage > 0) *minPage = 1;
+    *selPageFrom = *minPage;
+    *selPageTo = *maxPage;
+    m_printed = 0;
+}
+
+bool EditPrint::HasPage (int WXUNUSED(page)) {
+
+    return (m_printed < m_edit->GetLength());
+}
+
+bool EditPrint::PrintScaling (wxDC *dc){
+
+    // check for dc, return if none
+    if (!dc) return false;
+
+    // get printer and screen sizing values
+    wxSize ppiScr;
+    GetPPIScreen (&ppiScr.x, &ppiScr.y);
+    if (ppiScr.x == 0) { // most possible guess 96 dpi
+        ppiScr.x = 96;
+        ppiScr.y = 96;
+    }
+    wxSize ppiPrt;
+    GetPPIPrinter (&ppiPrt.x, &ppiPrt.y);
+    if (ppiPrt.x == 0) { // scaling factor to 1
+        ppiPrt.x = ppiScr.x;
+        ppiPrt.y = ppiScr.y;
+    }
+    wxSize dcSize = dc->GetSize();
+    wxSize pageSize;
+    GetPageSizePixels (&pageSize.x, &pageSize.y);
+
+    // set user scale
+    float scale_x = (float)(ppiPrt.x * dcSize.x) /
+                    (float)(ppiScr.x * pageSize.x);
+    float scale_y = (float)(ppiPrt.y * dcSize.y) /
+                    (float)(ppiScr.y * pageSize.y);
+    dc->SetUserScale (scale_x, scale_y);
+
+    return true;
+}
+
+
+====
+
+We need to rearrange the way settings are presented since there are too many,
+and adding more will make the dialogs enormous. It can be a bit confusing too,
+trying to find options.
+
+Classifications of settings:
+
+General
+  Global customizations, appearance etc.
+
+Project
+  Related to project-wide file issues
+
+C++ generation
+  Some project-wide, some global, some dialog-specific settings
+
+XRC
+  XRC generation mode, XRC-related options
+  Zip file options really straddle both C++ and XRC
+  since you should be able to specify a zip file
+  containing resources, without generating XRC
+
+Suggest keeping some settings, e.g. paths, as-is,
+but having a further property grid with detailed
+settings, at the bottom.
+
+For now, could move the archive options to a new panel
+to make space for further XRC options.
+
+Move to Resources panel.  
+
+Suggest adding a settings panel under Configurations for
+Configurations Options (advanced options e.g.
+"Generate makefile name from CFG name").
+
+
+
+
+=======
+
+Crash on Mac PPC when e.g. deleting a text control.
+
+Thread 0 Crashed:
+0   com.apple.HIToolbox          	0x933db0d8 CTextensionDisplay::GetCurrentMouseLocation(Point*, unsigned char) + 24
+1   com.apple.HIToolbox          	0x933dbefc CSelection::DragSelection(TCharOffsetRange, void (*)(unsigned short, void*, void*), void*) + 156
+2   com.apple.HIToolbox          	0x933db07c CSelection::Click(EventRecord const&, ClickCommandInfo*, void (*)(unsigned short, void*, void*), void*) + 884
+3   com.apple.HIToolbox          	0x933dacb0 CTextension::Click(EventRecord const&, ClickCommandInfo*, void (*)(unsigned short, void*, void*), void*) + 108
+4   com.apple.HIToolbox          	0x933dabc4 OpaqueTXNObject::Click(EventRecord const&) + 512
+5   com.apple.HIToolbox          	0x933da9a8 TXNClick + 64
+6   com.apple.HIToolbox          	0x933da94c TUnicodeText::HandleTrackingClick(EventRecord const*) + 48
+7   com.apple.HIToolbox          	0x933da8c0 TControlText::HandleTracking(Point const&, unsigned short const&, void (*)(OpaqueControlRef*, short)) + 188
+8   com.apple.HIToolbox          	0x93438a0c HITextField::TrackSelf(OpaqueEventRef*, short*) + 200
+9   com.apple.HIToolbox          	0x932ba6a0 HIView::EventHandler(OpaqueEventHandlerCallRef*, OpaqueEventRef*, void*) + 2196
+10  com.apple.HIToolbox          	0x93297934 DispatchEventToHandlers(EventTargetRec*, OpaqueEventRef*, HandlerCallRec*) + 692
+11  com.apple.HIToolbox          	0x9329708c SendEventToEventTargetInternal(OpaqueEventRef*, OpaqueEventTargetRef*, HandlerCallRec*) + 372
+12  com.apple.HIToolbox          	0x93296f08 SendEventToEventTargetWithOptions + 40
+13  com.apple.HIToolbox          	0x9334f590 SendControlDefTrack(HIView*, CGPoint const&, unsigned long*, void (*)(OpaqueControlRef*, short), OpaqueEventRef*, short*) + 276
+14  com.apple.HIToolbox          	0x9334f3e8 HIView::ClickInternal(CGPoint const&, unsigned long, void (*)(OpaqueControlRef*, short), OpaqueEventRef*, bool) + 156
+15  com.apple.HIToolbox          	0x9332c248 HIView::ClickSelf(OpaqueEventRef*) + 296
+16  com.apple.HIToolbox          	0x932bb810 HIView::EventHandler(OpaqueEventHandlerCallRef*, OpaqueEventRef*, void*) + 6660
+17  com.apple.HIToolbox          	0x93297934 DispatchEventToHandlers(EventTargetRec*, OpaqueEventRef*, HandlerCallRec*) + 692
+18  com.apple.HIToolbox          	0x9329708c SendEventToEventTargetInternal(OpaqueEventRef*, OpaqueEventTargetRef*, HandlerCallRec*) + 372
+19  com.apple.HIToolbox          	0x9329de90 SendEventToEventTarget + 40
+20  com.apple.HIToolbox          	0x9332bfd8 HIView::Click(OpaqueEventRef*) + 280
+21  com.apple.HIToolbox          	0x9332bea4 HIViewClick + 56
+22  com.apple.HIToolbox          	0x9332be50 HandleClickAsHIView + 156
+23  com.apple.HIToolbox          	0x9332b7c4 HandleWindowClick + 516
+24  com.apple.HIToolbox          	0x9332b254 HandleMouseEvent + 456
+25  com.apple.HIToolbox          	0x932da2e4 StandardWindowEventHandler + 148
+26  com.apple.HIToolbox          	0x93297934 DispatchEventToHandlers(EventTargetRec*, OpaqueEventRef*, HandlerCallRec*) + 692
+27  com.apple.HIToolbox          	0x9329708c SendEventToEventTargetInternal(OpaqueEventRef*, OpaqueEventTargetRef*, HandlerCallRec*) + 372
+28  com.apple.HIToolbox          	0x9329de90 SendEventToEventTarget + 40
+29  com.apple.HIToolbox          	0x9332a224 HandleMouseEventForWindow(OpaqueWindowPtr*, OpaqueEventRef*, unsigned short) + 236
+30  com.apple.HIToolbox          	0x9348d3dc HandleMouseEvent(OpaqueEventRef*) + 368
+31  com.apple.HIToolbox          	0x9329e1fc ToolboxEventDispatcherHandler(OpaqueEventHandlerCallRef*, OpaqueEventRef*, void*) + 496
+32  com.apple.HIToolbox          	0x93297b84 DispatchEventToHandlers(EventTargetRec*, OpaqueEventRef*, HandlerCallRec*) + 1284
+33  com.apple.HIToolbox          	0x9329708c SendEventToEventTargetInternal(OpaqueEventRef*, OpaqueEventTargetRef*, HandlerCallRec*) + 372
+34  com.apple.HIToolbox          	0x9329de90 SendEventToEventTarget + 40
+35  uk.co.anthemion.dialogblocks 	0x0085f280 wxApp::MacHandleOneEvent(void*) + 44 (crt.c:355)
+36  uk.co.anthemion.dialogblocks 	0x0085f374 wxApp::MacDoOneEvent() + 176 (crt.c:355)
+37  uk.co.anthemion.dialogblocks 	0x009cc498 wxEventLoop::Dispatch() + 52 (crt.c:355)
+38  uk.co.anthemion.dialogblocks 	0x009c54dc wxEventLoopManual::Run() + 264 (crt.c:355)
+39  uk.co.anthemion.dialogblocks 	0x0086bc14 wxAppBase::MainLoop() + 108 (crt.c:355)
+40  uk.co.anthemion.dialogblocks 	0x00826be4 wxEntry(int&, wchar_t**) + 144 (crt.c:355)
+41  uk.co.anthemion.dialogblocks 	0x000315f4 main + 24 (crt.c:355)
+42  uk.co.anthemion.dialogblocks 	0x000029dc _start + 344 (crt.c:272)
+43  uk.co.anthemion.dialogblocks 	0x00002880 start + 60
+
+
+====
+
+Debugging crash when adding AUI notebook page.
+
+Happens here:
+
+void wbDialogView::SwitchSourceFiles(wbDialogDocument* oldDoc, wbDialogDocument* newDoc)
+{
+    wbWorkingModeType mode = ((wbDialogDocument*) GetDocument())->GetEffectiveWorkingMode();
+
+apparently after accessing GetDocument. Should check for NULL (and also whether oldDoc is NULL
+in calling code) but why should this ever be? Surely the notebook will have a correctly
+set document pointer.
+
+
+================
+
+Theme issues on Linux.
+
+With version of 2.8.6 modified for using text control background and sending
+colour change messages:
+
+On Ubuntu 7.04, Gnome, when applying ThinIce (which uses light blue colouring
+for dialogs and panels, and a lighter blue for window backgrounds),
+the panel used for DialogBlocks element editing doesn't change automatically,
+only when restarted. Similarly for tree control and HTML windows e.g. for Project.
+Also for wxAUI, Guidelib document heading.
+
+When started with Thinice, dialogblocks icon in Welcome dialog has white background,
+though page is correct background. Background of Documents with Projects selected
+is white, with the HTML window in light blue. So somehow the background is being hard-coded
+to white, probably.
+
+Help pages are hard-coded to black on white. Is this because the HTML is hard-coded,
+or is it a wxHTML help limitation?
+
+Other DialogBlocks-specific glitches:
+
+- analysis HTML window has black border, hard-coded white interior.
+- Output window hard-coded to white, because we're relying on wxSTC
+  to be user-customisable rather than adapting to system changes.
+  Should probably have a "Use system defaults" setting.
+- Seg fault on exiting - to do with theme changes perhaps?
+
+Note: when running under KDE, nothing seems to get updated dynamically even
+when checking "Apply colours to non-KDE applications".
+
+Should add code like:
+
+    void OnColourChange(wxSysColourChangedEvent& event);
+
+    EVT_SYS_COLOUR_CHANGED(pmHtmlContainerWindow::OnColourChange)
+
+void pmHtmlContainerWindow::OnColourChange(wxSysColourChangedEvent& event)
+{
+    SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW));
+    RefreshWindow();
+
+    event.Skip();
+}
+
+to generic controls in 2.9, and if successful backport to 2.8.
+
+Problem: what if application has set a specific colour? Changing the colour
+back to the system colour may not be wanted. However, you could regard it as
+a bug in the application if it hasn't defined a corresponding colour change event
+handler. Could define convenience functions SetPermanentBackground/ForegroundColour,
+which the default OnChangeColour uses, but this seems a bit over the top.
+
+Another option might be to detect if SetBackgroundColour was called
+after the constructor was exited. Or, have a function SetSystemColour
+which always sets the given _system_ colour. However we want to avoid
+using wxSystemSettings, using GetDefaultAttributes instead. So we could
+just have a flag that says 'use default attributes' and if set,
+the OnColourChange uses GetDefaultAttributes.
+
+Also, doesn't SetBackgroundColour reset the style? So don't set the background
+colour if is wxBG_STYLE_CUSTOM; just refresh. Actually SetBackgroundColour
+doesn't set the style if the existing style is wxBG_STYLE_CUSTOM.
+But it does call SetThemeEnabled.
+
+Don't forget to also change the font and foreground colours if necessary!
+
+Attributes: the virtual function GetDefaultAttributes is defined for
+a window class, and it may call the static function GetClassDefaultAttributes
+which for e.g. wxVListBox, calls wxListBox::GetClassDefaultAttributes.
+On Windows, wxListBox::GetClassDefaultAttributes calls
+GetCompositeControlsDefaultAttributes.
+
+
+=====
+
+Mime types
+
+See: http://lisas.de/blog/adrian/2007/Jul
+
+To figure out how to get nautilus to display the correct icon was the hard part. After some (more than usual)
+use of Google I tried to create a file called application-x-kover.png in /usr/share/icons/hicolor/48x48/mimetypes
+but nautilus still did only the preview of the XML data. Then I remembered I have to run
+gtk-update-icon-cache /usr/share/icons/hicolor; but still no icon.
+After some more trying I ran touch --no-create /usr/share/icons/hicolor before
+gtk-update-icon-cache and I finally had the icon I wanted.
+So it is not as complicated as I first feared but it took me a while to find out. All you have to do is:
+
+    * create file kover.xml in /usr/share/mime/packages
+    * copy icon application-x-kover.png to /usr/share/icons/hicolor/48x48/mimetypes
+    * update-mime-database /usr/share/mime
+    * touch --no-create /usr/share/icons/hicolor
+    * gtk-update-icon-cache /usr/share/icons/hicolor
+
+What about:
+
+2. Registering the application by putting an .applications file in 
+<prefix>/share/application-registry/
+
+
+For user installations, put the icon file in
+the ~/.icons/gnome/<size>/mimetypes/ directory, where
+<size> represents the dimensions of the icon, for example, 48x48.
+
+
+===
+
+NoTabs
+
+If you want to use spaces instead of tabs when indenting, put the following in your ~/.emacs file:
+
+ (setq-default indent-tabs-mode nil)
+
+You may also customize the ‘indent-tabs-mode’ variable instead, obviously. If you want to remove tabs in an existing file,
+mark the whole buffer using C-x h and use M-x untabify. (M-x tabify does the opposite)
+
+Discussion on why this is or is not a good idea: TabsAreEvil (or not).
+
+If you wish to change the amount of spaces that the TAB key inserts, check out the TabStopList page.
+Do not confuse this with tab-width, which is only good for displaying existing tabs in files!
+
+The tab-width variable tells Emacs how long a tab is. You might want to set it to something other than 8 before calling M-x untabify.
+So How Do I Insert a TAB If I Really Have To?
+
+Yes, of course you agree that TabsAreEvil. But you just have to indulge yourself a TAB from time to time - perhaps
+to create a file in some required format. Whaddya do?
+
+‘C-q’ to the rescue! Don’t forget it: ‘C-q’ says Insert the next character, whatever it is (command quoted-insert).
+
+So, ‘C-q TAB’ does the trick.  DrewAdams
+
+=====
+
+Local installation:
+
+~/.local/share/mime
+~/.local/share/applications
+
+See:
+
+http://www.freebsd.org/gnome/docs/faq2.html#q22
+
+Need:
+
+update-mime-database ~/.local/share/mime
+
+May have to log out and back in for changes to take effect.
+
+When doing system-wide install from script, could still add icon to desktop
+as well as it appearing in menus.
+
+
+=========================
+
+Possible solution to Mac build hang (general Unix issue):
+
+http://trac.wxwidgets.org/ticket/10258
+
+wxEndProcessFDIOHandler::OnExceptionWaiting is called when child process exits and closes all its descriptors.
+
+On recent linux kernels (I've tested 2.6.25 to 2.6.27) process descriptors are closed first, then process changes
+state from Running to 'On Hold' and remains in that state until waitpid is called.
+
+If controlling pipe notification arrives before child process changed its state waitpid with WNOHANG flag returns 0.
+
+In this case wxEndProcessFDIOHandler assumes that only pipe was closed and pretends that process exited.
+
+Lack of subsequent waitpid() calls leaves child process in "On Hold" state forever.
+
+My solution to this problem is to remove WNOHANG flag from wxEndProcessFDIOHandler::OnExceptionWaiting. This could
+possibly lock parent process if child will do something nasty to controlling pipe, but for now I don't see better
+solution to this.
+
+(Actual solution was to fix a bug in Mac-specific wxListCtrl event handling that changed
+event object and caused my custom ProcessEvents to ignore all subsequent ids)
+
+=======
+
+Images:
+
+If not XPM, convert to XPM
+If not XPM, convert to C++ data
+Load from file at run-time
+
+===========================
+
+Snippets dialog
+
+Need maximum speed in finding snippet, so we need:
+
+- search box focused when the dialog is shown
+- listbox of applicable snippets, maybe HTML listbox
+- hierarchy of categories
+- HTML description of snippet (with optional image), wxSTC control showing snippet with syntax highlighting
+
+Each snippet has:
+
+- keywords
+- title
+- description
+- list of parameters - shown in e.g. grid
+- snippet (with keywords for replacement with variable values)
+
+Can have snippet editor, which is possibly the snippet dialog with a few extra
+controls for: adding snippet, adding/deleting/renaming parameters, ...
+Could store images/screenshots in resources file or separate snippets file.
+Use XML and allow snippet files to be merged(?) Maybe have automatic #include addition.
+
+Need to be able to specify options for snippet. So could have #if THISOPION ... #endif type
+of syntax. See e.g. fastsanitize for code for stripping out bits dymamically.
+Snippet editor could be included in professional version.
+Options can be shown as checkboxes in properties grid. Snippet is regenerated
+dynamically as these properties are changed.
+
+August 2009
+---------------------
+
+Dialog has splitter (especially since the tree is dynamic and we can't
+calculate an appropriate size).
+
+On the left: Hierarchy of snippets, some duplicated since they're in
+multiple categories. On top of hierarchy, search box which narrows the
+tree. Button to show all. Possibly we could summarise all found snippets,
+or maybe have a control at the top of the RHS for stepping through
+snippets: so if you find, say, 3, it's easy to choose from these.
+Also if there's a drop-down control, it's an alternative UI to the
+tree.
+
+On right:
+
+Snippet name
+
+Snippet description
+
+Maybe hidden: snippet keywords for matching against. Or could simply add these to the description.
+
+Snippet code (in text or wxSTC control). Read-only?
+
+Grid with optional parameters. A small description control shows the description
+for each selected grid item.
+
+Let's say the code text field is writable. If we change a parameter in the
+grid, then the code is overwritten (perhaps with a prompt first).
+
+Eventually, provide an XML format so user can provide their own snippets -
+or, an editor for this purpose.
+
+We could have optional components in a snippet, with checkboxes determining
+how code is generated. However, this adds to the complexity and would make
+it hard to specify in XML. Perhaps if we had a single optional style,
+with multiple values, we could then express this simply as a list of
+mutually exclusive snippet sub-definitions. OTOH, you could achieve this with
+separate snippets.
+
+Populating snippets: construct a temporary array of snippets based
+on matching current search string (all if string empty).
+
+A category path can be of arbitrary depth. We parse each category name
+(separated by commas) in the snippet's categories field, then
+walk down the tree creating intermediate nodes if necessary.
+
+Need a custom tree item containing node name and pointer to the
+snippet object. Can have multiple tree entries for an item. But perhaps
+better if we don't, from the point of finding a unique item.
+
+Update tree in idle time, a few seconds after typing, or immediately
+after typing return.
+
+Use XML format? Or binary format, and have a GUI editor.
+Time spent on XML parser might better be spend on GUI editor.
+Should allow opening and saving snippet files. But people will
+want XML files.
+
+Implementation phases:
+
+1) Demonstrate snippet dialog working with basic code template (no parameters).
+DONE
+2) Add parameter support. Also include file field with Copy to Clipboard button.
+DONE
+3) Read from XML file instead of adding programmatically.
+DONE
+4) Possibly - GUI editor.
+5) Make sure can only be used if have DB 2010.
+DONE
+6) Add lots of snippets.
+7) Add support for going to wxWidgets documentation - internal or external?
+8) Make descriptions HTML and more informative, with e.g. style explanations.
+9) Save size of the dialog between sessions, and also save current
+   snippet filename.
+
+What about translatability? Might have to add a setup phase that extracts
+translatable symbols from XML file. Can we use wxxrc?
+
+=====================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<snippets version="1.0.0.0" xmlns="http://www.dialogblocks.com/snippets">
+
+<snippet>
+    <name>wxFileDialog: open</name>
+    <description>
+        A description
+    </description>
+    <category>Common dialogs</category>
+
+    <code>
+    %twxString wildcard(%Wildcard%);
+    %twxFileDialog dialog(this);
+    
+    </code>
+
+    <parameters>
+        <parameter name="Wildcard" description="The wildcard">
+        _("*.*")
+        </parameter>
+    </parameters>
+
+
+</snippet>
+
+</snippets>
+
+=====================================
+
+
+DialogBlocks 2010/5.0
+----------------------------
+
+Suggested features for the new release:
+
+- Snippet dialog
+- Arbitrary resources in zip
+- Doxygen generation/invocation
+- Notes for elements
+- Support for wxDataViewCtrl
+- wxiPhone support
+- Further project locations
+
+====================
+
+Errors compiling on Snow Leopard
+====================================
+
+It seems GCC 4.2 doesn't work for 10.4u SDK.
+Try making GCC 4.0 the default, e.g. in separate directory:
+
+ln -s gcc-4.0 cc
+ln -s gcc-4.0 gcc
+ln -s c++-4.0 c++
+ln -s g++-4.0 g++
+
+Or, per project when using autotools:
+
+export CC=gcc-4.0
+export CPP=cpp-4.0
+export CXX=g++-4.0
+
+This fixes the compile error re. missing stdarg.h.
+
+=================
+
+Upgrading to new wxPropertyGrid
+---------------------------------------
+
+Changes:
+
+- must check for GetParent() in wxPropertyGrid::SetFont because
+of SetVariant calling SetFont early.
+
+- combo/text control created too small. Perhaps because is being
+recreated in CreateTextCtrl, combocmn.cpp, without preserving the size.
+Make sure is done in both 2.8 and 2.9.
+Actually this wasn't it, turned out to be constants that needed
+changing as per 2.9 wxPropertyGrid.
+
+TODO: find out why splitter isn't working in configuration settings.
+Probably due to small initial window. Intercept splitter setting call.
+Same with Paths, and Global Defaults.
+
+Need to call SetSplitterLeft explicitly? (Since works for main prop editor).
+
+On Windows, using proper border messes up painting with double-buffering on.
+See if we can add a further pixel to the NC area.
+
+Actually it seems not to be the double-buffering, it still causes the
+control to be painted incorrectly when resized.
+
+Seems to be SetSize that is gradually moving canvas left/up by 2 pixels.
+
+    // JACS: works around a bug in wxWidgets when the property grid has a native XP border
+    // and a contained window creeps up-and-left when size is set without
+    // the position.
+    m_canvas->SetSize( 0, 0, x, y );
+
+See if this needs to be applied to wxPropertyGrid::RecalculateVirtualSize in 2.9 (propgrid.cpp).
+
+Still have a problem with initial creation on Linux - splitter too small in dialog editor.
+
+Also apply margin/colour and style changes.
+Send patch to author.
+
+
+======================
+
+Download for Windows 7 SDK to use with Visual Studio 2010:
+
+http://www.microsoft.com/downloads/details.aspx?FamilyID=c17ba869-9671-4330-a63e-1fd44e0e2505&displaylang=en
+
+Installs in c:\Program Files\Microsoft SDKs\Windows\v7.0
+
+======================
+
+Allan Park reports crash when starting DB in 64-bit Mint 14 (unknown desktop).
+
+JACS: this works in Mint 13 Cinnamon 32-bit: DB 4.43.
+
+Cinnamon is based on GNOME 3. MATE is based on GNOME 2.
+
+On Mint MATE 13 32-bit, Jutoh and DialogBlocks both work.
+
+Mint 14 uses libpng 1.2.
+Mint 14 uses libpng 1.2 - libpng12.so.0.49.0
+OpenSUSE uses 1.4.
+
+OK, success if I use sys libpng and compile on Mint.
+TODO: add --mint arg to all tarball scripts, adjust makefiles,
+move Mint onto Mac and get 32-bit version of Mint 13,
+set up tools.
+
+Might be worth trying sys version for Ubuntu too, but I doubt it since it
+will break on other distros.
+
+
+Hi Julian,
+
+I am using cinnamon (a fork of Gnome 3). I have attached the strace output and backtrace from gdb. I hope this will help you!
+
+Regards,
+    Allan
+
+
+On 11/15/2012 07:22 PM, Julian Smart wrote:
+> Hi Allan,
+>
+> Can you let me know which desktop you're using?
+>
+> Thanks!
+>
+> Julian
+>
+> On 14/11/2012 09:44, Allan Park wrote:
+>>
+>> Hi,
+>>
+>> just downloaded and installed the 64bit debian package of the latest dialogblocks and installed it on Linux Mint 14 (based on ubuntu 12.10) and I cannot use it. It produces segmentation fault when starting. I tried the 32 bit too with the same result.
+>>
+>> Best Regards,
+>>   Allan Park
+>>
+>>
+>>
+>>
+>
+>
+
+
+db_gdb.txt
+
+(gdb) backtrace 
+#0  __GI___libc_free (mem=0x60800000000) at malloc.c:2968
+#1  0x00007ffff18c8102 in ?? () from /lib/x86_64-linux-gnu/libpng12.so.0
+#2  0x00007ffff18daec2 in ?? () from /lib/x86_64-linux-gnu/libpng12.so.0
+#3  0x00007ffff18db8a3 in png_process_data ()
+   from /lib/x86_64-linux-gnu/libpng12.so.0
+#4  0x00007fffe868a76f in ?? ()
+   from /usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-png.so
+#5  0x00007ffff70b8d75 in ?? ()
+   from /usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0
+#6  0x00007ffff70b9810 in gdk_pixbuf_loader_close ()
+   from /usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0
+#7  0x00007ffff70b5a7b in ?? ()
+   from /usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0
+#8  0x00007ffff70b732a in gdk_pixbuf_new_from_stream ()
+   from /usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so.0
+#9  0x00007ffff78a66d9 in ?? ()
+   from /usr/lib/x86_64-linux-gnu/libgtk-x11-2.0.so.0
+#10 0x00007ffff78a8fba in gtk_icon_info_load_icon ()
+   from /usr/lib/x86_64-linux-gnu/libgtk-x11-2.0.so.0
+#11 0x00007ffff78a9167 in gtk_icon_theme_load_icon ()
+   from /usr/lib/x86_64-linux-gnu/libgtk-x11-2.0.so.0
+#12 0x00007ffff78a4651 in gtk_icon_set_render_icon ()
+---Type <return> to continue, or q <return> to quit---
+   from /usr/lib/x86_64-linux-gnu/libgtk-x11-2.0.so.0
+#13 0x0000000000ce7699 in wxGTK2ArtProvider::CreateBitmap(wxString const&, wxString const&, wxSize const&) ()
+#14 0x0000000000c450ba in wxArtProvider::GetBitmap(wxString const&, wxString const&, wxSize const&) ()
+#15 0x0000000000b6e312 in wxHtmlHelpWindow::AddToolbarButtons(wxToolBar*, int)
+    ()
+#16 0x0000000000b68882 in wxHtmlHelpWindow::Create(wxWindow*, int, wxPoint const&, wxSize const&, int, int) ()
+#17 0x000000000047ffbb in wbApp::OnInit() ()
+#18 0x000000000045119d in wxAppConsole::CallOnInit() ()
+#19 0x0000000000d2ee40 in wxEntry(int&, wchar_t**) ()
+#20 0x0000000000451c32 in main ()
+
+=====================================
+
+DB 5.01 on XP: 7.3s to save Jutoh project
+DB 4.33 on XP: 3.1s to save Jutoh project
+
+Size of pjd file: 7.7MB
+
+Jutoh 1.60 with Jutoh ebook: 17s to compile, then 13s next time.
+Jutoh 1.59 with Jutoh ebook: 13s to compile
+
+So for Jutoh compilation, not a significant difference.
+
+See if we can optimize OutputString in particular, in pmproject.cpp;
+output to text stream instead of wxOutputStream, perhaps, or somehow
+cache conversions.
+
+In pmProject::WriteXMLDocuments, we could gather all XML for one document
+in a single string (which can be partially preallocated), then write it,
+to avoid multiple conversions.
+
+Or first start by optimizing pmProject::WriteXMLAttribute to gather
+XML into one string before outputting.
+Convert entity differently, using a string.
+
+Just over 7s for optimized DB (pmProject::WriteXMLDocuments). But that's
+for the full Jutoh project with associated files - seems to take a lot
+less if standalone .pjd. Under 3s if just the .pjd.
+
+On Windows 8
+---------------
+Standalone pjd, Jutoh 4.44: less than 2 seconds for binary, just over 3s for XML
+Standalone pjd, Jutoh 5.01: less than 2 seconds for binary, less than 4s for XML
+Standalone pjd, Jutoh 5.02: less than 4s for XML. So not much difference made
+by optimizations.
+
+Fulvio's file:
+
+On Windows 8:
+
+DB 5.01: 4.3s
+DB 4.44: 4.6s
+
+On XP, Acer 8371:
+
+DB 4.43: 4.13s
+DB 5.01: 4.45s
+
+OK, if I have the Personalizzazione dialog open when saving, it's:
+
+DB 4.43: 8s
+DB 5.02: 33s
+
+NB in string.cpp we have:
+
+#if defined(__VISUALC__) && defined(_MT) && !defined(_DLL)
+#  pragma message (__FILE__ ": building with Multithreaded non DLL runtime has a performance impact on wxString!")
+
+so don't use /MT.
+
+
+
+
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================
+=====================================

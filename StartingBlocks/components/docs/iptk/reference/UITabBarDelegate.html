@@ -1,0 +1,212 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UITabBarDelegate Protocol Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UITabBarDelegate Protocol Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UITabBarDelegate_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UITabBarDelegate_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITabBarDelegate_files/scriptaculous.js"></script><script type="text/javascript" src="UITabBarDelegate_files/builder.js"></script><script type="text/javascript" src="UITabBarDelegate_files/effects.js"></script><script type="text/javascript" src="UITabBarDelegate_files/dragdrop.js"></script><script type="text/javascript" src="UITabBarDelegate_files/controls.js"></script><script type="text/javascript" src="UITabBarDelegate_files/slider.js"></script><script type="text/javascript" src="UITabBarDelegate_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITabBarDelegate_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITabBarDelegate_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006930-CH3" title="UITabBarDelegate"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Controls</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/index.html" target="_top">UITabBarDelegate Protocol Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UITabBarDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/intf/UITabBarDelegate" title="UITabBarDelegate"></a><a name="//apple_ref/doc/uid/TP40006930-CH3-SW6" title="UITabBarDelegate"></a><h1>UITabBarDelegate Protocol Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UITabBar.h</span><br></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006930-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">The <code>UITabBarDelegate</code> protocol defines optional methods for a delegate of a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBar_Class/Reference/Reference.html#//apple_ref/occ/cl/UITabBar" target="_top">UITabBar</a></code> object. The <code>UITabBar</code>
+class provides the ability for the user to reorder, remove, and add
+items to the tab bar; this process is referred to as customizing the
+tab bar. The tab bar delegate receives messages when customizing
+occurs. </p><p>Send <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBar_Class/Reference/Reference.html#//apple_ref/occ/instm/UITabBar/beginCustomizingItems:" target="_top">beginCustomizingItems:</a></code> to a <code>UITabBar</code> object to begin customizing. Implement the methods in <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/doc/uid/TP40006930-CH3-SW7">“Customizing Tab Bars”</a></span>
+to intervene while a user is customizing a tab bar. The customizing
+modal view is dismissed when the user taps the Done button on the modal
+view.</p><a name="//apple_ref/doc/uid/TP40006930-CH3-DontLinkElementID_2" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006930-CH3-SW7" title="Customizing Tab Bars"></a>
+		<h3 class="tasks">Customizing Tab Bars</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:willBeginCustomizingItems:">–&nbsp;tabBar:willBeginCustomizingItems:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITabBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate before the customizing modal view is displayed. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didBeginCustomizingItems:">–&nbsp;tabBar:didBeginCustomizingItems:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITabBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate after the customizing modal view is displayed. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:willEndCustomizingItems:changed:">–&nbsp;tabBar:willEndCustomizingItems:changed:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITabBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate before the customizing modal view is dismissed. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didEndCustomizingItems:changed:">–&nbsp;tabBar:didEndCustomizingItems:changed:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITabBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate after the customizing modal view is dismissed. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didSelectItem:">–&nbsp;tabBar:didSelectItem:</a></code>
+                    
+                    			
+                        <img src="UITabBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate when the user selects a tab bar item." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006930-CH3-DontLinkElementID_3" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didBeginCustomizingItems:" title="tabBar:didBeginCustomizingItems:"></a><a name="//apple_ref/doc/uid/TP40006930-CH3-SW1" title="tabBar:didBeginCustomizingItems:"></a><a name="//apple_ref/doc/uid/TP40006930-CH3-DontLinkElementID_4"></a><h3 class="verytight">tabBar:didBeginCustomizingItems:</h3><p class="spaceabove">Sent to the delegate after the customizing modal view is displayed. This method is optional.</p><p class="spaceabovemethod">- (void)tabBar:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITabBar" target="_top">UITabBar</a> *)<em>tabBar</em> didBeginCustomizingItems:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSArray_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSArray" target="_top">NSArray</a> *)<em>items</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tabBar</em></dt><dd><p>The tab bar that is being customized.</p></dd><dt><em>items</em></dt><dd><p>The items on the customizing modal view.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:willBeginCustomizingItems:">–&nbsp;tabBar:willBeginCustomizingItems:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:willEndCustomizingItems:changed:">–&nbsp;tabBar:willEndCustomizingItems:changed:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didEndCustomizingItems:changed:">–&nbsp;tabBar:didEndCustomizingItems:changed:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITabBar.h</code><a name="//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didEndCustomizingItems:changed:" title="tabBar:didEndCustomizingItems:changed:"></a><a name="//apple_ref/doc/uid/TP40006930-CH3-SW3" title="tabBar:didEndCustomizingItems:changed:"></a><a name="//apple_ref/doc/uid/TP40006930-CH3-DontLinkElementID_5"></a><h3 class="verytight">tabBar:didEndCustomizingItems:changed:</h3><p class="spaceabove">Sent to the delegate after the customizing modal view is dismissed. This method is optional.</p><p class="spaceabovemethod">- (void)tabBar:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITabBar" target="_top">UITabBar</a> *)<em>tabBar</em> didEndCustomizingItems:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSArray_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSArray" target="_top">NSArray</a> *)<em>items</em> changed:(BOOL)<em>changed</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tabBar</em></dt><dd><p>The tab bar that is being customized.</p></dd><dt><em>items</em></dt><dd><p>The items on the customizing modal view.</p></dd><dt><em>changed</em></dt><dd><p><code>YES</code> if the visible set of items on the tab bar changed; otherwise, <code>NO</code>.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:willBeginCustomizingItems:">–&nbsp;tabBar:willBeginCustomizingItems:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didBeginCustomizingItems:">–&nbsp;tabBar:didBeginCustomizingItems:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:willEndCustomizingItems:changed:">–&nbsp;tabBar:willEndCustomizingItems:changed:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITabBar.h</code><a name="//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didSelectItem:" title="tabBar:didSelectItem:"></a><a name="//apple_ref/doc/uid/TP40006930-CH3-SW5" title="tabBar:didSelectItem:"></a><a name="//apple_ref/doc/uid/TP40006930-CH3-DontLinkElementID_6"></a><h3 class="verytight">tabBar:didSelectItem:</h3><p class="spaceabove">Sent to the delegate when the user selects a tab bar item.</p><p class="spaceabovemethod">- (void)tabBar:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITabBar" target="_top">UITabBar</a> *)<em>tabBar</em> didSelectItem:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarItem_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITabBarItem" target="_top">UITabBarItem</a> *)<em>item</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tabBar</em></dt><dd><p>The tab bar that is being customized.</p></dd><dt><em>item</em></dt><dd><p>The tab bar item that was selected.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITabBar.h</code><a name="//apple_ref/occ/intfm/UITabBarDelegate/tabBar:willBeginCustomizingItems:" title="tabBar:willBeginCustomizingItems:"></a><a name="//apple_ref/doc/uid/TP40006930-CH3-SW4" title="tabBar:willBeginCustomizingItems:"></a><a name="//apple_ref/doc/uid/TP40006930-CH3-DontLinkElementID_7"></a><h3 class="verytight">tabBar:willBeginCustomizingItems:</h3><p class="spaceabove">Sent to the delegate before the customizing modal view is displayed. This method is optional.</p><p class="spaceabovemethod">- (void)tabBar:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITabBar" target="_top">UITabBar</a> *)<em>tabBar</em> willBeginCustomizingItems:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSArray_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSArray" target="_top">NSArray</a> *)<em>items</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tabBar</em></dt><dd><p>The tab bar that is being customized.</p></dd><dt><em>items</em></dt><dd><p>The items on the customizing modal view.</p></dd></dl><h5 class="tight">Discussion</h5><p>Use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBar_Class/Reference/Reference.html#//apple_ref/occ/instm/UITabBar/beginCustomizingItems:" target="_top">beginCustomizingItems:</a></code> method of <code>UITabBar</code> to display the customizing modal view and begin the customizing mode.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didBeginCustomizingItems:">–&nbsp;tabBar:didBeginCustomizingItems:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:willEndCustomizingItems:changed:">–&nbsp;tabBar:willEndCustomizingItems:changed:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didEndCustomizingItems:changed:">–&nbsp;tabBar:didEndCustomizingItems:changed:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITabBar.h</code><a name="//apple_ref/occ/intfm/UITabBarDelegate/tabBar:willEndCustomizingItems:changed:" title="tabBar:willEndCustomizingItems:changed:"></a><a name="//apple_ref/doc/uid/TP40006930-CH3-SW2" title="tabBar:willEndCustomizingItems:changed:"></a><a name="//apple_ref/doc/uid/TP40006930-CH3-DontLinkElementID_8"></a><h3 class="verytight">tabBar:willEndCustomizingItems:changed:</h3><p class="spaceabove">Sent to the delegate before the customizing modal view is dismissed. This method is optional.</p><p class="spaceabovemethod">- (void)tabBar:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITabBar" target="_top">UITabBar</a> *)<em>tabBar</em> willEndCustomizingItems:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSArray_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSArray" target="_top">NSArray</a> *)<em>items</em> changed:(BOOL)<em>changed</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tabBar</em></dt><dd><p>The tab bar that is being customized.</p></dd><dt><em>items</em></dt><dd><p>The items on the customizing modal view.</p></dd><dt><em>changed</em></dt><dd><p><code>YES</code> if the visible set of items on the tab bar changed; otherwise, <code>NO</code>.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:willBeginCustomizingItems:">–&nbsp;tabBar:willBeginCustomizingItems:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didBeginCustomizingItems:">–&nbsp;tabBar:didBeginCustomizingItems:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITabBarDelegate/tabBar:didEndCustomizingItems:changed:">–&nbsp;tabBar:didEndCustomizingItems:changed:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITabBar.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UITabBarDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-05-16</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UITabBarDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UITabBarDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UITabBarDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UITabBarDelegate_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UITabBarDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UITabBarDelegate_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UITabBarDelegate_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

@@ -1,0 +1,43 @@
+#include "pagestart.h"
+
+<IMG SRC="image0050.jpg" BORDER="0"><P>
+
+This editor is the main way to change properties
+associated with sizers and controls.<P>
+
+The property editor has a number of pages, accessed by buttons in
+a toolbar above the list of properties.<p>
+
+<ol>
+<li> The <B>Main</B> page, with basic properties such as identifier name
+and properties unique to this element.
+<li> The <B>Class</B> page, containing properties related to the
+element's C++ class and filenames if the element's code is to
+be generated in separate filenames.
+<li> The <B>Styles</B> page, containing the element's built-in styles and
+any custom styles.
+<li> The <B>Size</B> page, containing properties for the element's position and size.
+<li> The <B>Sizer</B> page, containing properties related to this element's role
+in its parent sizer.
+<li> The <B>AUI</B> page, containing properties for managing this window's role
+in AUI layout (if any).
+</ol>
+<p>
+
+Select a property, then left-click again on the value
+to edit that property. Some properties can be double-clicked
+to invoke a special editor for the property, or you can
+click on the <B>...</B> button to the right of the property
+value to show the special editor.<P>
+
+The description window above the list of properties
+can be used to show a short description of the
+selected property; or if the element summary
+mode is on, this window shows an English
+summary of the selected element and its sizer role.<P>
+
+The <A HREF="doc-0024.htm">sizer toolbar</A> at the top of the property
+provides convenient alternatives for controlling some of the sizer-related
+properties such as alignment and borders.<p>
+
+PAGE_END

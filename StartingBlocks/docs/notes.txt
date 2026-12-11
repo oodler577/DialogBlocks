@@ -1,0 +1,19 @@
+Note: to add a new top-level directory without checking out the whole tree first, do e.g.
+
+
+# Not sure if the below is correct because this file got corrupted. Check before using.
+svn mkdir <newdir> svn://www.anthemion.co.uk/usr/local/svn/anthemion/NewDir
+
+Setting up Ubuntu for building:
+
+May need to do this:
+
+ sudo ln -sf /bin/bash /bin/sh
+ 
+to override 'dash' shell which can't do RPM expansion.
+
+Also, do:
+
+sudo apt-get install fakeroot zip
+
+if necessary.

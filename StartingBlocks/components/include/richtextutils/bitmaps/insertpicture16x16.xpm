@@ -1,0 +1,29 @@
+/* XPM */
+static char *insertpicture16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 7 1",
+". c Black",
+"@ c #4242FF",
+"X c #C6C6C6",
+"  c None",
+"O c #FFFF42",
+"o c #C6C6FF",
+"+ c #008400",
+/* pixels */
+"                ",
+" .............. ",
+" .XXXXXXXXXXXX. ",
+" .X..........X. ",
+" .X.ooooOOOo.X. ",
+" .X.oooooOoo.X. ",
+" .X.oooooooo.X. ",
+" .X.++oooooo.X. ",
+" .X.+++@@@@@.X. ",
+" .X.++++++@@.X. ",
+" .X.+++++++@.X. ",
+" .X.++++++++.X. ",
+" .X..........X. ",
+" .XXXXXXXXXXXX. ",
+" .............. ",
+"                "
+};

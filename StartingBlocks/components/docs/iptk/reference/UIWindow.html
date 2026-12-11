@@ -1,0 +1,327 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UIWindow Class Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UIWindow Class Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UIWindow_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UIWindow_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIWindow_files/scriptaculous.js"></script><script type="text/javascript" src="UIWindow_files/builder.js"></script><script type="text/javascript" src="UIWindow_files/effects.js"></script><script type="text/javascript" src="UIWindow_files/dragdrop.js"></script><script type="text/javascript" src="UIWindow_files/controls.js"></script><script type="text/javascript" src="UIWindow_files/slider.js"></script><script type="text/javascript" src="UIWindow_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIWindow_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIWindow_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006817-CH3" title="UIWindow"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Windows &amp; Views</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/index.html" target="_top">UIWindow Class Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIWindow_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/cl/UIWindow" title="UIWindow"></a><a name="//apple_ref/doc/c_ref/UIWindow" title="UIWindow"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW3" title="UIWindow"></a><h1>UIWindow Class Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span style="white-space: nowrap;">Inherits from</span></strong></td><td><div style="margin-bottom: 1px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/cl/UIView" target="_top">UIView</a> : <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/occ/cl/UIResponder" target="_top">UIResponder</a> : <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/Reference/Reference.html#//apple_ref/occ/cl/NSObject" target="_top">NSObject</a></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding (UIView)</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject (NSObject)</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UIWindow.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/MoviePlayer_iPhone/index.html#//apple_ref/doc/uid/DTS40007798" target="_top">MoviePlayer</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PVRTextureLoader/index.html#//apple_ref/doc/uid/DTS40008121" target="_top">PVRTextureLoader</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableSearch/index.html#//apple_ref/doc/uid/DTS40007848" target="_top">TableSearch</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableViewSuite/index.html#//apple_ref/doc/uid/DTS40007318" target="_top">TableViewSuite</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TheElements/index.html#//apple_ref/doc/uid/DTS40007419" target="_top">TheElements</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">The <code>UIWindow</code> class defines objects (known as <strong>windows</strong>
+) that manage and coordinate the windows an application displays on the
+screen. The two principal functions of a window are to provide an area
+for displaying its views and to distribute events to the views. The
+window is the root view in the view hierarchy. A window belongs to a
+level; the windows in one level appear above another level. For
+example, alerts appear above normal windows. Typically, there is only
+one window in an iPhone OS application.</p><p>Read <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/WindowsandViews/WindowsandViews.html#//apple_ref/doc/uid/TP40007072-CH8" target="_top">Windows and Views</a></span> in <em><a href="http://developer.apple.com/iphone/library/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/index.html#//apple_ref/doc/uid/TP40007072" target="_top">iPhone Application Programming Guide</a></em> to learn how to use this class.</p><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_4" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006817-CH3-SW4" title="Configuring Windows"></a>
+		<h3 class="tasks">Configuring Windows</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instp/UIWindow/windowLevel">&nbsp;&nbsp;windowLevel</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIWindow_files/info_icon.jpg" class="tooltipicon" abstract="The receiver’s window level." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006817-CH3-SW7" title="Making Windows Key"></a>
+		<h3 class="tasks">Making Windows Key</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instp/UIWindow/keyWindow">&nbsp;&nbsp;keyWindow</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIWindow_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that indicates whether the receiver is the key window for the application. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/makeKeyAndVisible">–&nbsp;makeKeyAndVisible</a></code>
+                    
+                    			
+                        <img src="UIWindow_files/info_icon.jpg" class="tooltipicon" abstract="Makes the receiver the key window and makes that window visible." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/becomeKeyWindow">–&nbsp;becomeKeyWindow</a></code>
+                    
+                    			
+                        <img src="UIWindow_files/info_icon.jpg" class="tooltipicon" abstract="Invoked automatically to inform the receiver that it has become the key window; never invoke this method directly." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/makeKeyWindow">–&nbsp;makeKeyWindow</a></code>
+                    
+                    			
+                        <img src="UIWindow_files/info_icon.jpg" class="tooltipicon" abstract="Makes the receiver the main window." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/resignKeyWindow">–&nbsp;resignKeyWindow</a></code>
+                    
+                    			
+                        <img src="UIWindow_files/info_icon.jpg" class="tooltipicon" abstract="Invoked automatically when the window resigns key window status; never invoke this method directly." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006817-CH3-SW8" title="Converting Coordinates"></a>
+		<h3 class="tasks">Converting Coordinates</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/convertPoint:toWindow:">–&nbsp;convertPoint:toWindow:</a></code>
+                    
+                    			
+                        <img src="UIWindow_files/info_icon.jpg" class="tooltipicon" abstract="Converts a point from the receiver’s coordinate system to that of another window." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/convertPoint:fromWindow:">–&nbsp;convertPoint:fromWindow:</a></code>
+                    
+                    			
+                        <img src="UIWindow_files/info_icon.jpg" class="tooltipicon" abstract="Converts a point from the coordinate system of a given window to that of the receiver." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/convertRect:toWindow:">–&nbsp;convertRect:toWindow:</a></code>
+                    
+                    			
+                        <img src="UIWindow_files/info_icon.jpg" class="tooltipicon" abstract="Converts a rectangle from the receiver’s coordinate system to that of another window." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/convertRect:fromWindow:">–&nbsp;convertRect:fromWindow:</a></code>
+                    
+                    			
+                        <img src="UIWindow_files/info_icon.jpg" class="tooltipicon" abstract="Converts a rectangle from the coordinate system of another window to that of the receiver." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006817-CH3-SW9" title="Sending Events"></a>
+		<h3 class="tasks">Sending Events</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/sendEvent:">–&nbsp;sendEvent:</a></code>
+                    
+                    			
+                        <img src="UIWindow_files/info_icon.jpg" class="tooltipicon" abstract="Dispatches events sent to the receiver by the &lt;code&gt;UIApplication&lt;/code&gt; object to its views." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_5" title="Properties"></a><h2>Properties</h2><p>For more about Objective-C properties, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/Articles/ocProperties.html#//apple_ref/doc/uid/TP30001163-CH17" target="_top">“Properties”</a></span> in <em><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/index.html#//apple_ref/doc/uid/TP30001163" target="_top">The Objective-C 2.0 Programming Language</a></em>.</p><a name="//apple_ref/occ/instp/UIWindow/keyWindow" title="keyWindow"></a><a name="//apple_ref/occ/instm/UIWindow/isKeyWindow" title="keyWindow"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW2" title="keyWindow"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_7"></a><h3 class="verytight">keyWindow</h3><p class="spaceabove">A Boolean value that indicates whether the receiver is the key window for the application. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, getter=isKeyWindow) BOOL keyWindow</code><br></pre><h5 class="tight">Discussion</h5><p>If <code><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/ObjCRuntimeRef/Reference/reference.html#//apple_ref/doc/c_ref/YES" target="_top">YES</a></code>, the receiver is the key window for the application; otherwise, <code><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/ObjCRuntimeRef/Reference/reference.html#//apple_ref/doc/c_ref/NO" target="_top">NO</a></code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/makeKeyAndVisible">–&nbsp;makeKeyAndVisible</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/becomeKeyWindow">–&nbsp;becomeKeyWindow</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/makeKeyWindow">–&nbsp;makeKeyWindow</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/resignKeyWindow">–&nbsp;resignKeyWindow</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/occ/instp/UIWindow/windowLevel" title="windowLevel"></a><a name="//apple_ref/occ/instm/UIWindow/setWindowLevel:" title="windowLevel"></a><a name="//apple_ref/occ/instm/UIWindow/windowLevel" title="windowLevel"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW6" title="windowLevel"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_8"></a><h3 class="verytight">windowLevel</h3><p class="spaceabove">The receiver’s window level.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/doc/c_ref/UIWindowLevel">UIWindowLevel</a> windowLevel</code><br></pre><h5 class="tight">Discussion</h5><p>Levels
+are ordered so that each level groups windows within it in front of
+those in all preceding groups. For example, alert windows appear in
+front of all normal-level windows. When a window enters a new level,
+it’s ordered in front of all its peers in that level. See <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/c/tdef/UIWindowLevel">“UIWindowLevel”</a></span> for a list of possible values. The default value is <code>0.0</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_6" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/instm/UIWindow/becomeKeyWindow" title="becomeKeyWindow"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW22" title="becomeKeyWindow"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_9"></a><h3 class="verytight">becomeKeyWindow</h3><p class="spaceabove">Invoked automatically to inform the receiver that it has become the key window; never invoke this method directly.</p><p class="spaceabovemethod">- (void)becomeKeyWindow</p><h5 class="tight">Discussion</h5><p>This method reestablishes the receiver’s first responder, sends the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/becomeKeyWindow">becomeKeyWindow</a></code> message to that object if it responds, and posts <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/c/data/UIWindowDidBecomeKeyNotification">UIWindowDidBecomeKeyNotification</a></code> to the default notification center.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instp/UIWindow/keyWindow">&nbsp;&nbsp;@property&nbsp;keyWindow</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/makeKeyAndVisible">–&nbsp;makeKeyAndVisible</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/makeKeyWindow">–&nbsp;makeKeyWindow</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/resignKeyWindow">–&nbsp;resignKeyWindow</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/occ/instm/UIWindow/convertPoint:fromWindow:" title="convertPoint:fromWindow:"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-BBCCGGFE" title="convertPoint:fromWindow:"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_10"></a><h3 class="verytight">convertPoint:fromWindow:</h3><p class="spaceabove">Converts a point from the coordinate system of a given window to that of the receiver.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGPoint" target="_top">CGPoint</a>)convertPoint:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGPoint" target="_top">CGPoint</a>)<em>point</em> fromWindow:(UIWindow *)<em>window</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>point</em></dt><dd><p>A point specifying a location in the coordinate system of <code>window</code>.</p></dd><dt><em>window</em></dt><dd><p>The window with <em>point</em> in its coordinate system. If <em>window</em> is <code>nil</code>, this method instead converts from the screen’s base coordinates.</p></dd></dl><h5 class="tight">Return Value</h5><p>The point converted to the coordinate system of the receiver.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/convertPoint:toWindow:">–&nbsp;convertPoint:toWindow:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/occ/instm/UIWindow/convertPoint:toWindow:" title="convertPoint:toWindow:"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-BBCCDCGF" title="convertPoint:toWindow:"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_11"></a><h3 class="verytight">convertPoint:toWindow:</h3><p class="spaceabove">Converts a point from the receiver’s coordinate system to that of another window.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGPoint" target="_top">CGPoint</a>)convertPoint:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGPoint" target="_top">CGPoint</a>)<em>point</em> toWindow:(UIWindow *)<em>window</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>point</em></dt><dd><p>A point specifying a location in the coordinate system of the receiver.</p></dd><dt><em>window</em></dt><dd><p>The window into whose coordinate system <em>point</em> is to be converted. If <code>nil</code>, it converts the point to screen coordinates.</p></dd></dl><h5 class="tight">Return Value</h5><p>The point converted to the coordinate system of <em>window</em>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/convertPoint:fromWindow:">–&nbsp;convertPoint:fromWindow:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/occ/instm/UIWindow/convertRect:fromWindow:" title="convertRect:fromWindow:"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-BBCDBGGG" title="convertRect:fromWindow:"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_12"></a><h3 class="verytight">convertRect:fromWindow:</h3><p class="spaceabove">Converts a rectangle from the coordinate system of another window to that of the receiver.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)convertRect:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>rect</em> fromWindow:(UIWindow *)<em>window</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>rect</em></dt><dd><p>The rectangle in the window's coordinate system.</p></dd><dt><em>window</em></dt><dd><p>The window with <em>rect</em> in its coordinate system. If <code>nil</code>, this method instead converts from screen’s base coordinates.</p></dd></dl><h5 class="tight">Return Value</h5><p>The converted rectangle.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/convertRect:toWindow:">–&nbsp;convertRect:toWindow:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/occ/instm/UIWindow/convertRect:toWindow:" title="convertRect:toWindow:"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-BBCEAJCI" title="convertRect:toWindow:"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_13"></a><h3 class="verytight">convertRect:toWindow:</h3><p class="spaceabove">Converts a rectangle from the receiver’s coordinate system to that of another window.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)convertRect:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>rect</em> toWindow:(UIWindow *)<em>window</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>rect</em></dt><dd><p>A rectangle in the receiver's coordinate system.</p></dd><dt><em>window</em></dt><dd><p>The window that is the target of the conversion operation. If <code>nil</code>, this method instead converts from screen base coordinates.</p></dd></dl><h5 class="tight">Return Value</h5><p>The converted rectangle.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/convertRect:fromWindow:">–&nbsp;convertRect:fromWindow:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/occ/instm/UIWindow/makeKeyAndVisible" title="makeKeyAndVisible"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-BABBEBEA" title="makeKeyAndVisible"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_14"></a><h3 class="verytight">makeKeyAndVisible</h3><p class="spaceabove">Makes the receiver the key window and makes that window visible.</p><p class="spaceabovemethod">- (void)makeKeyAndVisible</p><h5 class="tight">Discussion</h5><p>This
+is a convenience method to make the receiver the main window and
+displays it in front of other windows. You can also hide and reveal a
+window using the inherited <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/instp/UIView/hidden" target="_top">hidden</a></code>  <code>UIView</code> property.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instp/UIWindow/keyWindow">&nbsp;&nbsp;@property&nbsp;keyWindow</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/becomeKeyWindow">–&nbsp;becomeKeyWindow</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/makeKeyWindow">–&nbsp;makeKeyWindow</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/resignKeyWindow">–&nbsp;resignKeyWindow</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/MoviePlayer_iPhone/index.html#//apple_ref/doc/uid/DTS40007798" target="_top">MoviePlayer</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/occ/instm/UIWindow/makeKeyWindow" title="makeKeyWindow"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW24" title="makeKeyWindow"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_15"></a><h3 class="verytight">makeKeyWindow</h3><p class="spaceabove">Makes the receiver the main window.</p><p class="spaceabovemethod">- (void)makeKeyWindow</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instp/UIWindow/keyWindow">&nbsp;&nbsp;@property&nbsp;keyWindow</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/makeKeyAndVisible">–&nbsp;makeKeyAndVisible</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/becomeKeyWindow">–&nbsp;becomeKeyWindow</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/resignKeyWindow">–&nbsp;resignKeyWindow</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/occ/instm/UIWindow/resignKeyWindow" title="resignKeyWindow"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW23" title="resignKeyWindow"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_16"></a><h3 class="verytight">resignKeyWindow</h3><p class="spaceabove">Invoked automatically when the window resigns key window status; never invoke this method directly.</p><p class="spaceabovemethod">- (void)resignKeyWindow</p><h5 class="tight">Discussion</h5><p>This method sends <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/resignKeyWindow">resignKeyWindow</a></code> to the receiver’s first responder and posts <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/c/data/UIWindowDidResignKeyNotification">UIWindowDidResignKeyNotification</a></code> to the default notification center.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instp/UIWindow/keyWindow">&nbsp;&nbsp;@property&nbsp;keyWindow</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/makeKeyAndVisible">–&nbsp;makeKeyAndVisible</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/becomeKeyWindow">–&nbsp;becomeKeyWindow</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/occ/instm/UIWindow/makeKeyWindow">–&nbsp;makeKeyWindow</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/occ/instm/UIWindow/sendEvent:" title="sendEvent:"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW11" title="sendEvent:"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_17"></a><h3 class="verytight">sendEvent:</h3><p class="spaceabove">Dispatches events sent to the receiver by the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/occ/cl/UIApplication" target="_top">UIApplication</a></code> object to its views.</p><p class="spaceabovemethod">- (void)sendEvent:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIEvent_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIEvent" target="_top">UIEvent</a> *)<em>event</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>event</em></dt><dd><p>The event to process.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_2" title="Constants"></a><h2>Constants</h2><a name="//apple_ref/c/tdef/UIWindowLevel" title="UIWindowLevel" role="GlobalDataGroup"></a><a name="//apple_ref/doc/c_ref/UIWindowLevel" title="UIWindowLevel" role="GlobalDataGroup"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW12" title="UIWindowLevel" role="GlobalDataGroup"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_18"></a><h3 class="tight">UIWindowLevel</h3><p class="spaceabove">The positioning of windows relative to each other.</p><p class="spaceabove"></p><pre>const&nbsp;UIWindowLevel&nbsp;UIWindowLevelNormal;
+const&nbsp;UIWindowLevel&nbsp;UIWindowLevelAlert;
+const&nbsp;UIWindowLevel&nbsp;UIWindowLevelStatusBar;
+typedef <!--a-->CGFloat<!--/a--> <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/doc/c_ref/UIWindowLevel">UIWindowLevel</a>;
+</pre><h5 class="tight">Constants</h5><dl class="termdef"><a name="//apple_ref/c/data/UIWindowLevelNormal" title="UIWindowLevelNormal"></a><a name="//apple_ref/doc/c_ref/UIWindowLevelNormal" title="UIWindowLevelNormal"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW1" title="UIWindowLevelNormal"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_19"></a><dt><code>UIWindowLevelNormal</code></dt><dd><p>The default level.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWindow.h</code>.</p></dd><a name="//apple_ref/c/data/UIWindowLevelAlert" title="UIWindowLevelAlert"></a><a name="//apple_ref/doc/c_ref/UIWindowLevelAlert" title="UIWindowLevelAlert"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW13" title="UIWindowLevelAlert"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_20"></a><dt><code>UIWindowLevelAlert</code></dt><dd><p>The level for an alert view.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWindow.h</code>.</p></dd><a name="//apple_ref/c/data/UIWindowLevelStatusBar" title="UIWindowLevelStatusBar"></a><a name="//apple_ref/doc/c_ref/UIWindowLevelStatusBar" title="UIWindowLevelStatusBar"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW14" title="UIWindowLevelStatusBar"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_21"></a><dt><code>UIWindowLevelStatusBar</code></dt><dd><p>The level for a status window.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWindow.h</code>.</p></dd></dl><h5 class="tight">Discussion</h5><p>The
+stacking of levels takes precedence over the stacking of windows within
+each level. That is, even the bottom window in a level obscures the top
+window of the next level down. Levels are listed in order from lowest
+to highest.</p><a name="//apple_ref/doc/constant_group/Keyboard_Notification_User_Info_Keys" title="Keyboard Notification User Info Keys" role="GlobalDataGroup"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW27" title="Keyboard Notification User Info Keys" role="GlobalDataGroup"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_22"></a><h3 class="tight">Keyboard Notification User Info Keys</h3><p class="spaceabove">Keys used to get values from the user information dictionary of keyboard notifications.</p><p class="spaceabove"></p><pre>NSString *const UIKeyboardCenterBeginUserInfoKey;
+NSString *const UIKeyboardCenterEndUserInfoKey;
+NSString *const UIKeyboardBoundsUserInfoKey;
+</pre><h5 class="tight">Constants</h5><dl class="termdef"><a name="//apple_ref/c/data/UIKeyboardCenterBeginUserInfoKey" title="UIKeyboardCenterBeginUserInfoKey"></a><a name="//apple_ref/doc/c_ref/UIKeyboardCenterBeginUserInfoKey" title="UIKeyboardCenterBeginUserInfoKey"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW5" title="UIKeyboardCenterBeginUserInfoKey"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_23"></a><dt><code>UIKeyboardCenterBeginUserInfoKey</code></dt><dd><p>The key for an <code>NSValue</code> object containing a <code>CGPoint</code> that is the center of the keyboard in screen coordinates before animation.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWindow.h</code>.</p></dd><a name="//apple_ref/c/data/UIKeyboardCenterEndUserInfoKey" title="UIKeyboardCenterEndUserInfoKey"></a><a name="//apple_ref/doc/c_ref/UIKeyboardCenterEndUserInfoKey" title="UIKeyboardCenterEndUserInfoKey"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW25" title="UIKeyboardCenterEndUserInfoKey"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_24"></a><dt><code>UIKeyboardCenterEndUserInfoKey</code></dt><dd><p>The key for an <code>NSValue</code> object containing a <code>CGPoint</code> that is the center of the keyboard in screen coordinates after animation.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWindow.h</code>.</p></dd><a name="//apple_ref/c/data/UIKeyboardBoundsUserInfoKey" title="UIKeyboardBoundsUserInfoKey"></a><a name="//apple_ref/doc/c_ref/UIKeyboardBoundsUserInfoKey" title="UIKeyboardBoundsUserInfoKey"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW26" title="UIKeyboardBoundsUserInfoKey"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_25"></a><dt><code>UIKeyboardBoundsUserInfoKey</code></dt><dd><p>The key for an <code>NSValue</code> object containing a <code>CGRect</code>
+that identifies the bounds rectangle of the keyboard. This value is
+sufficient for obtaining the size of the keyboard. If you want to get
+the origin of the keyboard on the screen (before or after animation)
+use the values obtained from the user info dictionary through the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/c/data/UIKeyboardCenterBeginUserInfoKey">UIKeyboardCenterBeginUserInfoKey</a></code> or <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/c/data/UIKeyboardCenterEndUserInfoKey">UIKeyboardCenterEndUserInfoKey</a></code> constants.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWindow.h</code>.</p></dd></dl><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_3" title="Notifications"></a><h2>Notifications</h2><a name="//apple_ref/c/data/UIWindowDidBecomeVisibleNotification" title="UIWindowDidBecomeVisibleNotification"></a><a name="//apple_ref/doc/c_ref/UIWindowDidBecomeVisibleNotification" title="UIWindowDidBecomeVisibleNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW15" title="UIWindowDidBecomeVisibleNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_26"></a><h3 class="tight">UIWindowDidBecomeVisibleNotification</h3><p class="spaceabove"><span class="content_text">Posted when an <code>UIWindow</code> object becomes visible.</span></p><p>The notification object is the window object that has become visible. This notification does not contain a <em>userInfo</em> dictionary.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/c/data/UIWindowDidBecomeHiddenNotification" title="UIWindowDidBecomeHiddenNotification"></a><a name="//apple_ref/doc/c_ref/UIWindowDidBecomeHiddenNotification" title="UIWindowDidBecomeHiddenNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW16" title="UIWindowDidBecomeHiddenNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_27"></a><h3 class="tight">UIWindowDidBecomeHiddenNotification</h3><p class="spaceabove"><span class="content_text">Posted when an <code>UIWindow</code> object becomes hidden.</span></p><p>The notification object is the window object that has become hidden. This notification does not contain a <em>userInfo</em> dictionary.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/c/data/UIWindowDidBecomeKeyNotification" title="UIWindowDidBecomeKeyNotification"></a><a name="//apple_ref/doc/c_ref/UIWindowDidBecomeKeyNotification" title="UIWindowDidBecomeKeyNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW17" title="UIWindowDidBecomeKeyNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_28"></a><h3 class="tight">UIWindowDidBecomeKeyNotification</h3><p class="spaceabove"><span class="content_text">Posted whenever a window object becomes the key window.</span></p><p>The notification object is the window object that has become key. This notification does not contain a <em>userInfo</em> dictionary.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/c/data/UIWindowDidResignKeyNotification" title="UIWindowDidResignKeyNotification"></a><a name="//apple_ref/doc/c_ref/UIWindowDidResignKeyNotification" title="UIWindowDidResignKeyNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW10" title="UIWindowDidResignKeyNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_29"></a><h3 class="tight">UIWindowDidResignKeyNotification</h3><p class="spaceabove"><span class="content_text">Posted whenever a window object resigns its status as main window.</span></p><p>The notification object is the window object that has resigned its main window status. This notification does not contain a <em>userInfo</em> dictionary.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/c/data/UIKeyboardWillShowNotification" title="UIKeyboardWillShowNotification"></a><a name="//apple_ref/doc/c_ref/UIKeyboardWillShowNotification" title="UIKeyboardWillShowNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW18" title="UIKeyboardWillShowNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_30"></a><h3 class="tight">UIKeyboardWillShowNotification</h3><p class="spaceabove"><span class="content_text">Posted before a window object is displayed.</span></p><p>The notification object is <code>nil</code>. The <em>userInfo</em> dictionary contains information about the keyboard. Use the keys described in <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/doc/constant_group/Keyboard_Notification_User_Info_Keys">“Keyboard Notification User Info Keys”</a></span> to get the location and size of the keyboard from the <em>userInfo</em> dictionary.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/c/data/UIKeyboardDidShowNotification" title="UIKeyboardDidShowNotification"></a><a name="//apple_ref/doc/c_ref/UIKeyboardDidShowNotification" title="UIKeyboardDidShowNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW19" title="UIKeyboardDidShowNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_31"></a><h3 class="tight">UIKeyboardDidShowNotification</h3><p class="spaceabove"><span class="content_text">Posted after a window object is displayed.</span></p><p>The notification object is <code>nil</code>. The <em>userInfo</em> dictionary contains information about the keyboard. Use the keys described in <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/doc/constant_group/Keyboard_Notification_User_Info_Keys">“Keyboard Notification User Info Keys”</a></span> to get the location and size of the keyboard from the <em>userInfo</em> dictionary.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/c/data/UIKeyboardWillHideNotification" title="UIKeyboardWillHideNotification"></a><a name="//apple_ref/doc/c_ref/UIKeyboardWillHideNotification" title="UIKeyboardWillHideNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW20" title="UIKeyboardWillHideNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_32"></a><h3 class="tight">UIKeyboardWillHideNotification</h3><p class="spaceabove"><span class="content_text">Posted before a window object is hidden.</span></p><p>The notification object is <code>nil</code>. The <em>userInfo</em> dictionary contains information about the keyboard. Use the keys described in <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/doc/constant_group/Keyboard_Notification_User_Info_Keys">“Keyboard Notification User Info Keys”</a></span> to get the location and size of the keyboard from the <em>userInfo</em> dictionary.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code><a name="//apple_ref/c/data/UIKeyboardDidHideNotification" title="UIKeyboardDidHideNotification"></a><a name="//apple_ref/doc/c_ref/UIKeyboardDidHideNotification" title="UIKeyboardDidHideNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-SW21" title="UIKeyboardDidHideNotification"></a><a name="//apple_ref/doc/uid/TP40006817-CH3-DontLinkElementID_33"></a><h3 class="tight">UIKeyboardDidHideNotification</h3><p class="spaceabove"><span class="content_text">Posted after a window object hide.</span></p><p>The notification object is <code>nil</code>. The <em>userInfo</em> dictionary contains information about the keyboard. Use the keys described in <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/doc/constant_group/Keyboard_Notification_User_Info_Keys">“Keyboard Notification User Info Keys”</a></span> to get the location and size of the keyboard from the <em>userInfo</em> dictionary.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWindow.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIWindow_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-09-09</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UIWindow_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UIWindow_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UIWindow_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UIWindow_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UIWindow_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UIWindow_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UIWindow_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

@@ -1,0 +1,150 @@
+
+Microsoft (R) Program Maintenance Utility Version 11.00.50727.1
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+	if exist vc_mswud\*.obj del vc_mswud\*.obj
+Deleting C:\wxWidgets-2.8.12\samples\minimal\vc_mswud\minimal_minimal.obj
+     1 file deleted         303,104 bytes freed
+	if exist vc_mswud\*.res del vc_mswud\*.res
+Deleting C:\wxWidgets-2.8.12\samples\minimal\vc_mswud\minimal_sample.res
+     1 file deleted          24,576 bytes freed
+	if exist vc_mswud\*.pch del vc_mswud\*.pch
+	if exist vc_mswud\minimal.exe del vc_mswud\minimal.exe
+	if exist vc_mswud\minimal.ilk del vc_mswud\minimal.ilk
+	if exist vc_mswud\minimal.pdb del vc_mswud\minimal.pdb
+Deleting C:\wxWidgets-2.8.12\samples\minimal\vc_mswud\minimal.pdb
+     1 file deleted       1,933,312 bytes freed
+	cl /c /nologo /TP /Fovc_mswud\minimal_minimal.obj /MDd /DWIN32  /Zi /Fdvc_mswud\minimal.pdb /D_DEBUG  /Od  /D__WXMSW__   /D__WXDEBUG__      /D_UNICODE    /I.\..\..\lib\vc_lib\mswud /I.\..\..\include   /W4 /I.  /D_WINDOWS  /I.\..\..\samples /DNOPCH /GR /EHsc    .\minimal.cpp
+minimal.cpp
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(175) : warning C4391: '__m128 _mm_add_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(176) : warning C4391: '__m128 _mm_add_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(177) : warning C4391: '__m128 _mm_sub_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(178) : warning C4391: '__m128 _mm_sub_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(179) : warning C4391: '__m128 _mm_mul_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(180) : warning C4391: '__m128 _mm_mul_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(181) : warning C4391: '__m128 _mm_div_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(182) : warning C4391: '__m128 _mm_div_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(183) : warning C4391: '__m128 _mm_sqrt_ss(__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(184) : warning C4391: '__m128 _mm_sqrt_ps(__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(185) : warning C4391: '__m128 _mm_rcp_ss(__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(186) : warning C4391: '__m128 _mm_rcp_ps(__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(187) : warning C4391: '__m128 _mm_rsqrt_ss(__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(188) : warning C4391: '__m128 _mm_rsqrt_ps(__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(189) : warning C4391: '__m128 _mm_min_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(190) : warning C4391: '__m128 _mm_min_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(191) : warning C4391: '__m128 _mm_max_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(192) : warning C4391: '__m128 _mm_max_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(198) : warning C4391: '__m128 _mm_and_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(199) : warning C4391: '__m128 _mm_andnot_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(200) : warning C4391: '__m128 _mm_or_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(201) : warning C4391: '__m128 _mm_xor_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(207) : warning C4391: '__m128 _mm_cmpeq_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(208) : warning C4391: '__m128 _mm_cmpeq_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(209) : warning C4391: '__m128 _mm_cmplt_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(210) : warning C4391: '__m128 _mm_cmplt_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(211) : warning C4391: '__m128 _mm_cmple_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(212) : warning C4391: '__m128 _mm_cmple_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(213) : warning C4391: '__m128 _mm_cmpgt_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(214) : warning C4391: '__m128 _mm_cmpgt_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(215) : warning C4391: '__m128 _mm_cmpge_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(216) : warning C4391: '__m128 _mm_cmpge_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(217) : warning C4391: '__m128 _mm_cmpneq_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(218) : warning C4391: '__m128 _mm_cmpneq_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(219) : warning C4391: '__m128 _mm_cmpnlt_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(220) : warning C4391: '__m128 _mm_cmpnlt_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(221) : warning C4391: '__m128 _mm_cmpnle_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(222) : warning C4391: '__m128 _mm_cmpnle_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(223) : warning C4391: '__m128 _mm_cmpngt_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(224) : warning C4391: '__m128 _mm_cmpngt_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(225) : warning C4391: '__m128 _mm_cmpnge_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(226) : warning C4391: '__m128 _mm_cmpnge_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(227) : warning C4391: '__m128 _mm_cmpord_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(228) : warning C4391: '__m128 _mm_cmpord_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(229) : warning C4391: '__m128 _mm_cmpunord_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(230) : warning C4391: '__m128 _mm_cmpunord_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(252) : warning C4391: '__m128 _mm_cvt_si2ss(__m128,int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(253) : warning C4391: '__m128 _mm_cvt_pi2ps(__m128,__m64)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(259) : warning C4391: '__m128 _mm_shuffle_ps(__m128,__m128,unsigned int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(260) : warning C4391: '__m128 _mm_unpackhi_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(261) : warning C4391: '__m128 _mm_unpacklo_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(262) : warning C4391: '__m128 _mm_loadh_pi(__m128,const __m64 *)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(263) : warning C4391: '__m128 _mm_movehl_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(264) : warning C4391: '__m128 _mm_movelh_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(266) : warning C4391: '__m128 _mm_loadl_pi(__m128,const __m64 *)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(292) : warning C4391: '__m128 _mm_set_ss(float)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(293) : warning C4391: '__m128 _mm_set_ps1(float)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(294) : warning C4391: '__m128 _mm_set_ps(float,float,float,float)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(295) : warning C4391: '__m128 _mm_setr_ps(float,float,float,float)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(296) : warning C4391: '__m128 _mm_setzero_ps(void)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(297) : warning C4391: '__m128 _mm_load_ss(const float *)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(298) : warning C4391: '__m128 _mm_load_ps1(const float *)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(299) : warning C4391: '__m128 _mm_load_ps(const float *)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(300) : warning C4391: '__m128 _mm_loadr_ps(const float *)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(301) : warning C4391: '__m128 _mm_loadu_ps(const float *)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\xmmintrin.h(310) : warning C4391: '__m128 _mm_move_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\emmintrin.h(143) : warning C4391: '__m128 _mm_cvtepi32_ps(__m128i)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\emmintrin.h(146) : warning C4391: '__m128 _mm_cvtpd_ps(__m128d)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft SDK 2003\include\emmintrin.h(148) : warning C4391: '__m128 _mm_cvtsd_ss(__m128,__m128d)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\pmmintrin.h(63) : warning C4391: '__m128 _mm_addsub_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\pmmintrin.h(64) : warning C4391: '__m128 _mm_hadd_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\pmmintrin.h(65) : warning C4391: '__m128 _mm_hsub_ps(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\pmmintrin.h(66) : warning C4391: '__m128 _mm_movehdup_ps(__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\pmmintrin.h(67) : warning C4391: '__m128 _mm_moveldup_ps(__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\smmintrin.h(91) : warning C4391: '__m128 _mm_blend_ps(__m128,__m128,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\smmintrin.h(92) : warning C4391: '__m128 _mm_blendv_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\smmintrin.h(103) : warning C4391: '__m128 _mm_dp_ps(__m128,__m128,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\smmintrin.h(156) : warning C4391: '__m128 _mm_insert_ps(__m128,__m128,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\smmintrin.h(212) : warning C4391: '__m128 _mm_round_ps(__m128,int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\smmintrin.h(213) : warning C4391: '__m128 _mm_round_ss(__m128,__m128,int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(459) : warning C4391: '__m128 _mm_cmp_ps(__m128,__m128,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(486) : warning C4391: '__m128 _mm_cmp_ss(__m128,__m128,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(514) : warning C4391: '__m128 _mm256_cvtpd_ps(__m256d)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(576) : warning C4391: '__m128 _mm256_extractf128_ps(__m256,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(604) : warning C4391: '__m128 _mm_permutevar_ps(__m128,__m128i)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(615) : warning C4391: '__m128 _mm_permute_ps(__m128,int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(658) : warning C4391: '__m128 _mm_broadcast_ss(const float *)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(844) : warning C4391: '__m128 _mm_maskload_ps(const float *,__m128i)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1166) : warning C4391: '__m128 _mm256_castps256_ps128(__m256)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1178) : warning C4391: '__m128 _mm_cvtph_ps(__m128i)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1288) : warning C4391: '__m128 _mm_fmadd_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1290) : warning C4391: '__m128 _mm_fmadd_ss(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1292) : warning C4391: '__m128 _mm_fmsub_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1294) : warning C4391: '__m128 _mm_fmsub_ss(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1296) : warning C4391: '__m128 _mm_fnmadd_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1298) : warning C4391: '__m128 _mm_fnmadd_ss(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1300) : warning C4391: '__m128 _mm_fnmsub_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1302) : warning C4391: '__m128 _mm_fnmsub_ss(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1318) : warning C4391: '__m128 _mm_fmaddsub_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1320) : warning C4391: '__m128 _mm_fmsubadd_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1515) : warning C4391: '__m128 _mm_broadcastss_ps(__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1629) : warning C4391: '__m128 _mm256_mask_i64gather_ps(__m128,const float *,__m256i,__m128,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1640) : warning C4391: '__m128 _mm_mask_i32gather_ps(__m128,const float *,__m128i,__m128,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1650) : warning C4391: '__m128 _mm_mask_i64gather_ps(__m128,const float *,__m128i,__m128,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1710) : warning C4391: '__m128 _mm256_i64gather_ps(const float *,__m256i,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1717) : warning C4391: '__m128 _mm_i32gather_ps(const float *,__m128i,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\immintrin.h(1723) : warning C4391: '__m128 _mm_i64gather_ps(const float *,__m128i,const int)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(118) : warning C4391: '__m128 _mm_macc_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(120) : warning C4391: '__m128 _mm_macc_ss(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(122) : warning C4391: '__m128 _mm_maddsub_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(124) : warning C4391: '__m128 _mm_msubadd_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(126) : warning C4391: '__m128 _mm_msub_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(128) : warning C4391: '__m128 _mm_msub_ss(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(130) : warning C4391: '__m128 _mm_nmacc_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(132) : warning C4391: '__m128 _mm_nmacc_ss(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(134) : warning C4391: '__m128 _mm_nmsub_ps(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(136) : warning C4391: '__m128 _mm_nmsub_ss(__m128,__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(205) : warning C4391: '__m128 _mm_frcz_ps(__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(207) : warning C4391: '__m128 _mm_frcz_ss(__m128,__m128)' : incorrect return type for intrinsic function, expected 'union'
+c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\INCLUDE\ammintrin.h(217) : warning C4391: '__m128 _mm_permute2_ps(__m128,__m128,__m128i,int)' : incorrect return type for intrinsic function, expected 'union'
+	rc /fovc_mswud\minimal_sample.res  /d WIN32 /d _DEBUG   /d __WXMSW__  /d __WXDEBUG__     /d _UNICODE   /i .\..\..\lib\vc_lib\mswud /i .\..\..\include  /i .  /d _WINDOWS /i .\..\..\samples /d NOPCH .\..\..\samples\sample.rc
+Microsoft (R) Windows (R) Resource Compiler Version 6.2.9200.16384
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+	link /NOLOGO /OUT:vc_mswud\minimal.exe  /DEBUG /pdb:"vc_mswud\minimal.pdb"    /LIBPATH:.\..\..\lib\vc_lib /SUBSYSTEM:WINDOWS   @C:\Users\JULIAN~1\AppData\Local\Temp\nmE149.tmp
+MSVCRTD.lib(atonexit.obj) : error LNK2019: unresolved external symbol __imp__EncodePointer@4 referenced in function ___atonexitinit
+MSVCRTD.lib(crtexew.obj) : error LNK2001: unresolved external symbol __imp__EncodePointer@4
+MSVCRTD.lib(atonexit.obj) : error LNK2019: unresolved external symbol __imp__DecodePointer@4 referenced in function __onexit
+MSVCRTD.lib(gs_support.obj) : error LNK2019: unresolved external symbol __imp__GetTickCount64@0 referenced in function ___security_init_cookie
+vc_mswud\minimal.exe : fatal error LNK1120: 3 unresolved externals
+NMAKE : fatal error U1077: '"c:\Program Files (x86)\Microsoft Visual Studio 11.0\VC\BIN\link.EXE"' : return code '0x460'
+Stop.

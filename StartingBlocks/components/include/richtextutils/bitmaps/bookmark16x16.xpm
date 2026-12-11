@@ -1,0 +1,25 @@
+/* XPM */
+static char *bookmark16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 3 1",
+". c #000063",
+"X c #BDBDFF",
+"  c None",
+/* pixels */
+"                ",
+"    ........    ",
+"   .XXXXXXXX.   ",
+"  .XXX....XXX.  ",
+"  .XXX....XXX.  ",
+"  .XXX....XXX.  ",
+"  .XXX....XXX.  ",
+"  .XXX....XXX.  ",
+"  .XXX....XXX.  ",
+"  .XXX....XXX.  ",
+"  .XXX.XX.XXX.  ",
+"   .XXXXXXXX.   ",
+"    ........    ",
+"                ",
+"                ",
+"                "
+};

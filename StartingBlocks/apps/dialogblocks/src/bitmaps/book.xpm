@@ -1,0 +1,23 @@
+/* XPM */
+static char * book_xpm[] = {
+"16 16 4 1",
+" 	c None",
+".	c Black",
+"X	c Gray100",
+"o	c #808080",
+"                ",
+"    ...   ...   ",
+" ...XXX...XXX...",
+" .XXXXXX.XXXXXX.",
+" .XXXXXX.XXXXXX.",
+" .XXXXXX.XXXXXX.",
+" .XXXXXX.XXXXXX.",
+" .XXXXXX.XXXXXX.",
+" .XXXXXX.XXXXXX.",
+" .XXXXXX.XXXXXX.",
+" .XXXXXX.XXXXXX.",
+" .XXXXXX.XXXXXX.",
+" .XX...X.X...XX.",
+" ...ooo...ooo...",
+"  oo   ooo   ooo",
+"                "};

@@ -1,0 +1,23 @@
+#include "pagestart.h"
+
+This dialog allows you to specify code generation
+settings for XRC generation. These are all project-wide except for
+<I>Generation for this element</I>.<P>
+
+<TABLE>
+MENUITEM(Generation mode for the whole project, Select whether to generate C++ only\, generate C++ for loading elements from XRC\, or XRC only. This option applies to all elements in the project except those that override the default with "Generation for this element". If <b>XRC only</b> is chosen\, no C++ generation is performed and prompts for C++-related values will be kept to a minimum.)
+MENUITEM(Generation mode for this element, Select a generation mode for this element as described above\, or whether to use the per-project setting (the default).)
+MENUITEM(Generate XRC even for elements with no filename, Check to always show the XRC for an element\, even if there is no XRC filename associated with it. Clear this option to speed up navigation between elements if you are not using XRC\, or you are using only a global XRC file.)
+MENUITEM(Resource prefix, Enter a string to be prefixed to
+all bitmap filenames in the XRC file. This allows you to
+store the bitmaps in alternative filesystems\, for
+example in memory or a zip archive. See the wxWidgets wxFileSystem documentation for more details.)
+MENUITEM(Global XRC filename, Enter the XRC filename that contains all resources in the project. This is optional\, since you may wish to simply generate
+XRCs on a dialog-by-dialog basis. If the filename is present\, it will be auto-generated every time the project is saved. Clear this field to suppress auto-generation.)
+MENUITEM(Retain relative paths, Check to retain any relative paths associated with your XRC image resources\, both in the XRC file and in your zip file if specified (see below). If unchecked\, paths will be stripped out.)
+MENUITEM(Generate id tag, Check to record identifier values in generated XRC. DialogBlocks will also read these values when importing from XRC. (This is a non-standard usage and the tags will be ignored by wxXRC.))
+MENUITEM(Use Name property for name attribute, Check to use the <B>Name</B> or <B>Member variable name</B> property (if present) for the name attribute instead of <B>Id name</B>.)
+MENUITEM(Generate for XRCed, Check to generate special XRCED tags for event handlers\, so that pywxrc can generate appropriate callbacks.)
+</TABLE>
+
+PAGE_END

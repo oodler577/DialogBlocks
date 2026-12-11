@@ -1,0 +1,305 @@
+
+
+
+<HTML>
+<head><title>C++ generation settings</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0058.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0077.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0147.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>C++ generation settings</H2>
+This dialog allows you to specify code generation
+settings for C++ generation. Most of these are project-wide.<P>
+
+<H3>Per-project settings</H3>
+
+<TABLE>
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Translate strings</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to allow translation of all strings in C++ code.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Make Unicode strings source-friendly</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to emit Unicode strings as hex if non-ASCII characters are found.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Extract strings</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to extract all strings to an additional include file of the form <tt>sourcefile_symbols.h</tt> where <tt>sourcefile</tt> is the root of the C++ filename specified for the current dialog. See <a href="doc-0149.htm">How to use identifiers for string literals</a>.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Include images inline</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to include the XPM images in the C++ code instead of in separate files.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Use help text for tooltips</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to use the Help Text property
+for generating Tooltips.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Use two-step Construction</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to generate C++ code that first creates a window with its default constructor, and then calls its Create() function.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Use enums for identifiers</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to have DialogBlocks generate an enum for identifiers within the scope of the class.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Generate virtual event handlers</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to have DialogBlocks add the <tt>virtual</tt> keyword to event handler declarations. This can be useful if separating out generated code from the hand-crafted implementation.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Use member variable name for identifier name</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to have DialogBlocks generate the identifier name when the user types in a member variable name.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Use identifier name for generated SetName</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to have DialogBlocks generate a SetName call using Id name if the Name property is not specified.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Do not convert spacing in dialog units mode</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to preserve pre-DialogBlocks 5.05 behaviour that did not use dialog units for borders.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Target wxWidgets version</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Specify the target wxWidgets version for compiling generated C++ code or loading XRC files. Specify &lt;Any&gt; to have wxWidgets try to generate code that is as generic as possible. Note that specifying a target wxWidgets version will not always change the preview behaviour, since DialogBlocks has to
+be compiled against a specify version of wxWidgets.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Image mode</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Determines how images are handled. "Load image from file" causes images to be loaded from file dynamically, or included in the source if XPM. "If not XPM, convert to XPM" causes non-XPM images to be converted to XPM and then included in the source file. "If not XPM, convert to C data" causes the image to be converted to a data file that can be included directly in the C++ source file and read at run-time using wxMemoryStream. This last option is useful for small PNG images containing alpha channels.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>External symbol filenames</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ List files relative to the project (or absolute) for DialogBlocks to search for #defined identifiers. Separate the filenames with commas. Any found symbols will be treated as per wxWidgets' built-in identifiers.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Reload symbol files</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ DialogBlocks scans the symbol files when the project is opened. Click on this to reload the symbol files immediately.
+</FONT></TD></TR>
+
+
+</TABLE>
+
+<H3>Per-element settings</H3>
+
+<TABLE>
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Base ID</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Specify the base value for identifiers, for the selected element. This can help avoid clashes between identifiers within different elements. 
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Reassign IDs</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Shows a dialog giving you the choice to either reassign just identifier values, or to generate unique names and values. Uses the specified base value as a starting point for identifier values.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Use identifier prefix</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check this if you wish to specify an identifier prefix for the current element. This will be prepended to new or copied element id names, to help make them unique.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Identifier prefix</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Specify a name to be prepended to new or copied element id names, to help make them unique.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Use identifier suffix</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check this if you wish to specify an identifier suffix for the current element. This will be appended to new or copied element id names, to help make them unique.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Identifier suffix</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Specify a name to be appended to new or copied element id names, to help make them unique.
+</FONT></TD></TR>
+
+
+</TABLE>
+
+
+
+
+</FONT></BODY></HTML>

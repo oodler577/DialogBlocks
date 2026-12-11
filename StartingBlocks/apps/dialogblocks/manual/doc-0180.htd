@@ -1,0 +1,16 @@
+#include "pagestart.h"
+
+This dialog asks you for a project filename, author and copyright string.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Project name, The project name (and .pjd extension) will be appended to the project folder to form the full project path.)
+MENUITEM(Project folder, This is where the project file goes and is the root for all generated files for this project. This should usually be a new folder.
+Click on <B>Browse...</B> to choose a folder\, or type the folder name into the text field. If the folder does not exist\, it will be created.)
+MENUITEM(Use Template, Check this option to base the new project on the given template project. You can choose the template filename by clicking on <B>Browse</B>\, or you can select a template from the drop-down list or type in a filename.)
+MENUITEM(Author name, Your name (optional).)
+MENUITEM(Copyright string, A copyright string to be inserted into generared code (optional).)
+</TABLE>
+
+PAGE_END

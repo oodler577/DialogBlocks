@@ -1,0 +1,12 @@
+#include "pagestart.h"
+
+This dialog prompts you for details related to XRC generation.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Mode, Select whether to generate C++ only\, generate C++ for loading elements from XRC\, or XRC only. This option applies to all elements in the project except those that override the default. If <b>XRC only</b> is chosen\, no C++ generation is performed and prompts for C++-related values will be kept to a minimum. The next wizard page (for specifying an Application class) will also be omitted for <B>XRC only</B>.)
+MENUITEM(Global XRC filename, The name of the file containing XRC resources for all elements.)
+</TABLE>
+
+PAGE_END

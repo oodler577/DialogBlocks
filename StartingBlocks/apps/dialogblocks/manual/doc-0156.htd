@@ -1,0 +1,5 @@
+#include "pagestart.h"
+
+You can add a wxSplitterWindow window to a dialog or panel, and then you can add either one or two windows as children of it. These children can contain further sizers and windows, as usual.<P>
+
+PAGE_END

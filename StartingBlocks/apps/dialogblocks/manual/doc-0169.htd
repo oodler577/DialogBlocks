@@ -1,0 +1,11 @@
+#include "pagestart.h"
+
+You may be wondering how to insert controls
+inside a wxStaticBox; in fact wxStaticBox
+is not a container window, and its perceived children
+are always siblings.<P>
+
+In most cases, you need to use a wxStaticBoxSizer
+instead of a wxStaticBox. For more information, see <a href="doc-0103.htm#staticboxsizerprogramming">Programming with wxStaticBoxSizer</a>.
+
+PAGE_END

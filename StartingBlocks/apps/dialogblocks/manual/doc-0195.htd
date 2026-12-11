@@ -1,0 +1,28 @@
+#include "pagestart.h"
+
+This dialog allows you to add a new configuration, either by copying another one or
+by creating a default configuration for a particular compiler. The list of
+compilers is currently fixed (you can only add a configuration for a supported
+compiler).
+<P>
+For more information, please see <a href="doc-0202.htm">How to compile and run your project</a>.
+<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Configuration name, Allows you to edit the name of the new configuration.)
+MENUITEM(By compiler, Select this radio button to create a new configuration based on the selected compiler.)
+MENUITEM(Compiler, A drop-down list of available compilers.)
+MENUITEM(Debug version, Check to make this a debugging configuration.)
+MENUITEM(About, Shows a dialog describing the compiler template that DialogBlocks implements.)
+MENUITEM(Based on, Select this radio button to create a new configuration based on an existing configuration.)
+MENUITEM(Configuration, Select an existing configuration to use as the basis for the new one.)
+MENUITEM(OK, Confirms the add operation.)
+MENUITEM(Cancel, Cancels the add operation.)
+MENUITEM(Help, Shows this help topic.)
+</TABLE>
+<P>
+
+
+PAGE_END

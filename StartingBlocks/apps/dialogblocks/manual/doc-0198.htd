@@ -1,0 +1,16 @@
+#include "pagestart.h"
+
+DialogBlocks stores a number of paths that it uses when invoking compilers or generating makefiles.
+This dialog shows the current paths: you can add further paths, and edit and delete existing ones.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Paths, A property editor containing path values. You can edit values by typing\, or by double-clicking on the property name\, or by clicking on <B>Edit</B>.)
+MENUITEM(Add, Click to add a new path. You will be presented with a directory selector. You can also type in the path name.)
+MENUITEM(Delete, Click to delete the selected path.)
+MENUITEM(Edit, Click to show the directory selector.)
+</TABLE>
+<P>
+
+PAGE_END

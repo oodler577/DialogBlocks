@@ -1,0 +1,33 @@
+/* XPM */
+static char *info16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 11 1",
+"O c Black",
+"@ c #A5A5A5",
+"% c #ADADAD",
+"X c #212121",
+"+ c #C6C6C6",
+"  c None",
+"# c #292929",
+"& c #D6D6D6",
+"o c #848484",
+"$ c #8C8C8C",
+". c #E7E7E7",
+/* pixels */
+"                ",
+"      .XX.      ",
+"      oOOo      ",
+"      .XX.      ",
+"                ",
+"        ++      ",
+"     @#OO$      ",
+"      .OO+      ",
+"       OO+      ",
+"       OO+      ",
+"       OO+      ",
+"       OO+      ",
+"       OO+      ",
+"     .%OOo&     ",
+"     +oooo@     ",
+"                "
+};

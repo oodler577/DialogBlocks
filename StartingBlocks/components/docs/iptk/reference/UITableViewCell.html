@@ -1,0 +1,675 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UITableViewCell Class Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UITableViewCell Class Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UITableViewCell_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UITableViewCell_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITableViewCell_files/scriptaculous.js"></script><script type="text/javascript" src="UITableViewCell_files/builder.js"></script><script type="text/javascript" src="UITableViewCell_files/effects.js"></script><script type="text/javascript" src="UITableViewCell_files/dragdrop.js"></script><script type="text/javascript" src="UITableViewCell_files/controls.js"></script><script type="text/javascript" src="UITableViewCell_files/slider.js"></script><script type="text/javascript" src="UITableViewCell_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITableViewCell_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITableViewCell_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006938-CH3" title="UITableViewCell"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Tables</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/index.html" target="_top">UITableViewCell Class Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UITableViewCell_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/cl/UITableViewCell" title="UITableViewCell"></a><a name="//apple_ref/doc/c_ref/UITableViewCell" title="UITableViewCell"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW38" title="UITableViewCell"></a><h1>UITableViewCell Class Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span style="white-space: nowrap;">Inherits from</span></strong></td><td><div style="margin-bottom: 1px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/cl/UIView" target="_top">UIView</a> : <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/occ/cl/UIResponder" target="_top">UIResponder</a> : <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/Reference/Reference.html#//apple_ref/occ/cl/NSObject" target="_top">NSObject</a></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding (UIView)</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject (NSObject)</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Companion guide</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UserExperience/Conceptual/TableView_iPhone/index.html#//apple_ref/doc/uid/TP40007451" target="_top">Table View Programming Guide for iPhone OS</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UITableViewCell.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/DrillDownSave/index.html#//apple_ref/doc/uid/DTS40007800" target="_top">DrillDownSave</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableViewSuite/index.html#//apple_ref/doc/uid/DTS40007318" target="_top">TableViewSuite</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/XMLPerformance/index.html#//apple_ref/doc/uid/DTS40008094" target="_top">XMLPerformance</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">The <code>UITableViewCell</code> class defines the attributes and behavior of the cells that appear in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableView" target="_top">UITableView</a></code> objects.</p><p>A <code>UITableViewCell</code>
+object (or table cell) includes properties and methods for managing
+selected state, editing state and controls, accessory views, reordering
+controls, cell background, and content indentation. There are also
+properties for associating target objects and action selectors with
+detail disclosure buttons. The class additionally includes properties
+for setting and managing cell content, specifically text and images.</p><p>You have two ways of extending the standard <code>UITableViewCell</code>
+object. To create cells with multiple, variously formatted and sized
+strings and images for content, you can get the cell’s content view
+(through its <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/contentView">contentView</a></code> property) and add subviews to it. You can also subclass <code>UITableViewCell</code> to obtain cell characteristics and behavior specific to your application’s needs. See “<span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UserExperience/Conceptual/TableView_iPhone/TableViewCells/TableViewCells.html#//apple_ref/doc/uid/TP40007451-CH7" target="_top">A Closer Look at Table-View Cells</a></span>” in <em><a href="http://developer.apple.com/iphone/library/documentation/UserExperience/Conceptual/TableView_iPhone/index.html#//apple_ref/doc/uid/TP40007451" target="_top">Table View Programming Guide for iPhone OS</a></em> for details.</p><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_3" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006938-CH3-SW34" title="Initializing a UITableViewCell Object"></a>
+		<h3 class="tasks">Initializing a UITableViewCell Object</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/initWithFrame:reuseIdentifier:">–&nbsp;initWithFrame:reuseIdentifier:</a></code>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="Initializes and returns a table-view cell object." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006938-CH3-SW1" title="Reusing Cells"></a>
+		<h3 class="tasks">Reusing Cells</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/reuseIdentifier">&nbsp;&nbsp;reuseIdentifier</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="A string used to identify a cell that is reusable. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/prepareForReuse">–&nbsp;prepareForReuse</a></code>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="Prepares a reusable cell for reuse by the table view’s delegate." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006938-CH3-SW55" title="Managing Text as Cell Content"></a>
+		<h3 class="tasks">Managing Text as Cell Content</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/text">&nbsp;&nbsp;text</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The text of the cell." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/font">&nbsp;&nbsp;font</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The font of the title. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/textAlignment">&nbsp;&nbsp;textAlignment</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="A constant that specifies the alignment of text in the cell." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/textColor">&nbsp;&nbsp;textColor</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The color of the title text." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selectedTextColor">&nbsp;&nbsp;selectedTextColor</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The color of the title text when the cell is selected." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/lineBreakMode">&nbsp;&nbsp;lineBreakMode</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The mode for for wrapping and truncating text in the cell." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006938-CH3-SW63" title="Managing Images as Cell Content"></a>
+		<h3 class="tasks">Managing Images as Cell Content</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/image">&nbsp;&nbsp;image</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The image to use as content for the cell." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selectedImage">&nbsp;&nbsp;selectedImage</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The image to use a cell content when the cell is selected." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006938-CH3-SW19" title="Accessing Views of the Cell Object"></a>
+		<h3 class="tasks">Accessing Views of the Cell Object</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/contentView">&nbsp;&nbsp;contentView</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="Returns the content view of of the cell object. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/backgroundView">&nbsp;&nbsp;backgroundView</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The view used as the background of the cell." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selectedBackgroundView">&nbsp;&nbsp;selectedBackgroundView</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The view used as the background of the cell when it is selected." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006938-CH3-SW39" title="Managing Cell Selection"></a>
+		<h3 class="tasks">Managing Cell Selection</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selected">&nbsp;&nbsp;selected</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that indicates whether the cell is selected." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selectionStyle">&nbsp;&nbsp;selectionStyle</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The style of selection for a cell." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/setSelected:animated:">–&nbsp;setSelected:animated:</a></code>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="Sets the selected state of the cell, optionally animating the transition between states." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006938-CH3-SW40" title="Managing Targets and Actions"></a>
+		<h3 class="tasks">Managing Targets and Actions</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/target">&nbsp;&nbsp;target</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The target object to receive action messages." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editAction">&nbsp;&nbsp;editAction</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The selector defining the action message to invoke when users tap the insert or delete button." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryAction">&nbsp;&nbsp;accessoryAction</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The selector defining the action message to invoke when users tap the accessory view." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006938-CH3-SW41" title="Editing the Cell"></a>
+		<h3 class="tasks">Editing the Cell</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editing">&nbsp;&nbsp;editing</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that indicates whether the cell is in an editable state." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/setEditing:animated:">–&nbsp;setEditing:animated:</a></code>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="Toggles the receiver into and out of editing mode." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editingStyle">&nbsp;&nbsp;editingStyle</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The editing style of the cell. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/showingDeleteConfirmation">&nbsp;&nbsp;showingDeleteConfirmation</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="Returns whether the cell is currently showing the delete-confirmation button. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/showsReorderControl">&nbsp;&nbsp;showsReorderControl</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether the cell shows the reordering control." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006938-CH3-SW43" title="Managing Accessory Views"></a>
+		<h3 class="tasks">Managing Accessory Views</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryView">&nbsp;&nbsp;accessoryView</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="A view that is used (typically as a control) on the right side of the cell." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryType">&nbsp;&nbsp;accessoryType</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="A constant that specifies the type of standard accessory view the cell should use." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/hidesAccessoryWhenEditing">&nbsp;&nbsp;hidesAccessoryWhenEditing</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether the accessory view is hidden when the cell is being edited." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006938-CH3-SW46" title="Managing Content Indentation"></a>
+		<h3 class="tasks">Managing Content Indentation</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/indentationLevel">&nbsp;&nbsp;indentationLevel</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="Adjusts the indentation level of a cell whose content is indented." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/indentationWidth">&nbsp;&nbsp;indentationWidth</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="The width for each level of indentation of a cell’s content." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/shouldIndentWhileEditing">&nbsp;&nbsp;shouldIndentWhileEditing</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITableViewCell_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that controls whether the cell background is indented when the table view is in editing mode." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_4" title="Properties"></a><h2>Properties</h2><p>For more about Objective-C properties, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/Articles/ocProperties.html#//apple_ref/doc/uid/TP30001163-CH17" target="_top">“Properties”</a></span> in <em><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/index.html#//apple_ref/doc/uid/TP30001163" target="_top">The Objective-C 2.0 Programming Language</a></em>.</p><a name="//apple_ref/occ/instp/UITableViewCell/accessoryAction" title="accessoryAction"></a><a name="//apple_ref/occ/instm/UITableViewCell/setAccessoryAction:" title="accessoryAction"></a><a name="//apple_ref/occ/instm/UITableViewCell/accessoryAction" title="accessoryAction"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW11" title="accessoryAction"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_6"></a><h3 class="verytight">accessoryAction</h3><p class="spaceabove">The selector defining the action message to invoke when users tap the accessory view.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) SEL accessoryAction</code><br></pre><h5 class="tight">Discussion</h5><p>If
+you specify a selector for the accessory action, a message is sent only
+if the accessory view is a detail disclosure button—that is, the cell’s
+<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryType">accessoryType</a></code> property is assigned a value of<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewCellAccessoryDetailDisclosureButton">UITableViewCellAccessoryDetailDisclosureButton</a></code>. If the value of this property is <code>NULL</code>, no action message is sent. </p><p>The accessory view is a <code>UITableViewCell</code>-defined
+control, framework control, or custom control on the right side of the
+cell. It is often used to display a new view related to the selected
+cell. If the accessory view inherits from <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/occ/cl/UIControl" target="_top">UIControl</a></code>, you may set a target and action through the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/occ/instm/UIControl/addTarget:action:forControlEvents:" target="_top">addTarget:action:forControlEvents:</a></code> method. See <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryView">accessoryView</a></code> for more information.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/target">&nbsp;&nbsp;@property&nbsp;target</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editAction">&nbsp;&nbsp;@property&nbsp;editAction</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/accessoryType" title="accessoryType"></a><a name="//apple_ref/occ/instm/UITableViewCell/setAccessoryType:" title="accessoryType"></a><a name="//apple_ref/occ/instm/UITableViewCell/accessoryType" title="accessoryType"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW22" title="accessoryType"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_7"></a><h3 class="verytight">accessoryType</h3><p class="spaceabove">A constant that specifies the type of standard accessory view the cell should use.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellAccessoryType">UITableViewCellAccessoryType</a> accessoryType</code><br></pre><h5 class="tight">Discussion</h5><p>The
+accessory view appears in the the right side of the cell. The standard
+accessory views include the disclosure chevron; for a description of
+valid <code>accessoryType</code> constants, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/tdef/UITableViewCellAccessoryType">“Cell Accessory Type.”</a></span> The default is <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewCellAccessoryNone">UITableViewCellAccessoryNone</a></code>. If a custom accessory view is set through the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryView">accessoryView</a></code>
+property, the value of this property is ignored. If the cell is
+enabled, the accessory view tracks touches and, if tapped, sends the
+accessory action message set through the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryAction">accessoryAction</a></code> property.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/hidesAccessoryWhenEditing">&nbsp;&nbsp;@property&nbsp;hidesAccessoryWhenEditing</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/uid/TP40006938-CH3-SW19">“Accessing Views of the Cell Object”</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Accessory/index.html#//apple_ref/doc/uid/DTS40008066" target="_top">Accessory</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BonjourWeb/index.html#//apple_ref/doc/uid/DTS40007415" target="_top">BonjourWeb</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TheElements/index.html#//apple_ref/doc/uid/DTS40007419" target="_top">TheElements</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/WiTap/index.html#//apple_ref/doc/uid/DTS40007321" target="_top">WiTap</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/XMLPerformance/index.html#//apple_ref/doc/uid/DTS40008094" target="_top">XMLPerformance</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/accessoryView" title="accessoryView"></a><a name="//apple_ref/occ/instm/UITableViewCell/setAccessoryView:" title="accessoryView"></a><a name="//apple_ref/occ/instm/UITableViewCell/accessoryView" title="accessoryView"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW14" title="accessoryView"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_8"></a><h3 class="verytight">accessoryView</h3><p class="spaceabove">A view that is used (typically as a control) on the right side of the cell.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *accessoryView</code><br></pre><h5 class="tight">Discussion</h5><p>If the value of this property is not <code>nil</code>, the <code>UITableViewCell</code> class uses the given view for the accessory view and ignores the value of the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryType">accessoryType</a></code>
+property. The provided accessory view can be a framework-provided
+control or label or a custom view. The accessory view appears in the
+the right side of the cell. If the cell is enabled (through the <code>UIView</code> property <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/instp/UIView/userInteractionEnabled" target="_top">userInteractionEnabled</a></code>) , the accessory view tracks touches and, if tapped, sends the accessory action message set through the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryAction">accessoryAction</a></code> property. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/hidesAccessoryWhenEditing">&nbsp;&nbsp;@property&nbsp;hidesAccessoryWhenEditing</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/uid/TP40006938-CH3-SW19">“Accessing Views of the Cell Object”</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Accessory/index.html#//apple_ref/doc/uid/DTS40008066" target="_top">Accessory</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BonjourWeb/index.html#//apple_ref/doc/uid/DTS40007415" target="_top">BonjourWeb</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/WiTap/index.html#//apple_ref/doc/uid/DTS40007321" target="_top">WiTap</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/backgroundView" title="backgroundView"></a><a name="//apple_ref/occ/instm/UITableViewCell/setBackgroundView:" title="backgroundView"></a><a name="//apple_ref/occ/instm/UITableViewCell/backgroundView" title="backgroundView"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW5" title="backgroundView"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_9"></a><h3 class="verytight">backgroundView</h3><p class="spaceabove">The view used as the background of the cell.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *backgroundView</code><br></pre><h5 class="tight">Discussion</h5><p>The default is <code>nil</code> for cells in plain-style tables (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewStylePlain" target="_top">UITableViewStylePlain</a></code>) and non-<code>nil</code> for grouped-style tables <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewStyleGrouped" target="_top">UITableViewStyleGrouped</a></code>). <code>UITableViewCell</code> adds the background view as a subview behind all other views and uses its current frame location.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/contentView">&nbsp;&nbsp;@property&nbsp;contentView</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selectedBackgroundView">&nbsp;&nbsp;@property&nbsp;selectedBackgroundView</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/contentView" title="contentView"></a><a name="//apple_ref/occ/instm/UITableViewCell/contentView" title="contentView"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW18" title="contentView"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_10"></a><h3 class="verytight">contentView</h3><p class="spaceabove">Returns the content view of of the cell object. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *contentView</code><br></pre><h5 class="tight">Discussion</h5><p>The content view of a <code>UITableViewCell</code>
+object is the default superview for content displayed by the cell. If
+you want to customize cells by simply adding additional views, you
+should add them to the content view so they will be positioned
+appropriately as the cell transitions into and out of editing mode.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/backgroundView">&nbsp;&nbsp;@property&nbsp;backgroundView</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/GenericKeychain/index.html#//apple_ref/doc/uid/DTS40007797" target="_top">GenericKeychain</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableViewSuite/index.html#//apple_ref/doc/uid/DTS40007318" target="_top">TableViewSuite</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/XMLPerformance/index.html#//apple_ref/doc/uid/DTS40008094" target="_top">XMLPerformance</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/editAction" title="editAction"></a><a name="//apple_ref/occ/instm/UITableViewCell/setEditAction:" title="editAction"></a><a name="//apple_ref/occ/instm/UITableViewCell/editAction" title="editAction"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW10" title="editAction"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_11"></a><h3 class="verytight">editAction</h3><p class="spaceabove">The selector defining the action message to invoke when users tap the insert or delete button.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) SEL editAction</code><br></pre><h5 class="tight">Discussion</h5><p>When
+the cell’s table is in editing mode, the cell displays a green insert
+control or a red delete control to the left of it. (The <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selectedBackgroundView">selectedBackgroundView</a></code> constant applied to the cell via the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editingStyle">editingStyle</a></code> property determines which control is used.) Typically, the associated <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableView" target="_top">UITableView</a></code>
+object sets the editing action for all cells; you can use this property
+to alter the editing action for individual cells. If the value of this
+property is <code>NULL</code>, no action message is sent.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/target">&nbsp;&nbsp;@property&nbsp;target</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryAction">&nbsp;&nbsp;@property&nbsp;accessoryAction</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/editing" title="editing"></a><a name="//apple_ref/occ/instm/UITableViewCell/setEditing:" title="editing"></a><a name="//apple_ref/occ/instm/UITableViewCell/isEditing" title="editing"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW17" title="editing"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_12"></a><h3 class="verytight">editing</h3><p class="spaceabove">A Boolean value that indicates whether the cell is in an editable state.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, getter=isEditing) BOOL editing</code><br></pre><h5 class="tight">Discussion</h5><p>When
+a cell is in an editable state, it displays the editing controls
+specified for it: the green insertion control, the red deletion
+control, or (on the right side) the reordering control. Use <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editingStyle">editingStyle</a></code> and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/showsReorderControl">showsReorderControl</a></code> to specify these controls for the cell.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SeismicXML/index.html#//apple_ref/doc/uid/DTS40007323" target="_top">SeismicXML</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/editingStyle" title="editingStyle"></a><a name="//apple_ref/occ/instm/UITableViewCell/editingStyle" title="editingStyle"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW12" title="editingStyle"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_13"></a><h3 class="verytight">editingStyle</h3><p class="spaceabove">The editing style of the cell. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellEditingStyle">UITableViewCellEditingStyle</a> editingStyle</code><br></pre><h5 class="tight">Discussion</h5><p>One of the constants described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/tdef/UITableViewCellEditingStyle">“Cell Editing Style”</a></code>
+is used as the value of this property; it specifies whether the cell is
+in an editable state and, if it is, whether it shows an insertion or
+deletion control. The default value is <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewCellEditingStyleNone">UITableViewCellEditingStyleNone</a></code> (not editable). The delegate returns the value this property for a particular cell in its implementation of the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:editingStyleForRowAtIndexPath:" target="_top">tableView:editingStyleForRowAtIndexPath:</a></code> method.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editing">&nbsp;&nbsp;@property&nbsp;editing</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/font" title="font"></a><a name="//apple_ref/occ/instm/UITableViewCell/setFont:" title="font"></a><a name="//apple_ref/occ/instm/UITableViewCell/font" title="font"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW57" title="font"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_14"></a><h3 class="verytight">font</h3><p class="spaceabove">The font of the title. </p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIFont_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIFont" target="_top">UIFont</a> *font</code><br></pre><h5 class="tight">Discussion</h5><p>If the value of this property is <code>nil</code> (the default), <code>UITableViewCell</code> uses a standard font optimized for the device. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Reachability/index.html#//apple_ref/doc/uid/DTS40007324" target="_top">Reachability</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SeismicXML/index.html#//apple_ref/doc/uid/DTS40007323" target="_top">SeismicXML</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/hidesAccessoryWhenEditing" title="hidesAccessoryWhenEditing"></a><a name="//apple_ref/occ/instm/UITableViewCell/setHidesAccessoryWhenEditing:" title="hidesAccessoryWhenEditing"></a><a name="//apple_ref/occ/instm/UITableViewCell/hidesAccessoryWhenEditing" title="hidesAccessoryWhenEditing"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW26" title="hidesAccessoryWhenEditing"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_15"></a><h3 class="verytight">hidesAccessoryWhenEditing</h3><p class="spaceabove">A Boolean value that determines whether the accessory view is hidden when the cell is being edited.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL hidesAccessoryWhenEditing</code><br></pre><h5 class="tight">Discussion</h5><p>The default value is <code>YES</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/image" title="image"></a><a name="//apple_ref/occ/instm/UITableViewCell/setImage:" title="image"></a><a name="//apple_ref/occ/instm/UITableViewCell/image" title="image"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW64" title="image"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_16"></a><h3 class="verytight">image</h3><p class="spaceabove">The image to use as content for the cell.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *image</code><br></pre><h5 class="tight">Discussion</h5><p>The default value of the property is <code>nil</code> (no image). Images are positioned to the left of the title. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selectedImage">&nbsp;&nbsp;@property&nbsp;selectedImage</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Reachability/index.html#//apple_ref/doc/uid/DTS40007324" target="_top">Reachability</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TouchCells/index.html#//apple_ref/doc/uid/DTS40008062" target="_top">TouchCells</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/indentationLevel" title="indentationLevel"></a><a name="//apple_ref/occ/instm/UITableViewCell/setIndentationLevel:" title="indentationLevel"></a><a name="//apple_ref/occ/instm/UITableViewCell/indentationLevel" title="indentationLevel"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW37" title="indentationLevel"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_17"></a><h3 class="verytight">indentationLevel</h3><p class="spaceabove">Adjusts the indentation level of a cell whose content is indented.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a> indentationLevel</code><br></pre><h5 class="tight">Discussion</h5><p>The default value of the property is zero (no indentation). The width for each level of indentation is determined by the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/indentationWidth">indentationWidth</a></code> property.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/indentationWidth" title="indentationWidth"></a><a name="//apple_ref/occ/instm/UITableViewCell/setIndentationWidth:" title="indentationWidth"></a><a name="//apple_ref/occ/instm/UITableViewCell/indentationWidth" title="indentationWidth"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW31" title="indentationWidth"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_18"></a><h3 class="verytight">indentationWidth</h3><p class="spaceabove">The width for each level of indentation of a cell’s content.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <!--a  -->CGFloat<!--/a--> indentationWidth</code><br></pre><h5 class="tight">Discussion</h5><p>The default indentation width is 10.0 points. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/indentationLevel">&nbsp;&nbsp;@property&nbsp;indentationLevel</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/lineBreakMode" title="lineBreakMode"></a><a name="//apple_ref/occ/instm/UITableViewCell/setLineBreakMode:" title="lineBreakMode"></a><a name="//apple_ref/occ/instm/UITableViewCell/lineBreakMode" title="lineBreakMode"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW62" title="lineBreakMode"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_19"></a><h3 class="verytight">lineBreakMode</h3><p class="spaceabove">The mode for for wrapping and truncating text in the cell.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/Reference/Reference.html#//apple_ref/doc/c_ref/UILineBreakMode" target="_top">UILineBreakMode</a> lineBreakMode</code><br></pre><h5 class="tight">Discussion</h5><p>For further information, see the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/Reference/Reference.html#//apple_ref/c/tdef/UILineBreakMode" target="_top">UILineBreakMode</a></code> constants described in <em><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/index.html#//apple_ref/doc/uid/TP40006893" target="_top">NSString UIKit Additions Reference</a></em>. The default value is <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/Reference/Reference.html#//apple_ref/c/econst/UILineBreakModeTailTruncation" target="_top">UILineBreakModeTailTruncation</a></code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/reuseIdentifier" title="reuseIdentifier"></a><a name="//apple_ref/occ/instm/UITableViewCell/reuseIdentifier" title="reuseIdentifier"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW23" title="reuseIdentifier"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_20"></a><h3 class="verytight">reuseIdentifier</h3><p class="spaceabove">A string used to identify a cell that is reusable. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, copy) <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *reuseIdentifier</code><br></pre><h5 class="tight">Discussion</h5><p>The reuse identifier is associated with a <code>UITableViewCell</code>
+object that the table-view delegate creates with the intent to reuse it
+as the basis (for performance reasons) for multiple rows of a table
+view. It is assigned to the cell object in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/initWithFrame:reuseIdentifier:">initWithFrame:reuseIdentifier:</a></code> and cannot be changed thereafter. A <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableView" target="_top">UITableView</a></code>
+object maintains a queue (or list) of the currently reusable cells,
+each with its own reuse identifier, and makes them available to the
+delegate in the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableView/dequeueReusableCellWithIdentifier:" target="_top">dequeueReusableCellWithIdentifier:</a></code> method.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/prepareForReuse">–&nbsp;prepareForReuse</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/GenericKeychain/index.html#//apple_ref/doc/uid/DTS40007797" target="_top">GenericKeychain</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/selected" title="selected"></a><a name="//apple_ref/occ/instm/UITableViewCell/setSelected:" title="selected"></a><a name="//apple_ref/occ/instm/UITableViewCell/isSelected" title="selected"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW8" title="selected"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_21"></a><h3 class="verytight">selected</h3><p class="spaceabove">A Boolean value that indicates whether the cell is selected.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, getter=isSelected) BOOL selected</code><br></pre><h5 class="tight">Discussion</h5><p>When the the selected state of a cell to <code>YES</code>, it draws the background for selected cells with its title in white. The default value is is <code>NO</code>. If you set the selection state to <code>YES</code>
+through this property, the transition to the new state appearance is
+not animated. For animated selected-state transitions, see the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/setSelected:animated:">setSelected:animated:</a></code> method.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selectionStyle">&nbsp;&nbsp;@property&nbsp;selectionStyle</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/NavBar/index.html#//apple_ref/doc/uid/DTS40007418" target="_top">NavBar</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SeismicXML/index.html#//apple_ref/doc/uid/DTS40007323" target="_top">SeismicXML</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/selectedBackgroundView" title="selectedBackgroundView"></a><a name="//apple_ref/occ/instm/UITableViewCell/setSelectedBackgroundView:" title="selectedBackgroundView"></a><a name="//apple_ref/occ/instm/UITableViewCell/selectedBackgroundView" title="selectedBackgroundView"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW9" title="selectedBackgroundView"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_22"></a><h3 class="verytight">selectedBackgroundView</h3><p class="spaceabove">The view used as the background of the cell when it is selected.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *selectedBackgroundView</code><br></pre><h5 class="tight">Discussion</h5><p>The default is <code>nil</code> for cells in plain-style tables (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewStylePlain" target="_top">UITableViewStylePlain</a></code>) and non-<code>nil</code> for section-group tables <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewStyleGrouped" target="_top">UITableViewStyleGrouped</a></code>). <code>UITableViewCell</code>
+adds the value of this property as a subview only when the cell is
+selected. It adds the selected background view as a subview directly
+above the background view (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/backgroundView">backgroundView</a></code>) if it is not <code>nil</code>, or behind all other views.  Calling <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/setSelected:animated:">setSelected:animated:</a></code> causes the selected background view to animate in and out with an alpha fade.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/backgroundView">&nbsp;&nbsp;@property&nbsp;backgroundView</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/selectedImage" title="selectedImage"></a><a name="//apple_ref/occ/instm/UITableViewCell/setSelectedImage:" title="selectedImage"></a><a name="//apple_ref/occ/instm/UITableViewCell/selectedImage" title="selectedImage"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW65" title="selectedImage"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_23"></a><h3 class="verytight">selectedImage</h3><p class="spaceabove">The image to use a cell content when the cell is selected.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *selectedImage</code><br></pre><h5 class="tight">Discussion</h5><p>The default value of this property is <code>nil</code> (no image).</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/image">&nbsp;&nbsp;@property&nbsp;image</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/selectedTextColor" title="selectedTextColor"></a><a name="//apple_ref/occ/instm/UITableViewCell/setSelectedTextColor:" title="selectedTextColor"></a><a name="//apple_ref/occ/instm/UITableViewCell/selectedTextColor" title="selectedTextColor"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW60" title="selectedTextColor"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_24"></a><h3 class="verytight">selectedTextColor</h3><p class="spaceabove">The color of the title text when the cell is selected.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIColor_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIColor" target="_top">UIColor</a> *selectedTextColor</code><br></pre><h5 class="tight">Discussion</h5><p>If the value of property is <code>nil</code> (the default), the color of text in a selected cell is white.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/selectionStyle" title="selectionStyle"></a><a name="//apple_ref/occ/instm/UITableViewCell/setSelectionStyle:" title="selectionStyle"></a><a name="//apple_ref/occ/instm/UITableViewCell/selectionStyle" title="selectionStyle"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW4" title="selectionStyle"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_25"></a><h3 class="verytight">selectionStyle</h3><p class="spaceabove">The style of selection for a cell.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellSelectionStyle">UITableViewCellSelectionStyle</a> selectionStyle</code><br></pre><h5 class="tight">Discussion</h5><p>The selection style is a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/backgroundView">backgroundView</a></code> constant that determines the color of a cell when it is selected. The default value is <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewCellSelectionStyleBlue">UITableViewCellSelectionStyleBlue</a></code>. See <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/tdef/UITableViewCellSelectionStyle">“Cell Selection Style”</a></span> for a description of valid constants.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selected">&nbsp;&nbsp;@property&nbsp;selected</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/setSelected:animated:">–&nbsp;setSelected:animated:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Accessory/index.html#//apple_ref/doc/uid/DTS40008066" target="_top">Accessory</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/AppPrefs/index.html#//apple_ref/doc/uid/DTS40007799" target="_top">AppPrefs</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/HeaderFooter/index.html#//apple_ref/doc/uid/DTS40007989" target="_top">HeaderFooter</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableSearch/index.html#//apple_ref/doc/uid/DTS40007848" target="_top">TableSearch</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/shouldIndentWhileEditing" title="shouldIndentWhileEditing"></a><a name="//apple_ref/occ/instm/UITableViewCell/setShouldIndentWhileEditing:" title="shouldIndentWhileEditing"></a><a name="//apple_ref/occ/instm/UITableViewCell/shouldIndentWhileEditing" title="shouldIndentWhileEditing"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW20" title="shouldIndentWhileEditing"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_26"></a><h3 class="verytight">shouldIndentWhileEditing</h3><p class="spaceabove">A Boolean value that controls whether the cell background is indented when the table view is in editing mode.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL shouldIndentWhileEditing</code><br></pre><h5 class="tight">Discussion</h5><p>The default value is <code>YES</code>. This property is unrelated to <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/indentationLevel">indentationLevel</a></code>. The delegate can override this value in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:shouldIndentWhileEditingRowAtIndexPath:" target="_top">tableView:shouldIndentWhileEditingRowAtIndexPath:</a></code>. This property has an effect only on table views created in the grouped style (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewStyleGrouped" target="_top">UITableViewStyleGrouped</a></code>); it has no effect on <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewStylePlain" target="_top">UITableViewStylePlain</a></code> table views.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/showingDeleteConfirmation" title="showingDeleteConfirmation"></a><a name="//apple_ref/occ/instm/UITableViewCell/showingDeleteConfirmation" title="showingDeleteConfirmation"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW42" title="showingDeleteConfirmation"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_27"></a><h3 class="verytight">showingDeleteConfirmation</h3><p class="spaceabove">Returns whether the cell is currently showing the delete-confirmation button. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly) BOOL showingDeleteConfirmation</code><br></pre><h5 class="tight">Discussion</h5><p>When
+users tap the deletion control (the red circle to the left of the
+cell), the cell displays a "Delete" button on the right side of the
+cell; this string is localized. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/showsReorderControl" title="showsReorderControl"></a><a name="//apple_ref/occ/instm/UITableViewCell/setShowsReorderControl:" title="showsReorderControl"></a><a name="//apple_ref/occ/instm/UITableViewCell/showsReorderControl" title="showsReorderControl"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW15" title="showsReorderControl"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_28"></a><h3 class="verytight">showsReorderControl</h3><p class="spaceabove">A Boolean value that determines whether the cell shows the reordering control.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL showsReorderControl</code><br></pre><h5 class="tight">Discussion</h5><p>The
+reordering control is gray, multiple horizontal bar control on the
+right side of the cell. Users can drag this control to reorder the cell
+within the table. The default value is <code>NO</code>. If the value is <code>YES</code> , the reordering control temporarily replaces any accessory view.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/target" title="target"></a><a name="//apple_ref/occ/instm/UITableViewCell/setTarget:" title="target"></a><a name="//apple_ref/occ/instm/UITableViewCell/target" title="target"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW13" title="target"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_29"></a><h3 class="verytight">target</h3><p class="spaceabove">The target object to receive action messages.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, assign) id target</code><br></pre><h5 class="tight">Discussion</h5><p>The
+target object receives action messages when the user taps a cell’s
+insert button, delete button, or accessory view. The default value is <code>nil</code>, which tells the application to go up the responder chain to find a target. Note that the target is a weak reference. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editAction">&nbsp;&nbsp;@property&nbsp;editAction</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryAction">&nbsp;&nbsp;@property&nbsp;accessoryAction</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/text" title="text"></a><a name="//apple_ref/occ/instm/UITableViewCell/setText:" title="text"></a><a name="//apple_ref/occ/instm/UITableViewCell/text" title="text"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW56" title="text"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_30"></a><h3 class="verytight">text</h3><p class="spaceabove">The text of the cell.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, copy) <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *text</code><br></pre><h5 class="tight">Discussion</h5><p>The default is <code>nil</code> (no text).</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BonjourWeb/index.html#//apple_ref/doc/uid/DTS40007415" target="_top">BonjourWeb</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Reachability/index.html#//apple_ref/doc/uid/DTS40007324" target="_top">Reachability</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SQLiteBooks/index.html#//apple_ref/doc/uid/DTS40007464" target="_top">SQLite Book List</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/XMLPerformance/index.html#//apple_ref/doc/uid/DTS40008094" target="_top">XMLPerformance</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/textAlignment" title="textAlignment"></a><a name="//apple_ref/occ/instm/UITableViewCell/setTextAlignment:" title="textAlignment"></a><a name="//apple_ref/occ/instm/UITableViewCell/textAlignment" title="textAlignment"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW58" title="textAlignment"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_31"></a><h3 class="verytight">textAlignment</h3><p class="spaceabove">A constant that specifies the alignment of text in the cell.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/Reference/Reference.html#//apple_ref/doc/c_ref/UITextAlignment" target="_top">UITextAlignment</a> textAlignment</code><br></pre><h5 class="tight">Discussion</h5><p>If the value of the property is <code>nil</code> (the default), the title is left-aligned (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/Reference/Reference.html#//apple_ref/c/econst/UITextAlignmentLeft" target="_top">UITextAlignmentLeft</a></code>). See the descriptions of the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/Reference/Reference.html#//apple_ref/c/tdef/UITextAlignment" target="_top">UITextAlignment</a></code> constants for alternative text alignments.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Reachability/index.html#//apple_ref/doc/uid/DTS40007324" target="_top">Reachability</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instp/UITableViewCell/textColor" title="textColor"></a><a name="//apple_ref/occ/instm/UITableViewCell/setTextColor:" title="textColor"></a><a name="//apple_ref/occ/instm/UITableViewCell/textColor" title="textColor"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW59" title="textColor"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_32"></a><h3 class="verytight">textColor</h3><p class="spaceabove">The color of the title text.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIColor_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIColor" target="_top">UIColor</a> *textColor</code><br></pre><h5 class="tight">Discussion</h5><p>If the value of property is <code>nil</code> (the default), the color of text is black.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/AppPrefs/index.html#//apple_ref/doc/uid/DTS40007799" target="_top">AppPrefs</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BonjourWeb/index.html#//apple_ref/doc/uid/DTS40007415" target="_top">BonjourWeb</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Reachability/index.html#//apple_ref/doc/uid/DTS40007324" target="_top">Reachability</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SeismicXML/index.html#//apple_ref/doc/uid/DTS40007323" target="_top">SeismicXML</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/WiTap/index.html#//apple_ref/doc/uid/DTS40007321" target="_top">WiTap</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_5" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/instm/UITableViewCell/initWithFrame:reuseIdentifier:" title="initWithFrame:reuseIdentifier:"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW32" title="initWithFrame:reuseIdentifier:"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_33"></a><h3 class="verytight">initWithFrame:reuseIdentifier:</h3><p class="spaceabove">Initializes and returns a table-view cell object.</p><p class="spaceabovemethod">- (id)initWithFrame:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>frame</em> reuseIdentifier:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)<em>reuseIdentifier</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>frame</em></dt><dd><p>The
+frame rectangle of the cell. Because the table view automatically
+positions the cell and makes it the optimal size, you can pass in <code>CGRectZero</code>
+in most cases. However, if you have a custom cell with multiple
+subviews, each with its own autoresizing mask, you must specify a
+non-zero frame rectangle; this allows the table view to position the
+subviews automatically as the cell changes size.</p></dd><dt><em>reuseIdentifier</em></dt><dd><p>A string used to identify the cell object if it is to be reused for drawing multiple rows of a table view. Pass <code>nil</code> if the cell object is not to be reused. </p></dd></dl><h5 class="tight">Return Value</h5><p>An initialized <code>UITableViewCell</code> object or <code>nil</code> if the object could not be created.</p><h5 class="tight">Discussion</h5><p>This
+method is the designated initializer for the class. The reuse
+identifier is associated with those cells (rows) of a table view that
+have the same general configuration, minus cell content. In its
+implementation of <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:cellForRowAtIndexPath:" target="_top">tableView:cellForRowAtIndexPath:</a></code>, the table view’s delegate calls the <code>UITableView</code> method <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableView/dequeueReusableCellWithIdentifier:" target="_top">dequeueReusableCellWithIdentifier:</a></code>, passing in a reuse identifier, to obtain the cell object to use as the basis for the current row.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/reuseIdentifier">&nbsp;&nbsp;@property&nbsp;reuseIdentifier</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableViewSuite/index.html#//apple_ref/doc/uid/DTS40007318" target="_top">TableViewSuite</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TheElements/index.html#//apple_ref/doc/uid/DTS40007419" target="_top">TheElements</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/XMLPerformance/index.html#//apple_ref/doc/uid/DTS40008094" target="_top">XMLPerformance</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instm/UITableViewCell/prepareForReuse" title="prepareForReuse"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW33" title="prepareForReuse"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_34"></a><h3 class="verytight">prepareForReuse</h3><p class="spaceabove">Prepares a reusable cell for reuse by the table view’s delegate.</p><p class="spaceabovemethod">- (void)prepareForReuse</p><h5 class="tight">Discussion</h5><p>If a <code>UITableViewCell</code> object is reusable—that is, it has a reuse identifier—this method is invoked just before the object is returned from the <code>UITableView</code> method <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableView/dequeueReusableCellWithIdentifier:" target="_top">dequeueReusableCellWithIdentifier:</a></code>.
+For performance reasons, you should only reset attributes of the cell
+that are not related to content, for example, alpha, editing, and
+selection state. The table view’s delegate in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:cellForRowAtIndexPath:" target="_top">tableView:cellForRowAtIndexPath:</a></code> should <em>always</em>
+reset all content when reusing a cell. If the cell object does not have
+an associated reuse identifier, this method is not called. If you
+override this method, you must be sure to invoke the superclass
+implementation. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/initWithFrame:reuseIdentifier:">–&nbsp;initWithFrame:reuseIdentifier:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/reuseIdentifier">&nbsp;&nbsp;@property&nbsp;reuseIdentifier</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instm/UITableViewCell/setEditing:animated:" title="setEditing:animated:"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW67" title="setEditing:animated:"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_35"></a><h3 class="verytight">setEditing:animated:</h3><p class="spaceabove">Toggles the receiver into and out of editing mode.</p><p class="spaceabovemethod">- (void)setEditing:(BOOL)<em>editing</em> animated:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>editing</em></dt><dd><p><code>YES</code> to enter editing mode, <code>NO</code> to leave it. The default value is <code>NO</code> .</p></dd><dt><em>animated</em></dt><dd><p><code>YES</code> to animate the appearance or disappearance of the insertion/deletion control and the reordering control, <code>NO</code> to make the transition immediate.</p></dd></dl><h5 class="tight">Discussion</h5><p>When you call this method with the value of <em>editing</em> set to <code>YES</code>, and the <code>UITableViewCell</code>
+object is configured to have controls, the cell shows an insertion
+(green plus) or deletion control (red minus) on the left side of each
+cell and a reordering control on the right side. This method is called
+on each visible cell when the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableView/setEditing:animated:" target="_top">setEditing:animated:</a></code> method of <code>UITableView</code>
+is invoked. Tapping a control sends an action message to a target
+object, which carries out the insertion or deletion. Calling this
+method with <em>editing</em> set to <code>NO</code> removes the controls from the cell.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editing">&nbsp;&nbsp;@property&nbsp;editing</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/occ/instm/UITableViewCell/setSelected:animated:" title="setSelected:animated:"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW3" title="setSelected:animated:"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_36"></a><h3 class="verytight">setSelected:animated:</h3><p class="spaceabove">Sets the selected state of the cell, optionally animating the transition between states.</p><p class="spaceabovemethod">- (void)setSelected:(BOOL)<em>selected</em> animated:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>selected</em></dt><dd><p><code>YES</code> to set the cell as selected, <code>NO</code> to set it as unselected. The default is <code>NO</code>.</p></dd><dt><em>animated</em></dt><dd><p><code>YES</code> to animate the transition between selected states, <code>NO</code> to make the transition immediate.</p></dd></dl><h5 class="tight">Discussion</h5><p>When the the selected state of a cell to <code>YES</code>, it draws the background for selected cells (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/uid/TP40006938-CH3-SW1">“Reusing Cells”</a></code>) with its title in white. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selected">&nbsp;&nbsp;@property&nbsp;selected</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selectionStyle">&nbsp;&nbsp;@property&nbsp;selectionStyle</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_2" title="Constants"></a><h2>Constants</h2><a name="//apple_ref/c/tdef/UITableViewCellSelectionStyle" title="Cell Selection Style" role="Enum"></a><a name="//apple_ref/doc/c_ref/UITableViewCellSelectionStyle" title="Cell Selection Style" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW7" title="Cell Selection Style" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_37"></a><h3 class="tight">Cell Selection Style</h3><p class="spaceabove">The style of selected cells. </p><p class="spaceabove"></p><pre>typedef enum {
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellSelectionStyleNone">UITableViewCellSelectionStyleNone</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellSelectionStyleBlue">UITableViewCellSelectionStyleBlue</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellSelectionStyleGray">UITableViewCellSelectionStyleGray</a>
+} UITableViewCellSelectionStyle;
+</pre><h5 class="tight">Constants</h5><dl class="termdef"><a name="//apple_ref/c/econst/UITableViewCellSelectionStyleNone" title="UITableViewCellSelectionStyleNone"></a><a name="//apple_ref/doc/c_ref/UITableViewCellSelectionStyleNone" title="UITableViewCellSelectionStyleNone"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW48" title="UITableViewCellSelectionStyleNone"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_38"></a><dt><code>UITableViewCellSelectionStyleNone</code></dt><dd><p>The cell has no distinct style for when it is selected.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd><a name="//apple_ref/c/econst/UITableViewCellSelectionStyleBlue" title="UITableViewCellSelectionStyleBlue"></a><a name="//apple_ref/doc/c_ref/UITableViewCellSelectionStyleBlue" title="UITableViewCellSelectionStyleBlue"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW6" title="UITableViewCellSelectionStyleBlue"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_39"></a><dt><code>UITableViewCellSelectionStyleBlue</code></dt><dd><p>The cell when selected has a blue background. This is the default value.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd><a name="//apple_ref/c/econst/UITableViewCellSelectionStyleGray" title="UITableViewCellSelectionStyleGray"></a><a name="//apple_ref/doc/c_ref/UITableViewCellSelectionStyleGray" title="UITableViewCellSelectionStyleGray"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW49" title="UITableViewCellSelectionStyleGray"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_40"></a><dt><code>UITableViewCellSelectionStyleGray</code></dt><dd><p>Then cell when selected has a gray background.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd></dl><h5 class="tight">Discussion</h5><p>You use these constants to to set the value of the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/selectionStyle">selectionStyle</a></code> property.</p><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/c/tdef/UITableViewCellEditingStyle" title="Cell Editing Style" role="Enum"></a><a name="//apple_ref/doc/c_ref/UITableViewCellEditingStyle" title="Cell Editing Style" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW35" title="Cell Editing Style" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_41"></a><h3 class="tight">Cell Editing Style</h3><p class="spaceabove">The editing control used by a cell.</p><p class="spaceabove"></p><pre>typedef enum {
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellEditingStyleNone">UITableViewCellEditingStyleNone</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellEditingStyleDelete">UITableViewCellEditingStyleDelete</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellEditingStyleInsert">UITableViewCellEditingStyleInsert</a>
+} UITableViewCellEditingStyle;
+</pre><h5 class="tight">Constants</h5><dl class="termdef"><a name="//apple_ref/c/econst/UITableViewCellEditingStyleNone" title="UITableViewCellEditingStyleNone"></a><a name="//apple_ref/doc/c_ref/UITableViewCellEditingStyleNone" title="UITableViewCellEditingStyleNone"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW16" title="UITableViewCellEditingStyleNone"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_42"></a><dt><code>UITableViewCellEditingStyleNone</code></dt><dd><p>The cell has no editing control. This is the default value.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd><a name="//apple_ref/c/econst/UITableViewCellEditingStyleDelete" title="UITableViewCellEditingStyleDelete"></a><a name="//apple_ref/doc/c_ref/UITableViewCellEditingStyleDelete" title="UITableViewCellEditingStyleDelete"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW50" title="UITableViewCellEditingStyleDelete"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_43"></a><dt><code>UITableViewCellEditingStyleDelete</code></dt><dd><p>The cell has the delete editing control; this control is a red circle enclosing a minus sign.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd><a name="//apple_ref/c/econst/UITableViewCellEditingStyleInsert" title="UITableViewCellEditingStyleInsert"></a><a name="//apple_ref/doc/c_ref/UITableViewCellEditingStyleInsert" title="UITableViewCellEditingStyleInsert"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW51" title="UITableViewCellEditingStyleInsert"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_44"></a><dt><code>UITableViewCellEditingStyleInsert</code></dt><dd><p>The cell has the insert editing control; this control is a green circle enclosing a plus sign.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd></dl><h5 class="tight">Discussion</h5><p> You use them to to set the value of the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editingStyle">editingStyle</a></code> property.</p><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/c/tdef/UITableViewCellAccessoryType" title="Cell Accessory Type" role="Enum"></a><a name="//apple_ref/doc/c_ref/UITableViewCellAccessoryType" title="Cell Accessory Type" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW24" title="Cell Accessory Type" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_45"></a><h3 class="tight">Cell Accessory Type</h3><p class="spaceabove">The type of standard accessory control used by a cell. </p><p class="spaceabove"></p><pre>typedef enum {
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellAccessoryNone">UITableViewCellAccessoryNone</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellAccessoryDisclosureIndicator">UITableViewCellAccessoryDisclosureIndicator</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellAccessoryDetailDisclosureButton">UITableViewCellAccessoryDetailDisclosureButton</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellAccessoryCheckmark">UITableViewCellAccessoryCheckmark</a>
+} UITableViewCellAccessoryType;
+</pre><h5 class="tight">Constants</h5><dl class="termdef"><a name="//apple_ref/c/econst/UITableViewCellAccessoryNone" title="UITableViewCellAccessoryNone"></a><a name="//apple_ref/doc/c_ref/UITableViewCellAccessoryNone" title="UITableViewCellAccessoryNone"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW25" title="UITableViewCellAccessoryNone"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_46"></a><dt><code>UITableViewCellAccessoryNone</code></dt><dd><p>The cell does not have any accessory view. This is the default value.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd><a name="//apple_ref/c/econst/UITableViewCellAccessoryDisclosureIndicator" title="UITableViewCellAccessoryDisclosureIndicator"></a><a name="//apple_ref/doc/c_ref/UITableViewCellAccessoryDisclosureIndicator" title="UITableViewCellAccessoryDisclosureIndicator"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW52" title="UITableViewCellAccessoryDisclosureIndicator"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_47"></a><dt><code>UITableViewCellAccessoryDisclosureIndicator</code></dt><dd><p>The
+cell has an accessory control shaped like a regular chevron. It is
+intended as a disclosure indicator. The control doesn't track touches.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd><a name="//apple_ref/c/econst/UITableViewCellAccessoryDetailDisclosureButton" title="UITableViewCellAccessoryDetailDisclosureButton"></a><a name="//apple_ref/doc/c_ref/UITableViewCellAccessoryDetailDisclosureButton" title="UITableViewCellAccessoryDetailDisclosureButton"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW53" title="UITableViewCellAccessoryDetailDisclosureButton"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_48"></a><dt><code>UITableViewCellAccessoryDetailDisclosureButton</code></dt><dd><p>The
+cell has an accessory control that is a blue button with a chevron
+image as content. It is intended for configuration purposes. The
+control tracks touches.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd><a name="//apple_ref/c/econst/UITableViewCellAccessoryCheckmark" title="UITableViewCellAccessoryCheckmark"></a><a name="//apple_ref/doc/c_ref/UITableViewCellAccessoryCheckmark" title="UITableViewCellAccessoryCheckmark"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW68" title="UITableViewCellAccessoryCheckmark"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_49"></a><dt><code>UITableViewCellAccessoryCheckmark</code></dt><dd><p>The
+cell has a check mark on its right side. This control doesn’t track
+touches. The delegate of the table view can manage check marks in a
+section of rows (possibly limiting the check mark to one row of the
+section) in its <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:didSelectRowAtIndexPath:" target="_top">tableView:didSelectRowAtIndexPath:</a></code> method.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd></dl><h5 class="tight">Discussion</h5><p>You use these constants when setting the value of the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/accessoryType">accessoryType</a></code> property.</p><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code><a name="//apple_ref/c/tdef/UITableViewCellSeparatorStyle" title="Cell Separator Style" role="Enum"></a><a name="//apple_ref/doc/c_ref/UITableViewCellSeparatorStyle" title="Cell Separator Style" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW36" title="Cell Separator Style" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_50"></a><h3 class="tight">Cell Separator Style</h3><p class="spaceabove">The style for cells used as separators.</p><p class="spaceabove"></p><pre>typedef enum {
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellSeparatorStyleNone">UITableViewCellSeparatorStyleNone</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellSeparatorStyleSingleLine">UITableViewCellSeparatorStyleSingleLine</a>
+} UITableViewCellSeparatorStyle;
+</pre><h5 class="tight">Constants</h5><dl class="termdef"><a name="//apple_ref/c/econst/UITableViewCellSeparatorStyleNone" title="UITableViewCellSeparatorStyleNone"></a><a name="//apple_ref/doc/c_ref/UITableViewCellSeparatorStyleNone" title="UITableViewCellSeparatorStyleNone"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW54" title="UITableViewCellSeparatorStyleNone"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_51"></a><dt><code>UITableViewCellSeparatorStyleNone</code></dt><dd><p>The separator cell has no distinct style.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd><a name="//apple_ref/c/econst/UITableViewCellSeparatorStyleSingleLine" title="UITableViewCellSeparatorStyleSingleLine"></a><a name="//apple_ref/doc/c_ref/UITableViewCellSeparatorStyleSingleLine" title="UITableViewCellSeparatorStyleSingleLine"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-SW28" title="UITableViewCellSeparatorStyleSingleLine"></a><a name="//apple_ref/doc/uid/TP40006938-CH3-DontLinkElementID_52"></a><dt><code>UITableViewCellSeparatorStyleSingleLine</code></dt><dd><p>The separator cell has a single line running across its width. This is the default value</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITableViewCell.h</code>.</p></dd></dl><h5 class="tight">Discussion</h5><p> You use these constants to to set the value of the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableView/separatorStyle" target="_top">separatorStyle</a></code> property defined by <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableView" target="_top">UITableView</a></code>.</p><h5 class="tight">Declared In</h5><code>UITableViewCell.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UITableViewCell_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-10-15</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UITableViewCell_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UITableViewCell_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UITableViewCell_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UITableViewCell_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UITableViewCell_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UITableViewCell_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UITableViewCell_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

@@ -1,0 +1,4352 @@
+/////////////////////////////////////////////////////////////////////////////
+// Name:        richtexthtml_adv.cpp
+// Purpose:     HTML I/O for wxRichTextCtrl
+// Author:      Julian Smart
+// Modified by:
+// Created:     2005-09-30
+// RCS-ID:      $Id: richtexthtml.cpp 62033 2009-09-23 11:06:30Z JS $
+// Copyright:   (c) Julian Smart
+// Licence:     wxWindows licence
+/////////////////////////////////////////////////////////////////////////////
+
+#include "pch/pch.h"
+
+#ifdef __BORLANDC__
+    #pragma hdrstop
+#endif
+
+#include "wx/arrimpl.cpp"
+#include "wx/tokenzr.h"
+
+#if wxUSE_RICHTEXT
+
+#include "richtextutils/richtexthtml_adv.h"
+#include "richtextutils/richtextautostyles.h"
+#include "fileutils/fileutils.h"
+#include "wx/richtext/richtextstyles.h"
+#include "wx/sstream.h"
+#include "imageutils/imageblock.h"
+#include "imageutils/imageutils.h"
+#include "datautils/datautils.h"
+#include "uiutils/progressnotifier.h"
+#include "wx/fontenum.h"
+
+#ifndef WX_PRECOMP
+#endif
+
+#include "wx/filename.h"
+#include "wx/wfstream.h"
+#include "wx/txtstrm.h"
+
+#if wxUSE_FILESYSTEM
+#include "wx/filesys.h"
+#include "wx/fs_mem.h"
+#endif
+
+WX_DEFINE_OBJARRAY(wxRichTextAttrArray)
+
+#include "wx/html/htmlpars.h"
+#include "xmlutils/htmlparser.h"
+
+#if wxRICHTEXT_HTML_HANDLER_HANDLE_SPECIAL_OBJECTS
+#include "richtextutils/richtextspecial.h"
+#include "richtextutils/richtextmiscobjects.h"
+#endif
+
+IMPLEMENT_DYNAMIC_CLASS(wxRichTextHTMLAdvHandler, wxRichTextFileHandler)
+
+int wxRichTextHTMLAdvHandler::sm_fileCounter = 1;
+
+wxRichTextHTMLAdvHandler::wxRichTextHTMLAdvHandler(const wxString& name, const wxString& ext, int type)
+    : wxRichTextFileHandler(name, ext, type), m_buffer(NULL), m_font(false), m_inTable(false)
+{
+    Init();
+}
+
+wxRichTextHTMLAdvHandler::~wxRichTextHTMLAdvHandler()
+{
+#if wxRICHTEXT_HANDLER_PARSE_CSS
+    delete m_cssStyleSheet;
+#endif
+}
+
+void wxRichTextHTMLAdvHandler::Init()
+{
+    m_fontSizeMapping.Add(8);
+    m_fontSizeMapping.Add(10);
+    m_fontSizeMapping.Add(13);
+    m_fontSizeMapping.Add(17);
+    m_fontSizeMapping.Add(22);
+    m_fontSizeMapping.Add(30);
+    m_fontSizeMapping.Add(100);
+
+    m_useRelativeDimensions = false;
+    m_emMMScaleFactor = 0.2;
+    m_emPointScaleFactor = 12.0;
+    m_jpegImageQuality = 80;
+    m_internalReferenceCount = 0;
+    m_suppressBookmarkOutput = false;
+
+    m_importImages = true;
+    m_maxImageWidth = 800;
+    m_maxImageWidthForOptimization = 800;
+    m_maxImageWidthPercentage = false;
+    m_estimatedBulletWidth = 50;
+
+    m_allowedParagraphAttributes = wxTEXT_ATTR_ALL;
+    m_allowedCharacterAttributes = wxTEXT_ATTR_ALL;
+
+    m_preformattedHTMLStyle = wxT("*Preformatted*");
+
+#if wxRICHTEXT_HANDLER_PARSE_CSS
+    m_cssStyleSheet = NULL;
+#endif
+#if wxRICHTEXT_HTML_HANDLER_HANDLE_SPECIAL_OBJECTS
+    m_specialObjectTemplates = NULL;
+#endif
+
+    m_progressNotifier = NULL;
+
+    m_preformatted = 0;
+}
+
+void wxRichTextHTMLAdvHandler::Reset()
+{
+    //// *** For loading ***
+
+    m_internalReferenceCount = 0;
+
+#if wxRICHTEXT_HANDLER_PARSE_CSS
+    if (m_cssStyleSheet)
+        delete m_cssStyleSheet;
+    m_cssStyleSheet = NULL;;
+#endif
+
+    ClearLog();
+
+    // To speed up searching for classes already found
+    m_paraClassesEncountered.Clear();
+    m_charClassesEncountered.Clear();
+
+    //// *** For saving ***
+
+    m_font = false;
+    m_inTable = false;
+
+    m_nextParagraphStyle = wxEmptyString;
+    m_previousParagraphStyle = wxEmptyString;
+
+    m_indents.Clear();
+    m_listTypes.Clear();
+
+    // Let's eliminate duplicate bookmarks for the whole file, not just within each paragraph.
+    m_paragraphBookmarks.Clear();
+
+    ClearTemporaryImageLocations();
+
+    //// *** For loading and saving ***
+
+    m_preformatted = 0;
+}
+
+/// Can we handle this filename (if using files)? By default, checks the extension.
+bool wxRichTextHTMLAdvHandler::CanHandle(const wxString& filename) const
+{
+    wxString path, file, ext;
+    wxSplitPath(filename, & path, & file, & ext);
+
+    return (ext.Lower() == wxT("html") || ext.Lower() == wxT("htm"));
+}
+
+bool wxRichTextHTMLAdvHandler::ApplyURLToParagraph(wxRichTextParagraph* para, const wxString& url)
+{
+    wxRichTextObjectList::compatibility_iterator node = para->GetChildren().GetFirst();
+    while (node)
+    {
+        wxRichTextObject* obj = wxDynamicCast(node->GetData(), wxRichTextObject);
+        obj->GetAttributes().SetURL(url);
+        node = node->GetNext();
+    }
+
+    return true;
+}
+
+// Make the bookmark/anchor valid
+bool wxRichTextHTMLAdvHandler::MakeBookmarkValid(wxString& bookmark)
+{
+    if (bookmark.IsEmpty())
+        return false;
+
+    if (!wxIsalpha(bookmark[0]))
+        bookmark = wxT("a_") + bookmark;
+
+    bookmark.Replace(wxT(" "), wxT("_"));
+    bookmark.Replace(wxT("&amp;"), wxT("_"));
+    bookmark.Replace(wxT("&"), wxT("_"));
+    bookmark.Replace(wxT("\""), wxT("_"));
+    bookmark.Replace(wxT("'"), wxT("_"));
+
+    return true;
+}
+
+#if wxUSE_STREAMS
+bool wxRichTextHTMLAdvHandler::DoLoadFile(wxRichTextBuffer *buffer, wxInputStream& stream)
+{
+    buffer->ResetAndClearCommands();
+    buffer->Clear();
+
+    Reset();
+
+    wxString encoding(wxT("UTF-8"));
+
+#if !wxUSE_UNICODE && wxUSE_INTL
+    encoding = wxLocale::GetSystemEncodingName();
+#endif
+
+    if (!GetEncoding().IsEmpty())
+        encoding = GetEncoding();
+
+    // Mapping for entities that aren't spoken properly by SAPI
+    wxArrayString entities;
+    wxArrayString equivalents;
+
+    // TODO: expand this, and separate it out
+    entities.Add(wxT("copy"));
+    equivalents.Add(wxT("copyright"));
+
+    entities.Add(wxT("nbsp"));
+    equivalents.Add(wxT(" "));
+
+    wxSimpleHtmlParser parser;
+    wxArrayString toReplace, replaceWith;
+
+    wxHtmlEntitiesParser entitiesParser;
+
+    wxString firstParaStyle = m_firstParagraphStyle;
+    wxString otherParaStyle = m_subsequentParagraphStyle;
+    wxString defaultParaStyle = otherParaStyle;
+    if (defaultParaStyle.IsEmpty())
+        defaultParaStyle = wxT("Normal");
+
+    wxASSERT(buffer->GetStyleSheet() != NULL);
+
+    if (!Notify(_("Parsing file")))
+        return false;
+
+    int paragraphCount = 1;
+
+    // TODO: encoding
+    if (parser.ParseStream(stream, encoding))
+    {
+        wxSimpleHtmlTag* tag = parser.GetTopLevelTag()->GetChildren();
+
+        wxAutomaticStylesHelper helper;
+
+        int currentListLevel = -1;
+        wxArrayInt      listLevels;
+        wxArrayString   listTypes;
+        // wxArrayInt      startedParagraphAtLevel; // record whether we've started a paragraph at this level
+        wxString        lastText;
+        wxString        paragraphText;
+        bool            suppressText = false;
+        wxRichTextParagraph*    currentParagraph = NULL;
+        wxString        applyBookmarkToNextParagraph; // Delayed bookmark application for anchors with no body
+
+        wxRichTextAttrArray textAttributes;
+
+        while (tag)
+        {
+            if (tag->NameIs(wxT("pre")))
+            {
+                // Lines in preforatted text are separated by line breaks and must be marked with the Preformatted style.
+                if (tag->IsOpen())
+                {
+                    NewParagraph(& currentParagraph, buffer, wxT("Preformatted"));
+                    m_preformatted ++;
+                }
+                else
+                {
+                    m_preformatted --;
+                }
+            }
+            else if ((tag->NameIs(wxT("ol")) || tag->NameIs(wxT("ul"))) && tag->IsOpen())
+            {
+                currentListLevel ++;
+                if ((int) listLevels.GetCount() <= currentListLevel)
+                {
+                    listLevels.Add(0);
+                    listTypes.Add(tag->GetName().Lower());
+                }
+                else
+                {
+                    listLevels[currentListLevel] = 0;
+                    listTypes[currentListLevel] = tag->GetName().Lower();
+                }
+
+            }
+            else if ((tag->NameIs(wxT("ol")) || tag->NameIs(wxT("ul"))) && tag->IsClose())
+            {
+                currentListLevel --;
+                if (currentListLevel < -1)
+                    currentListLevel = -1;
+            }
+            else if (tag->NameIs(wxT("li")))
+            {
+                if (currentListLevel >= 0 && tag->IsOpen())
+                {
+                    listLevels[currentListLevel] ++;
+
+                    wxRichTextAttr paraAttr = GetListItemAttributes(currentListLevel, listLevels, listTypes, buffer->GetStyleSheet(), defaultParaStyle);
+                    NewParagraph(& currentParagraph, buffer, paraAttr);
+
+                    // TODO We need to start creating a paragraph. How do we handle
+                    // the case when we will then get a <p>? Could have an array
+                    // recording whether we started a paragraph at this point.
+                }
+                else if (tag->IsClose())
+                {
+                    NewParagraph(& currentParagraph, buffer, defaultParaStyle);
+                }
+            }
+            else if (tag->NameIs(wxT("p")) && tag->IsOpen())
+            {
+                wxString paraStyleName = defaultParaStyle;
+                Notify(wxString::Format(_("Processing paragraph %d"), paragraphCount));
+                paragraphCount ++;
+
+#if wxRICHTEXT_HANDLER_PARSE_CSS
+                if ((GetFlags() & wxRICHTEXT_HANDLER_PROCESS_CSS) && buffer->GetStyleSheet())
+                {
+                    wxString styleName;
+                    if (ProcessElementStyle(tag, wxTEXT_ATTR_PARAGRAPH_STYLE_NAME,
+                        wxT("Normal"), wxEmptyString, /* override name */
+                        styleName, buffer->GetStyleSheet(), helper))
+                    {
+                        paraStyleName = styleName;
+                    }
+                }
+#endif
+
+                wxString className;
+                tag->GetAttributeValue(className, wxT("class"));
+                if (!className.IsEmpty())
+                {
+                    if (m_paraClassesEncountered.Index(className) == wxNOT_FOUND && !buffer->GetStyleSheet()->FindParagraphStyle(className))
+                    {
+                        if ((GetFlags() & wxRICHTEXT_HANDLER_CREATE_STYLES_FOR_CLASSES) && buffer->GetStyleSheet())
+                        {
+                            wxRichTextParagraphStyleDefinition* def = new wxRichTextParagraphStyleDefinition(className);
+                            def->SetBaseStyle(wxT("Normal"));
+                            buffer->GetStyleSheet()->AddParagraphStyle(def);
+                        }
+
+                        m_paraClassesEncountered.Add(className);
+                    }
+
+                    if ((GetFlags() & wxRICHTEXT_HANDLER_CREATE_STYLES_FOR_CLASSES))
+                        paraStyleName = className;
+                }
+
+                if (currentListLevel >= 0)
+                {
+                    wxRichTextAttr paraAttr = GetListItemAttributes(currentListLevel, listLevels, listTypes, buffer->GetStyleSheet(), paraStyleName);
+                    NewParagraph(& currentParagraph, buffer, paraAttr);
+                }
+                else
+                    NewParagraph(& currentParagraph, buffer, paraStyleName);
+            }
+            else if (tag->NameIs(wxT("p")) && tag->IsClose())
+            {
+                if (!applyBookmarkToNextParagraph.IsEmpty())
+                {
+                    if (currentParagraph)
+                        ApplyURLToParagraph(currentParagraph, applyBookmarkToNextParagraph);
+                    applyBookmarkToNextParagraph = wxEmptyString;
+                }
+
+                NewParagraph(& currentParagraph, buffer, defaultParaStyle);
+#if 0
+                if (currentListLevel >= 0)
+                {
+                    wxRichTextAttr paraAttr = GetListItemAttributes(currentListLevel, listLevels, listTypes, buffer->GetStyleSheet(), defaultParaStyle);
+                    NewParagraph(& currentParagraph, buffer, paraAttr);
+                }
+                else
+#endif
+            }
+            else if (tag->NameIs(wxT("br")))
+            {
+                if (tag->IsOpen())
+                {
+                    wxString text;
+                    text += (wxChar) 29;
+
+                    if (!currentParagraph)
+                        NewParagraph(& currentParagraph, buffer, defaultParaStyle);
+
+                    wxRichTextPlainText* textObj = NewText(currentParagraph, text);
+                    wxUnusedVar(textObj);
+                }
+            }
+            else if (tag->NameIs(wxT("title")))
+            {
+                if (tag->IsOpen())
+                    suppressText = true;
+                else
+                    suppressText = false;
+            }
+            else if (tag->NameIs(wxT("h1")) || tag->NameIs(wxT("h2")) || tag->NameIs(wxT("h3")) || tag->NameIs(wxT("h4")) || tag->NameIs(wxT("h5")))
+            {
+                wxString styleName = wxT("Heading ") + tag->GetName().Mid(1);
+                if (tag->IsOpen())
+                {
+#if wxRICHTEXT_HANDLER_PARSE_CSS
+                    if ((GetFlags() & wxRICHTEXT_HANDLER_PROCESS_CSS) && buffer->GetStyleSheet())
+                    {
+                        wxString newStyleName;
+                        // Use Heading N as base style so any new style has this
+                        // at the beginning, indicating a heading to subsequent HTML
+                        // generation. However, if a class attribute is present,
+                        // we'll lose this base class name.
+                        // What can we do?
+                        // Either we try to rename the heading class to "Heading N ..."
+                        // (which we can't because one class may be giving attributes
+                        // to many heading levels) or we pass an override name to
+                        // the auto-style name creator.
+                        if (ProcessElementStyle(tag, wxTEXT_ATTR_PARAGRAPH_STYLE_NAME,
+                                    styleName, styleName, /* override name */
+                                    newStyleName, buffer->GetStyleSheet(), helper))
+                        {
+                            styleName = newStyleName;
+                        }
+                    }
+#endif
+                    // Create style e.g. "Heading 2 <stylename>" so we can readily see these
+                    // are headings and match against them
+                    if (GetFlags() & wxRICHTEXT_HANDLER_CREATE_STYLES_FOR_CLASSES && buffer->GetStyleSheet())
+                    {
+                        wxString className;
+                        tag->GetAttributeValue(className, wxT("class"));
+                        if (!className.IsEmpty())
+                        {
+                            styleName = styleName + wxT(" ") + className;
+
+                            if (m_paraClassesEncountered.Index(styleName) == wxNOT_FOUND && !buffer->GetStyleSheet()->FindParagraphStyle(styleName))
+                            {
+                                wxRichTextParagraphStyleDefinition* def = new wxRichTextParagraphStyleDefinition(styleName);
+                                def->SetBaseStyle(wxT("Normal"));
+                                buffer->GetStyleSheet()->AddParagraphStyle(def);
+
+                                m_paraClassesEncountered.Add(styleName);
+                            }
+                        }
+                    }
+
+                    NewParagraph(& currentParagraph, buffer, styleName);
+                }
+                else
+                {
+                    if (!applyBookmarkToNextParagraph.IsEmpty())
+                    {
+                        if (currentParagraph)
+                            ApplyURLToParagraph(currentParagraph, applyBookmarkToNextParagraph);
+                        applyBookmarkToNextParagraph = wxEmptyString;
+                    }
+
+                    NewParagraph(& currentParagraph, buffer, defaultParaStyle);
+                }
+            }
+            else if (tag->NameIs(wxT("em")) || tag->NameIs(wxT("i")))
+            {
+                if (tag->IsOpen())
+                {
+                    wxRichTextAttr attr;
+                    attr.SetFontStyle(wxFONTSTYLE_ITALIC);
+
+                    StartCharacterFormatting(textAttributes, attr, buffer->GetStyleSheet(), helper);
+                }
+                else
+                {
+                    EndCharacterFormatting(textAttributes);
+                }
+            }
+            else if (tag->NameIs(wxT("b")))
+            {
+                if (tag->IsOpen())
+                {
+                    wxRichTextAttr attr;
+                    attr.SetFontWeight(wxFONTWEIGHT_BOLD);
+
+                    StartCharacterFormatting(textAttributes, attr, buffer->GetStyleSheet(), helper);
+                }
+                else
+                {
+                    EndCharacterFormatting(textAttributes);
+                }
+            }
+            else if (tag->NameIs(wxT("u")))
+            {
+                if (tag->IsOpen())
+                {
+                    wxRichTextAttr attr;
+                    attr.SetFontUnderlined(true);
+
+                    StartCharacterFormatting(textAttributes, attr, buffer->GetStyleSheet(), helper);
+                }
+                else
+                {
+                    EndCharacterFormatting(textAttributes);
+                }
+            }
+            else if (tag->NameIs(wxT("a")))
+            {
+                // TODO: also other forms of link
+                // TODO: when implementing CSS parsing, remember this can have a 'class' attribute.
+                //       Presumably this can be used to define a character style, similar to a span.
+                if (tag->IsOpen())
+                {
+                    wxRichTextAttr attr;
+                    bool hasHref = false;
+
+                    if (tag->HasAttribute(wxT("href")))
+                    {
+                        hasHref = true;
+                        wxString url;
+
+                        if (tag->GetAttributeValue(url, wxT("href")))
+                        {
+                            // May represent %20 as %2520
+                            url.Replace(wxT("%25"), wxT("%"));
+                            attr.SetURL(url);
+
+                            if (url.Find(wxT("http://")) == wxNOT_FOUND && url.Find(wxT("mailto:")) == wxNOT_FOUND)
+                                m_internalReferenceCount ++;
+
+                            if (buffer->GetStyleSheet())
+                            {
+                                wxRichTextCharacterStyleDefinition* def = buffer->GetStyleSheet()->FindCharacterStyle(wxT("URL"));
+                                if (!def)
+                                    def = buffer->GetStyleSheet()->FindCharacterStyle(wxT("Internet link"));
+                                if (def)
+                                {
+                                    wxRichTextAttr urlAttr = def->GetStyleMergedWithBase(buffer->GetStyleSheet());
+                                    attr.Apply(urlAttr);
+                                }
+                            }
+                        }
+                    }
+
+                    // Just use previous attributes if not an href
+
+                    // This isn't an 'else' because the link could be both a bookmark
+                    // and a link.
+
+                    if ((tag->HasAttribute(wxT("name")) || tag->HasAttribute(wxT("id"))) && (GetFlags() & wxRICHTEXT_HANDLER_STORE_BOOKMARKS))
+                    {
+                        wxASSERT_MSG(!m_htmlFilename.IsEmpty(), wxT("We need to know our own filename to store bookmarks"));
+
+                        wxString aName;
+                        if (tag->HasAttribute(wxT("name")))
+                            tag->GetAttributeValue(aName, wxT("name"));
+                        else
+                            tag->GetAttributeValue(aName, wxT("id"));
+
+                        // TODO: make unique by appending integer representing unique page
+
+                        wxString bookmark = m_htmlFilename + wxT("#") + aName;
+                        aName = wxString(wxT("bookmark:")) + m_htmlFilename + wxT("#") + aName;
+
+                        if (hasHref)
+                        {
+#if wxRICHTEXT_HTML_HANDLER_HANDLE_SPECIAL_OBJECTS
+                            if (!currentParagraph)
+                                NewParagraph(& currentParagraph, buffer, defaultParaStyle);
+
+                            if (GetSpecialObjectTemplates() && currentParagraph)
+                                wxRichTextBookmarkObjectTemplate::AppendBookmark(GetSpecialObjectTemplates(), currentParagraph, bookmark);
+#else
+                            // Do nothing if we don't have special objects.
+                            // We can't have a URL that's also a bookmark.
+                            // Hm, maybe we should have a special object for it.
+                            // TODO: log the problem.
+#endif
+                        }
+                        else
+                        {
+                            attr.SetURL(aName);
+
+                            if (tag->GetNext() && tag->GetNext()->NameIs(wxT("a")) && tag->GetNext()->GetType() == wxSimpleHtmlTag_Close)
+                            {
+                                // This is empty, so try to associate it with the next paragraph
+                                applyBookmarkToNextParagraph = aName;
+                            }
+                            else
+                                applyBookmarkToNextParagraph = wxEmptyString;
+                        }
+                    }
+
+                    wxString className;
+                    tag->GetAttributeValue(className, wxT("class"));
+                    if (!className.IsEmpty())
+                    {
+                        if (m_charClassesEncountered.Index(className) == wxNOT_FOUND)
+                        {
+                            m_charClassesEncountered.Add(className);
+                            if (GetFlags() & wxRICHTEXT_HANDLER_CREATE_STYLES_FOR_CLASSES && buffer->GetStyleSheet())
+                            {
+                                if (!buffer->GetStyleSheet()->FindCharacterStyle(className))
+                                {
+                                    wxRichTextCharacterStyleDefinition* def = new wxRichTextCharacterStyleDefinition(className);
+                                    buffer->GetStyleSheet()->AddCharacterStyle(def);
+                                }
+                            }
+                        }
+                        if (GetFlags() & wxRICHTEXT_HANDLER_CREATE_STYLES_FOR_CLASSES)
+                            attr.SetCharacterStyleName(className);
+                    }
+
+                    StartCharacterFormatting(textAttributes, attr, buffer->GetStyleSheet(), helper);
+                }
+                else
+                {
+                    EndCharacterFormatting(textAttributes);
+                }
+            }
+            else if (tag->NameIs(wxT("span")))
+            {
+                if (tag->IsOpen())
+                {
+                    wxRichTextAttr attr;
+                    wxString className;
+                    tag->GetAttributeValue(className, wxT("class"));
+
+                    // Handle some common style names.
+                    // TODO: write CSS parser and find the style
+                    if (className == wxT("italic"))
+                        attr.SetFontStyle(wxFONTSTYLE_ITALIC);
+                    else if (className == wxT("bold"))
+                        attr.SetFontWeight(wxFONTWEIGHT_BOLD);
+                    else
+                    {
+                        if (!className.IsEmpty())
+                        {
+                            if (m_charClassesEncountered.Index(className) == wxNOT_FOUND)
+                            {
+                                m_charClassesEncountered.Add(className);
+                                if (GetFlags() & wxRICHTEXT_HANDLER_CREATE_STYLES_FOR_CLASSES && buffer->GetStyleSheet())
+                                {
+                                    if (!buffer->GetStyleSheet()->FindCharacterStyle(className))
+                                    {
+                                        wxRichTextCharacterStyleDefinition* def = new wxRichTextCharacterStyleDefinition(className);
+                                        buffer->GetStyleSheet()->AddCharacterStyle(def);
+                                    }
+                                }
+                            }
+                            if (GetFlags() & wxRICHTEXT_HANDLER_CREATE_STYLES_FOR_CLASSES)
+                                attr.SetCharacterStyleName(className);
+                        }
+                    }
+
+                    StartCharacterFormatting(textAttributes, attr, buffer->GetStyleSheet(), helper);
+                }
+                else
+                {
+                    EndCharacterFormatting(textAttributes);
+                }
+            }
+            else if (tag->NameIs(wxT("style")) && (tag->IsOpen()))
+            {
+                // Eliminate everything in between open and close tags
+                tag = tag->GetNext();
+                wxSimpleHtmlTag* previousTag = tag;
+                while (!tag->NameIs(wxT("style")))
+                {
+                    previousTag = tag;
+                    tag = tag->GetNext();
+                }
+                tag = previousTag;
+            }
+            else if (tag->NameIs(wxT("img")))
+            {
+                if (tag->IsOpen())
+                {
+                    if (GetImportImages())
+                    {
+                        wxRichTextAttr attr;
+                        wxString imageFilename;
+                        tag->GetAttributeValue(imageFilename, wxT("src"));
+                        // May represent %20 as %2520
+                        imageFilename.Replace(wxT("%25"), wxT("%"));
+                        if (imageFilename.Length() >= 7 && imageFilename.Left(7) == wxT("http://"))
+                        {
+                            // Can't read this one
+                        }
+                        else
+                        {
+                            Notify(wxString::Format(_("Processing image %s"), imageFilename.c_str()));
+
+                            if (imageFilename.Length() >= 7 && imageFilename.Left(7) == wxT("file://"))
+                            {
+                                imageFilename.Replace(wxT("file://"), wxEmptyString);
+                            }
+
+                            int bitmapType = wxImageBlock::DetermineImageType(imageFilename);
+
+                            // Search the path
+                            size_t i;
+                            for (i = 0; i < m_searchPaths.GetCount(); i++)
+                            {
+                                wxString fullPath = FileUtilities::AppendPaths(m_searchPaths[i], imageFilename);
+                                if (wxFileExists(fullPath))
+                                {
+                                    wxRichTextImageBlock block;
+
+                                    wxImage image; // not used if we don't convert to JPEG
+                                    if (block.MakeImageBlock(fullPath, bitmapType, image, false))
+                                    {
+                                        if (GetMaxImageWidth() > 0 && bitmapType != wxBITMAP_TYPE_GIF)
+                                        {
+                                            block.Load(image);
+                                            if (image.IsOk())
+                                            {
+                                                int w = image.GetWidth();
+                                                if (w > GetMaxImageWidth() && bitmapType != wxBITMAP_TYPE_GIF)
+                                                {
+                                                    int newWidth = GetMaxImageWidth();
+                                                    int newHeight = int(double(image.GetHeight()) * double(newWidth) / double(w));
+
+                                                    // It helps to first enlarge the image before scaling
+                                                    if (GetMaxImageWidthForOptimization() > 0 && image.GetWidth() <= GetMaxImageWidthForOptimization())
+                                                        image.Rescale(image.GetWidth()*2, image.GetHeight()*2, wxIMAGE_QUALITY_NORMAL);
+
+                                                    image.Rescale(newWidth, newHeight, wxIMAGE_QUALITY_HIGH);
+
+                                                    if (image.Ok())
+                                                    {
+                                                        block.MakeImageBlock(image, bitmapType, 80);
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        if (block.Ok())
+                                        {
+                                            if (!currentParagraph)
+                                                NewParagraph(& currentParagraph, buffer, defaultParaStyle);
+
+                                            wxRichTextImage* imageObj = NewImage(currentParagraph, block);
+                                            if (imageObj && textAttributes.GetCount() > 0)
+                                            {
+                                                imageObj->GetAttributes() = textAttributes[0];
+                                            }
+                                        }
+                                    }
+
+                                    // Break out of the search loop
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            else if (tag->NameIs(wxT("hr")))
+            {
+#if wxRICHTEXT_HTML_HANDLER_HANDLE_SPECIAL_OBJECTS
+                if (tag->IsOpen())
+                {
+                    if (GetSpecialObjectTemplates())
+                    {
+                        NewParagraph(& currentParagraph, buffer, defaultParaStyle);
+
+                        wxRichTextHRuleInfo info;
+                        wxRichTextHRuleObjectTemplate::AppendHRule(GetSpecialObjectTemplates(), currentParagraph, info);
+
+                        NewParagraph(& currentParagraph, buffer, defaultParaStyle);
+                    }
+                }
+#endif
+            }
+            else if (tag->GetType() == wxSimpleHtmlTag_Text)
+            {
+                if (!suppressText)
+                {
+                    wxString paraStyle = defaultParaStyle;
+                    if (IsPreformatted())
+                        paraStyle = wxT("Preformatted");
+
+                    lastText = tag->GetText();
+                    if (IsPreformatted())
+                    {
+                        wxString replacement = wxRichTextLineBreakChar;
+                        lastText.Replace(wxT("\n"), replacement);
+                    }
+                    else
+                    {
+                        lastText.Replace(wxT("\n"), wxT(" "));
+                        do
+                        {
+                        }
+                        while (lastText.Replace(wxT("  "), wxT(" ")) > 0);
+                    }
+
+                    if (!currentParagraph)
+                        NewParagraph(& currentParagraph, buffer, paraStyle);
+
+                    wxRichTextPlainText* textObj = NewText(currentParagraph, lastText);
+
+                    if (textObj && textAttributes.GetCount() > 0)
+                    {
+                        textObj->GetAttributes() = textAttributes[0];
+                    }
+                }
+            }
+            else if (tag->GetType() == wxSimpleHtmlTag_Entity)
+            {
+                if (!suppressText)
+                {
+                    wxChar ch = entitiesParser.GetEntityChar(tag->GetName());
+
+                    // Deal with omissions in wxHtmlEntitiesParser
+                    if (ch == 0)
+                    {
+                        if (tag->GetName() == wxT("apos"))
+                            ch = wxT('\'');
+                    }
+
+                    if (ch != 0)
+                    {
+                        if (ch == 160) // nbsp
+                            ch = wxT(' ');
+
+                        lastText = wxEmptyString;
+                        lastText += ch;
+
+                        // If we find an equivalent for the entity, use that
+                        // instead, in either XML or text mode.
+
+                        int pos = entities.Index(tag->GetName());
+                        if (pos != wxNOT_FOUND)
+                            lastText = equivalents[pos];
+
+
+                        if (!currentParagraph)
+                            NewParagraph(& currentParagraph, buffer, defaultParaStyle);
+
+                        wxRichTextPlainText* textObj = NewText(currentParagraph, lastText);
+
+                        if (textObj && textAttributes.GetCount() > 0)
+                        {
+                            textObj->GetAttributes() = textAttributes[0];
+                        }
+                    }
+                }
+            }
+
+            tag = tag->GetNext();
+        }
+
+        NewParagraph(& currentParagraph, buffer, defaultParaStyle);
+
+        if (currentParagraph)
+        {
+            delete currentParagraph;
+            currentParagraph = NULL;
+        }
+    }
+    else
+        return false;
+
+    buffer->Defragment();
+
+#if wxRICHTEXT_HANDLER_PARSE_CSS
+    if (GetFlags() & wxRICHTEXT_HANDLER_PROCESS_CSS)
+        ProcessCSS(parser);
+#endif
+
+    // Process the buffer to set appropriate styles
+
+    Notify(_("Cleaning up buffer and styles"));
+
+    int paraNumberAfterHeading = 0;
+    {
+        wxRichTextObjectList::compatibility_iterator node = buffer->GetChildren().GetFirst();
+        while (node)
+        {
+            wxRichTextParagraph* para = wxDynamicCast(node->GetData(), wxRichTextParagraph);
+            wxRichTextObjectList::compatibility_iterator next = node->GetNext();
+
+            wxASSERT (para != NULL);
+
+            if (!firstParaStyle.IsEmpty() && !otherParaStyle.IsEmpty())
+            {
+                if (para)
+                {
+                    if (!para->GetAttributes().HasParagraphStyleName())
+                        para->GetAttributes().SetParagraphStyleName(otherParaStyle);
+
+                    wxString styleName = para->GetAttributes().GetParagraphStyleName();
+
+                    if (styleName.Find(wxT("Heading")) == 0)
+                    {
+                        paraNumberAfterHeading = 0;
+                    }
+                    else
+                    {
+                        if (!para->GetAttributes().HasParagraphStyleName())
+                        {
+                            if (paraNumberAfterHeading == 0)
+                                para->GetAttributes().SetParagraphStyleName(firstParaStyle);
+                            else
+                                para->GetAttributes().SetParagraphStyleName(otherParaStyle);
+                        }
+
+                        paraNumberAfterHeading ++;
+                    }
+                }
+            }
+
+            // Clean up spaces and empty paragraphs
+            if (para)
+            {
+                wxRichTextObjectList::compatibility_iterator firstChildNode = para->GetChildren().GetFirst();
+                wxRichTextObjectList::compatibility_iterator lastChildNode = para->GetChildren().GetLast();
+                wxRichTextPlainText* firstObj = wxDynamicCast(firstChildNode->GetData(), wxRichTextPlainText);
+                wxRichTextPlainText* lastObj = wxDynamicCast(lastChildNode->GetData(), wxRichTextPlainText);
+                if (firstObj)
+                {
+                    wxString text = firstObj->GetText();
+                    text.Trim(false);
+                    if (text.Length() != firstObj->GetText().Length())
+                        firstObj->SetText(text);
+                }
+                if (lastObj)
+                {
+                    wxString text = lastObj->GetText();
+                    text.Trim(true);
+                    if (text.Length() != lastObj->GetText().Length())
+                        lastObj->SetText(text);
+                }
+
+                // If empty paragraph, and there are other paragraphs in the buffer, delete it
+                if (firstObj && lastObj && (firstObj == lastObj) && (firstObj->GetText().Length() == 0) && (buffer->GetChildren().GetCount() > 1) &&
+                    !firstObj->GetAttributes().HasURL() /* don't delete zero-length bookmarks, we may need them */)
+                {
+                    delete node;
+                    delete para;
+                }
+            }
+
+            node = next;
+        }
+    }
+
+    return true;
+}
+
+// Get the attributes for this item
+wxRichTextAttr wxRichTextHTMLAdvHandler::GetListItemAttributes(int listLevel, const wxArrayInt& listLevels, const wxArrayString& listTypes, wxRichTextStyleSheet* styleSheet, const wxString& paraStyleName, const wxString& listStyleName)
+{
+    wxRichTextParagraphStyleDefinition* paraStyle = NULL;
+    wxRichTextListStyleDefinition* listStyle = NULL;
+
+    wxString actualListStyleName(listStyleName);
+    if (actualListStyleName.IsEmpty())
+    {
+        // Determine the style
+        if (listTypes[listLevel] == wxT("ul"))
+            actualListStyleName = wxT("Bullet List 1");
+        else if (listTypes[listLevel] == wxT("ol"))
+            actualListStyleName = wxT("Numbered List 1");
+        else
+            actualListStyleName = wxT("Bullet List 1");
+    }
+
+    if (styleSheet)
+    {
+        if (!paraStyleName.IsEmpty())
+            paraStyle = styleSheet->FindParagraphStyle(paraStyleName);
+        if (!actualListStyleName.IsEmpty())
+            listStyle = styleSheet->FindListStyle(actualListStyleName);
+    }
+
+    wxRichTextAttr attr;
+    attr.SetParagraphStyleName(paraStyleName);
+    attr.SetListStyleName(actualListStyleName);
+
+    if (paraStyle && styleSheet)
+        attr = paraStyle->GetStyleMergedWithBase(styleSheet);
+    if (listStyle && styleSheet)
+    {
+        wxRichTextAttr listAttr = listStyle->GetCombinedStyle(listLevel, styleSheet);
+        attr.Apply(listAttr);
+
+    }
+    attr.SetBulletNumber(listLevels[listLevel]);
+    attr.SetOutlineLevel(listLevel);
+
+    return attr;
+}
+
+/// Start character formatting - add attributes to a stack, the top of which will be used to format text objects
+
+/*
+
+Problem: Don't want to create a new auto style for each URL.
+
+  */
+
+
+bool wxRichTextHTMLAdvHandler::StartCharacterFormatting(wxRichTextAttrArray& stack, const wxRichTextAttr& attr, wxRichTextStyleSheet* sheet, wxAutomaticStylesHelper& helper)
+{
+    wxRichTextAttr attr2(attr);
+
+    // Combine with the current text style
+    if (stack.GetCount() > 0)
+        attr2.Apply(stack[0]);
+
+    bool hasURL = attr2.HasURL();
+    wxString url = attr2.GetURL();
+
+    // Eliminate URL since it shouldn't be part of an automatic style
+    if (hasURL)
+    {
+        attr2.SetURL(wxEmptyString);
+        attr2.SetFlags(attr2.GetFlags() & ~wxTEXT_ATTR_URL);
+    }
+
+    // Name the style
+    if (sheet && (attr2.GetFlags() != 0) && ((attr2.GetFlags() & wxTEXT_ATTR_CHARACTER_STYLE_NAME) == 0))
+    {
+        bool createdNewStyle = false;
+
+        wxRichTextCharacterStyleDefinition* charDef =
+            helper.FindOrCreateAutoCharacterStyle(sheet, attr2, wxEmptyString, createdNewStyle);
+        if (charDef)
+            attr2.SetCharacterStyleName(charDef->GetName());
+    }
+
+    if (hasURL)
+        attr2.SetURL(url);
+
+    stack.Insert(attr2, 0);
+
+    return true;
+}
+
+/// End character formatting
+bool wxRichTextHTMLAdvHandler::EndCharacterFormatting(wxRichTextAttrArray& stack)
+{
+    if (stack.GetCount() > 0)
+        stack.RemoveAt(0);
+
+    return true;
+}
+
+// Create a paragraph if necessary (at the start or end of paragraph),
+// adding the old one to the buffer.
+bool wxRichTextHTMLAdvHandler::NewParagraph(wxRichTextParagraph** para, wxRichTextBuffer* buffer, const wxString& paraStyle)
+{
+    if ((*para) && (*para)->GetChildren().GetCount() > 0)
+    {
+        buffer->AppendChild((*para));
+        (*para) = NULL;
+    }
+
+    if (!(*para))
+        (*para) = new wxRichTextParagraph(buffer);
+
+    (*para)->GetAttributes().SetParagraphStyleName(paraStyle);
+
+    return true;
+}
+
+// Create a paragraph if necessary (at the start or end of paragraph),
+// adding the old one to the buffer.
+bool wxRichTextHTMLAdvHandler::NewParagraph(wxRichTextParagraph** para, wxRichTextBuffer* buffer, const wxRichTextAttr& attr)
+{
+    if ((*para) && (*para)->GetChildren().GetCount() > 0)
+    {
+        buffer->AppendChild((*para));
+        (*para) = NULL;
+    }
+
+    if (!(*para))
+        (*para) = new wxRichTextParagraph(buffer);
+
+    (*para)->GetAttributes() = attr;
+
+    return true;
+}
+
+// Add text to the current paragraph
+wxRichTextPlainText* wxRichTextHTMLAdvHandler::NewText(wxRichTextParagraph* para, const wxString& text)
+{
+    if (para)
+    {
+        wxRichTextPlainText* plainText = new wxRichTextPlainText(text, para);
+        para->AppendChild(plainText);
+
+        return plainText;
+    }
+    else
+        return NULL;
+}
+
+// Add image to the current paragraph, returning a pointer to the image object.
+wxRichTextImage* wxRichTextHTMLAdvHandler::NewImage(wxRichTextParagraph* para, const wxRichTextImageBlock& block)
+{
+    if (para)
+    {
+        wxRichTextImage* imageObj = new wxRichTextImage(block, para);
+        para->AppendChild(imageObj);
+
+        return imageObj;
+    }
+    else
+        return NULL;
+}
+
+/*
+ * We need to output only _changes_ in character formatting.
+ */
+
+bool wxRichTextHTMLAdvHandler::DoSaveFile(wxRichTextBuffer *buffer, wxOutputStream& stream)
+{
+    m_buffer = buffer;
+
+    Reset();
+
+    buffer->Defragment();
+
+#if wxUSE_UNICODE
+    wxCSConv* customEncoding = NULL;
+    wxMBConv* conv = NULL;
+    if (!GetEncoding().IsEmpty())
+    {
+        customEncoding = new wxCSConv(GetEncoding());
+        if (!customEncoding->IsOk())
+        {
+            delete customEncoding;
+            customEncoding = NULL;
+        }
+    }
+    if (customEncoding)
+        conv = customEncoding;
+    else
+        conv = & wxConvUTF8;
+#endif
+
+    {
+#if wxUSE_UNICODE
+        wxTextOutputStream str(stream, wxEOL_NATIVE, *conv);
+#else
+        wxTextOutputStream str(stream, wxEOL_NATIVE);
+#endif
+
+        if ((GetFlags() & wxRICHTEXT_HANDLER_NO_HEADER_FOOTER) == 0)
+        {
+            str << wxT("<html>\n");
+            str << wxT("<head>\n");
+            if (!GetEncoding().IsEmpty())
+                str << wxT("<meta http-equiv=\"Content-Type\" content=\"text/html; charset=") << GetEncoding() << wxT("\" />\n");
+
+            if (buffer->GetStyleSheet() && (GetFlags() & wxRICHTEXT_HANDLER_PREPEND_CSS_DEFINITIONS))
+            {
+                Notify(_("Writing CSS"));
+
+                str << wxT("<style type=\"text/css\">\n");
+
+                WriteCSS(str, buffer->GetStyleSheet());
+
+                str << wxT("</style>\n");
+            }
+
+            str << wxT("</head>\n");
+            str << wxT("<body>\n");
+        }
+
+        if ((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) == 0)
+            OutputFont(buffer->GetAttributes(), str);
+
+        OutputBuffer(buffer, stream, str);
+
+        CloseLists(-1, str);
+
+        if ((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) == 0)
+            str << wxT("</font>");
+
+        if ((GetFlags() & wxRICHTEXT_HANDLER_NO_HEADER_FOOTER) == 0)
+            str << wxT("</body></html>");
+
+        str << wxT("\n");
+    }
+
+#if wxUSE_UNICODE
+    if (customEncoding)
+        delete customEncoding;
+#endif
+
+    m_buffer = NULL;
+
+    return true;
+}
+
+// Output the buffer
+bool wxRichTextHTMLAdvHandler::OutputBuffer(wxRichTextBuffer* buffer, wxOutputStream& stream, wxTextOutputStream& str)
+{
+    int paragraphCount = 1;
+
+    wxTextAttrEx currentParaStyle = buffer->GetAttributes();
+    wxTextAttrEx currentCharStyle = buffer->GetAttributes();
+
+    wxAutomaticStylesHelper helper(buffer);
+
+    wxRichTextObjectList::compatibility_iterator node = buffer->GetChildren().GetFirst();
+    while (node)
+    {
+        wxRichTextParagraph* para = wxDynamicCast(node->GetData(), wxRichTextParagraph);
+        wxASSERT (para != NULL);
+
+        if (para)
+        {
+            if (node->GetNext())
+            {
+                wxRichTextParagraph* nextPara = wxDynamicCast(node->GetNext()->GetData(), wxRichTextParagraph);
+                if (nextPara && nextPara->GetAttributes().HasParagraphStyleName())
+                    m_nextParagraphStyle = nextPara->GetAttributes().GetParagraphStyleName();
+                else
+                    m_nextParagraphStyle = wxEmptyString;
+            }
+
+            if (GetFlags() & wxRICHTEXT_HANDLER_ANCHOR_BEFORE_PARAGRAPH)
+            {
+                // Experimental - find the first bookmark and insert it before a paragraph, or we can end up with
+                // non-working styles in Mobipocket when navigating from a link.
+                // TODO: this isn't going to work for index bookmarks since they're implicit in the generated HTML.
+                wxArrayString bookmarks;
+                wxRichTextObjectList::compatibility_iterator node2 = para->GetChildren().GetFirst();
+                while (node2)
+                {
+                    wxRichTextObject* obj = node2->GetData();
+                    if (obj && obj->GetAttributes().HasURL() && obj->GetRange().GetLength() > 0)
+                    {
+                        wxString url = obj->GetAttributes().GetURL();
+#if wxRICHTEXT_HTML_HANDLER_HANDLE_SPECIAL_OBJECTS
+                        if (wxRichTextSpecialObject::IsSpecialObject(url))
+                        {
+                            wxRichTextSpecialObject specialObject(url);
+                            if (specialObject.IsValid())
+                            {
+                                url = specialObject.GetProperty(wxT("URL"));
+
+                                if (GetSpecialObjectTemplates())
+                                {
+                                    wxRichTextSpecialObjectTemplate* templ = GetSpecialObjectTemplates()->FindObjectTemplate(specialObject.GetName());
+                                    if (templ)
+                                    {
+                                        wxArrayString bookmarks2;
+                                        if (templ->GetBookmarks(specialObject, bookmarks2))
+                                        {
+                                            size_t j;
+                                            for (j = 0; j < bookmarks2.GetCount(); j++)
+                                            {
+                                                bookmarks.Add(bookmarks2[j]);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+#endif
+                        if (!url.IsEmpty() && url.Find(wxT("bookmark:")) == 0)
+                        {
+                            bookmarks.Add(url.AfterFirst(wxT(':')));
+                        }
+                    }
+
+                    node2 = node2->GetNext();
+                }
+
+                size_t j;
+                for (j = 0; j < bookmarks.GetCount(); j++)
+                {
+                    wxString bookmark(bookmarks[j]);
+                    MakeBookmarkValid(bookmark);
+
+                    // Make sure we don't duplicate the same bookmark in one paragraph
+                    // (which might happen if we marked up several child fragments with
+                    // the bookmark)
+                    if (m_paragraphBookmarks.Index(bookmark) == wxNOT_FOUND)
+                    {
+                        if (GetFlags() & wxRICHTEXT_HANDLER_XHTML)
+                            str << wxT("<a id=\"") << bookmark << wxT("\"/>");
+                        else
+                            str << wxT("<a name=\"") << bookmark << wxT("\"/>");
+                        m_paragraphBookmarks.Add(bookmark);
+                    }
+                }
+            }
+            if (para->GetAttributes().HasParagraphStyleName() && (para->GetAttributes().GetParagraphStyleName() == m_verbatimHTMLStyle))
+            {
+                Notify(_("Writing verbatim HTML"));
+
+                long end;
+                para->CalculateRange(0, end);
+                //wxString text = para->GetTextForRange(para->GetRange());
+                wxString text = GetTextForParagraph(para);
+                str << text << wxT("\n");
+            }
+            else
+            {
+                wxTextAttrEx paraStyle(para->GetCombinedAttributes());
+
+                // (These notes really belong elsewhere)
+
+                // Combine paragraph and list styles. If there is a list style in the original attributes,
+                // the current indentation overrides anything else and is used to find the item indentation.
+                // Also, for applying paragraph styles, consider having 2 modes: (1) we merge with what we have,
+                // thereby taking into account all user changes, (2) reset the style completely (except for indentation/list
+                // exception as above). NOTE: currently the code tests for whether a list style name is present,
+                // as an indication that the attributes being applied are from the original paragraph.
+
+                // Problem: when changing from one list style to another, there's a danger that the level info will get lost.
+                // So when changing a list style interactively, could retrieve level based on current style, then
+                // set appropriate indent and apply new style.
+
+                wxString oldParaStyleName = para->GetAttributes().GetParagraphStyleName();
+                bool suppressParaTags = ShouldOmitParagraphTags(para);
+
+                if (para->GetAttributes().HasParagraphStyleName() && IsPreformatted(para->GetAttributes().GetParagraphStyleName()))
+                {
+                    Notify(_("Writing preformatted text"));
+
+                    m_preformatted = 1;
+
+                    if (!IsPreformatted(m_previousParagraphStyle))
+                    {
+                        wxString name = RichTextStyleToHTMLStyleName(para->GetAttributes().GetParagraphStyleName(), wxT("P_"));
+                        str << wxT("<pre class=\"") << name.c_str() << wxT("\">\n");
+                    }
+                }
+                else
+                {
+                    if (!suppressParaTags)
+                        BeginParagraphFormatting(para, currentParaStyle, paraStyle, str, helper);
+                }
+
+                if (!Notify(wxString::Format(_("Writing paragraph %d"), paragraphCount)))
+                {
+                    para->GetAttributes().SetParagraphStyleName(oldParaStyleName);
+                    return false;
+                }
+
+                paragraphCount ++;
+
+                wxRichTextObjectList::compatibility_iterator node2 = para->GetChildren().GetFirst();
+                while (node2)
+                {
+                    wxRichTextObject* obj = node2->GetData();
+                    wxRichTextPlainText* textObj = wxDynamicCast(obj, wxRichTextPlainText);
+                    wxRichTextImage* image = wxDynamicCast(obj, wxRichTextImage);
+                    bool ignoreThisObject = false;
+                    if (obj)
+                    {
+#if wxRICHTEXT_HTML_HANDLER_HANDLE_SPECIAL_OBJECTS
+                        if (wxRichTextSpecialObject::IsSpecialObject(obj->GetAttributes()) && obj->GetRange().GetLength() > 0)
+                        {
+                            // Process special object
+                            if (GetSpecialObjectTemplates())
+                            {
+                                wxRichTextSpecialObject specialObject(obj->GetAttributes().GetURL());
+                                if (specialObject.IsValid())
+                                {
+                                    if (specialObject.FindAndApplyTemplate(GetSpecialObjectTemplates()) && specialObject.GetTemplate())
+                                    {
+                                        int parseBehaviour = specialObject.GetTemplate()->GetParseBehaviour(specialObject, wxRichTextSpecialObjectTemplate::Format_HTML);
+                                        long codeFlags = GetCodeGenerationFlags();
+
+                                        if (specialObject.GetTemplate()->CanGenerateHTML(specialObject))
+                                        {
+                                            if (parseBehaviour & wxRichTextSpecialObjectTemplate::Parse_ProvideBuffer)
+                                            {
+                                                wxRichTextBuffer buffer;
+                                                str << specialObject.GetTemplate()->GenerateHTMLStart(specialObject, codeFlags, & buffer);
+
+                                                if (buffer.GetChildCount() > 0)
+                                                {
+                                                    if (!buffer.GetStyleSheet())
+                                                        buffer.SetStyleSheet(m_buffer->GetStyleSheet());
+
+                                                    OutputBuffer(& buffer, stream, str);
+
+                                                    buffer.SetStyleSheet(NULL);
+                                                }
+                                            }
+                                            else
+                                                str << specialObject.GetTemplate()->GenerateHTMLStart(specialObject, codeFlags, NULL);
+
+                                            // Now generate the closing code
+                                            str << specialObject.GetTemplate()->GenerateHTMLEnd(specialObject, codeFlags);
+                                        }
+
+                                        if (parseBehaviour & wxRichTextSpecialObjectTemplate::Parse_IgnoreObject)
+                                        {
+                                            ignoreThisObject = true;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+#endif
+                        if (!ignoreThisObject)
+                        {
+                            // Note that this is the combined style
+                            wxTextAttrEx charStyle(para->GetCombinedAttributes(obj->GetAttributes()));
+
+                            if (textObj)
+                            {
+                                wxString text = textObj->GetText();
+                                if (!text.IsEmpty())
+                                {
+                                    ProcessText(text, obj, charStyle, currentCharStyle, paraStyle, str);
+                                }
+                            }
+                            else if (image && (!image->IsEmpty() || image->GetImageBlock().GetData()))
+                            {
+                                BeginCharacterFormatting(currentCharStyle, charStyle, obj->GetAttributes(), paraStyle, str);
+
+                                if (!WriteImage( image, stream ))
+                                    return false;
+
+                                EndCharacterFormatting(currentCharStyle, charStyle, obj->GetAttributes(), paraStyle, str);
+                            }
+                        }
+                    }
+
+                    node2 = node2->GetNext();
+                }
+
+                if (IsPreformatted())
+                {
+                    if (!IsPreformatted(m_nextParagraphStyle))
+                    {
+                        m_preformatted = 0;
+
+                        str << wxT("</pre>\n");
+                    }
+                }
+                else
+                {
+                    if (!suppressParaTags)
+                    {
+                        // If there's an empty paragraph, we need a non-breaking space to have the break show in the HTML.
+                        if (para->GetRange().GetLength() == 1)
+                            str << wxT("&nbsp;");
+                        EndParagraphFormatting(currentParaStyle, paraStyle, str);
+                    }
+                    str << wxT("\n");
+                }
+                para->GetAttributes().SetParagraphStyleName(oldParaStyleName);
+            }
+        }
+
+        if (para && para->GetAttributes().HasParagraphStyleName())
+            m_previousParagraphStyle = para->GetAttributes().GetParagraphStyleName();
+        else
+            m_previousParagraphStyle = wxEmptyString;
+
+        node = node->GetNext();
+    }
+
+    return true;
+}
+
+// See if we should omit paragraph beginning and end
+// because a special object wants to be on its own.
+bool wxRichTextHTMLAdvHandler::ShouldOmitParagraphTags(wxRichTextCompositeObject* para)
+{
+#if wxRICHTEXT_HTML_HANDLER_HANDLE_SPECIAL_OBJECTS
+
+    //if (para->GetChildren().GetCount() > 1)
+    //    return false;
+
+    bool shouldOmit = false;
+    int nonEmptyObjectCount = 0;
+
+    wxRichTextObjectList::compatibility_iterator node2 = para->GetChildren().GetFirst();
+    while (node2)
+    {
+        wxRichTextObject* obj = node2->GetData();
+        // TODO: make image object always return false from IsEmpty().
+        wxRichTextImage* imageObj = wxDynamicCast(obj, wxRichTextImage);
+        if (obj && obj->GetRange().GetLength() > 0 && (!obj->IsEmpty() || imageObj))
+            nonEmptyObjectCount ++;
+
+        if (obj && obj->GetRange().GetLength() > 0 && obj->GetAttributes().HasURL())
+        {
+            wxString url = obj->GetAttributes().GetURL();
+            if (wxRichTextSpecialObject::IsSpecialObject(url))
+            {
+                wxRichTextSpecialObject specialObject(url);
+                if (specialObject.IsValid())
+                {
+                    if (GetSpecialObjectTemplates())
+                    {
+                        wxRichTextSpecialObjectTemplate* templ = GetSpecialObjectTemplates()->FindObjectTemplate(specialObject.GetName());
+                        if (templ &&
+                            (wxRichTextSpecialObjectTemplate::Parse_NoParagraph & templ->GetParseBehaviour(specialObject, wxRichTextSpecialObjectTemplate::Format_HTML)))
+                        {
+                            shouldOmit = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        node2 = node2->GetNext();
+    }
+
+    // Only non-empty object should be the special one
+    return shouldOmit && (nonEmptyObjectCount == 1);
+#endif
+    return false;
+}
+
+// Get code flags for special object code generation
+long wxRichTextHTMLAdvHandler::GetCodeGenerationFlags()
+{
+    long codeFlags = 0;
+    if (GetFlags() & wxRICHTEXT_HANDLER_XHTML)
+        codeFlags |= wxRichTextSpecialObjectTemplate::Code_XHTML;
+    else
+        codeFlags |= wxRichTextSpecialObjectTemplate::Code_BasicHTML;
+
+    if (GetFlags() & wxRICHTEXT_HANDLER_MOBIPOCKET)
+        codeFlags |= wxRichTextSpecialObjectTemplate::Code_Mobipocket;
+
+    if (GetFlags() & wxRICHTEXT_HANDLER_IBOOKS)
+        codeFlags |= wxRichTextSpecialObjectTemplate::Code_iBooks;
+
+    return codeFlags;
+}
+
+void wxRichTextHTMLAdvHandler::ProcessText(wxString& text, wxRichTextObject* obj, wxTextAttrEx& charStyle,
+                                          wxTextAttrEx& currentCharStyle, wxTextAttrEx& paraStyle, wxTextOutputStream& str)
+{
+    if (charStyle.HasCharacterStyleName() && charStyle.GetCharacterStyleName() == m_verbatimHTMLCharacterStyle)
+    {
+        str << text;
+    }
+    else
+    {
+        BeginCharacterFormatting(currentCharStyle, charStyle, obj->GetAttributes(), paraStyle, str);
+
+        if (charStyle.HasTextEffects() && (charStyle.GetTextEffects() & wxTEXT_ATTR_EFFECT_CAPITALS))
+            text.MakeUpper();
+
+        ProcessText(text);
+
+        str << text;
+
+        EndCharacterFormatting(currentCharStyle, charStyle, obj->GetAttributes(), paraStyle, str);
+    }
+}
+
+// Convert to HTML-friendly format
+void wxRichTextHTMLAdvHandler::ProcessText(wxString& text)
+{
+    text.Replace(wxT("&"), wxT("&amp;"));
+    text.Replace(wxT("<"), wxT("&lt;"));
+    text.Replace(wxT(">"), wxT("&gt;"));
+
+    wxString toReplace = wxRichTextLineBreakChar;
+
+    if (IsPreformatted())
+    {
+        text.Replace(toReplace, wxT("\n"));
+    }
+    else
+    {
+        if (GetFlags() & wxRICHTEXT_HANDLER_XHTML)
+            text.Replace(toReplace, wxT("<br/>"));
+        else
+            text.Replace(toReplace, wxT("<br>"));
+    }
+}
+
+// Get text.
+wxString wxRichTextHTMLAdvHandler::GetTextForParagraph(wxRichTextParagraph* para)
+{
+    wxString text;
+    wxRichTextObjectList::compatibility_iterator node = para->GetChildren().GetFirst();
+    while (node)
+    {
+        wxRichTextObject* child = node->GetData();
+        wxRichTextRange childRange = child->GetRange();
+
+        wxString childText = child->GetTextForRange(childRange);
+
+        text += childText;
+        node = node->GetNext();
+    }
+
+    return text;
+}
+
+void wxRichTextHTMLAdvHandler::BeginCharacterFormatting(const wxTextAttrEx& currentStyle, const wxTextAttrEx& thisStyle, const wxTextAttrEx& charStyle, const wxTextAttrEx& paraStyle, wxTextOutputStream& str)
+{
+    wxString style;
+
+    // When using CSS, the paragraphs should already have any character formatting specified
+    // in the style, so don't repeat that formatting.
+    wxTextAttrEx compareWith;
+    if (GetFlags() & wxRICHTEXT_HANDLER_USE_CSS)
+        compareWith = paraStyle;
+    else
+        compareWith = currentStyle;
+
+    if (GetFlags() & wxRICHTEXT_HANDLER_USE_CSS)
+    {
+        // Make sure that if we are specifying a text size, and the paragraph specified a text size,
+        // we use an inline style to work around multiplying em values.
+
+        if ((charStyle.GetFlags() & ~wxTEXT_ATTR_URL) != 0)
+        {
+            bool useClass = true;
+            bool subOrSuper = (0 != (charStyle.GetTextEffects() & (wxTEXT_ATTR_EFFECT_SUPERSCRIPT|wxTEXT_ATTR_EFFECT_SUBSCRIPT)));
+
+            // Two fonts combined will spell trouble if we use classes, which each define an em size.
+            if ((paraStyle.HasFontSize() && charStyle.HasFontSize())
+                || !charStyle.HasCharacterStyleName() || subOrSuper)
+                useClass = false;
+
+            if (!useClass)
+            {
+                // Override the class and use an inline style, so we can calculate the font
+                // size correctly in em.
+                str << wxT("<span style=\"");
+                WriteCSSCharacterAttributes(m_buffer->GetStyleSheet(), str, charStyle, false, wxT(" "), paraStyle.GetFont().GetPointSize(), true /* is inline, so use single quotes */);
+                str << wxT("\">");
+            }
+            else
+                str << wxT("<span class=\"") << RichTextStyleToHTMLStyleName(thisStyle.GetCharacterStyleName(), wxT("C_")) << wxT("\">");
+        }
+    }
+    else if (thisStyle.HasFont())
+    {
+        // int thisStylePointSize = thisStyle.GetFont().GetPointSize();
+        // int currentStylePointSize = compareWith.GetFont().GetPointSize();
+
+        // Is there any change in the font properties of the item?
+        if (GetAllowedCharacterAttributes() & wxTEXT_ATTR_FONT_FACE)
+        {
+            if (thisStyle.GetFont().GetFaceName() != compareWith.GetFont().GetFaceName())
+            {
+                wxString faceName(thisStyle.GetFont().GetFaceName());
+                style += wxString::Format(wxT(" face=\"%s\""), faceName.c_str());
+            }
+        }
+
+        if (thisStyle.GetFont().GetPointSize() != compareWith.GetFont().GetPointSize())
+            // NOTE: em doesn't work here.
+            style += wxString::Format(wxT(" size=\"%ld\""), PtToSize(thisStyle.GetFont().GetPointSize()));
+            // style += wxString::Format(wxT(" size=\"%.2fem\""), (float) PtToEm(thisStyle.GetFont().GetPointSize()));
+
+        if (thisStyle.GetTextColour() != compareWith.GetTextColour() )
+        {
+            wxString color(thisStyle.GetTextColour().GetAsString(wxC2S_HTML_SYNTAX));
+            style += wxString::Format(wxT(" color=\"%s\""), color.c_str());
+        }
+
+        if (style.size())
+        {
+            str << wxString::Format(wxT("<font %s >"), style.c_str());
+            m_font = true;
+        }
+
+        if (thisStyle.GetFont().GetWeight() != compareWith.GetFont().GetWeight() && thisStyle.GetFont().GetWeight() == wxBOLD)
+            str << wxT("<b>");
+        if (thisStyle.GetFont().GetStyle() != compareWith.GetFont().GetStyle() && thisStyle.GetFont().GetStyle() == wxITALIC)
+            str << wxT("<i>");
+        if (thisStyle.GetFont().GetUnderlined() != compareWith.GetFont().GetUnderlined() && thisStyle.GetFont().GetUnderlined())
+            str << wxT("<u>");
+    }
+
+    if (thisStyle.HasURL())
+    {
+        // Special syntax for bookmarks
+        wxString url = thisStyle.GetURL();
+
+#if wxRICHTEXT_HTML_HANDLER_HANDLE_SPECIAL_OBJECTS
+        url = wxRichTextSpecialObject::GetActualURL(url);
+#endif
+
+        if (url.Find(wxT("bookmark:")) == 0)
+        {
+            if (GetFlags() & wxRICHTEXT_HANDLER_ANCHOR_BEFORE_PARAGRAPH)
+            {
+                // Do nothing, we already output it before the paragraph.
+                m_suppressBookmarkOutput = true;
+            }
+            else
+            {
+                wxString bookmark = url.AfterFirst(wxT(':'));
+
+                MakeBookmarkValid(bookmark);
+
+                // Make sure we don't duplicate the same bookmark in one paragraph
+                // (which might happen if we marked up several child fragments with
+                // the bookmark)
+                if (m_paragraphBookmarks.Index(bookmark) == wxNOT_FOUND)
+                {
+                    if (GetFlags() & wxRICHTEXT_HANDLER_XHTML)
+                        str << wxT("<a id=\"") << bookmark << wxT("\"/>");
+                    else
+                        str << wxT("<a name=\"") << bookmark << wxT("\"/>");
+                    m_paragraphBookmarks.Add(bookmark);
+                }
+            }
+
+            // We do this so we don't close the bookmark after the text.
+            // Otherwise, we would end up with unwanted link styling for bookmarks.
+            m_suppressBookmarkOutput = true;
+        }
+        else
+        {
+            if (!url.IsEmpty())
+            {
+                if (url.Find(wxT("&amp;")) == wxNOT_FOUND)
+                    url.Replace(wxT("&"), wxT("&amp;"));
+
+                if (url.Find(wxT("#")) != wxNOT_FOUND)
+                {
+                    wxString left = url.BeforeFirst(wxT('#'));
+                    wxString right = url.AfterFirst(wxT('#'));
+
+                    MakeBookmarkValid(right);
+
+                    url = left + wxT("#") + right;
+                }
+
+                str << wxT("<a href=\"") << url << wxT("\">");
+            }
+            else
+                m_suppressBookmarkOutput = true;
+        }
+    }
+}
+
+void wxRichTextHTMLAdvHandler::EndCharacterFormatting(const wxTextAttrEx& currentStyle, const wxTextAttrEx& thisStyle, const wxTextAttrEx& charStyle, const wxTextAttrEx& paraStyle, wxTextOutputStream& stream)
+{
+    if (thisStyle.HasURL() && !m_suppressBookmarkOutput)
+    {
+        // Special syntax for bookmarks
+        wxString url = thisStyle.GetURL();
+
+#if wxRICHTEXT_HTML_HANDLER_HANDLE_SPECIAL_OBJECTS
+        url = wxRichTextSpecialObject::GetActualURL(url);
+#endif
+        if (!url.IsEmpty())
+        {
+            stream << wxT("</a>");
+        }
+    }
+
+    m_suppressBookmarkOutput = false;
+
+    // When using CSS, the paragraphs should already have any character formatting specified
+    // in the style, so don't repeat that formatting.
+    wxTextAttrEx compareWith;
+    if (GetFlags() & wxRICHTEXT_HANDLER_USE_CSS)
+        compareWith = paraStyle;
+    else
+        compareWith = currentStyle;
+
+    if (GetFlags() & wxRICHTEXT_HANDLER_USE_CSS)
+    {
+        if ((charStyle.GetFlags() & ~wxTEXT_ATTR_URL) != 0)
+        {
+            stream << wxT("</span>");
+        }
+    }
+    else if (thisStyle.HasFont())
+    {
+        if (thisStyle.GetFont().GetWeight() != compareWith.GetFont().GetWeight() && thisStyle.GetFont().GetWeight() == wxBOLD)
+            stream << wxT("</b>");
+        if (thisStyle.GetFont().GetStyle() != compareWith.GetFont().GetStyle() && thisStyle.GetFont().GetStyle() == wxITALIC)
+            stream << wxT("</i>");
+        if (thisStyle.GetFont().GetUnderlined() != compareWith.GetFont().GetUnderlined() && thisStyle.GetFont().GetUnderlined())
+            stream << wxT("</u>");
+
+        if (m_font)
+        {
+            m_font = false;
+            stream << wxT("</font>");
+        }
+    }
+
+#if 0
+
+    if (thisStyle.GetFont().GetUnderlined())
+        stream << wxT("</u>");
+    if (thisStyle.GetFont().GetStyle() == wxITALIC)
+        stream << wxT("</i>");
+    if (thisStyle.GetFont().GetWeight() == wxBOLD)
+        stream << wxT("</b>");
+
+    if (m_font)
+    {
+        m_font = false;
+        stream << wxT("</font>");
+    }
+#endif
+}
+
+#define USE_CLASS_IN_LIST_ITEM_ALWAYS 1
+
+/// Begin paragraph formatting
+void wxRichTextHTMLAdvHandler::BeginParagraphFormatting(wxRichTextParagraph* para, const wxTextAttrEx& WXUNUSED(currentStyle), const wxTextAttrEx& thisStyle, wxTextOutputStream& str, wxAutomaticStylesHelper& helper)
+{
+    if (thisStyle.HasPageBreak())
+    {
+        str << wxT("<div style=\"page-break-before:always\"></div>\n");
+    }
+
+    if ((GetFlags() & wxRICHTEXT_HANDLER_XHTML) == 0 && thisStyle.HasAlignment() && thisStyle.GetAlignment() == wxTEXT_ALIGNMENT_CENTER)
+        str << wxT("<center>\n");
+
+    if (thisStyle.HasLeftIndent() && /* thisStyle.GetLeftIndent() != 0 && */ thisStyle.HasBulletStyle())
+    {
+        int indent = thisStyle.GetLeftIndent();
+
+        // Close levels high than this
+        CloseLists(indent, str);
+
+        if (m_indents.GetCount() > 0 && indent == m_indents.Last())
+        {
+            // Same level, no need to start a new list
+#ifdef __WXDEBUG__
+            int j = 0;
+            j ++;
+#endif
+        }
+        else if (m_indents.GetCount() == 0 || indent > m_indents.Last())
+        {
+            m_indents.Add(indent);
+
+            wxString tag, listStyle;
+            int listType = TypeOfList(thisStyle, tag, listStyle);
+            m_listTypes.Add(listType);
+
+            // wxHTML needs an extra <p> before a list when using <p> ... </p> in previous paragraphs.
+            // TODO: pass a flag that indicates we're using wxHTML.
+            // JACS: for now, if using XHTML, we're not using wxHTML
+
+            if ((GetFlags() & wxRICHTEXT_HANDLER_XHTML) == 0)
+                str << wxT("<p>\n");
+
+            str << wxString().Pad((m_indents.GetCount()-1)*2) << wxT("<") << tag;
+#if 0
+            wxString extraStyle;
+#else
+            wxString extraStyle(wxT("margin-top:0;margin-bottom:0;"));
+#endif
+            if (!listStyle.IsEmpty() && wxRICHTEXT_HANDLER_USE_CSS)
+                str << wxT(" style=\"") << listStyle << extraStyle << wxT("\"");
+
+            str << wxT(">");
+            str << wxT("\n");
+        }
+
+        str << wxString().Pad((m_indents.GetCount()-1)*2) << wxT("<li");
+
+        // TODO: first initialize booleans for whether to have a li class,
+        // whether to have a p class, and whether to do Mobi optimization.
+
+        // Lists are not handled well by Mobipocket so we need two different
+        // strategies. With Epub/XHTML, we can use vertical spacing in the individual
+        // paragraphs, but NOT in the <li> class because this will cause accumulation
+        // of vertical spacing for nested lists, so you'll get large spacing where you don't
+        // want it, and none where you do.
+        //
+        // With Mobipocket, that simply doesn't work - specifying a paragraph causes bizarre spacing -
+        // so the fallback is to specify vertical spacing in the <li> but for the top-level
+        // list ONLY. Nested items will just have to be spaced tightly. We will assume that the paragraph
+        // spacing for the first item in the list will be the same as for the last in the list,
+        // which is probably true most of the time. (We could look ahead to the last list item, but it would
+        // complicate the code further.)
+        //
+        // So in summary:
+        //
+        //
+        // 1) Epub/XHTML:
+        //    a) Create an automatic style for the <li> that has:
+        //      - font attributes
+        //      - left margin attributes
+        //      - NO vertical margin or padding attributes
+        //    b) Create an automatic style for the <p> inside the <li> that has:
+        //      - margin-top, margin-bottom (before and after para spacing)
+        //      - NO left margin attributes
+        //      - NO font attributes (catered for by the above)
+        // 2) Mobipocket:
+        //      - Create an automatic style for the <li>, and have no <p>.
+        //        For top-level items, this style has top and bottom margins.
+        //        For nested items, this style has no margin or padding attributes at all (or set to zero).
+
+        // For wxRICHTEXT_HANDLER_NO_LIST_ITEM_PARAGRAPHS, put the class or style in the "li" tag instead of paragraph.
+
+        bool useClassInListItem = HasFlags(wxRICHTEXT_HANDLER_USE_CSS); // maybe make it customisable later
+        bool useClassInParagraph = HasFlags(wxRICHTEXT_HANDLER_USE_CSS) && !HasFlags(wxRICHTEXT_HANDLER_MOBIPOCKET);
+
+        // The overall combined list/paragraph style
+        wxTextAttrEx newAttr = thisStyle;
+
+        if (para->GetAttributes().HasListStyleName() && (useClassInListItem||useClassInParagraph))
+        {
+            // We must make an automatic style with these attributes, since
+            // we are combining list and paragraph attributes.
+
+            // Problem: we need to create the style with indents that are relative to the original
+            // indent. We also need to set the padding-right for the space between bullet start and item left margin.
+            // (- left-subindent). So when the style is being written, it must know to write it as
+            // a list-item style. Presumably the presence of the list style name is the giveaway.
+            wxString baseStyle = para->GetAttributes().GetParagraphStyleName();
+            bool createdNewStyle = false;
+            if (para->GetAttributes().HasParagraphStyleName())
+            {
+                // use style definitions, not current attributes, or we get lots of unwanted attributes
+
+                wxRichTextParagraphStyleDefinition* paraDef = m_buffer->GetStyleSheet()->FindParagraphStyle(para->GetAttributes().GetParagraphStyleName());
+                if (paraDef)
+                    newAttr = paraDef->GetStyleMergedWithBase(m_buffer->GetStyleSheet());
+
+                wxRichTextListStyleDefinition* listDef = m_buffer->GetStyleSheet()->FindListStyle(para->GetAttributes().GetListStyleName());
+
+                int originalListLevel = para->GetAttributes().GetOutlineLevel();
+                bool haveListItem = para->GetAttributes().HasBulletStyle() && para->GetAttributes().HasListStyleName();
+                int listNumber = para->GetAttributes().HasBulletNumber() ? para->GetAttributes().GetBulletNumber() : -1;
+
+                // Try to guess the outline level, if it's not explicitly provided by the paragraph attributes
+                if (haveListItem && listDef && !para->GetAttributes().HasOutlineLevel())
+                    originalListLevel = listDef->FindLevelForIndent(para->GetAttributes().GetLeftIndent()); // todo - should find indent of overall style
+
+                if (haveListItem && listDef)
+                {
+                    // Apply overall list definition attributes, if any
+                    wxRichTextApplyStyle(newAttr, listDef->GetStyleMergedWithBase(m_buffer->GetStyleSheet()));
+
+                    // Apply level attributes
+                    wxRichTextApplyStyle(newAttr, listDef->GetCombinedStyleForLevel(originalListLevel, m_buffer->GetStyleSheet()));
+                }
+
+                if (listDef)
+                    newAttr.SetListStyleName(listDef->GetName());
+                newAttr.SetOutlineLevel(originalListLevel);
+            }
+
+            newAttr.SetLeftIndent(0, 0);
+            newAttr.SetFlags(newAttr.GetFlags() & ~(wxTEXT_ATTR_PARAGRAPH_STYLE_NAME|wxTEXT_ATTR_LEFT_INDENT));
+            wxRichTextParagraphStyleDefinition* newDef =
+                helper.FindOrCreateAutoParagraphStyle(newAttr, baseStyle, createdNewStyle);
+            para->GetAttributes().SetParagraphStyleName(newDef->GetName());
+        }
+
+        if (useClassInListItem)
+        {
+            if (para->GetAttributes().HasParagraphStyleName())
+            {
+                wxString name = RichTextStyleToHTMLStyleName(para->GetAttributes().GetParagraphStyleName(), wxT("P_"));
+                wxRichTextParagraphStyleDefinition* def = NULL;
+                if (m_buffer && m_buffer->GetStyleSheet())
+                    def = m_buffer->GetStyleSheet()->FindParagraphStyle(para->GetAttributes().GetParagraphStyleName());
+                if (def && def->GetStyle().HasLeftIndent() && def->GetStyle().GetLeftIndent() != 0)
+                {
+                    // Eliminate left indent within a list
+
+                    wxRichTextAttr tempAttr = thisStyle;
+                    tempAttr.SetLeftIndent(0);
+                    tempAttr.SetFlags(tempAttr.GetFlags() & ~wxTEXT_ATTR_LEFT_INDENT);
+                    wxString s;
+
+                    {
+                        wxStringOutputStream strStream(& s);
+                        wxTextOutputStream styleStream(strStream);
+
+                        WriteCSSCharacterAttributes(m_buffer->GetStyleSheet(), styleStream, tempAttr, true, wxT(" "), -1, true);
+                        WriteCSSParagraphAttributes(m_buffer->GetStyleSheet(), styleStream, tempAttr, wxRICHTEXT_HANDLER_SPECIFY_DEFAULTS, wxT(" "));
+                    }
+
+                    s.Trim(true); s.Trim(false);
+
+                    str << wxT(" style=\"") << s.c_str() << wxT("\"");
+
+                }
+                else
+                    str << wxT(" class=\"") << name.c_str() << wxT("\"");
+            }
+        }
+
+        str << wxT("> ");
+
+        // Don't emit heading or paragraph tag for Mobipocket, it doesn't work on Kindle
+        if (useClassInParagraph)
+        {
+            if (para->GetAttributes().HasParagraphStyleName())
+            {
+                wxString name = RichTextStyleToHTMLStyleName(para->GetAttributes().GetParagraphStyleName(), wxT("P_"));
+                int headingLevel = 0;
+                if (IsHeadingStyle(para->GetAttributes().GetParagraphStyleName(), headingLevel))
+                    str << wxString::Format(wxT("<h%d class=\"%s\">"), headingLevel, name.c_str());
+                else
+                {
+                    wxRichTextParagraphStyleDefinition* def = NULL;
+                    if (m_buffer && m_buffer->GetStyleSheet())
+                        def = m_buffer->GetStyleSheet()->FindParagraphStyle(para->GetAttributes().GetParagraphStyleName());
+                    if (def && def->GetStyle().HasLeftIndent() && def->GetStyle().GetLeftIndent() != 0)
+                    {
+                        // Eliminate left indent within a list
+
+                        wxRichTextAttr tempAttr = thisStyle;
+                        tempAttr.SetLeftIndent(0);
+                        tempAttr.SetFlags(tempAttr.GetFlags() & ~wxTEXT_ATTR_LEFT_INDENT);
+                        wxString s;
+
+                        {
+                            wxStringOutputStream strStream(& s);
+                            wxTextOutputStream styleStream(strStream);
+
+                            WriteCSSCharacterAttributes(styleStream, tempAttr, true, wxT(" "), -1, true);
+                            WriteCSSParagraphAttributes(styleStream, tempAttr, wxRICHTEXT_HANDLER_SPECIFY_DEFAULTS, wxT(" "));
+                        }
+
+                        s.Trim(true); s.Trim(false);
+
+                        str << wxString::Format(wxT("<p style=\"%s\">"), s.c_str());
+
+                    }
+                    else
+                        str << wxString::Format(wxT("<p class=\"%s\">"), name.c_str());
+                }
+            }
+            else
+            {
+                str << wxString::Format(wxT("<p>"));
+            }
+        }
+    }
+    else
+    {
+        CloseLists(-1, str);
+
+        if (para->GetAttributes().HasParagraphStyleName() && (GetFlags() & wxRICHTEXT_HANDLER_USE_CSS))
+        {
+            wxString name = RichTextStyleToHTMLStyleName(para->GetAttributes().GetParagraphStyleName(), wxT("P_"));
+            int headingLevel = 0;
+            if (IsHeadingStyle(para->GetAttributes().GetParagraphStyleName(), headingLevel))
+                str << wxString::Format(wxT("<h%d class=\"%s\">"), headingLevel, name.c_str());
+            else
+            {
+                str << wxString::Format(wxT("<p class=\"%s\">"), name.c_str());
+            }
+        }
+        else
+        {
+            wxString align = GetAlignment(thisStyle);
+            // Shouldn't use align; deprecated
+            if (GetFlags() & (wxRICHTEXT_HANDLER_USE_CSS|wxRICHTEXT_HANDLER_XHTML))
+                str << wxString::Format(wxT("<p"));
+            else
+                str << wxString::Format(wxT("<p align=\"%s\""), align.c_str());
+
+            wxString styleStr;
+
+            if ((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) && thisStyle.HasParagraphSpacingBefore())
+            {
+                float spacingBeforeMM = thisStyle.GetParagraphSpacingBefore() / 10.0;
+
+                styleStr += wxString::Format(wxT("margin-top: %.2fmm; "), spacingBeforeMM);
+            }
+            if ((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) && thisStyle.HasParagraphSpacingAfter())
+            {
+                float spacingAfterMM = thisStyle.GetParagraphSpacingAfter() / 10.0;
+
+                styleStr += wxString::Format(wxT("margin-bottom: %.2fmm; "), spacingAfterMM);
+            }
+
+            float indentLeftMM = (thisStyle.GetLeftIndent() + thisStyle.GetLeftSubIndent())/10.0;
+            if (thisStyle.HasLeftIndent())
+            {
+                if ((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) && (indentLeftMM > 0.0))
+                {
+                    styleStr += wxString::Format(wxT("margin-left: %.2fmm; "), indentLeftMM);
+                }
+                // First line indentation
+                float firstLineIndentMM = - thisStyle.GetLeftSubIndent() / 10.0;
+                if ((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) && (firstLineIndentMM > 0.0))
+                {
+                    styleStr += wxString::Format(wxT("text-indent: %.2fmm; "), firstLineIndentMM);
+                }
+            }
+
+            float indentRightMM = thisStyle.GetRightIndent()/10.0;
+            if ((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) && thisStyle.HasRightIndent() && (indentRightMM > 0.0))
+            {
+                styleStr += wxString::Format(wxT("margin-right: %.2fmm; "), indentRightMM);
+            }
+
+            if (!styleStr.IsEmpty())
+                str << wxT(" style=\"") << styleStr << wxT("\"");
+
+            str << wxT(">");
+
+            // TODO: convert to pixels
+            int indentPixels = (int) (indentLeftMM*10/4);
+
+            if ((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) == 0)
+            {
+                // Use a table to do indenting if we don't have CSS
+                str << wxString::Format(wxT("<table border=0 cellpadding=0 cellspacing=0><tr><td width=\"%d\"></td><td>"), indentPixels);
+                m_inTable = true;
+            }
+
+            if (((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) == 0) && (thisStyle.GetLeftSubIndent() < 0))
+            {
+                str << SymbolicIndent( - thisStyle.GetLeftSubIndent());
+            }
+        }
+    }
+    if ((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) == 0)
+        OutputFont(thisStyle, str);
+
+    if ((GetFlags() & wxRICHTEXT_HANDLER_IBOOKS) && thisStyle.HasAlignment() && thisStyle.GetAlignment() == wxTEXT_ALIGNMENT_CENTER)
+    {
+        // Forces iBooks to respect centering
+        str << wxT("<span>");
+    }
+}
+
+/// End paragraph formatting
+void wxRichTextHTMLAdvHandler::EndParagraphFormatting(const wxTextAttrEx& WXUNUSED(currentStyle), const wxTextAttrEx& thisStyle, wxTextOutputStream& stream)
+{
+    if ((GetFlags() & wxRICHTEXT_HANDLER_IBOOKS) && thisStyle.HasAlignment() && thisStyle.GetAlignment() == wxTEXT_ALIGNMENT_CENTER)
+    {
+        // Forces iBooks to respect centering
+        stream << wxT("</span>");
+    }
+
+    if ((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) == 0)
+    {
+        if (thisStyle.HasFont())
+            stream << wxT("</font>");
+    }
+
+    if (m_inTable)
+    {
+        stream << wxT("</td></tr></table></p>\n");
+        m_inTable = false;
+    }
+    else
+    {
+        // If writing old-style HTB-compatible HTML, and we're in a list, don't write <p>...</p>
+        if (((GetFlags() & (wxRICHTEXT_HANDLER_USE_CSS|wxRICHTEXT_HANDLER_XHTML)) == 0) &&
+            (thisStyle.HasLeftIndent() && /* thisStyle.GetLeftIndent() != 0 && */ thisStyle.HasBulletStyle()))
+        {
+            // Do nothing
+        }
+        else
+        {
+            if (
+#if !USE_CLASS_IN_LIST_ITEM_ALWAYS
+                (GetFlags() & wxRICHTEXT_HANDLER_NO_LIST_ITEM_PARAGRAPHS) &&
+#endif
+                thisStyle.HasLeftIndent() && /* thisStyle.GetLeftIndent() != 0 && */ thisStyle.HasBulletStyle())
+            {
+                // Do nothing
+            }
+            else
+            {
+                wxString name = thisStyle.GetParagraphStyleName();
+                int headingLevel = 0;
+                if (IsHeadingStyle(thisStyle.GetParagraphStyleName(), headingLevel))
+                    stream << wxString::Format(wxT("</h%d>"), headingLevel);
+                else
+                    stream << wxT("</p>");
+            }
+        }
+    }
+    if ((GetFlags() & wxRICHTEXT_HANDLER_XHTML) == 0 && thisStyle.HasAlignment() && thisStyle.GetAlignment() == wxTEXT_ALIGNMENT_CENTER)
+        stream << wxT("</center>\n");
+}
+
+/// Closes lists to level (-1 means close all)
+void wxRichTextHTMLAdvHandler::CloseLists(int level, wxTextOutputStream& str)
+{
+    // Close levels high than this
+    int i = m_indents.GetCount()-1;
+    while (i >= 0)
+    {
+        int l = m_indents[i];
+        if (l > level)
+        {
+            if (GetFlags() & wxRICHTEXT_HANDLER_XHTML)
+                str << wxString().Pad(i*2) << wxT("</li>\n");
+
+            if (m_listTypes[i] == 0)
+                str << wxString().Pad(i*2) << wxT("</ol>\n");
+            else
+                str << wxString().Pad(i*2) << wxT("</ul>\n");
+            m_indents.RemoveAt(i);
+            m_listTypes.RemoveAt(i);
+        }
+        else if (l == level)
+        {
+            if (GetFlags() & wxRICHTEXT_HANDLER_XHTML)
+                str << wxString().Pad(i*2) << wxT("</li>\n");
+            break;
+        }
+        else
+            break;
+
+        i --;
+     }
+}
+
+/// Output font tag
+void wxRichTextHTMLAdvHandler::OutputFont(const wxTextAttrEx& style, wxTextOutputStream& stream)
+{
+    if (style.HasFont())
+    {
+        stream << wxString::Format(wxT("<font "));
+        if (GetAllowedCharacterAttributes() & wxTEXT_ATTR_FONT_FACE)
+            stream << wxString::Format(wxT("face=\"%s\" "), style.GetFont().GetFaceName().c_str());
+
+        stream << wxString::Format(wxT("size=\"%ld\""), PtToSize(style.GetFont().GetPointSize()));
+
+        if (style.HasTextColour())
+            stream << wxString::Format(wxT(" color=\"%s\""), style.GetTextColour().GetAsString(wxC2S_HTML_SYNTAX).c_str());
+        stream << wxT(" >");
+    }
+}
+
+int wxRichTextHTMLAdvHandler::TypeOfList( const wxTextAttrEx& thisStyle, wxString& tag, wxString& style )
+{
+    // We can use number attribute of li tag but not all the browsers support it.
+    // also wxHtmlWindow doesn't support type attribute.
+
+    bool m_is_ul = false;
+    if (thisStyle.GetBulletStyle() & wxTEXT_ATTR_BULLET_STYLE_ARABIC) // |wxTEXT_ATTR_BULLET_STYLE_PERIOD))
+    {
+        if (GetFlags() & (wxRICHTEXT_HANDLER_XHTML|wxRICHTEXT_HANDLER_USE_CSS))
+        {
+            tag = wxT("ol");
+            style = wxT("list-style-type: decimal;");
+        }
+        else
+            tag = wxT("ol type=\"1\"");
+    }
+    else if (thisStyle.GetBulletStyle() & wxTEXT_ATTR_BULLET_STYLE_LETTERS_UPPER)
+    {
+        if (GetFlags() & (wxRICHTEXT_HANDLER_XHTML|wxRICHTEXT_HANDLER_USE_CSS))
+        {
+            tag = wxT("ol");
+            style = wxT("list-style-type: upper-alpha;");
+        }
+        else
+            tag = wxT("ol type=\"A\"");
+    }
+    else if (thisStyle.GetBulletStyle() & wxTEXT_ATTR_BULLET_STYLE_LETTERS_LOWER)
+    {
+        if (GetFlags() & (wxRICHTEXT_HANDLER_XHTML|wxRICHTEXT_HANDLER_USE_CSS))
+        {
+            tag = wxT("ol");
+            style = wxT("list-style-type: lower-alpha;");
+        }
+        else
+            tag = wxT("ol type=\"a\"");
+    }
+    else if (thisStyle.GetBulletStyle() & wxTEXT_ATTR_BULLET_STYLE_ROMAN_UPPER)
+    {
+        if (GetFlags() & (wxRICHTEXT_HANDLER_XHTML|wxRICHTEXT_HANDLER_USE_CSS))
+        {
+            tag = wxT("ol");
+            style = wxT("list-style-type: upper-roman;");
+        }
+        else
+            tag = wxT("ol type=\"I\"");
+    }
+    else if (thisStyle.GetBulletStyle() & wxTEXT_ATTR_BULLET_STYLE_ROMAN_LOWER)
+    {
+        if (GetFlags() & (wxRICHTEXT_HANDLER_XHTML|wxRICHTEXT_HANDLER_USE_CSS))
+        {
+            tag = wxT("ol");
+            style = wxT("list-style-type: lower-roman;");
+        }
+        else
+            tag = wxT("ol type=\"i\"");
+    }
+    else
+    {
+        if (GetFlags() & (wxRICHTEXT_HANDLER_XHTML|wxRICHTEXT_HANDLER_USE_CSS))
+        {
+            tag = wxT("ul");
+            if (thisStyle.GetBulletStyle() & wxTEXT_ATTR_BULLET_STYLE_STANDARD)
+            {
+                if (thisStyle.GetBulletName() == wxT("standard/circle-outline"))
+                    style = wxT("list-style-type: circle;");
+                else if (thisStyle.GetBulletName() == wxT("standard/circle"))
+                    style = wxT("list-style-type: disc;");
+                else if (thisStyle.GetBulletName() == wxT("standard/square"))
+                    style = wxT("list-style-type: square;");
+            }
+        }
+        else
+            tag = wxT("ul");
+        m_is_ul = true;
+    }
+
+    if (m_is_ul)
+        return 1;
+    else
+        return 0;
+}
+
+wxString wxRichTextHTMLAdvHandler::GetAlignment( const wxTextAttrEx& thisStyle )
+{
+    switch( thisStyle.GetAlignment() )
+    {
+    case wxTEXT_ALIGNMENT_LEFT:
+        return  wxT("left");
+    case wxTEXT_ALIGNMENT_RIGHT:
+        return wxT("right");
+    case wxTEXT_ALIGNMENT_CENTER:
+        return wxT("center");
+    case wxTEXT_ALIGNMENT_JUSTIFIED:
+        return wxT("justify");
+    default:
+        return wxT("left");
+    }
+}
+
+bool wxRichTextHTMLAdvHandler::WriteImage(wxRichTextImage* image, wxOutputStream& stream)
+{
+    if (!Notify(wxString::Format(_("Processing image image%d"), sm_fileCounter)))
+        return false;
+
+    wxTextOutputStream str(stream);
+
+    wxString cssStyle, altText;
+
+#if wxRICHTEXT_HTML_HANDLER_HANDLE_SPECIAL_OBJECTS
+    if (wxRichTextSpecialObject::IsSpecialObject(image->GetAttributes()))
+    {
+        wxRichTextSpecialObject obj(image->GetAttributes().GetURL());
+
+        wxString alignment = obj.GetProperty(wxT("Alignment"));
+        altText = obj.GetProperty(wxT("Alt"));
+        wxString leftPadding = obj.GetProperty(wxT("LeftPadding"));
+        wxString rightPadding = obj.GetProperty(wxT("RightPadding"));
+        wxString topPadding = obj.GetProperty(wxT("TopPadding"));
+        wxString bottomPadding = obj.GetProperty(wxT("BottomPadding"));
+        wxString width = obj.GetProperty(wxT("Width"));
+        wxString height = obj.GetProperty(wxT("Height"));
+
+        if (!alignment.IsEmpty())
+            cssStyle << wxT("float:") << alignment << wxT("; ");
+        if (!leftPadding.IsEmpty())
+            cssStyle << wxT("padding-left:") << leftPadding << wxT("; ");
+        if (!rightPadding.IsEmpty())
+            cssStyle << wxT("padding-right:") << rightPadding << wxT("; ");
+        if (!topPadding.IsEmpty())
+            cssStyle << wxT("padding-top:") << topPadding << wxT("; ");
+        if (!bottomPadding.IsEmpty())
+            cssStyle << wxT("padding-bottom:") << bottomPadding << wxT("; ");
+        if (!width.IsEmpty())
+            cssStyle << wxT("width:") << width << wxT("; ");
+        if (!height.IsEmpty())
+            cssStyle << wxT("height:") << height << wxT("; ");
+    }
+#endif
+
+    if (GetFlags() & wxRICHTEXT_HANDLER_XHTML)
+    {
+        str << wxT("<img ");
+        if (!cssStyle.IsEmpty())
+            str << wxT("style=\"") << cssStyle << wxT("\" ");
+        str << wxT("alt=\"") << altText << wxT("\" ");
+        str << wxT("src=\"");
+    }
+    else
+    {
+        str << wxT("<img ");
+        str << wxT("alt=\"") << altText << wxT("\" ");
+        str << wxT("src=\"");
+    }
+
+    if (image->GetImage().Ok() && !image->GetImageBlock().GetData())
+        image->MakeBlock();
+
+    wxString ext(image->GetImageBlock().GetExtension());
+
+    bool convertToJPEG = ((GetFlags() & wxRICHTEXT_HANDLER_CONVERT_IMAGES_TO_JPEG) && ext != wxT("jpeg") && ext != wxT("jpg"));
+    bool resizeImage = false;
+    wxImage imageToUse;
+    int bitmapType = image->GetImageBlock().GetImageType();
+
+    if (GetMaxImageWidth() > 0 && (convertToJPEG || bitmapType != wxBITMAP_TYPE_GIF))
+    {
+        if (!image->GetImage().Ok())
+            image->LoadFromBlock();
+
+        if (image->GetImage().Ok())
+        {
+            if (GetMaxImageWidthPercentage())
+            {
+                double scale = double(GetMaxImageWidth()) / 100.0;
+                int width = int((scale * image->GetImage().GetWidth()));
+                int height = int((scale * image->GetImage().GetHeight()));
+
+                // It helps to first enlarge the image before scaling
+                if ((width < image->GetImage().GetWidth()) &&
+                    (GetMaxImageWidthForOptimization() > 0 && image->GetImage().GetWidth() <= GetMaxImageWidthForOptimization()))
+                {
+                    imageToUse = image->GetImage().Scale(image->GetImage().GetWidth()*2, image->GetImage().GetHeight()*2, wxIMAGE_QUALITY_NORMAL);
+                    imageToUse.Rescale(width, height, wxIMAGE_QUALITY_HIGH);
+                }
+                else
+                    imageToUse = image->GetImage().Scale(width, height, wxIMAGE_QUALITY_HIGH);
+
+                resizeImage = true;
+            }
+            else if (image->GetImage().GetWidth() > GetMaxImageWidth())
+            {
+                int width = GetMaxImageWidth();
+                int height = (int) (double(image->GetImage().GetHeight()) * (double(width) / double(image->GetImage().GetWidth())) + 0.5);
+
+                // Bizarrely, we get a much better result if we first double the image size.
+
+                // It helps to first enlarge the image before scaling
+                if ((width < image->GetImage().GetWidth()) &&
+                    (GetMaxImageWidthForOptimization() > 0 && image->GetImage().GetWidth() <= GetMaxImageWidthForOptimization()))
+                {
+                    imageToUse = image->GetImage().Scale(image->GetImage().GetWidth()*2, image->GetImage().GetHeight()*2, wxIMAGE_QUALITY_NORMAL);
+                    imageToUse.Rescale(width, height, wxIMAGE_QUALITY_HIGH);
+                }
+                else
+                    imageToUse = image->GetImage().Scale(width, height, wxIMAGE_QUALITY_HIGH);
+
+                resizeImage = true;
+            }
+        }
+    }
+
+#if wxUSE_FILESYSTEM
+    if (GetFlags() & wxRICHTEXT_HANDLER_SAVE_IMAGES_TO_MEMORY)
+    {
+        if (!image->GetImage().Ok() && image->GetImageBlock().GetData())
+            image->LoadFromBlock();
+        if (image->GetImage().Ok() && !image->GetImageBlock().GetData())
+            image->MakeBlock();
+
+        const wxImage *im = NULL;
+        if (imageToUse.Ok())
+            im = & imageToUse;
+        else
+            im = & image->GetImage();
+
+        if (im->Ok())
+        {
+            wxString tempFilename(wxString::Format(wxT("image%d.%s"), sm_fileCounter, (const wxChar*) ext));
+            wxMemoryFSHandler::AddFile(tempFilename, * im, image->GetImageBlock().GetImageType());
+
+            m_imageLocations.Add(tempFilename);
+
+            str << wxT("memory:") << tempFilename;
+        }
+        else
+            str << wxT("memory:?");
+
+        sm_fileCounter ++;
+    }
+    else if (GetFlags() & wxRICHTEXT_HANDLER_SAVE_IMAGES_TO_FILES)
+    {
+        if (image->GetImage().Ok() && !image->GetImageBlock().GetData())
+            image->MakeBlock();
+
+        const wxImage *im = NULL;
+        if (imageToUse.Ok())
+            im = & imageToUse;
+        else
+            im = & image->GetImage();
+
+        if (image->GetImageBlock().GetData())
+        {
+            wxString tempDir(GetTempDir());
+            if (tempDir.IsEmpty())
+                tempDir = wxFileName::GetTempDir();
+
+            wxString tempFilename;
+            wxString ext(image->GetImageBlock().GetExtension().Lower());
+            int imageFormat = image->GetImageBlock().GetImageType();
+
+            if (convertToJPEG || resizeImage)
+            {
+                if (convertToJPEG)
+                {
+                    ext = wxT("jpg");
+                    imageFormat = wxBITMAP_TYPE_JPEG;
+                }
+
+                if (!Notify(wxString::Format(_("Converting image image%d.%s"), sm_fileCounter, ext.c_str())))
+                    return false;
+
+                if (!image->GetImage().Ok() && image->GetImageBlock().GetData())
+                    image->LoadFromBlock();
+
+                if (im->Ok())
+                {
+                    tempFilename = wxString::Format(wxT("%s/image%d.%s"), tempDir.c_str(), sm_fileCounter, ext.c_str());
+
+                    wxString f = wxFileNameFromPath(tempFilename);
+                    if (!Notify(_("Writing ") + f))
+                        return false;
+
+                    // If we re-enable this, don't forget to do normalization when comparing filenames
+                    // (since normalization may change the file).
+#if 0
+                    wxFileName fname(tempFilename);
+                    fname.Normalize(wxPATH_NORM_ALL);
+                    tempFilename = fname.GetFullPath();
+#endif
+
+                    // Need a new image to set an option (may be const)
+                    wxImage newImage = (*im);
+                    newImage.SetOption(wxT("quality"), GetImageQuality());
+                    newImage.SetOption(wxIMAGE_OPTION_PNG_BITDEPTH, 16);
+                    newImage.SaveFile(tempFilename, imageFormat);
+                }
+            }
+            else
+            {
+                tempFilename = wxString::Format(wxT("%s/image%d.%s"), tempDir.c_str(), sm_fileCounter, ext.c_str());
+
+                wxString f = wxFileNameFromPath(tempFilename);
+                if (!Notify(_("Writing ") + f))
+                    return false;
+
+                image->GetImageBlock().Write(tempFilename);
+            }
+
+            if (!tempFilename.IsEmpty())
+                m_imageLocations.Add(tempFilename);
+
+            // Hack - if no temp dir specified, must use full path since we don't know where the temp
+            // dir is. Otherwise, assume is local to HTML file.
+            if (GetTempDir().IsEmpty())
+            {
+                wxString p = wxFileSystem::FileNameToURL(tempFilename);
+
+                //if (GetFlags() & wxRICHTEXT_HANDLER_USE_CSS)
+                {
+                    // Needed for correct URLs in browsers
+                    if (p.Find(wxT("file:///")) == wxNOT_FOUND)
+                        p.Replace(wxT("file:/"), wxT("file:///"));
+                }
+
+#if 0
+                // Plain old wxHTML - convert back to file name it understands
+                if ((GetFlags() & wxRICHTEXT_HANDLER_USE_CSS) == 0)
+                {
+                    p.Replace(wxT("%25"), wxT("%"));
+                    p.Replace(wxT("%23"), wxT("#"));
+                    p.Replace(wxT("%3A"), wxT(":"));
+                }
+#endif
+
+                str << p;
+            }
+            else
+                str << wxFileNameFromPath(tempFilename);
+        }
+        else
+            str << wxT("file:?");
+
+        sm_fileCounter ++;
+    }
+    else // if (GetFlags() & wxRICHTEXT_HANDLER_SAVE_IMAGES_TO_BASE64) // this is implied
+#endif
+    {
+        wxRichTextImageBlock* imageBlock = & image->GetImageBlock();
+        wxRichTextImageBlock tempImageBlock;
+        int imageFormat = image->GetImageBlock().GetImageType();
+
+        if (convertToJPEG || resizeImage)
+        {
+            const wxImage *im = NULL;
+            if (imageToUse.Ok())
+                im = & imageToUse;
+            else
+                im = & image->GetImage();
+
+            if (convertToJPEG)
+            {
+                ext = wxT("jpg");
+                imageFormat = wxBITMAP_TYPE_JPEG;
+            }
+
+            if (im->Ok())
+            {
+                wxImage tempImage = (*im);
+                if (tempImageBlock.MakeImageBlock(tempImage, imageFormat, GetImageQuality()))
+                    imageBlock = & tempImageBlock;
+            }
+        }
+
+        str << wxT("data:");
+        str << GetMimeType(imageBlock->GetImageType());
+        str << wxT(";base64,");
+
+        wxChar* data = b64enc( imageBlock->GetData(), imageBlock->GetDataSize() );
+        str << data;
+
+        delete[] data;
+    }
+
+    str << wxT("\"/>");
+
+    return true;
+}
+
+long wxRichTextHTMLAdvHandler::PtToSize(long size)
+{
+    int i;
+    int len = m_fontSizeMapping.GetCount();
+    for (i = 0; i < len; i++)
+        if (size <= m_fontSizeMapping[i])
+            return i+1;
+    return 7;
+}
+
+// Converts from pt to em (relative to default size, lets say 12pt)
+double wxRichTextHTMLAdvHandler::PtToEm(long size)
+{
+    double em = double(size) / GetEmPointScaleFactor();
+    return em;
+}
+
+// Converts from em to pt
+long wxRichTextHTMLAdvHandler::EmToPt(double em)
+{
+    long pt = long(em * GetEmPointScaleFactor() + 0.5) ;
+    return pt;
+}
+
+// Converts from pt to em (relative to default size, lets say 12pt)
+double wxRichTextHTMLAdvHandler::EmToMM(double em)
+{
+    // Roughly 5 mm to an em
+    double mm = em / GetEmMMScaleFactor();
+    return mm;
+}
+
+// Splits number from units and returns a dimension in mm
+double wxRichTextHTMLAdvHandler::ParseDimension(const wxString& dim)
+{
+    wxString number;
+
+    // Not sure what this should be
+    double pixelsToMM = 0.1;
+    double ptToMM = 0.2;
+    double mm = 0.0;
+    int pos;
+    if ((pos = dim.Find(wxT("mm"))) != wxNOT_FOUND)
+    {
+        number = dim.Left(pos);
+        mm = DataUtilities::LocaleIndependentStringToDouble(number);
+    }
+    else if ((pos = dim.Find(wxT("cm"))) != wxNOT_FOUND)
+    {
+        number = dim.Left(pos);
+        mm = 10.0 * DataUtilities::LocaleIndependentStringToDouble(number);
+    }
+    else if ((pos = dim.Find(wxT("in"))) != wxNOT_FOUND)
+    {
+        number = dim.Left(pos);
+        mm = 25.4 * DataUtilities::LocaleIndependentStringToDouble(number);
+    }
+    else if ((pos = dim.Find(wxT("em"))) != wxNOT_FOUND)
+    {
+        number = dim.Left(pos);
+        mm = EmToMM(DataUtilities::LocaleIndependentStringToDouble(number));
+    }
+    else if ((pos = dim.Find(wxT("pt"))) != wxNOT_FOUND)
+    {
+        number = dim.Left(pos);
+        mm = ptToMM * DataUtilities::LocaleIndependentStringToDouble(number);
+    }
+    else if ((pos = dim.Find(wxT("px"))) != wxNOT_FOUND)
+    {
+        number = dim.Left(pos);
+        mm = pixelsToMM * DataUtilities::LocaleIndependentStringToDouble(number);
+    }
+    else
+    {
+        // Assume pixels
+        number = dim.Left(pos);
+        mm = pixelsToMM * DataUtilities::LocaleIndependentStringToDouble(number);
+    }
+
+    return mm;
+}
+
+wxString wxRichTextHTMLAdvHandler::SymbolicIndent(long indent)
+{
+    wxString in;
+    for(;indent > 0; indent -= 20)
+        in.Append( wxT("&nbsp;") );
+    return in;
+}
+
+const wxChar* wxRichTextHTMLAdvHandler::GetMimeType(int imageType)
+{
+    switch(imageType)
+    {
+    case wxBITMAP_TYPE_BMP:
+        return wxT("image/bmp");
+    case wxBITMAP_TYPE_TIF:
+        return wxT("image/tiff");
+    case wxBITMAP_TYPE_GIF:
+        return wxT("image/gif");
+    case wxBITMAP_TYPE_PNG:
+        return wxT("image/png");
+    case wxBITMAP_TYPE_JPEG:
+        return wxT("image/jpeg");
+    default:
+        return wxT("image/unknown");
+    }
+}
+
+// exim-style base64 encoder
+wxChar* wxRichTextHTMLAdvHandler::b64enc( unsigned char* input, size_t in_len )
+{
+    // elements of enc64 array must be 8 bit values
+    // otherwise encoder will fail
+    // hmmm.. Does wxT macro define a char as 16 bit value
+    // when compiling with UNICODE option?
+    static const wxChar enc64[] = wxT("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/");
+    wxChar* output = new wxChar[4*((in_len+2)/3)+1];
+    wxChar* p = output;
+
+    while( in_len-- > 0 )
+    {
+        register wxChar a, b;
+
+        a = *input++;
+
+        *p++ = enc64[ (a >> 2) & 0x3f ];
+
+        if( in_len-- == 0 )
+        {
+            *p++ = enc64[ (a << 4 ) & 0x30 ];
+            *p++ = '=';
+            *p++ = '=';
+            break;
+        }
+
+        b = *input++;
+
+        *p++ = enc64[(( a << 4 ) | ((b >> 4) &0xf )) & 0x3f];
+
+        if( in_len-- == 0 )
+        {
+            *p++ = enc64[ (b << 2) & 0x3f ];
+            *p++ = '=';
+            break;
+        }
+
+        a = *input++;
+
+        *p++ = enc64[ ((( b << 2 ) & 0x3f ) | ((a >> 6)& 0x3)) & 0x3f ];
+
+        *p++ = enc64[ a & 0x3f ];
+    }
+    *p = 0;
+
+    return output;
+}
+#endif
+// wxUSE_STREAMS
+
+/// Delete the in-memory or temporary files generated by the last operation
+bool wxRichTextHTMLAdvHandler::DeleteTemporaryImages()
+{
+    return DeleteTemporaryImages(GetFlags(), m_imageLocations);
+}
+
+/// Delete the in-memory or temporary files generated by the last operation
+bool wxRichTextHTMLAdvHandler::DeleteTemporaryImages(int flags, const wxArrayString& imageLocations)
+{
+    size_t i;
+    for (i = 0; i < imageLocations.GetCount(); i++)
+    {
+        wxString location = imageLocations[i];
+
+        if (flags & wxRICHTEXT_HANDLER_SAVE_IMAGES_TO_MEMORY)
+        {
+#if wxUSE_FILESYSTEM
+            wxMemoryFSHandler::RemoveFile(location);
+#endif
+        }
+        else if (flags & wxRICHTEXT_HANDLER_SAVE_IMAGES_TO_FILES)
+        {
+            if (wxFileExists(location))
+                wxRemoveFile(location);
+        }
+    }
+
+    return true;
+}
+
+// Write character attributes, if any
+bool wxRichTextHTMLAdvHandler::WriteCSSCharacterAttributes(wxRichTextStyleSheet* sheet, wxTextOutputStream& textStream, const wxRichTextAttr& attr, bool isParaStyle, const wxString& sep, int outerTextSize, bool isInlineStyle)
+{
+    if (attr.HasFontWeight() && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_FONT_WEIGHT))
+    {
+        wxString weight;
+        if (attr.GetFontWeight() == wxFONTWEIGHT_BOLD)
+            weight = wxT("bold");
+        else if (attr.GetFontWeight() == wxFONTWEIGHT_LIGHT)
+            weight = wxT("light");
+        else
+            weight = wxT("normal");
+        textStream << sep << wxT("font-weight: ") << weight << wxT(";");
+    }
+
+    wxString fontFamily;
+
+    // Unfortunately font family is missing in 2.8, so instantiate font and then get the family
+    // if (attr.HasFontFamily())
+    if (attr.HasFontFaceName() && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_FONT_FACE))
+    {
+        wxFontFamily tmp;
+        wxString subst = GetFontSubstitutor().Substitute(attr.GetFontFaceName(), & tmp);
+
+        // Parse possible comma-limited spec and add quotation marks
+        wxStringTokenizer tokenizer(subst, wxT(","));
+
+        wxString fam;
+        while (tokenizer.HasMoreTokens())
+        {
+            wxString token = tokenizer.GetNextToken();
+            token.Trim(true);token.Trim(false);
+
+            if (token[0] == wxT('\"') && token[token.Length()-1] == wxT('\"'))
+            {
+                token = token.Mid(1, token.Length()-2);
+            }
+
+            if (!token.IsEmpty())
+            {
+                if (isInlineStyle)
+                {
+                    // Don't cause a syntax error, at least, even if we break this family.
+                    token.Replace(wxT("'"), wxEmptyString);
+                    token = wxT("\'") + token + wxT("\'");
+                }
+                else
+                {
+                    token = wxT("\"") + token + wxT("\"");
+                }
+                if (tokenizer.HasMoreTokens())
+                    token += wxT(",");
+
+                fam += token;
+            }
+        }
+
+        fontFamily << fam;
+
+        wxTextAttrEx textAttr = attr;
+        wxFont font = textAttr.GetFont();
+
+        wxString genericFamily;
+
+        int genericFontFamily = font.GetFamily();
+
+        if (genericFontFamily == wxFONTFAMILY_DEFAULT)
+        {
+            wxString f = attr.GetFontFaceName();
+
+            // Try to guess a generic font family
+
+            if (f.Find(wxT("Roman")) != wxNOT_FOUND || f.Find(wxT("Times")) != wxNOT_FOUND)
+                genericFontFamily = wxFONTFAMILY_ROMAN;
+            else if (f.Find(wxT("Arial")) != wxNOT_FOUND || f.Find(wxT("Swiss")) != wxNOT_FOUND || f.Find(wxT("Helvetica")) != wxNOT_FOUND)
+                genericFontFamily = wxFONTFAMILY_SWISS;
+            else if (f.Find(wxT("Courier")) != wxNOT_FOUND || f.Find(wxT("Teletype")) != wxNOT_FOUND || f.Find(wxT("Typewriter")) != wxNOT_FOUND)
+                genericFontFamily = wxFONTFAMILY_TELETYPE;
+            else if (f.Find(wxT("Script")) != wxNOT_FOUND)
+                genericFontFamily = wxFONTFAMILY_DECORATIVE;
+        }
+
+        if (genericFontFamily == wxFONTFAMILY_SWISS)
+            genericFamily <<wxT("sans-serif");
+        else if (genericFontFamily == wxFONTFAMILY_ROMAN)
+            genericFamily << wxT("serif");
+        else if (genericFontFamily == wxFONTFAMILY_SCRIPT)
+            genericFamily << wxT("cursive");
+        else if (genericFontFamily == wxFONTFAMILY_DECORATIVE)
+            genericFamily << wxT("fantasy");
+        else if (genericFontFamily == wxFONTFAMILY_MODERN || genericFontFamily == wxFONTFAMILY_TELETYPE)
+            genericFamily << wxT("monospace");
+
+        if (!genericFamily.IsEmpty())
+            fontFamily << wxT(",") << genericFamily;
+    }
+
+    if (!fontFamily.IsEmpty())
+        textStream << sep << wxT("font-family: ") << fontFamily << wxT(";");
+
+    if (attr.HasFontItalic() && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_FONT_ITALIC))
+    {
+        wxString fontStyle;
+        if (attr.GetFontStyle() == wxFONTSTYLE_ITALIC)
+            fontStyle = wxT("italic");
+        else
+            fontStyle = wxT("normal");
+
+        textStream << sep << wxT("font-style: ") << fontStyle << wxT(";");
+    }
+
+    bool subOrSuper = (attr.GetTextEffects() & (wxTEXT_ATTR_EFFECT_SUPERSCRIPT|wxTEXT_ATTR_EFFECT_SUBSCRIPT)) &&
+        (GetAllowedCharacterAttributes() & (wxTEXT_ATTR_EFFECT_SUPERSCRIPT|wxTEXT_ATTR_EFFECT_SUBSCRIPT));
+
+    if ((subOrSuper || attr.HasFontSize()) && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_FONT_SIZE))
+    {
+        float thisEm = 1.0;
+        int thisPointSize = 12;
+        if (attr.HasFontSize())
+        {
+            thisEm = (float) PtToEm(attr.GetFontSize());
+            thisPointSize = attr.GetFontSize();
+        }
+
+        if (subOrSuper)
+        {
+            thisEm = thisEm * 0.75;
+            thisPointSize = (int) (double(thisPointSize) * 0.75);
+        }
+
+        if (isParaStyle)
+        {
+            // Also write 1.0em now since it makes a different (apparently default font size
+            // isn't the same as 1.0em)
+            //if (thisEm != 1.0)
+                textStream << sep << wxT("font-size: ") << wxString::Format(wxT("%.2f"), thisEm) << wxT("em;");
+        }
+        else
+        {
+            // This test (whether we know the outer, paragraph font size)
+            // means that when writing a CSS character style, any font
+            // size definition in it will be expressed in points, which is bad.
+            // However, when writing out actual text, we override the character class and
+            // use the 'style' parameter since at this point we know the outer text size,
+            // in the paragraph enclosing the span.
+            if (outerTextSize == -1)
+            {
+                // See comment above
+                //if (thisEm != 1.0)
+                {
+                    // If text span, can't use relative size again since it would multiple with the paragraph em size.
+                    textStream << sep << wxT("font-size: ") << wxString::Format(wxT("%d"), thisPointSize) << wxT("pt;");
+                }
+            }
+            else
+            {
+                // We can calculate the required text size
+                double outerEm = PtToEm(outerTextSize);
+                // See comment above
+                //if (outerEm != 0.0)
+                {
+                    double relativeEm = thisEm/outerEm;
+                    textStream << sep << wxT("font-size: ") << wxString::Format(wxT("%.2f"), (float) relativeEm) << wxT("em;");
+                }
+            }
+        }
+    }
+
+    if (attr.HasFontUnderlined() && attr.GetFontUnderlined() && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_FONT_UNDERLINE))
+        textStream << sep << wxT("text-decoration: underline;");
+
+    if (attr.HasTextEffects())
+    {
+        if ((attr.GetTextEffects() & (wxTEXT_ATTR_EFFECT_CAPITALS|wxTEXT_ATTR_EFFECT_SMALL_CAPITALS)) && (GetAllowedCharacterAttributes() & (wxTEXT_ATTR_EFFECT_CAPITALS|wxTEXT_ATTR_EFFECT_SMALL_CAPITALS)))
+            textStream << sep << wxT("text-transform: uppercase;");
+
+        if ((attr.GetTextEffects() & (wxTEXT_ATTR_EFFECT_STRIKETHROUGH|wxTEXT_ATTR_EFFECT_DOUBLE_STRIKETHROUGH)) && (GetAllowedCharacterAttributes() & (wxTEXT_ATTR_EFFECT_STRIKETHROUGH|wxTEXT_ATTR_EFFECT_DOUBLE_STRIKETHROUGH)))
+            textStream << sep << wxT("text-decoration: line-through;");
+
+        if ((attr.GetTextEffects() & wxTEXT_ATTR_EFFECT_SUPERSCRIPT) && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_EFFECT_SUPERSCRIPT))
+        {
+            /* TODO: could use
+	            position: relative;
+	            bottom: 0.5em;
+            */
+#if 0
+            // Stops messy line height alteration, but line height needs to be
+            // suitable. Unfortunately doesn't work in Adobe Digital Editions.
+            textStream << sep << wxT("position: relative; bottom: 0.5em;");
+#else
+            textStream << sep << wxT("vertical-align: super;");
+#endif
+        }
+        if ((attr.GetTextEffects() & wxTEXT_ATTR_EFFECT_SUBSCRIPT) && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_EFFECT_SUBSCRIPT))
+        {
+            /* TODO: could use
+	            position: relative;
+	            top: 0.3em;
+            */
+#if 0
+            // Stops messy line height alteration, but line height needs to be
+            // suitable. Unfortunately doesn't work in Adobe Digital Editions.
+            textStream << sep << wxT("position: relative; top: 0.3em;");
+#else
+            textStream << sep << wxT("vertical-align: sub;");
+#endif
+        }
+
+        if ((attr.GetTextEffects() & wxTEXT_ATTR_EFFECT_EMBOSS) && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_EFFECT_EMBOSS))
+            textStream << sep << wxT("font-effect: emboss;");
+        if ((attr.GetTextEffects() & wxTEXT_ATTR_EFFECT_ENGRAVE) && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_EFFECT_ENGRAVE))
+            textStream << sep << wxT("font-effect: engrave;");
+        if ((attr.GetTextEffects() & wxTEXT_ATTR_EFFECT_OUTLINE) && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_EFFECT_OUTLINE))
+            textStream << sep << wxT("font-effect: outline;");
+    }
+
+    if (attr.HasTextColour() && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_TEXT_COLOUR))
+    {
+        wxString colour(attr.GetTextColour().GetAsString(wxC2S_HTML_SYNTAX));
+        textStream << sep << wxT("color: ") << colour << wxT(";");
+    }
+
+    if (attr.HasBackgroundColour() && (GetAllowedCharacterAttributes() & wxTEXT_ATTR_BACKGROUND_COLOUR))
+    {
+        wxString colour(attr.GetBackgroundColour().GetAsString(wxC2S_HTML_SYNTAX));
+        textStream << sep << wxT("background-color: ") << colour << wxT(";");
+    }
+
+    return true;
+}
+
+// Write character attributes, if any
+bool wxRichTextHTMLAdvHandler::WriteCSSParagraphAttributes(wxRichTextStyleSheet* sheet, wxTextOutputStream& textStream, const wxRichTextAttr& attr, int flags, const wxString& sep, bool WXUNUSED(isInlineStyle))
+{
+    bool isListItemParagraph = attr.HasListStyleName();
+
+    // If this is being used to implement a list item style, we need to:
+    // (a) make indentation relative to the previous level
+    // (b) set the left padding to set the space between bullet and item.
+    wxRichTextListStyleDefinition* listDef = NULL;
+    if (isListItemParagraph)
+    {
+        listDef = sheet->FindListStyle(attr.GetListStyleName());
+    }
+
+    if (attr.HasAlignment() && (GetAllowedParagraphAttributes() & wxTEXT_ATTR_ALIGNMENT))
+    {
+        wxString alignment;
+        if (attr.GetAlignment() == wxTEXT_ALIGNMENT_CENTRE)
+            alignment = wxT("center");
+        else if (attr.GetAlignment() == wxTEXT_ALIGNMENT_RIGHT)
+            alignment = wxT("right");
+        else if (attr.GetAlignment() == wxTEXT_ALIGNMENT_JUSTIFIED)
+            alignment = wxT("justify");
+        else
+            alignment = wxT("left");
+
+        textStream << sep << wxT("text-align: ") << alignment << wxT(";");
+    }
+
+    float spacingBeforeMM = attr.GetParagraphSpacingBefore() / 10.0;
+
+    if (!attr.HasParagraphSpacingBefore())
+        spacingBeforeMM = 0.0;
+
+    if ((attr.HasParagraphSpacingBefore() || (flags & wxRICHTEXT_HANDLER_SPECIFY_DEFAULTS)) && (GetAllowedParagraphAttributes() & wxTEXT_ATTR_PARA_SPACING_BEFORE))
+    {
+        if (GetUseRelativeDimensions())
+            textStream << sep << wxString::Format(wxT("margin-top: %.2fem;"), float(spacingBeforeMM*GetEmMMScaleFactor()));
+        else
+            textStream << sep << wxString::Format(wxT("margin-top: %.2fmm;"), spacingBeforeMM);
+    }
+
+    float spacingAfterMM = attr.GetParagraphSpacingAfter() / 10.0;
+    if (!attr.HasParagraphSpacingAfter())
+        spacingAfterMM = 0.0;
+
+    if ((attr.HasParagraphSpacingAfter() || (flags & wxRICHTEXT_HANDLER_SPECIFY_DEFAULTS)) && (GetAllowedParagraphAttributes() & wxTEXT_ATTR_PARA_SPACING_AFTER))
+    {
+        if (GetUseRelativeDimensions())
+            textStream << sep << wxString::Format(wxT("margin-bottom: %.2fem;"), float(spacingAfterMM*GetEmMMScaleFactor()));
+        else
+            textStream << sep << wxString::Format(wxT("margin-bottom: %.2fmm;"), spacingAfterMM);
+    }
+
+    float indentLeftMM = (attr.GetLeftIndent() + attr.GetLeftSubIndent())/10.0;
+    if (!attr.HasLeftIndent())
+        indentLeftMM = 0.0;
+
+    if (listDef && attr.HasOutlineLevel())
+    {
+        // For a list item, the indent must be relative to the previous level.
+        int indent = 0;
+        int padding = 0;
+
+        wxRichTextAttr* levelAttr = listDef->GetLevelAttributes(attr.GetOutlineLevel());
+        if (attr.GetOutlineLevel() > 0)
+        {
+            wxRichTextAttr* previousLevelAttr = listDef->GetLevelAttributes(attr.GetOutlineLevel()-1);
+            if (previousLevelAttr && levelAttr)
+            {
+                // The indent is relative to the previous level.
+                // Don't add the subindent, because in a CSS list we use indent for the space up to the bullet, then
+                // left padding for the space up to the actual text.
+                indent = levelAttr->GetLeftIndent() - previousLevelAttr->GetLeftIndent();
+            }
+        }
+        else if (levelAttr)
+        {
+            indent = levelAttr->GetLeftIndent();
+        }
+
+        if (levelAttr)
+            padding = levelAttr->GetLeftSubIndent();
+
+        // Because browsers have space for a bullet which you can't set, we need
+        // to reduce the padding and increase the left margin to compensate.
+        padding -= m_estimatedBulletWidth;
+        indent += m_estimatedBulletWidth;
+
+        indentLeftMM = float(indent)/10.0;
+
+        float paddingMM = float(padding)/10.0;
+
+        /*
+        Model for margin and padding in a list item:
+
+              |   *  |    text
+
+                     <   > padding
+              <      > left margin
+                  <  > distance from bullet to left edge - can't easily be changed
+
+        Note: in ADE, the text is drawn at the same place but the bullet is drawn
+        to the left of the text, not to the left to the padding. But since the bullet
+        spacing is normally quite small, the difference should not normally be
+        noticeable.
+        */
+
+        // padding-left is the spacing from the right of the bullet to the left of the margin,
+        // when the style is being used for a <li> item.
+        if (paddingMM > 0)
+        {
+            if (GetUseRelativeDimensions())
+                textStream << sep << wxString::Format(wxT("padding-left: %.2fem;"), float(paddingMM*GetEmMMScaleFactor()));
+            else
+                textStream << sep << wxString::Format(wxT("padding-left: %.2fmm;"), paddingMM);
+        }
+    }
+
+    if ((attr.HasLeftIndent() || isListItemParagraph || (flags & wxRICHTEXT_HANDLER_SPECIFY_DEFAULTS)) && (GetAllowedParagraphAttributes() & wxTEXT_ATTR_LEFT_INDENT))
+    {
+        // On Kindle hardware, when writing list paragraph, margin-left causes vertical space to be added, bizarrely,
+        // so don't write this attribute for a list paragraph.
+        if (!isListItemParagraph || (GetFlags() & wxRICHTEXT_HANDLER_MOBIPOCKET) == 0)
+        {
+            if (GetUseRelativeDimensions())
+                textStream << sep << wxString::Format(wxT("margin-left: %.2fem;"), float(indentLeftMM*GetEmMMScaleFactor()));
+            else
+                textStream << sep << wxString::Format(wxT("margin-left: %.2fmm;"), indentLeftMM);
+        }
+    }
+
+    float indentRightMM = attr.GetRightIndent()/10.0;
+    if (!attr.HasRightIndent())
+        indentRightMM = 0.0;
+
+    if (((attr.HasRightIndent() && (indentRightMM > 0.0)) || (flags & wxRICHTEXT_HANDLER_SPECIFY_DEFAULTS)) && (GetAllowedParagraphAttributes() & wxTEXT_ATTR_RIGHT_INDENT))
+    {
+        if (GetUseRelativeDimensions())
+            textStream << sep << wxString::Format(wxT("margin-right: %.2fem;"), float(indentRightMM*GetEmMMScaleFactor()));
+        else
+            textStream << sep << wxString::Format(wxT("margin-right: %.2fmm;"), indentRightMM);
+    }
+
+    // First line indentation
+    float firstLineIndentMM = - attr.GetLeftSubIndent() / 10.0;
+    if (!attr.HasLeftIndent())
+        firstLineIndentMM = 0.0;
+
+    if ((attr.HasLeftIndent() || (flags & wxRICHTEXT_HANDLER_SPECIFY_DEFAULTS)) && (GetAllowedParagraphAttributes() & wxTEXT_ATTR_LEFT_INDENT))
+    {
+        if (GetUseRelativeDimensions())
+            textStream << sep << wxString::Format(wxT("text-indent: %.2fem;"), float(firstLineIndentMM*GetEmMMScaleFactor()));
+        else
+            textStream << sep << wxString::Format(wxT("text-indent: %.2fmm;"), firstLineIndentMM);
+    }
+
+    if (GetAllowedParagraphAttributes() & wxTEXT_ATTR_LINE_SPACING)
+    {
+        // Note that 100% line spacing doesn't look good on iBooks.
+#if 0
+        if (!attr.HasLineSpacing() && (flags & wxRICHTEXT_HANDLER_SPECIFY_DEFAULTS))
+        {
+            textStream << sep << wxString::Format(wxT("line-height: 100%%;"));
+        }
+        else
+#endif
+        if (attr.HasLineSpacing() && attr.GetLineSpacing() != 10)
+        {
+            textStream << sep << wxString::Format(wxT("line-height: %.2f%%;"), float(attr.GetLineSpacing())*10.0);
+        }
+    }
+
+    return true;
+}
+
+// Write a CSS file with the given styles
+bool wxRichTextHTMLAdvHandler::WriteCSS(wxTextOutputStream& textStream, wxRichTextStyleSheet* sheet)
+{
+    if (sheet->GetDescription().Find(wxT("|")) != wxNOT_FOUND)
+        textStream << sheet->GetDescription().AfterLast(wxT('|')) << wxT("\n");
+
+    textStream << wxT("ul, ol { margin:0em; padding:0em; }\n\n");
+
+    size_t i;
+    for (i = 0; i < sheet->GetParagraphStyleCount(); i++)
+    {
+        wxRichTextParagraphStyleDefinition* def = sheet->GetParagraphStyle(i);
+
+        wxString descr = def->GetDescription();
+        wxString customCSS;
+        if (descr.Find(wxT("|")) != wxNOT_FOUND)
+            customCSS = descr.AfterLast(wxT('|'));
+
+        if (!customCSS.IsEmpty())
+            textStream << customCSS << wxT("\n");
+        else
+        {
+            wxRichTextAttr attr = def->GetStyleMergedWithBase(sheet);
+
+            wxString name = RichTextStyleToHTMLStyleName(def->GetName(), wxT("P_"));
+
+            textStream << wxT(".") << name << wxT(" {");
+
+            WriteCSSCharacterAttributes(sheet, textStream, attr, true);
+            WriteCSSParagraphAttributes(sheet, textStream, attr, GetFlags());
+
+            textStream << wxT("\n}\n\n");
+        }
+    }
+
+#if 0
+    for (i = 0; i < sheet->GetListStyleCount(); i++)
+    {
+        wxRichTextListStyleDefinition* def = sheet->GetListStyle(i);
+
+        wxString descr = def->GetDescription();
+        wxString customCSS;
+        if (descr.Find(wxT("|")) != wxNOT_FOUND)
+            customCSS = descr.AfterLast(wxT('|'));
+
+        if (!customCSS.IsEmpty())
+            textStream << customCSS << wxT("\n");
+        else
+        {
+            wxRichTextAttr attr = def->GetStyleMergedWithBase(sheet);
+
+            wxString name = RichTextStyleToHTMLStyleName(def->GetName(), wxT("P_"));
+
+            textStream << wxT(".") << name << wxT(" {");
+
+            // Write the type of list
+            wxString listStyle, tag;
+            TypeOfList(attr, tag, listStyle);
+            if (!listStyle.IsEmpty())
+            {
+                textStream << wxT("\n") << listStyle;
+            }
+
+            WriteCSSCharacterAttributes(textStream, attr, true);
+            WriteCSSParagraphAttributes(textStream, attr, GetFlags());
+
+            textStream << wxT("\n}\n\n");
+        }
+    }
+#endif
+
+    for (i = 0; i < sheet->GetCharacterStyleCount(); i++)
+    {
+        wxRichTextCharacterStyleDefinition* def = sheet->GetCharacterStyle(i);
+
+        wxString descr = def->GetDescription();
+        wxString customCSS;
+        if (descr.Find(wxT("|")) != wxNOT_FOUND)
+            customCSS = descr.AfterLast(wxT('|'));
+
+        if (!customCSS.IsEmpty())
+            textStream << customCSS << wxT("\n");
+        else
+        {
+            wxRichTextAttr attr = def->GetStyleMergedWithBase(sheet);
+
+            wxString name = RichTextStyleToHTMLStyleName(def->GetName(), wxT("C_"));
+
+            textStream << wxT(".") << name << wxT(" {");
+
+            WriteCSSCharacterAttributes(sheet, textStream, attr, false);
+
+            textStream << wxT("\n}\n\n");
+        }
+    }
+
+    return true;
+}
+
+// Get the CSS for a paragraph definition (paragraph and character attributes)
+wxString wxRichTextHTMLAdvHandler::GetCSSForParagraphStyle(wxRichTextParagraphStyleDefinition* def, wxRichTextStyleSheet* sheet)
+{
+    wxString str;
+
+    {
+        wxStringOutputStream strStream(& str);
+        wxTextOutputStream stream(strStream);
+
+        wxRichTextAttr attr = def->GetStyleMergedWithBase(sheet);
+
+        wxString name = RichTextStyleToHTMLStyleName(def->GetName(), wxT("P_"));
+
+        stream << wxT(".") << name << wxT(" {");
+
+        WriteCSSCharacterAttributes(sheet, stream, attr, true);
+        WriteCSSParagraphAttributes(sheet, stream, attr);
+
+        stream << wxT("\n}\n");
+    }
+
+    return str;
+}
+
+// Get the CSS for a character definition (character attributes)
+wxString wxRichTextHTMLAdvHandler::GetCSSForCharacterStyle(wxRichTextCharacterStyleDefinition* def, wxRichTextStyleSheet* sheet)
+{
+    wxString str;
+
+    {
+        wxStringOutputStream strStream(& str);
+        wxTextOutputStream stream(strStream);
+
+        wxRichTextAttr attr = def->GetStyleMergedWithBase(sheet);
+
+        wxString name = RichTextStyleToHTMLStyleName(def->GetName(), wxT("C_"));
+
+        stream << wxT(".") << name << wxT(" {");
+
+        WriteCSSCharacterAttributes(sheet, stream, attr, false);
+
+        stream << wxT("\n}\n");
+    }
+
+    return str;
+}
+
+// HTML style to rich text style
+wxString wxRichTextHTMLAdvHandler::HTMLStyleToRichTextStyleName(const wxString& htmlStyle, const wxString& prefix)
+{
+    wxString richTextStyle = htmlStyle;
+    if (htmlStyle.Find(prefix) == 0)
+        richTextStyle = richTextStyle.Mid(prefix.Length());
+
+    richTextStyle.Replace(wxT("_And_"), wxT("+"));
+
+    richTextStyle.Replace(wxT("_COMMA_"),       wxT(","));
+    richTextStyle.Replace(wxT("_STOP_"),        wxT("."));
+    richTextStyle.Replace(wxT("_SEMICOLON_"),   wxT(";"));
+    richTextStyle.Replace(wxT("_COLON_"),       wxT(":"));
+    richTextStyle.Replace(wxT("_HASH_"),        wxT("#"));
+    richTextStyle.Replace(wxT("_OPENPAR_"),    wxT("("));
+    richTextStyle.Replace(wxT("_CLOSEPAR_"),   wxT(")"));
+    richTextStyle.Replace(wxT("_OPENSQ_"),      wxT("["));
+    richTextStyle.Replace(wxT("_CLOSESQ_"),     wxT("]"));
+    richTextStyle.Replace(wxT("_OPENCURLY_"),   wxT("{"));
+    richTextStyle.Replace(wxT("_OPENCURLY_"),   wxT("}"));
+    richTextStyle.Replace(wxT("_PIPE_"),        wxT("|"));
+    richTextStyle.Replace(wxT("_PERCENT_"),     wxT("%"));
+    richTextStyle.Replace(wxT("_STAR_"),        wxT("*"));
+    richTextStyle.Replace(wxT("_DOLLAR_"),      wxT("$"));
+    richTextStyle.Replace(wxT("_AMPERSAND_"),   wxT("&"));
+    richTextStyle.Replace(wxT("_DOUBLEQUOTE_"), wxT("\""));
+    richTextStyle.Replace(wxT("_SINGLEQUOTE_"), wxT("'"));
+    richTextStyle.Replace(wxT("_SLASH_"),       wxT("/"));
+    richTextStyle.Replace(wxT("_BACKSLASH_"),   wxT("\\"));
+    richTextStyle.Replace(wxT("_AT_"),          wxT("@"));
+    richTextStyle.Replace(wxT("_TILDE_"),       wxT("~"));
+    richTextStyle.Replace(wxT("_LT_"),          wxT("<"));
+    richTextStyle.Replace(wxT("_GT_"),          wxT(">"));
+    richTextStyle.Replace(wxT("_QUERY_"),       wxT("?"));
+    richTextStyle.Replace(wxT("_EXCLAMATION_"), wxT("!"));
+
+    richTextStyle.Replace(wxT("_"),             wxT(" "));
+    return richTextStyle;
+}
+
+// Rich text style to HTML style name
+wxString wxRichTextHTMLAdvHandler::RichTextStyleToHTMLStyleName(const wxString& richTextStyle, const wxString& prefix)
+{
+    wxString htmlStyle = prefix + richTextStyle;
+    htmlStyle.Replace(wxT(" "), wxT("_"));
+    htmlStyle.Replace(wxT("+"), wxT("_And_"));
+    htmlStyle.Replace(wxT(","), wxT("_COMMA_"));
+    htmlStyle.Replace(wxT("."), wxT("_STOP_"));
+    htmlStyle.Replace(wxT(";"), wxT("_SEMICOLON_"));
+    htmlStyle.Replace(wxT(":"), wxT("_COLON_"));
+    htmlStyle.Replace(wxT("#"), wxT("_HASH_"));
+    htmlStyle.Replace(wxT("("), wxT("_OPENPAR_"));
+    htmlStyle.Replace(wxT(")"), wxT("_CLOSEPAR_"));
+    htmlStyle.Replace(wxT("["), wxT("_OPENSQ_"));
+    htmlStyle.Replace(wxT("]"), wxT("_CLOSESQ_"));
+    htmlStyle.Replace(wxT("{"), wxT("_OPENCURLY_"));
+    htmlStyle.Replace(wxT("}"), wxT("_CLOSECURLY_"));
+    htmlStyle.Replace(wxT("|"), wxT("_PIPE_"));
+    htmlStyle.Replace(wxT("%"), wxT("_PERCENT_"));
+    htmlStyle.Replace(wxT("*"), wxT("_STAR_"));
+    htmlStyle.Replace(wxT("$"), wxT("_DOLLAR_"));
+    htmlStyle.Replace(wxT("&"), wxT("_AMPERSAND_"));
+    htmlStyle.Replace(wxT("\""), wxT("_DOUBLEQUOTE_"));
+    htmlStyle.Replace(wxT("'"), wxT("_SINGLEQUOTE_"));
+    htmlStyle.Replace(wxT("/"), wxT("_SLASH_"));
+    htmlStyle.Replace(wxT("\\"), wxT("_BACKSLASH_"));
+    htmlStyle.Replace(wxT("@"), wxT("_AT_"));
+    htmlStyle.Replace(wxT("~"), wxT("_TILDE_"));
+    htmlStyle.Replace(wxT("<"), wxT("_LT_"));
+    htmlStyle.Replace(wxT(">"), wxT("_GT_"));
+    htmlStyle.Replace(wxT("?"), wxT("_QUERY_"));
+    htmlStyle.Replace(wxT("!"), wxT("_EXCLAMATION_"));
+    return htmlStyle;
+}
+
+// Parse Heading 1 -> h1 etc
+bool wxRichTextHTMLAdvHandler::IsHeadingStyle(const wxString& styleName, int& headingLevel)
+{
+    wxString headingStr(wxT("Heading "));
+    wxString styleName2(styleName);
+    if (styleName2.Find(wxT("+")) != wxNOT_FOUND)
+    {
+        styleName2 = styleName2.BeforeFirst(wxT('+'));
+        styleName2.Trim(true);
+        styleName2.Trim(false);
+    }
+    int pos = styleName2.Find(headingStr);
+    if (pos != wxNOT_FOUND)
+    {
+        wxString levelStr = styleName2.Mid(pos + headingStr.Length());
+        long levelLong = 0;
+        if (levelStr.ToLong(& levelLong))
+        {
+            headingLevel = (int) levelLong;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+#if wxRICHTEXT_HANDLER_PARSE_CSS
+// Process any style tags or CSS links in the document
+bool wxRichTextHTMLAdvHandler::ProcessCSS(wxSimpleHtmlParser& parser)
+{
+    ProcessCSSParseStyles(parser);
+    ProcessCSSTranslateStyles();
+
+    return true;
+}
+
+// Parse the styles
+bool wxRichTextHTMLAdvHandler::ProcessCSSParseStyles(wxSimpleHtmlParser& parser)
+{
+    wxSimpleHtmlTag* tag = parser.GetTopLevelTag()->GetChildren();
+    while (tag)
+    {
+        if (tag->NameIs(wxT("style")))
+        {
+            wxString style;
+            wxSimpleHtmlTag* t = tag->GetNext();
+            while (t && !(t->NameIs(wxT("style")) && t->IsClose()))
+            {
+                if (t->GetType() == wxSimpleHtmlTag_Text)
+                {
+                    style += t->GetText();
+                }
+
+                t = t->GetNext();
+            }
+
+            ParseStyleDefinitions(style);
+        }
+        else if (tag->NameIs(wxT("link")))
+        {
+            wxString rel, styleType, href;
+            tag->GetAttributeValue(rel, wxT("rel"));
+            tag->GetAttributeValue(styleType, wxT("type"));
+            tag->GetAttributeValue(href, wxT("href"));
+
+            if (rel == wxT("stylesheet") && styleType == wxT("text/css"))
+            {
+                // load href and parse
+                size_t i;
+                for (i = 0; i < m_searchPaths.GetCount(); i++)
+                {
+                    wxString fullPath = FileUtilities::AppendPaths(m_searchPaths[i], href);
+                    if (wxFileExists(fullPath))
+                    {
+                        wxString encoding = wxT("UTF-8");
+                        bool success = false;
+
+                        wxMBConv* conv = NULL;
+                        if (encoding.IsEmpty())
+                            conv = & wxConvUTF8;
+                        else
+                            conv = new wxCSConv(encoding);
+
+                        wxString text;
+                        {
+                            wxFFileInputStream stream(fullPath);
+                            wxTextInputStream textStream(stream, wxT("\t"), * conv);
+
+                            wxString line;
+
+                            while (!stream.Eof())
+                            {
+                                line = textStream.ReadLine();
+
+                                text += line;
+                                text += wxT("\n");
+                            }
+                        }
+
+                        if (!encoding.IsEmpty())
+                            delete conv;
+
+                        ParseStyleDefinitions(text);
+                    }
+                }
+            }
+        }
+
+        tag = tag->GetNext();
+    }
+
+    return true;
+}
+
+// Translate the relevant CSS styles to wxRTC styles
+bool wxRichTextHTMLAdvHandler::ProcessCSSTranslateStyles()
+{
+    // TODO: add new styles (preceded by a dot) and
+    // process definitions for e.g. h1, body
+
+    if (m_cssStyleSheet)
+    {
+        wxSimpleHtmlStyle* style = m_cssStyleSheet->GetChildren();
+        while (style)
+        {
+            wxString name = style->GetName();
+
+            wxSimpleHtmlSelector selector(name);
+            int i;
+            for (i = 0; i < selector.GetSelectorCount(); i++)
+            {
+                selector.Parse(i);
+
+                if (selector.IsNewDefinition())
+                {
+                    wxString className = selector.GetClassName();
+                    wxRichTextAttr attr;
+
+                    if (ConvertCSSToRichTextAttr(*style, attr) && (attr.GetFlags() != 0))
+                    {
+                        // TODO: determine from use context whether this is
+                        // a paragraph or character style.
+                        // Keep lists of classes encountered at paragraph
+                        // and span level.
+                        if (m_paraClassesEncountered.Index(className) != wxNOT_FOUND)
+                        {
+                        }
+                        else if (m_charClassesEncountered.Index(className) != wxNOT_FOUND)
+                        {
+                        }
+                        else
+                        {
+                            // TODO
+                            // If paragraph attributes, make it a paragraph style, otherwise
+                            // make it character style
+                        }
+                    }
+                }
+                else
+                {
+                    Log(wxString::Format(wxT("Ignoring complex style %s."), name.c_str()));
+                }
+            }
+
+            style = style->GetNext();
+        }
+    }
+
+    return true;
+}
+
+
+// Parse a string containing style definitions
+bool wxRichTextHTMLAdvHandler::ParseStyleDefinitions(const wxString& styles)
+{
+    if (!m_cssStyleSheet)
+        m_cssStyleSheet = new wxSimpleHtmlStyleSheet(wxT("StyleSheet"));
+    return m_cssStyleSheet->ParseStyleDefinitions(styles);
+}
+
+// styleName will receive the style name of this paragraph, which
+// may be the original class, or it may be an auto style.
+// !!!TODO!!! If we have an ovveride name, it means we really want this style
+// to have this name. So, make an automatic style anyway even if we don't
+// have an ad-hoc style attribute.
+// Or, we have some other convention for determining a heading.
+// E.g. outline attribute. This can't be edited currently, unfortunately,
+// if I remember right. Actually, yes, it can.
+// So let's say, IF there's a Heading N, OR there's an outline level,
+// we assuming it's a heading.
+bool wxRichTextHTMLAdvHandler::ProcessElementStyle(wxSimpleHtmlTag* tag, int styleType,
+                                                   const wxString& baseStyleName, const wxString& overrideStyleName, wxString& styleName,
+                                                   wxRichTextStyleSheet* sheet, wxAutomaticStylesHelper& helper)
+{
+    wxString styleValue, className;
+    tag->GetAttributeValue(className, wxT("classs"));
+    tag->GetAttributeValue(styleValue, wxT("style"));
+
+    wxString baseStyle = baseStyleName;
+    if (!className.IsEmpty())
+        baseStyle = className;
+
+    styleName = className;
+
+    if (!styleValue.IsEmpty())
+    {
+        wxSimpleHtmlStyleSheet styleParser;
+        wxSimpleHtmlStyle style(wxT("anonymous"), wxSimpleHtmlTag_Style);
+        if (styleParser.ParseInlineStyle(& style, styleValue))
+        {
+            // Make an automatic style out of this style,
+            // and assign the style name to this paragraph.
+            // If we already have a class name, it becomes the parent
+            // of the auto style.
+
+            wxRichTextAttr attr;
+
+            if (ConvertCSSToRichTextAttr(style, attr) && attr.GetFlags() != 0)
+            {
+                if (styleType == wxTEXT_ATTR_PARAGRAPH_STYLE_NAME)
+                {
+                    if (baseStyle.IsEmpty())
+                        baseStyle = wxT("Normal");
+
+                    bool createdNewStyle = false;
+                    wxRichTextParagraphStyleDefinition* def =
+                        helper.FindOrCreateAutoParagraphStyle(sheet, attr, baseStyle, createdNewStyle, overrideStyleName);
+                    if (def)
+                    {
+                        attr.SetParagraphStyleName(def->GetName());
+
+                        styleName = def->GetName();
+                    }
+                }
+                else if (styleType == wxTEXT_ATTR_CHARACTER_STYLE_NAME)
+                {
+                    bool createdNewStyle = false;
+                    wxRichTextCharacterStyleDefinition* def =
+                        helper.FindOrCreateAutoCharacterStyle(sheet, attr, baseStyle, createdNewStyle, overrideStyleName);
+                    if (def)
+                    {
+                        attr.SetCharacterStyleName(def->GetName());
+
+                        styleName = def->GetName();
+                    }
+                }
+            }
+        }
+    }
+    return !styleName.IsEmpty();
+}
+
+// Convert a CSS style definition to a wxRichTextAttr
+bool wxRichTextHTMLAdvHandler::ConvertCSSToRichTextAttr(wxSimpleHtmlStyle& style, wxRichTextAttr& richAttr)
+{
+    // First deal with values that need to be handled simultaneously
+    wxSimpleHtmlAttribute* leftMarginAttr = style.FindAttribute(wxT("margin-left"));
+    wxSimpleHtmlAttribute* indentAttr = style.FindAttribute(wxT("text-indent"));
+    if (leftMarginAttr || indentAttr)
+    {
+        long leftIndent = 0;
+        long firstLineIndent = 0;
+        if (leftMarginAttr)
+            leftIndent = ParseDimension(leftMarginAttr->GetValue()) * 10.0;
+        if (indentAttr)
+            firstLineIndent = ParseDimension(indentAttr->GetValue()) * 10.0;
+        richAttr.SetLeftIndent(leftIndent + firstLineIndent, - firstLineIndent);
+    }
+
+    wxSimpleHtmlAttribute* attr = style.GetFirstAttribute();
+    wxString name;
+    wxString value;
+    while (attr)
+    {
+        name = attr->GetName();
+        value = attr->GetValue();
+
+        if (name == wxT("margin-left") || name == wxT("text-indent"))
+        {
+            // Dealt with before the loop
+        }
+        else if (name == wxT("margin-right"))
+        {
+            richAttr.SetRightIndent(ParseDimension(value) * 10.0);
+        }
+        else if (name == wxT("margin-top"))
+        {
+            richAttr.SetParagraphSpacingBefore(ParseDimension(value) * 10.0);
+        }
+        else if (name == wxT("margin-bottom"))
+        {
+            richAttr.SetParagraphSpacingAfter(ParseDimension(value) * 10.0);
+        }
+        else if (name == wxT("text-align"))
+        {
+            if (value == wxT("center"))
+                richAttr.SetAlignment(wxTEXT_ALIGNMENT_CENTRE);
+            else if (value == wxT("left"))
+                richAttr.SetAlignment(wxTEXT_ALIGNMENT_LEFT);
+            else if (value == wxT("right"))
+                richAttr.SetAlignment(wxTEXT_ALIGNMENT_RIGHT);
+            else if (value == wxT("justify"))
+                richAttr.SetAlignment(wxTEXT_ALIGNMENT_JUSTIFIED);
+        }
+        else if (name == wxT("line-height"))
+        {
+            if (value == wxT("normal"))
+            {
+            }
+            else if (value.Find(wxT("%")) != wxNOT_FOUND)
+            {
+                long v = long(DataUtilities::LocaleIndependentStringToDouble(value.BeforeFirst(wxT('%'))) / 10.0);
+                if (v != 0)
+                    richAttr.SetLineSpacing(v);
+            }
+            // TODO: percentage in dimensions??
+        }
+        else if (name == wxT("font-weight"))
+        {
+            if (value == wxT("bold"))
+                richAttr.SetFontWeight(wxFONTWEIGHT_BOLD);
+            else if (value == wxT("light"))
+                richAttr.SetFontWeight(wxFONTWEIGHT_LIGHT);
+            else if (value == wxT("normal"))
+                richAttr.SetFontWeight(wxFONTWEIGHT_NORMAL);
+            else if (value == wxT("bolder"))
+                richAttr.SetFontWeight(wxFONTWEIGHT_BOLD);
+            else if (value == wxT("lighter"))
+                richAttr.SetFontWeight(wxFONTWEIGHT_LIGHT);
+            else if (value == wxT("inherit"))
+            {
+            }
+            else
+            {
+                // 100 - 900
+            }
+        }
+        else if (name == wxT("font-style"))
+        {
+            if (value == wxT("italic"))
+                richAttr.SetFontStyle(wxFONTSTYLE_ITALIC);
+            else if (value == wxT("oblique"))
+                richAttr.SetFontStyle(wxFONTSTYLE_SLANT);
+            else if (value == wxT("normal"))
+                richAttr.SetFontStyle(wxFONTSTYLE_NORMAL);
+            else if (value == wxT("inherit"))
+            {
+            }
+        }
+        else if (name == wxT("font-family"))
+        {
+            wxArrayString families = DataUtilities::StringToArray(value, wxT(","));
+            size_t i;
+            for (i = 0; i < families.GetCount(); i++)
+            {
+                wxString family = families[i];
+                family.Trim(true); family.Trim(false);
+
+                if (!family.IsEmpty() && family[0] == wxT('\'') || family[0] == wxT('"'))
+                    family = family.Mid(1);
+                if (!family.IsEmpty() && family[family.Length()-1] == wxT('\'') || family[family.Length()-1] == wxT('"'))
+                    family = family.Mid(0, family.Length()-1);
+
+                if (family == wxT("inherit"))
+                {
+                }
+#if wxCHECK_VERSION(2,9,0)
+                else if (family == wxT("sans-serif"))
+                    richAttr.SetFontFamily(wxFONTFAMILY_SWISS);
+                else if (family == wxT("serif"))
+                    richAttr.SetFontFamily(wxFONTFAMILY_ROMAN);
+                else if (family == wxT("cursive"))
+                    richAttr.SetFontFamily(wxFONTFAMILY_SCRIPT);
+                else if (family == wxT("fantasy"))
+                    richAttr.SetFontFamily(wxFONTFAMILY_DECORATIVE);
+                else if (family == wxT("monospace"))
+                    richAttr.SetFontFamily(wxFONTFAMILY_MODERN);
+                else
+#endif
+
+                {
+                    wxFontFamily fontFamily = wxFONTFAMILY_DEFAULT;
+                    wxString facename = m_fontSubstitutor.Substitute(family, & fontFamily);
+
+#if wxCHECK_VERSION(2,9,0)
+                    if (!richAttr.HasFontFamily() && fontFamily != wxFONTFAMILY_DEFAULT)
+                        richAttr.SetFontFamily(fontFamily);
+#endif
+
+                    richAttr.SetFontFaceName(facename);
+                }
+            }
+        }
+        else if (name == wxT("font-size"))
+        {
+            int pos;
+            // Very approximate mappings from names to actual sizes. Doesn't take into account
+            // elements higher in the hierarchy.
+            if (value == wxT("xx-small"))
+            {
+                richAttr.SetFontSize(5);
+            }
+            else if (value == wxT("x-small"))
+            {
+                richAttr.SetFontSize(8);
+            }
+            else if (value == wxT("small"))
+            {
+                richAttr.SetFontSize(10);
+            }
+            else if (value == wxT("medium"))
+            {
+                richAttr.SetFontSize(12);
+            }
+            else if (value == wxT("large"))
+            {
+                richAttr.SetFontSize(14);
+            }
+            else if (value == wxT("x-large"))
+            {
+                richAttr.SetFontSize(16);
+            }
+            else if (value == wxT("xx-large"))
+            {
+                richAttr.SetFontSize(18);
+            }
+            else if (value == wxT("smaller"))
+            {
+                richAttr.SetFontSize(10);
+            }
+            else if (value == wxT("larger"))
+            {
+                richAttr.SetFontSize(14);
+            }
+            else if (value == wxT("inherit"))
+            {
+            }
+            else if ((pos = value.Find(wxT("em"))) != wxNOT_FOUND)
+            {
+                richAttr.SetFontSize(EmToPt(DataUtilities::LocaleIndependentStringToDouble(value.Mid(0, pos))));
+            }
+            else if ((pos = value.Find(wxT("pt"))) != wxNOT_FOUND)
+            {
+                richAttr.SetFontSize((long) DataUtilities::LocaleIndependentStringToDouble(value.Mid(0, pos)));
+            }
+            else if ((pos = value.Find(wxT("px"))) != wxNOT_FOUND)
+            {
+                Log(wxString::Format(wxT("Ignoring font size in pixels: %s"), value.c_str()));
+            }
+            else if ((pos = value.Find(wxT("mm"))) != wxNOT_FOUND)
+            {
+                Log(wxString::Format(wxT("Ignoring font size in mm: %s"), value.c_str()));
+            }
+            else if ((pos = value.Find(wxT("cm"))) != wxNOT_FOUND)
+            {
+                Log(wxString::Format(wxT("Ignoring font size in cm: %s"), value.c_str()));
+            }
+            else if ((pos = value.Find(wxT("in"))) != wxNOT_FOUND)
+            {
+                Log(wxString::Format(wxT("Ignoring font size in inches: %s"), value.c_str()));
+            }
+            else if ((pos = value.Find(wxT("%"))) != wxNOT_FOUND)
+            {
+                Log(wxString::Format(wxT("Ignoring font size in percent: %s"), value.c_str()));
+            }
+            else
+            {
+                Log(wxString::Format(wxT("Ignoring font size in unrecognised units: %s"), value.c_str()));
+            }
+        }
+        else if (name == wxT("text-decoration"))
+        {
+            wxArrayString decors = DataUtilities::StringToArray(value, wxT(","));
+            int effects = 0;
+
+            size_t i;
+            for (i = 0; i < decors.GetCount(); i++)
+            {
+                wxString decor = decors[i];
+                decor.Trim(true); decor.Trim(false);
+
+                if (decor == wxT("underline"))
+                    richAttr.SetFontUnderlined(true);
+                else if (decor == wxT("line-through"))
+                    effects |= wxTEXT_ATTR_EFFECT_STRIKETHROUGH;
+                else if (decor == wxT("none"))
+                {
+                }
+                else if (decor == wxT("blink"))
+                {
+                }
+                else if (decor == wxT("overline"))
+                {
+                }
+                else if (decor == wxT("underline"))
+                {
+                }
+                else if (decor == wxT("normal"))
+                {
+                }
+            }
+            if (effects)
+            {
+                richAttr.SetTextEffects(richAttr.GetTextEffects()|effects);
+                richAttr.SetTextEffectFlags(richAttr.GetTextEffectFlags()|effects);
+            }
+        }
+        else if (name == wxT("text-transform"))
+        {
+            if (value == wxT("uppercase"))
+            {
+                richAttr.SetTextEffects(richAttr.GetTextEffects()|wxTEXT_ATTR_EFFECT_CAPITALS);
+                richAttr.SetTextEffectFlags(richAttr.GetTextEffectFlags()|wxTEXT_ATTR_EFFECT_CAPITALS);
+            }
+            else if (value == wxT("capitalize"))
+            {
+            }
+            else if (value == wxT("lowercase"))
+            {
+            }
+        }
+        else if (name == wxT("vertical-align"))
+        {
+            if (value == wxT("super"))
+            {
+                richAttr.SetTextEffects(richAttr.GetTextEffects()|wxTEXT_ATTR_EFFECT_SUPERSCRIPT);
+                richAttr.SetTextEffectFlags(richAttr.GetTextEffectFlags()|wxTEXT_ATTR_EFFECT_SUPERSCRIPT);
+            }
+            else if (value == wxT("sub"))
+            {
+                richAttr.SetTextEffects(richAttr.GetTextEffects()|wxTEXT_ATTR_EFFECT_SUBSCRIPT);
+                richAttr.SetTextEffectFlags(richAttr.GetTextEffectFlags()|wxTEXT_ATTR_EFFECT_SUBSCRIPT);
+            }
+            // Also: baseline, top, text-top, middle, bottom, text-bottom, <length>, <%>
+        }
+        else if (name == wxT("font-effect"))
+        {
+            if (value == wxT("emboss"))
+            {
+                richAttr.SetTextEffects(richAttr.GetTextEffects()|wxTEXT_ATTR_EFFECT_EMBOSS);
+                richAttr.SetTextEffectFlags(richAttr.GetTextEffectFlags()|wxTEXT_ATTR_EFFECT_EMBOSS);
+            }
+            else if (value == wxT("engrave"))
+            {
+                richAttr.SetTextEffects(richAttr.GetTextEffects()|wxTEXT_ATTR_EFFECT_ENGRAVE);
+                richAttr.SetTextEffectFlags(richAttr.GetTextEffectFlags()|wxTEXT_ATTR_EFFECT_ENGRAVE);
+            }
+            else if (value == wxT("outline"))
+            {
+                richAttr.SetTextEffects(richAttr.GetTextEffects()|wxTEXT_ATTR_EFFECT_OUTLINE);
+                richAttr.SetTextEffectFlags(richAttr.GetTextEffectFlags()|wxTEXT_ATTR_EFFECT_OUTLINE);
+            }
+        }
+        else if (name == wxT("color") || name == wxT("background-color"))
+        {
+            if (!value.IsEmpty())
+            {
+                wxColour colour;
+                if (value[0] == wxT('#'))
+                {
+                    colour.Set(value);
+                }
+                else if (value.Find(wxT("rgb(")) == 0)
+                {
+                    wxString rgb = value.AfterFirst(wxT('(')).BeforeLast(wxT(')'));
+                    wxArrayString rgbArr = DataUtilities::StringToArray(rgb, wxT(","));
+                    if (rgbArr.GetCount() == 3)
+                    {
+                        int red = wxAtoi(rgbArr[0]);
+                        if (rgbArr[0].Find(wxT('%')) != wxNOT_FOUND)
+                            red = (int) (red * 255 / 100);
+
+                        int green = wxAtoi(rgbArr[1]);
+                        if (rgbArr[1].Find(wxT('%')) != wxNOT_FOUND)
+                            green = (int) (green * 255 / 100);
+
+                        int blue = wxAtoi(rgbArr[2]);
+                        if (rgbArr[2].Find(wxT('%')) != wxNOT_FOUND)
+                            blue = (int) (blue* 255 / 100);
+
+                        colour.Set(red, green, blue);
+                    }
+                }
+                else
+                {
+                    colour = wxTheColourDatabase->Find(value);
+                }
+                if (colour.IsOk())
+                {
+                    if (name == wxT("color"))
+                        richAttr.SetTextColour(colour);
+                    else if (name == wxT("background-color"))
+                        richAttr.SetBackgroundColour(colour);
+                }
+            }
+        }
+        else if (name == wxT("font-variant"))
+        {
+            // normal, small-caps, inherit
+        }
+        else if (name == wxT("font"))
+        {
+            // caption, icon, menu, message-box, small-caption, status-bar, inherit,
+            // <font-style>, <font-variant>, <font-weight>, <font-size>/<line-height>, <font-family>
+        }
+        else if (name == wxT("list-style-type"))
+        {
+            if (value == wxT("none"))
+            {
+            }
+            else if (value == wxT("disc") || value == wxT("circle"))
+            {
+                richAttr.SetBulletName(wxT("standard/circle"));
+                richAttr.SetBulletStyle(wxTEXT_ATTR_BULLET_STYLE_SYMBOL );
+            }
+            else if (value == wxT("square"))
+            {
+                richAttr.SetBulletName(wxT("standard/square"));
+                richAttr.SetBulletStyle(wxTEXT_ATTR_BULLET_STYLE_SYMBOL );
+            }
+            else if (value == wxT("decimal"))
+            {
+                richAttr.SetBulletStyle(wxTEXT_ATTR_BULLET_STYLE_ARABIC);
+            }
+            else if (value == wxT("decimal-leading-zero"))
+            {
+                richAttr.SetBulletStyle(wxTEXT_ATTR_BULLET_STYLE_ARABIC);
+            }
+            else if (value == wxT("armenian"))
+            {
+            }
+            else if (value == wxT("georgian"))
+            {
+            }
+            else if (value == wxT("lower-alpha"))
+            {
+                richAttr.SetBulletStyle(wxTEXT_ATTR_BULLET_STYLE_LETTERS_LOWER);
+            }
+            else if (value == wxT("upper-alpha"))
+            {
+                richAttr.SetBulletStyle(wxTEXT_ATTR_BULLET_STYLE_LETTERS_UPPER);
+            }
+            else if (value == wxT("lower-greek"))
+            {
+            }
+            else if (value == wxT("lower-latin"))
+            {
+            }
+            else if (value == wxT("upper-latin"))
+            {
+            }
+            else if (value == wxT("lower-roman"))
+            {
+                richAttr.SetBulletStyle(wxTEXT_ATTR_BULLET_STYLE_ROMAN_LOWER);
+            }
+            else if (value == wxT("upper-roman"))
+            {
+                richAttr.SetBulletStyle(wxTEXT_ATTR_BULLET_STYLE_ROMAN_UPPER);
+            }
+            else if (value == wxT("inherit"))
+            {
+            }
+        }
+        else if (name == wxT("list-style-position"))
+        {
+            // inside, outside, inherit
+        }
+        else if (name == wxT("list-style-image"))
+        {
+            // URL, inherit, none
+            // Not currently implemented, so use standard name instead.
+            // In wxRTC, need to use bullet name to retrieve a bitmap from e.g. memory, perhaps,
+            // or have an image store associated with the buffer.
+            richAttr.SetBulletName(wxT("standard/circle"));
+            richAttr.SetBulletStyle(wxTEXT_ATTR_BULLET_STYLE_SYMBOL );
+        }
+        else if (name == wxT("list-style"))
+        {
+            // shorthand property for all list properties. Order is important but some values can be missing.
+            // <list-style-type>, <list-style-position>, <list-style-image>, inherit
+            // E.g. list-style: square url("sqpurple.gif");
+        }
+
+        // Don't test for unimplemented attributes, to improve performance
+#if 0
+        else if (name == wxT("direction"))
+        {
+            // ltr, rtl
+        }
+        else if (name == wxT("letter-spacing"))
+        {
+            // normal, <length>
+        }
+        else if (name == wxT("text-shadow"))
+        {
+            // none, <color>, <length>
+        }
+        else if (name == wxT("unicode-bidi"))
+        {
+            // normal, embed, bidi-override
+        }
+        else if (name == wxT("white-space"))
+        {
+            // normal, pre, nowrap
+        }
+        else if (name == wxT("word-spacing"))
+        {
+            // normal, <length>
+        }
+        else if (name == wxT("padding") || name == wxT("padding-left") || name == wxT("padding-right") || name == wxT("padding-top") || name == wxT("padding-bottom"))
+        {
+        }
+        else if (name == wxT("width") || name == wxT("height"))
+        {
+        }
+        else if (name == wxT("max-width") || name == wxT("max-height"))
+        {
+        }
+        else if (name == wxT("min-width") || name == wxT("min-height"))
+        {
+        }
+        else if (name == wxT("border"))
+        {
+        }
+        else if (name == wxT("border-collapse"))
+        {
+            // Specifies single border, not double
+            // collapse
+        }
+        else if (name == wxT("border-bottom") || name == wxT("border-left") || name == wxT("border-right") || name == wxT("border-top"))
+        {
+            // Shorthand properties
+            // <width> <style> <colour>
+        }
+        else if (name == wxT("border-bottom-color") || name == wxT("border-bottom-style") || name == wxT("border-bottom-width"))
+        {
+        }
+        else if (name == wxT("border-top-color") || name == wxT("border-top-style") || name == wxT("border-top-width"))
+        {
+        }
+        else if (name == wxT("border-left-color") || name == wxT("border-left-style") || name == wxT("border-left-width"))
+        {
+        }
+        else if (name == wxT("border-right-color") || name == wxT("border-right-style") || name == wxT("border-right-width"))
+        {
+        }
+        else if (name == wxT("border-color") || name == wxT("border-style") || name == wxT("border-width"))
+        {
+        }
+        else if (name == wxT("margin"))
+        {
+            // TODO: left/right margin?
+        }
+        else if (name == wxT("background-image") || name == wxT("background-repeat") || name == wxT("background-repeat") || name == wxT("background-attachment") || name == wxT("background-position"))
+        {
+        }
+        else if (name == wxT("visibility"))
+        {
+            // hidden, normal
+            // If hidden, takes up same space as before
+        }
+        else if (name == wxT("display"))
+        {
+            // none, inline (can make a list a horizontal series of items), block
+            // If not displayed, takes no space
+        }
+        else if (name == wxT("position"))
+        {
+            // absolute, fixed, relative, static, inherit
+        }
+        else if (name == wxT("left") || name == wxT("right") || name == wxT("top") || name == wxT("bottom") )
+        {
+            // auto, <length>, <%>, inherit
+        }
+        else if (name == wxT("z-index"))
+        {
+            // <number>, auto, inherit
+        }
+        else if (name == wxT("clip"))
+        {
+            // <shape>, auto, inherit
+        }
+        else if (name == wxT("cursor"))
+        {
+            // <url>, auto, crosshair, default, pointer, move, e-resize, ne-resize, nw-resize, n-resize, se-resize, sw-resize, s-resize, w-resize, text, wait, help
+        }
+        else if (name == wxT("overflow"))
+        {
+            // auto, hidden, scroll, visible, inherit
+        }
+        else if (name == wxT("clear"))
+        {
+            // left, right, both, none, inherit
+        }
+        else if (name == wxT("float"))
+        {
+            // left, right, none, inherit
+        }
+#endif
+        else
+        {
+            Log(wxString::Format(wxT("Unrecognised CSS attribute %s."), name.c_str()));
+        }
+
+        attr = attr->GetNextAttribute();
+    }
+
+    return true;
+}
+
+#endif
+
+void wxRichTextHTMLAdvHandler::Log(const wxString& msg)
+{
+    if (!m_errorLog.IsEmpty() && msg != wxT("\n"))
+        m_errorLog += wxT("\n");
+    m_errorLog += msg;
+}
+
+// Use progress notifier to notify app about progress.
+bool wxRichTextHTMLAdvHandler::Notify(const wxString& msg)
+{
+    if (GetProgress())
+        return GetProgress()->UpdateDetail(msg);
+    else
+        return true;
+}
+
+void wxFontSubstitutor::Init()
+{
+    if (m_availableFacenames.GetCount() == 0)
+    {
+        wxFontEnumerator fontEnum;
+        fontEnum.EnumerateFacenames();
+        m_availableFacenames = fontEnum.GetFacenames();
+    }
+
+    AddReplacement(wxT("Times"), wxT("Times New Roman"), wxFONTFAMILY_ROMAN);
+    AddReplacement(wxT("Roman"), wxT("Times New Roman"), wxFONTFAMILY_ROMAN);
+    AddReplacement(wxT("Courier"), wxT("Courier New"), wxFONTFAMILY_MODERN);
+#ifdef __WXMSW__
+    AddReplacement(wxT("Swiss"), wxT("Arial"), wxFONTFAMILY_SWISS);
+    AddReplacement(wxT("Helvetica"), wxT("Arial"), wxFONTFAMILY_SWISS);
+#else
+    AddReplacement(wxT("Swiss"), wxT("Helvetica"), wxFONTFAMILY_SWISS);
+    AddReplacement(wxT("Arial"), wxT("Helvetica"), wxFONTFAMILY_SWISS);
+#endif
+}
+
+bool wxFontSubstitutor::ReadFromString(const wxString& text)
+{
+    Clear();
+
+    wxStringTokenizer tokenizer(text, wxT(";|"));
+    while (tokenizer.HasMoreTokens())
+    {
+        wxString token = tokenizer.GetNextToken();
+
+        wxString match = token.BeforeFirst(wxT(':'));
+        match.Trim(true); match.Trim(false);
+
+        wxString value = token.AfterFirst(wxT(':'));
+        value.Trim(true); value.Trim(false);
+
+        if (!match.IsEmpty() && !value.IsEmpty())
+            AddReplacement(match, value);
+    }
+    return true;
+}
+
+void wxFontSubstitutor::Clear()
+{
+    m_matches.Clear();
+    m_replacements.Clear();
+    m_families.Clear();
+}
+
+void wxFontSubstitutor::AddReplacement(const wxString& match, const wxString& replace, wxFontFamily fontFamily)
+{
+    m_matches.Add(match);
+    m_replacements.Add(replace);
+    m_families.Add(fontFamily);
+}
+
+wxString wxFontSubstitutor::Substitute(const wxString& original, wxFontFamily* fontFamily)
+{
+#if 0
+    if (!IsInitialized())
+        Init();
+#endif
+
+    int idx = -1;
+    size_t i;
+    for (i = 0; i < m_matches.GetCount(); i++)
+    {
+        if (m_matches[i] == original)
+        //if (original.Find(m_matches[i]) != wxNOT_FOUND)
+        {
+            idx = i;
+            break;
+        }
+    }
+
+    if (idx != -1 && fontFamily != NULL)
+        (*fontFamily) = (wxFontFamily) m_families[idx];
+
+    if (idx == -1) // || (m_availableFacenames.Index(original) != wxNOT_FOUND)
+        return original;
+    else
+        return m_replacements[idx];
+}
+
+#endif
+// wxUSE_RICHTEXT
+

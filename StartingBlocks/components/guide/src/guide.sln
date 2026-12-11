@@ -1,0 +1,44 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual C++ Express 2008
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "guide", "guide.vcproj", "{B984B679-41E6-44C0-82BD-7A879C6918BE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug 28 Unicode AUI|Win32 = Debug 28 Unicode AUI|Win32
+		Debug 28 Unicode|Win32 = Debug 28 Unicode|Win32
+		Debug 28|Win32 = Debug 28|Win32
+		Debug 29 Unicode|Win32 = Debug 29 Unicode|Win32
+		Debug|Win32 = Debug|Win32
+		Release 28 Unicode AUI|Win32 = Release 28 Unicode AUI|Win32
+		Release 28 Unicode|Win32 = Release 28 Unicode|Win32
+		Release 28|Win32 = Release 28|Win32
+		Release 29 Unicode|Win32 = Release 29 Unicode|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Debug 28 Unicode AUI|Win32.ActiveCfg = Debug 28 Unicode AUI|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Debug 28 Unicode AUI|Win32.Build.0 = Debug 28 Unicode AUI|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Debug 28 Unicode|Win32.ActiveCfg = Debug 28 Unicode|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Debug 28 Unicode|Win32.Build.0 = Debug 28 Unicode|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Debug 28|Win32.ActiveCfg = Debug 28|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Debug 28|Win32.Build.0 = Debug 28|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Debug 29 Unicode|Win32.ActiveCfg = Debug 29 Unicode|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Debug 29 Unicode|Win32.Build.0 = Debug 29 Unicode|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Debug|Win32.ActiveCfg = Debug|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Debug|Win32.Build.0 = Debug|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Release 28 Unicode AUI|Win32.ActiveCfg = Release 28 Unicode AUI|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Release 28 Unicode AUI|Win32.Build.0 = Release 28 Unicode AUI|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Release 28 Unicode|Win32.ActiveCfg = Release 28 Unicode|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Release 28 Unicode|Win32.Build.0 = Release 28 Unicode|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Release 28|Win32.ActiveCfg = Release 28|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Release 28|Win32.Build.0 = Release 28|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Release 29 Unicode|Win32.ActiveCfg = Release 29 Unicode|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Release 29 Unicode|Win32.Build.0 = Release 29 Unicode|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Release|Win32.ActiveCfg = Release|Win32
+		{B984B679-41E6-44C0-82BD-7A879C6918BE}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

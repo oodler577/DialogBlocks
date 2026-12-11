@@ -1,0 +1,16 @@
+#include "pagestart.h"
+
+This dialog is shown when you click on <B>Import</B> in the configurations page of the settings dialog, after you select a project file whose build configurations you wish to import.
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Configurations, A list of available configurations. Check the ones you wish to import.)
+MENUITEM(Check all, Click to check all configurations.)
+MENUITEM(Clear all, Click to clear the checkmarks by all configurations.)
+MENUITEM(OK, Click to import the chosen configurations.)
+MENUITEM(Cancel, Click to cancel the import.)
+MENUITEM(Help, Click to get this help.)
+</TABLE>
+
+PAGE_END

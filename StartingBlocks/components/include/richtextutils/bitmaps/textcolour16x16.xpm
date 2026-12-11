@@ -1,0 +1,28 @@
+/* XPM */
+static char *textcolour16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 6 1",
+". c #FFFFFF",
+"X c #00008C",
+"o c #FFFF00",
+"  c None",
+"O c #FF0000",
+"+ c #00FF00",
+/* pixels */
+"                ",
+" .............. ",
+" .............. ",
+"                ",
+" XXXXXXXXXXXXXX ",
+" XXXXXXXXXXXXXX ",
+"                ",
+" oooooooooooooo ",
+" oooooooooooooo ",
+"                ",
+" OOOOOOOOOOOOOO ",
+" OOOOOOOOOOOOOO ",
+"                ",
+" ++++++++++++++ ",
+" ++++++++++++++ ",
+"                "
+};

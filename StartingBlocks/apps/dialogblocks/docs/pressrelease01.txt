@@ -1,0 +1,64 @@
+HelpBlocks, a cross-platform HTML help editor
+ 
+November 28th, 2002 -- Anthemion Software announces a new
+product to help you write cross-platform online help quickly and
+efficiently, for deployment on Windows, Linux, Unix, and Mac.
+
+Read more about it and download the demo here:
+
+  http://www.helpblocks.com
+ 
+Windows and Linux developers using HelpBlocks can:
+ 
+- Easily create a hierarchical structure appropriate for a user manual.
+
+- Write HTML rapidly with the aid of a syntax-highlighting editor, macro
+  pre-processor and HTML element catalog.
+
+- Preview help files as you work.
+
+- Create a keyword index for help files.
+
+- Generate and view Microsoft HTML Help and wxWidgets HTML Help files.
+
+- Import and edit Microsoft HTML Help projects, or create new projects.
+ 
+HelpBlocks provides tools to make user manual writing as
+straightforward as possible. Auto-complete and an attribute
+editor speed up HTML element insertion, while specialised
+dialogs allow quick selection of page references, colours and
+images.
+ 
+Use HelpBlocks on Windows and Linux (Mac version coming soon),
+and deploy your help file within a Windows, Linux/Unix or Mac
+application.
+
+HelpBlocks is commercial software.
+ 
+Anthemion Software's Julian Smart is the creator of wxWidgets,
+a popular open-source, cross-platform application development
+toolkit with a worldwide user base.
+ 
+Press Contact: 
+Ken Garner
++44 (0)1257 400 203 
+ken@anthemion.co.uk
+ 
+NOTE TO EDITORS: Other company names, product names, and
+trademarks are property of their respective owners. 
+ 
+For additional information about Anthemion Software visit:
+
+  http://www.anthemion.co.uk
+
+For additional information about wxWidgets visit:
+
+  http://www.wxwindows.org
+ 
+Anthemion Software
+3 Water Street
+Stamford
+Lincs.
+PE9 2NJ
+UK
+

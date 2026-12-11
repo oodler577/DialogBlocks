@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist SYSTEM "file://localhost/System/Library/DTDs/PropertyList.dtd">
+<plist version="0.9">
+<dict>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleIdentifier</key>
+	<string>uk.co.anthemion.dialogblocks</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>pjd</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>dialogblocks-doc.icns</string>
+			<key>CFBundleTypeName</key>
+			<string>pjdfile</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+		</dict>
+	</array>
+	<key>CFBundleExecutable</key>
+	<string>DialogBlocks</string>
+	<key>CFBundleIconFile</key>
+	<string>dialogblocks-app.icns</string>
+	<key>CFBundleName</key>
+	<string>DialogBlocks</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleSignature</key>
+	<string>PJDA</string>
+	<key>CFBundleVersion</key>
+	<string>DBVER</string>
+	<key>CFBundleShortVersionString</key>
+	<string>DBVER</string>
+	<key>CFBundleGetInfoString</key>
+	<string>DialogBlocks version DBVER, (c) 2014 Anthemion Software Ltd.</string>
+	<key>CFBundleLongVersionString</key>
+	<string>DialogBlocks version DBVER, (c) 2014 Anthemion Software Ltd.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright 2014 Anthemion Software Ltd.</string>
+	<key>LSRequiresCarbon</key>
+        <true/>
+	<key>CSResourcesFileMapped</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>

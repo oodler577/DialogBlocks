@@ -1,0 +1,22 @@
+#include "pagestart.h"
+
+This dialog is shown when you create an element that is an abstract class, and
+must be subclassed.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Base class, The base class from which the new class will be derived. This field is read-only.)
+MENUITEM(Derived class name, The new class name.)
+MENUITEM(The implementation is external, Check this to have DialogBlocks <i>not</i> create a new class.)
+MENUITEM(Use separate files, Check this to have DialogBlocks put the implementation into separate files. Otherwise\, it will
+go into files associated with the nearest ancestor.)
+MENUITEM(C++ implementation filename, The filename for the C++ implementation. Can be relative to the project\, for example ../src/myclass.cpp.)
+MENUITEM(C++ header filename, The filename for the C++ header. Can be relative to the project\, for example ../src/myclass.h.)
+MENUITEM(OK, Click to create the new class.)
+MENUITEM(Cancel, Click to cancel creation of the new class.)
+MENUITEM(Help, Click to get this help.)
+</TABLE>
+
+
+PAGE_END

@@ -1,0 +1,38 @@
+File types for StartingBlocks apps
+==================================
+
+DialogBlocks project
+--------------------
+
+Extension: PJD
+Creator codes: PJDA PJDD
+
+No clashes found
+
+HelpBlocks project
+------------------
+
+Extension: WXH
+Creator codes: WXHA WXHD
+
+Clash: http://homeworld.sierra.com/hw/
+
+
+Registered at Apple web site at http://developer.apple.com/datatype/creatorcode.html
+PJDA PJDD WXHA WXHD
+
+2004-03-20
+
+Company: Anthemion Software Ltd.
+
+Address:
+28 Gillespie Crescent
+Midlothian
+Edinburgh
+UK
+EH10 4HU
+
+Phone: +44 (0)131 229 5306
+
+Email: julian@anthemion.co.uk
+

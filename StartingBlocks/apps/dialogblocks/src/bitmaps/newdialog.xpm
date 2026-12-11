@@ -1,0 +1,23 @@
+/* XPM */
+static char *newdialog_xpm[] = {
+"16 15 5 1",
+" 	c None",
+".	c #FFFFFF",
+"X	c #000000",
+"o	c #0000FF",
+"O	c #808080",
+"                ",
+" .............X ",
+" .ooooooooooooX ",
+" .ooooooooooooX ",
+" .ooooooooooooX ",
+" .            X ",
+" . ..... OOOO X ",
+" . ..... OOOO X ",
+" . .....      X ",
+" . ..... OOOO X ",
+" .       OOOO X ",
+" .            X ",
+" .            X ",
+" XXXXXXXXXXXXXX ",
+"                "};

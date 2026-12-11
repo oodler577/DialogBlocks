@@ -1,0 +1,23 @@
+#include "pagestart.h"
+
+This dialog is shown when you click on the <B>Add Function</B> task in the tool palette or main menu. It's a quick way to add a function to your window class source (currently, only one that is managed by DialogBlocks, under the Windows group).
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Comment, Enter a comment for this function\, if any.)
+MENUITEM(Return type (declaration), Enter the return type for the function.)
+MENUITEM(Function name (declaration), Enter the function name\, or select a function from the drop-down list.)
+MENUITEM(Parameters (declaration), Type the parameters for this function.)
+MENUITEM(Const (declaration), Type the const keyword if this function is constant.)
+MENUITEM(Return type (definition), This read-only field is filled in from the declaration return type.)
+MENUITEM(Function name (definition), This read-only field is filled in from the declaration return type.)
+MENUITEM(Parameters (definition), Type the parameters for the definition of this function.)
+MENUITEM(Const (definition), This read-only field is filled in from the declaration return type.)
+MENUITEM(OK, Click to confirm your changes.)
+MENUITEM(Cancel, Click to cancel your changes.)
+MENUITEM(Help, Click to get this help.)
+</TABLE>
+
+
+PAGE_END

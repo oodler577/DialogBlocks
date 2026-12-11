@@ -1,0 +1,15 @@
+#include "pagestart.h"
+
+This dialog is shown when you click on <B>Reassign IDs...</B> from
+within the C++ Generation dialog.<P>
+
+Choose <B>Values</B> to have DialogBlocks assign unique
+values to the identifiers in this element.<P>
+
+Choose <B>Names and Values</B> to have DialogBlocks
+generate new values and unique identifier names.<P>
+
+Identifier values and/or names will be made unique across all
+elements in the project.
+
+PAGE_END

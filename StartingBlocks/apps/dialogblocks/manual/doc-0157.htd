@@ -1,0 +1,7 @@
+#include "pagestart.h"
+
+The dialog name in your project hierarchy is different from the dialog caption; changing one doesn't affect the other. This is to let you give a meaningful name to the dialog in your project, where the caption might be dependent on context.<P>
+
+To change the name as it appears in the project, view the dialog and click on the title (with a blue background). Now just type the new name and press the return key.
+
+PAGE_END

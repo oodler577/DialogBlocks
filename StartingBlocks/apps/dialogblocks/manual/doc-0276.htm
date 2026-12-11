@@ -1,0 +1,41 @@
+
+
+
+<HTML>
+<head><title>How to work with member variable names</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0148.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0277.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to work with member variable names</H2>
+If you enter a name in the <B>Member variable name</B> property of a window or sizer, the first parent with its own class will declare this variable, and the item pointer will be initialized in CreateControls().<P>
+
+If you include a square bracket in the name, DialogBlocks will assume that you are assigning the item to an array and will not declare this variable. Add a suitable C++ or wxWidgets array declaration to your class by hand.<P>
+
+
+
+</FONT></BODY></HTML>

@@ -1,0 +1,149 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: mobile - Win32 Debug 28 Unicode--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP2F2F.tmp" with contents
+[
+/nologo /MDd /W3 /GR /GX /Z7 /Od /I "c:\wxWidgets-2.8.12/lib/vc_lib/mswud" /I "c:\wxWidgets-2.8.12/include" /I "../../include" /I "../.." /D pmUSE_AUI=1 /D "_UNICODE" /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "__WINDOWS__" /D "__WXMSW__" /D DEBUG=1 /D "__WXDEBUG__" /D "__WIN95__" /D "__WIN32__" /D WINVER=0x0400 /D "STRICT" /Fp"Debug28Unicode/mobile.pch" /Yu"wx/mobile/mobilepch.h" /Fo"Debug28Unicode/" /Fd"Debug28Unicode/" /FD /c 
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_window_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_barbutton_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_bmpbutton_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_button_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_buttonstrip_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_frame_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_gauge_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_keyboard_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_listbox_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_navbar_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_navctrl_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_navitem_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_notebook_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_pagectrl_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_panel_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_scrollwin_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_searchctrl_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_segctrl_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_settings_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_sheets_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_simulator.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_slider_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_statbmp_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_stattext_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_switch_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_tabctrl_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_tablecell_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_tablectrl_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_textctrl_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_toolbar_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_utils_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_viewcontroller_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_vlbox_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_vscroll_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_webctrl_g.cpp"
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_wheelsctrl_g.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP2F2F.tmp" 
+Creating temporary file "C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP2F30.tmp" with contents
+[
+/nologo /MDd /W3 /GR /GX /Z7 /Od /I "c:\wxWidgets-2.8.12/lib/vc_lib/mswud" /I "c:\wxWidgets-2.8.12/include" /I "../../include" /I "../.." /D pmUSE_AUI=1 /D "_UNICODE" /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "__WINDOWS__" /D "__WXMSW__" /D DEBUG=1 /D "__WXDEBUG__" /D "__WIN95__" /D "__WIN32__" /D WINVER=0x0400 /D "STRICT" /Fp"Debug28Unicode/mobile.pch" /Yc"wx/mobile/mobilepch.h" /Fo"Debug28Unicode/" /Fd"Debug28Unicode/" /FD /c 
+"C:\projects\StartingBlocks\components\src\mobile\generic\mo_app_g.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP2F30.tmp" 
+Creating temporary file "C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP2F31.tmp" with contents
+[
+/nologo /out:"..\..\lib\mobile_wx28ud.lib" 
+.\Debug28Unicode\mo_window_g.obj
+.\Debug28Unicode\mo_app_g.obj
+.\Debug28Unicode\mo_barbutton_g.obj
+.\Debug28Unicode\mo_bmpbutton_g.obj
+.\Debug28Unicode\mo_button_g.obj
+.\Debug28Unicode\mo_buttonstrip_g.obj
+.\Debug28Unicode\mo_frame_g.obj
+.\Debug28Unicode\mo_gauge_g.obj
+.\Debug28Unicode\mo_keyboard_g.obj
+.\Debug28Unicode\mo_listbox_g.obj
+.\Debug28Unicode\mo_navbar_g.obj
+.\Debug28Unicode\mo_navctrl_g.obj
+.\Debug28Unicode\mo_navitem_g.obj
+.\Debug28Unicode\mo_notebook_g.obj
+.\Debug28Unicode\mo_pagectrl_g.obj
+.\Debug28Unicode\mo_panel_g.obj
+.\Debug28Unicode\mo_scrollwin_g.obj
+.\Debug28Unicode\mo_searchctrl_g.obj
+.\Debug28Unicode\mo_segctrl_g.obj
+.\Debug28Unicode\mo_settings_g.obj
+.\Debug28Unicode\mo_sheets_g.obj
+.\Debug28Unicode\mo_simulator.obj
+.\Debug28Unicode\mo_slider_g.obj
+.\Debug28Unicode\mo_statbmp_g.obj
+.\Debug28Unicode\mo_stattext_g.obj
+.\Debug28Unicode\mo_switch_g.obj
+.\Debug28Unicode\mo_tabctrl_g.obj
+.\Debug28Unicode\mo_tablecell_g.obj
+.\Debug28Unicode\mo_tablectrl_g.obj
+.\Debug28Unicode\mo_textctrl_g.obj
+.\Debug28Unicode\mo_toolbar_g.obj
+.\Debug28Unicode\mo_utils_g.obj
+.\Debug28Unicode\mo_viewcontroller_g.obj
+.\Debug28Unicode\mo_vlbox_g.obj
+.\Debug28Unicode\mo_vscroll_g.obj
+.\Debug28Unicode\mo_webctrl_g.obj
+.\Debug28Unicode\mo_wheelsctrl_g.obj
+]
+Creating command line "link.exe -lib @C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP2F31.tmp"
+<h3>Output Window</h3>
+Compiling...
+mo_app_g.cpp
+Compiling...
+mo_window_g.cpp
+mo_barbutton_g.cpp
+mo_bmpbutton_g.cpp
+mo_button_g.cpp
+mo_buttonstrip_g.cpp
+mo_frame_g.cpp
+mo_gauge_g.cpp
+mo_keyboard_g.cpp
+mo_listbox_g.cpp
+mo_navbar_g.cpp
+mo_navctrl_g.cpp
+mo_navitem_g.cpp
+mo_notebook_g.cpp
+mo_pagectrl_g.cpp
+mo_panel_g.cpp
+mo_scrollwin_g.cpp
+mo_searchctrl_g.cpp
+mo_segctrl_g.cpp
+mo_settings_g.cpp
+mo_sheets_g.cpp
+Generating Code...
+Compiling...
+mo_simulator.cpp
+mo_slider_g.cpp
+mo_statbmp_g.cpp
+mo_stattext_g.cpp
+mo_switch_g.cpp
+mo_tabctrl_g.cpp
+mo_tablecell_g.cpp
+mo_tablectrl_g.cpp
+mo_textctrl_g.cpp
+mo_toolbar_g.cpp
+mo_utils_g.cpp
+mo_viewcontroller_g.cpp
+mo_vlbox_g.cpp
+mo_vscroll_g.cpp
+mo_webctrl_g.cpp
+mo_wheelsctrl_g.cpp
+Generating Code...
+Creating library...
+
+
+
+<h3>Results</h3>
+mobile_wx28ud.lib - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

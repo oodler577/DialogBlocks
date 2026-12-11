@@ -1,0 +1,3094 @@
+
+
+
+<HTML>
+<head><title>What's new?</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0016.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0016.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0032.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>What's new?</H2>
+<B>Version 5.21, January 17th, 2026</B><P>
+
+<UL>
+<LI> Added Visual Studio/version 18.0.
+</UL>
+<P>
+
+<B>Version 5.20, March 14th, 2025</B><P>
+
+<UL>
+<LI> Fixed a bug with the portable version of DialogBlocks not saving global default settings.
+<LI> Added a Settings/General/Display scale option on Windows for increasing the text size.
+<LI> DialogBlocks no longer needs a registration key.
+<LI> Updated copyright date.
+</UL>
+<P>
+
+<B>Version 5.19, October 21st, 2024</B><P>
+
+<UL>
+<LI> Support for Windows 10/11's 'Regional Settings' Unicode encoding setting. This fixes an error message on startup and lets DialogBlocks know that the system encoding is UTF-8.
+</UL>
+<P>
+
+<B>Version 5.18, August 21st, 2024</B><P>
+
+<UL>
+<LI> Added support for Visual Studio 2022.
+<LI> Corrected a wrong base class call when wxChoice is made an independent class.
+<LI> Added '/c' option for specifying a custom control file.
+<LI> Fixed non-operational Browse button for Platform SDK in setup dialog.
+</UL>
+<P>
+
+<B>Version 5.17, March 8th, 2021</B><P>
+
+<UL>
+<LI> Added support for macOS 10.10 - 11.0.
+<LI> Added preliminary support for Visual Studio 2019.
+<LI> Renamed the global variable "Full VC++ version" to "VC++ tools version".
+</UL>
+<P>
+
+<B>Version 5.16, January 27th, 2020</B><P>
+
+<UL>
+<LI> Now disallows menubar from being pasted into a frame that already has one, to avoid crashes.
+<LI> Added <B>Border size</B> and <B>Spacer size</B> global defaults for specifying initial border and spacer sizes.
+<LI> The project outline now shows sizer member variable names, for easier visualisation.
+<LI> Improved restoration of the main dialog editor sash position.
+<LI> Fix the crash reported by some users when changing the "Dialog units" property, especially on Windows 7, by no longer refreshing the entire dialog.
+<LI> Added a 64-bit build for Mac.
+<LI> Added an Ubuntu 18.04 build.
+<li> Removed <B>Cut</B> and <B>Delete</B> context menu commands for 64-bit Mac since they cause crashes.
+</UL>
+<P>
+
+<B>Version 5.15, December 13th, 2017</B><P>
+
+<UL>
+<LI> Added missing file wizard.xpm in Elements sample.
+<LI> New elements in a dialog that is using dialog units now use default borders sizes in dialog units.
+<LI> No longer renumbers all variables in CreateControls, to reduce changes in the generated code.
+<LI> ODBC options and libraries are no longer used for wxWidgets version 2.9 and later, fixing problem with recent versions of wxWidgets that reject obsolete ODBC options.
+<LI> Made all sashes live to avoid scaling problem in Windows whereby sashes were drawn at the wrong position.
+<LI> Added position to XRC generation for dialogs and frames, if specified.
+</UL>
+<P>
+
+<B>Version 5.14, May 18th, 2017</B><P>
+
+<UL>
+<LI> Added dialog units option to the wizard class.
+<LI> Fixed a code generation bug that could lead to missing window identifiers in wxDLG_UNIT calls.
+</UL>
+<P>
+
+<B>Version 5.13, May 11th, 2017</B><P>
+
+<UL>
+<LI> XRC import implements more frame class names.
+<LI> wxCollapsiblePane now shows selection boxes around child controls.
+<LI> On Linux, the generic version of wxCollapsiblePane is used within DialogBlocks because layout is more reliable.
+<LI> Fixed a bug in the New Project Wizard whereby if dialog scrolling was enabled (e.g. because in some recent Linux distributions, wxDisplay gives erroneous size information back to DialogBlocks) data transfer would fail.
+</UL>
+<P>
+
+<B>Version 5.12, December 29th, 2016</B><P>
+
+<UL>
+<LI> Fixed broken font selector dialog on macOS Sierra.
+<LI> Fixed crashes when elements are moved to a wxGridBagSizer and overlap other items.
+<LI> Fixed a crash when copying a dialog that is set to use dialog units.
+<LI> Addition of support for Visual Studio version 15 (2017).
+<LI> Added "Full VC++ version" and "Full Platform SDK version" fields to Global Defaults and Setup dialog, since they are needed for makefile paths and also the platform version in VS .vcxproj files.
+<LI> Added simple auto-detection for VS 2017 based on default installation path rather than registry values, since VS no longer writes suitable values to the registry.
+<LI> Replaced text field with combobox listing all available Windows SDKs in the setup dialog.
+<LI> Added auto-detection for MSBuild.exe in VS 2017+ installation.
+<LI> Fixed winstring.h compilation error due to missing paths for recent versions of Visual Studio.
+<LI> Removed Watcom C++ and Digital Mars C++ compilers from setup dialog, since these are obsolete, and the paths can be set in Settings/Paths if required.
+</UL>
+<P>
+
+<B>Version 5.11, September 22nd, 2016</B><P>
+
+<UL>
+<LI> Fixed a bug on Linux whereby scrolled windows did not show element selections.
+<LI> Fixed bug when adding controls to a scrolled window whereby the selection was drawn at the wrong place.
+<LI> When editing a control label, the text is initially selected.
+<LI> When using cursor keys to navigate between elements, text values for selected properties remain focused where possible.
+</UL>
+<P>
+
+<B>Version 5.10, April 26th, 2016</B><P>
+
+<UL>
+<LI> Fixed lack of bold in changed fonts when wxFONTWEIGHT_BOLD is used.
+<LI> Added 14 to VC++ compiler version configuration option and global default, and made the fields editable.
+<LI> Added a PortableApps.com version.
+</UL>
+<P>
+
+<B>Version 5.09, August 22nd, 2015</B><P>
+
+<UL>
+<LI> Added further include and lib directories for VS 2015 (10.0.10240.0 and 10.0.10150.0 variants).
+</UL>
+<P>
+
+<B>Version 5.08, June 24th, 2015</B><P>
+
+<UL>
+<LI> Added better support for VS 2012, VS 2013 and VS 2015.
+</UL>
+<P>
+
+<B>Version 5.07, February 16th, 2015</B><P>
+
+<UL>
+<LI> Added a C++ generation setting, "Do not convert spacing in dialog units mode", to restore the pre-5.05 behaviour of not converting sizer borders to dialog units.
+<LI> Fixed a bug with wxAuiToolBar static text controls not being created in the editor window.
+<LI> Now tolerates a space before the ": public" in a class declaration which VS has a preference for.
+</UL>
+<P>
+
+<B>Version 5.06, December 22nd, 2014</B><P>
+
+<UL>
+<LI> Fixed a bug in flex grid sizer code where two pipe characters would be generated in the sizer flags.
+</UL>
+<P>
+
+<B>Version 5.05, December 16th, 2014</B><P>
+
+<UL>
+<LI> Improved dialog units mode by converting borders and text wrapping dimensions as well as positions and sizes.
+<LI> Attributes are now sorted alphabetically in PJD files, to avoid arbitrary changes that confuse version control systems.
+<LI> Removed erroneous $(SolutionDir) from VCXPROJ output.
+<LI> Corrected warning level for VC++ 10 and above.
+<LI> Fixed font selector dialog for Mac OS X 10.10 (Yosemite).
+</UL>
+<P>
+
+<B>Version 5.04, April 28th, 2014</B><P>
+
+<UL>
+<LI> Reassigning ids, either from the C++ Settings dialog or when creating a new element, now happens for the dialog only, not globally for the project. You can reassign identifiers to be unique project-wide by checking "Globally unique identifiers" in the reassignment dialog.
+<LI> Fixed a crash in the error message reporting an RC import failure.
+<LI> Now outputs -arch x86_64 when specifying 64-bit compilation on Mac, instead of the incorrect -arch i686.
+<LI> When generating code for versions of wxWidgets between 2.9.0 and 2.9.5, code generation for wxSpinCtrl works around an event bug in wxWidgets by emitting an empty string for the initial string value.
+<LI> Added version 12 to Visual Studio compiler controls.
+<LI> Fixed a bug whereby Visual Studio paths were not initialized correctly.
+<LI> Non-ASCII error output from compilers should no longer confuse DialogBlocks.
+<LI> Font style, weight and family identifers now use the newer forms. Use <B>Element | Regenerate All</B> to regenerate code that may use these identifiers.
+<LI> Now copies samples to "Documents/DialogBlocks Samples" on Linux and Mac.
+<LI> Updated wxGLCanvas constructor code generation for updated signature.
+</UL>
+<P>
+
+<B>Version 5.03, January 29th, 2013</B><P>
+
+<UL>
+<LI> The "Generate manifest" configuration setting now affects the EmbedManifest property in VS 2010+. If checked, the EmbedManifest won't appear in the vcxproj file since the default setting is On. In previous versions, this was hard-wired to EmbedManifest=false which can lead to spurious visual appearance on different versions of Windows.
+<LI> DialogBlocks on Linux is now dynamically linked with libpng and runs on more distributions.
+</UL>
+<P>
+
+<B>Version 5.02, November 24th, 2012</B><P>
+
+<UL>
+<LI> Reverted part of an efficiency measure on Windows (comparing the current buffer with the generated code in order to know whether the undo stack could be left intact) that caused poor performance when saving large source files.
+</UL>
+<P>
+
+<B>Version 5.01, November 23rd, 2012</B><P>
+
+<UL>
+<LI> Machine type passed to makefiles for 64-bit Visual Studio builds is now X86 instead of AMD64 for wxWidgets 2.9+, and the returned wxWidgets library directory now reflects this change.
+<LI> Jutoh adds x64 or amd64 folders to libs and compiler paths if building the application using a makefile in 64-bit mode.
+<LI> Rearranged include path order to include the build-specific resource path first and fix a problem with 64-bit binaries running due to wrongly including the x86 manifest.
+<LI> Rearranged library order to avoid gcc link errors for an application using XRC.
+<LI> Fixed paths for Windows 8 SDK.
+<LI> Added PlatformToolset tag to VS 10 and 11 project files to select the appropriate tools.
+</UL>
+<P>
+
+<B>Version 5.0, November 17th, 2012</B><P>
+
+<UL>
+<LI> Property editor splitter position is now updated for each element, not just the first to be shown.
+<LI> Custom controls can now be added to wxToolBar and wxAuiToolBar.
+<LI> Fixed a bug parsing underscores in XRC tooltips and help strings: underscores are now parsed as ampersands, and double-underscores should be used to represent single underscores.
+<LI> Added support for the sizer flag wxRESERVE_SPACE_EVEN_IF_HIDDEN.
+<LI> Added wxGTK+3 to the list of toolkits in the "Toolkit" configuration property.
+<LI> Added further 2.9 versions to the list of version numbers in the "Target wxWidgets version" dropdown.
+<LI> Fixed a false positive when checking for updates, due to a rounding error.
+<LI> Fixed a bug when saving editor language settings.
+<LI> Fixed a bug retrieving property values when in a non-English language mode.
+<LI> Removed unnecessary blank line between event table entries.
+<LI> Disabled Ubuntu Unity menu behaviour since it interfered with DialogBlocks operation.
+<LI> Added openSUSE Linux and Mint Linux 14 distributions.
+<LI> Bumped major version to 5 and edition to 2012 (no paid upgrade from DialogBlocks 2006 necessary).
+<!--
+<LI> Added support for the wxGenericDirCtrl flag wxDIRCTRL_MULTIPLE.
+-->
+</UL>
+<P>
+
+<B>Version 4.43, March 14th, 2012</B><P>
+
+<UL>
+<LI> Variable names are now sorted in the Variables tab (new variables are added to the end until the data is redisplayed).
+<LI> Fixed bug whereby extended window style in non-top-level windows wasn't written to XRC.
+<LI> Fixed another paste problem in property editors on Linux.
+<LI> Corrected run-time library generation for Visual Studio 10.
+<LI> Removed static boxes from Variables and Events panels, to save space.
+<LI> Fixed initial splitter position in all property editor pages.
+</UL>
+<P>
+
+<B>Version 4.42, December 24th, 2011</B><P>
+
+<UL>
+<LI> Improved behaviour of property grid splitter; no longer keeps resetting the position when a different control is selected. The current page is also preserved when switching between controls.
+<LI> Fixed a hang when choosing a value of "True children" for wxStaticBoxSizer's "Parenting" property.
+<LI> Now adds /DwxUSE_UNICODE for ANSI builds, since this is required for wxWidgets 2.9+.
+<LI> Fixed double-paste problem in property editors on Linux.
+<LI> Omits forward declaration for templated class names.
+<LI> Removes brackets from arrays used as member variable names to avoid a syntax error.
+</UL>
+<P>
+
+<B>Version 4.41, July 27th, 2011</B><P>
+
+<UL>
+<LI> Help now shows in a separate window from modal dialogs on Windows as well as other platforms.
+<LI> Fixed failure to generate wxFlexGridSizer::AddGrowableRows/Col calls.
+<LI> Added "Extra dependencies" configuration property for makefiles.
+<LI> General settings controls are now grouped logically in a scrolled window.
+<LI> Added "Tools per custom palette" control in general settings.
+<LI> Removed --fno-rtti for MinGW compilation.
+</UL>
+<P>
+
+<B>Version 4.40, April 24th, 2011</B><P>
+
+<UL>
+<LI> Fixed non-functioning Browse button for MSBuild.exe in Setup Wizard.
+<LI> Added "Parenting" property to wxStaticBoxSizer, to change code generation between creating box children as siblings, and creating them as true children.
+<LI> Copy and paste fixed inside properties, on Linux.
+<LI> Added "Reload modified sources" option to General Settings, to switch off automatic file reloading.
+<LI> bitmap, bitmap2 values in menu item XRC output now swapped.
+<LI> Fixed code generation for MDI parent window in application class.
+<LI> Now generates include for XML resources in <tt>app_resources.cpp</tt> in XRC mode.
+<LI> Fixed ordering of AddGrowableRow/Col for flex and grid bag sizers, for 2.9 compatibility.
+<LI> Fixed crash when initialising custom control based on a static text control.
+<LI> Fixed an intermittent memory bug when rebuilding.
+<LI> Added better validity test for applocation class name in new project wizard.
+<LI> Now compiled with wxWidgets 2.8.12, which should fix a few bugs such as Linux menubar problems with Unity.
+<LI> The bundle version now contains wxWidgets 2.8.12 and the TDM-GCC web installer.
+</UL>
+<P>
+
+<B>Version 4.39, September 10th, 2010</B><P>
+
+<UL>
+<LI> Added "Use wxRegEx" option for GCC configurations.
+<LI> Added Windows-only wxTE_PROCESS_ENTER style for wxComboBox.
+<LI> Added support for Visual Studio 2010 project file generation (set compiler version to 10).
+<LI> Added MSVC100DIR and MSBUILDDIR variables, and removed MSVC80EXPRESSDIR and MSVC90EXPRESSDIR.
+<LI> Paths are now sorted in the Paths page, apart from WXWIN which is always first.
+<LI> On Windows, the Setup Wizard now finds all available Visual Studio installations, sets all the MSVCxxxDIR paths, and sets the current compiler to be the most recent Visual Studio release. Changing the compiler version in the Setup Wizard sets the MSVCDIR path to the relevant path, if found on the user's system.
+<LI> Added the global default property "VC++ version" (Settings/Global Defaults) and this is now set by the Setup Wizard; the "Compiler version" configuration property can now be set to %AUTO% to use the current global compiler value. This means that it should no longer usually be necessary to edit the compiler version for VC++ Project configurations.
+<LI> Fixed image inclusion duplication bug.
+<LI> Fixed a bug whereby changes in the selected property were lost if switching to a different element.
+<LI> Fixed a bug whereby quotes were not added to string arguments for custom controls.
+<LI> Fixed bugs in code generation for wxComboBox and wxChoice-derived custom controls.
+</UL>
+<P>
+
+<B>Version 4.38, May 30th, 2010</B><P>
+
+<UL>
+<LI> Added "Generate manifest" option for the Visual Studio configuration, to allow disabling the manifest creation.
+<LI> Fixed a problem with the New Dialog dialog (base classes not being shown).
+<LI> Standard configurations now initialise the Unicode mode correctly for non-Unicode configurations.
+<LI> No longer leaves namespace colons in newly generated identifiers.
+<LI> Suppressed auto-scrolling when children are focused, since this can get annoying.
+</UL>
+<P>
+
+<B>Version 4.37, March 8th, 2010</B><P>
+
+<UL>
+<LI> Static bitmap control no longer resets its size when loading, after the user sets the size to -1, -1.
+<LI> When deriving from wxComboBox, the <i>value</i> parameter is now passed to the base class constructor.
+<LI> The Platform property is now written to the XRC file even if not recognised by DialogBlocks.
+<LI> Added "Enable .sln generation" to allow disabling of solution file generation.
+<LI> wxMediaCtrl editor support is now enabled on all platforms, but may not show an actual media control on all platforms.
+<LI> On Windows, samples are now copied to the user's documents folder under DialogBlocks Samples, to avoid permissions problems when compiling on Windows Vista and Windows 7.
+</UL>
+<P>
+
+<B>Version 4.36, December 14th 2009</B><P>
+
+<UL>
+<LI> Corrected bug whereby setup wizard was never shown after first DialogBlocks session.
+<LI> -arch flags no longer written erroneously to non-Mac makefiles.
+<LI> Eliminated spurious variable expansion warning when generating makefiles.
+<LI> No longer warns about the lack of a main window if using wxAppConsole.
+<LI> Clarified prompt for WXWIN variable value.
+</UL>
+<P>
+
+<B>Version 4.35, November 17th 2009</B><P>
+
+<UL>
+<LI> Changing "Minimum OS version" to 10.4 or 10.3 changes the GCC version to 4.0,
+to simplify configuration on Mac.
+<LI> Makefiles for VC++ projects now put Platform SDK headers and libraries first in case the user is overriding the standard SDK.
+<LI> If the application class derives from wxAppConsole, DialogBlocks now generates IMPLEMENT_APP_CONSOLE.
+<LI> Fixed a crash when invoking further help from Elements panel.
+<LI> Added a 22x22 icon on Linux to avoid missing icon in GNOME menu.
+<LI> Added wxITEM_DROPDOWN kind for toolbar buttons (wxWidgets 2.9+ only).
+<LI> Added "Tab level" to wxTreebook pages to allow for nested items, and implemented XRC import/export for wxTreebook.
+<LI> Now inserts stub OnRun function into console application code.
+<LI> Fixed a crash when changing border styles in AUI notebook page, for example, due to the refresh of the editor within a selection event.
+</UL>
+<P>
+
+<B>Version 4.34, October 10th 2009</B><P>
+
+<UL>
+<LI> Converts backslashes to forward slashes when writing relative C data filenames.
+<LI> Fixed font inheritance in editor.
+<LI> Corrected code generation for AUI Caption property (no translation).
+<LI> Added "Top-level class" option to Elements panel.
+<LI> Added "Use compact palette" to General Settings in order to control
+whether the smaller palette (using a drop-down instead of tabs) is used.
+<LI> To save space, removed the top-level tabs Document, Reference and Support; the built-in help system is now shown within the main window and can be closed or undocked if required.
+<LI> Added "Support" menu command to the Help menu, to replace the old Support tab. This simply invokes the default web browser with the DialogBlocks support page instead of using a built-in browser.
+<LI> Fixed a bug generating separate symbol file when generating C++ for XRC.
+<LI> Fixed refresh of custom controls when loading or merging.
+<LI> Changed optimization from -O to -O2 for MinGW and GCC compiles to avoid compile error when using wxWidgets 2.9.
+<LI> Added "Linker command" configuration option and used it in makefile generation.
+<LI> For the GCC configuration, the "C++ command", "C command" and "Linker command" options now get passed to configure if explicitly specified.
+<LI> Added further architecture options to "Processor type" and removed the "Use Universal binaries" option (existing project files are converted on loading if this option was used). Specifying the appropriate architecture on Mac should now be easier.
+<LI> Added support for compiling with wxWidgets 2.9.1 and above, removing debug suffixes from paths if the wxWidgets version is set correctly in C++ Generation Settings.
+<LI> Improved the configuration property editor by grouping by category.
+<LI> Added options for enabling and disabling wxAUI, wxRibbonControl, wxHTML, wxSTC, XRC and wxPropertyGrid.
+<LI> Now passes --libs all (2.9+) or --libs std to wx-config instead of enumerating all libraries.
+<LI> Fixed support for compiling wxOSX/Carbon and wxOSX/Cocoa in wxWidgets 2.9.
+<LI> Removed some spurious error messages for GCC compilation (especially on Mac).
+<LI> Changed the default "Unicode mode" value to Unicode from ANSI.
+<LI> Added missing events for wxHtmlWindow.
+<LI> Corrected scrollbar command event class.
+<LI> Removed erroneous generation of event handler declaration for parent of a window that's associated with a menu event source.
+<LI> Added wxBORDER_THEME border style.
+</UL>
+<P>
+
+<B>Version 4.33, July 6th 2009</B><P>
+
+<UL>
+<LI> Added ability to create data from binary image files, such as PNGs, and include the data in source files. "Image mode" replaces the old "Generate XPM" option.
+<LI> Added "GUI with console" to possible values of "GUI" configuration property. This option won't cause the GUI to be disabled, but will allow a console to be created on Windows.
+<LI> Added Restore File Associations to general settings (Windows only).
+<LI> No longer checks global setup.h before building with GCC, since this is generated per-configuration.
+<LI> GCC configuration now uses <tt>$(shell)</tt> syntax to invoke <tt>wx-config</tt>, to show the flags being used.
+<LI> Corrected EVT_AUINOTEBOOK_BG_DCLICK event table entry name (was EVT_AUINOTEBOOK_BG_CLICK).
+<LI> Now exports and imports XRC list items without doing underscore translation.
+<LI> Fixed crash relating to adding tools to elements with no intervening sizers.
+<LI> Added wxAuiToolBar to list of top-level windows you can create using the Add Window command.
+<LI> imaglist.h now included in the source file for various controls that need it.
+<LI> Integrity checking now warns if AUI layout conflicts with default layout if there's only
+one child of a top-level window.
+<LI> Added wxOSX/Cocoa, wxOSX/Carbon toolkit targets.
+</UL>
+<P>
+
+<B>Version 4.32, May 27th 2009</B><P>
+
+<UL>
+<LI> Fixed crash problem when importing a notebook from XRC.
+<LI> Changed the "Use wxMediaCtrl" default to No, since it can require extra uninstalled libraries.
+<LI> For MinGW configurations, when "GUI mode" is set to Console it now outputs -mconsole instead of -mwindows.
+<LI> Fixed a bug introduced into 4.30 when adding a spacer to a window with no parent.
+<LI> Possible fix for crash on Windows when clearing AUI checkbox (cannot reproduce but is related to processing pending events, so this is now done before changing AUI status).
+<LI> Now tests for the presence of <tt>Makefile</tt>, not <tt>config.log</tt>, in order to determine whether a wxWidgets configure succeeded.
+<LI> Fixed a crash when using the About button in the new project configurations dialog, for VC++ Project configurations.
+<LI> Added "Generate virtual event handlers" option to C++ code generation page, to add the <tt>virtual</tt> keyword to event handler declarations for those who want to override functions in a derived class.
+<LI> Reorganized the C++ code generation page to clarify which are per-project and which are per-element.
+<LI> Added "Selection" colour style to the editor customisation, for choosing the selection text and background colouring. Also added "Brace highlight", "Brace mismatch", and "Margin" styles.
+<LI> Added Paste command to paste member variables from an element on the internal clipboard.
+</UL>
+<P>
+
+<B>Version 4.31, May 14th 2009</B><P>
+
+<UL>
+<LI> Added EVT_GRID_CELL_CHANGED and EVT_GRID_CELL_CHANGING events for wxWidgets 2.9.
+<LI> Made wxMINIMIZE and wxMAXIMIZE frame styles mutually exclusive.
+<LI> Added wxWS_EX_BLOCK_EVENTS style to wxWizard.
+<LI> Fixed a problem whereby the children of hidden book controls didn't get tab labels and icons.
+<LI> Fixed a long-standing bug on Mac where building stopped working after several builds, and
+toolbar buttons failed to work or update. This was related to a bug in wxMac's wxListCtrl event processing.
+<LI> Added "Use wxMediaCtrl", "Use wxRichTextCtrl" and "Libiconv path" configuration settings.
+</UL>
+<P>
+
+<B>Version 4.30, April 17th 2009</B><P>
+
+<UL>
+<LI> Added support for wxAuiToolBar. Supports label and spacer items - use wxStaticText and sizer spacer commands for these. Control labels can be supplied by setting the "Help text" property. Only C++ generation is supported, not XRC, since there is currently no XRC handler for wxAuiToolBar.
+<LI> Added support for unchecked menu item bitmap (Windows only).
+<LI> Fixed configuration drop-down control after toolbar customisation.
+<LI> Fixed a crash bug related to showing the Customise toolbar context menu.
+<LI> Fixed duplicate symbol generation in C++ for XRC mode.
+<LI> Fixed erroneous insertion of wxHyperLinkCtrl instead of wxSearchCtrl using Elements menu.
+<LI> Empty strings are now output as wxEmptyString.
+<LI> XRC element "scrollrate" is now output and imported.
+<LI> Fixed a bug searching for the end of a function to delete, when the terminating brace is not at the start of the function.
+<LI> "Rows" property in grid and flex grid sizer now defaults to zero so it's calculated by wxWidgets, since a mismatch between specified value and actual value causes an assertion in wxWidgets 2.9 and above.
+<LI> Now cleans up autosave file after the project file is manually saved, and doesn't leave backups of the autosave file.
+<LI> Filtered invalid characters from suggested filenames in new dialog and application class dialogs.
+<LI> Fixed a bug whereby a spurious leading comma could be generated in identifier enum sections, if only standard identifiers are found before the first unique identifier.
+<LI> Fixed a bug whereby an AUI child would lose its AUI properties when hidden.
+<LI> Added -Wno-write-strings to GCC and MinGW flags.
+<LI> Added wxCP_DEFAULT_STYLE to wxCollapsibePane.
+<LI> First new menu item gets ID_MENUITEM identifier, not ID_MENU.
+<LI> If an OnPaint handler is using Connect, generated wxPaintDC code now uses the event object instead of 'this' since otherwise the wrong window is used.
+<LI> Replaced use of wxEffects class with inline texture drawing code, since wxEffect is deprecated in 2.9.
+</UL>
+<P>
+
+<B>Version 4.29, January 12th 2009</B><P>
+
+<UL>
+<LI> Further registration dialog fix for non-ASCII characters - now tries ISO-8859-1 and UTF-8 encoding conversions since either might be supplied to the user.
+<LI> Fixed function name control in Event Editor becoming writable.
+<LI> When an element is copied and pasted, the class used for a given existing event handler is reset to the current class, if only one class is available.
+<LI> Fixed bug in element sorting.
+<LI> Now adds <tt>--gl_libs</tt> in GCC builds if OpenGL mode is on.
+<LI> Added <tt>wrap</tt> XRC property to wxStaticText.
+<LI> Added wxLC_NO_SORT_HEADER property to wxListCtrl.
+<LI> Fixed a crash bug when changing certain properties in a custom control with children.
+<LI> Now removes spaces from suggested class and filenames in the New Project wizard's application class page.
+<LI> Implemented CFG for GCC as well as Windows compiler configurations; appends the value of CFG to the wxWidgets and project build paths.
+<LI> No longer saves "created" property in .pjd for each element.
+<LI> Added XRC support for wxFilePickerCtrl, wxDirPickerCtrl and wxColourPickerCtrl.
+<LI> Fixed wxStdDialogButtonSizer import from XRC.
+<LI> Fixed wxStatusBar name/identifier import from XRC.
+<LI> No longer writes dialog/frame/panel size to XRC if "Fit to content" is enabled, and when importing from XRC, uses default size to determine the "Fit to content" setting.
+<LI> Fixed "Centre" XRC output for frames.
+<LI> Fixed toolbar creation code double-generation when the toolbar code is in separate files.
+<LI> Fixed error message when renaming implementation or header files; now edits are saved and the file is renamed.
+</UL>
+<P>
+
+<B>Version 4.28, November 13th 2008</B><P>
+
+<UL>
+<LI> Added Sort Children to context menus, to sort dialogs and other children of the selected folder.
+<LI> Added --makefiles command-line switch to regenerate makefiles in non-interactive mode.
+<LI> Fixed bug that caused the Documents tab to be selected after activating the main window.
+<LI> Fixed bug whereby variable selection was reset when scrolling in Variables window.
+<LI> When auto-saving, no longer clears the current property window selection.
+<LI> If a project has specified creation of a zip archive or generation of C++ from XRC resources, the --generate command will cause this to be created.
+<LI> Variable expansion is done before compiler path checking, to avoid spurious alerts when using variables such as %DIALOGBLOCKSDIR% within DialogBlocks path settings.
+<LI> The function name field in Event Handlers is now read-only, and you can change the name by clicking on the <B>Edit</B> button or double-clicking on the function name field. This fixes function renaming glitches that can happen when you are editing the name, particularly if you have pasted it from another location before renaming.
+<LI> Now takes DBPROJECTS path into account when prompting to open an existing DialogBlocks project.
+<LI> Removed accidental mutual exclusivity of wxTE_MULTILINE and wxTE_PROCESS_ENTER.
+<LI> Fixed registration with a user name that contains accents.
+<LI> Fixed a problem going to a child element when clicking on a compile error.
+<LI> Added element identifier to label in Variables and Event Handlers panels.
+<LI> Fixed a bug whereby code was not regenerated after variable edits for child elements such as wizard pages that don't have separate files.
+<LI> Added "Extra compile flags" to all configurations for adding verbatim C++ flags.
+<LI> Now searches whole project for resources such as standalone menus.
+</UL>
+<P>
+
+<B>Version 4.27, September 24th 2008</B><P>
+
+<UL>
+<LI> When generating makefiles, now adds quotation marks to dependencies containing spaces.
+<LI> Added back debug information to the Windows version that went missing in the last version (making debug reports useless).
+<LI> Fixed a bug whereby Floating Card Editor window edits were not saved.
+<LI> Fixed a bug that created spurious columns on control-clicking over empty space in card wrap mode.
+<LI> No longer allows a negative stretch factor, since it can cause a crash.
+<LI> "Add all images" in Resources preferences now adds all images to the XRC file as separate objects.
+<LI> Corrected extraction of values to symbol filename broken in last release.
+<LI> For non-top-level but independent classes, wxWindowID now gets updated in the header if it is changed.
+<LI> Added detection for recent Microsoft Platform SDKs when running the Setup Wizard.
+<LI> Added Eee PC launcher icon.
+<LI> Worked around crash on exit on some Eee PCs.
+<LI> Updated bundle to include wxWidgets 2.8.9 and MinGW 5.1.4.
+<LI> Fixed a problem with initial Settings dialog size.
+</UL>
+<P>
+
+<B>Version 4.26, July 14th 2008</B><P>
+
+<UL>
+<LI> Fixed checking for VC++ paths if MSVCDIR is empty.
+<LI> Added "C Command" configuration property and enabled GCC and MinGW makefiles for C files.
+<LI> Duplicate source files are now removed from makefile.
+<LI> Doesn't regenerate implementation now if custom parameters are added to CreateControls().
+<LI> The "Linker flags" configuration property is now passed to VC++ project files.
+<LI> Corrected a problem with the wxChoice constructor when used for derived classes.
+<LI> Corrected ordering of SetSheetStyle/Create calls in wxPropertySheetDialog so the correct book control is created.
+<LI> Ensured property editing is finished before an item is moved or deleted.
+<LI> Added missing wxToggleButton styles.
+<LI> Added sizer commands to drop-down sizer menu above property menu, in case toolbar buttons are obscured.
+<LI> Corrected Mac src/osx/carbon path if wxWidgets version is set to 2.9.0 or greater.
+<LI> Fixed clipboard-related delays on wxGTK by enabling the Paste command unconditionally.
+<LI> Fixed problem whereby the code editors would be initially scrolled horizontally by a few columns on Linux.
+<LI> Fixed spurious docking behaviour when moving undocked frames on wxGTK.
+<LI> Now checks for array access in variable names and doesn't declare the name in the class.
+<LI> Now allows label syntax such as <tt>=_T("My label")</tt> to override translation setting. See <a href="doc-0277.htm">How to work with label strings</a> for more information.
+<LI> The bundle now contains wxWidgets 2.8.8.
+</UL>
+<P>
+
+<B>Version 4.25, May 2nd 2008</B><P>
+
+<UL>
+<LI> Pasting now preserves the identifier name and value if the identifier name is not already taken in the same top-level element.
+<LI> Added <B>Check for Updates</B> menu command.
+<LI> All window classes are now declared with DECLARE_DYNAMIC_CLASS.
+<LI> Project files now respect the native platform line ending.
+<LI> Added <B>Use Name property</B> option to XRC settings, to use the <B>Name</B> or <B>Member variable name</B> property instead of <B>Id name</B> when generating name XRC attributes.
+<LI> Added <B>Generate for XRCed</B> option to XRC settings that adds special tags for pywxrc to generate event handlers.
+<LI> Added support for "Post-build command" and "Pre-Link command" properties for VC++ 6 project files.
+<LI> Fixed a crash bug relating to picker control focus.
+</UL>
+<P>
+
+<B>Version 4.24, March 26th 2008</B><P>
+
+<UL>
+<LI> Added RC import support for wxGauge, wxListCtrl, and wxTreeCtrl.
+<LI> Replaced the generic multiple choice dialog for RC and XRC import with one with Check All and Clear All buttons.
+<LI> RC import of bitmaps and icons now copies the images to the project.
+<LI> XRC preview now correctly sets the client size, not the overall size.
+<LI> RC and XRC import resources now sorted before user selection.
+<LI> Fixed a crash when checking for project problems before build.
+<LI> Fixed a crash relating to file and directory picker controls (a wxWidgets bug in picker event handling).
+<LI> Description window above properties given a better minimum size to avoid window resizing problems.
+<LI> Creation of windows in OnInit and event handlers now omits identifier since a default value is supplied.
+</UL>
+<P>
+
+<B>Version 4.23, February 29th 2008</B><P>
+
+<UL>
+<LI> Added option to switch between tabbed and single-page property editor style.
+<LI> Added compiler version 9 (VS 2008).
+<LI> Generating C++ resources for XRC now takes into account disabled toolbar bitmaps.
+<LI> Now attempts to load old-style project files using ISO-8859-1 if UTF-8 fails.
+<LI> Changed the DialogBlocks window title to include project and document names.
+<LI> Configurations can now be disabled to stop them generating makefiles or project files.
+</UL>
+<P>
+
+<B>Version 4.22, January 21st 2008</B><P>
+
+<UL>
+<LI> Added "Suppress source rules" configuration option to allow custom rules in makefiles.
+<LI> Added check for out-of-range identifiers in analysis tool.
+<LI> Now updates the class drop-down list in the event handler editor when changing the "External implementation" property.
+<LI> Source file filter now uses * instead of *.* to allow files without extensions to be added.
+<LI> No longer prompts for WXWIN if "Use installed wxWidgets" is set.
+<LI> When importing from XRC, empty labels are now retained.
+<LI> Fixed a bug scrolling the property grid with a selected item.
+<LI> Fixed a bug whereby grid and span properties were added to the wrong property page, for children of wxGridBagSizer.
+<LI> Standard wxWidgets colour identifiers now supported in XRC import/export and code generation.
+<LI> Fixed XRC import and export of <tt>sysfont</tt> tag.
+<LI> Fixed a bug whereby non-string values were quoted in custom control construction.
+<LI> Fixed a bug whereby member variables were not initialised if the window associated with the variable had its own files.
+<LI> Fixed a bug whereby file changes could be lost when switching to a different element.
+<LI> Added "SDK path" and "Minimum OS version" properties to GCC configurations, to generate appropriate flags when making universal binaries on Mac.
+<LI> Added "Info.plist location" and "Icns location" properties for overriding the defaults on Mac OS X.
+<LI> More improvements for small displays.
+<LI> Wizards now scroll on small displays.
+</UL>
+<P>
+
+<B>Version 4.21, December 24th 2007</B><P>
+
+<UL>
+<LI> Improved wxHtmlListBox/wxSimpleHtmlListBox importing.
+<LI> Fixed a problem on Linux when deleting variables.
+<LI> Added scrollbars to variable editor and event handler panes.
+<LI> Made the list of available character encodings more complete.
+<LI> Reads RC file using source encoding, and the RC file selector now specifies multiple files. All resources are initially selected for import.
+<LI> Dialog previews now scroll if the display is not large enough. To make your own dialogs scroll automatically, you will need to use wxScrolledDialog and wxScrolledPropertySheetDialog available from <a href="http://www.anthemion.co.uk/code/scrollingdialog.zip">http://www.anthemion.co.uk/code/scrollingdialog.zip</a>.
+</UL>
+<P>
+
+<B>Version 4.20, November 30th 2007</B><P>
+
+<UL>
+<LI> Further adaptations to small screens.
+<LI> Changed the debug report screen to encourage people to describe the context of the crash.
+</UL>
+<P>
+
+<B>Version 4.19, November 23rd 2007</B><P>
+
+<UL>
+<LI> Added optional labels to the main toolbar, and a Customise Toolbars command.
+<LI> Added Show Tool Bar and Show Statusbar commands.
+<LI> Added Full Screen toggle (F11).
+<LI> Adaptations made to dialogs and main window elements to conserve display space
+when running on small screens (600 pixels high or less). When a small screen is
+detected, element titles are not shown under the Documents tab, the palette notebook
+is replaced by a choicebook, and the element editor notebook is replaced by a smaller
+AUI notebook.
+<LI> Fixed an infinite recursion problem when finding dependencies.
+<LI> DialogBlocks no longer gives a path warning when using the Vista SDK location for the compiler.
+<LI> wxStaticText::Wrap() is now called after font setting.
+<LI> Renamed default function for EVT_TEXT to On...TextUpdated to fix similarity with UI update function name.
+<LI> Can now have arbitrary arrays as properties of custom controls, by specifying the custom array type name for Type
+and stringlist for Editor.
+<LI> Improved borders on Windows.
+<LI> Now restores cursor position when reloading file in non-dialog source editor.
+<LI> Generated code for bitmap tiling now tests that the bitmap is valid to avoid infinite looping.
+<LI> Fixed a bug pasting a wxAuiNotebook into a wxSplitterWindow.
+<LI> Compiled with wxWidgets 2.8.7, with a few minor fixes including compensating for a background display in older versions of the GTK-Qt theme engine,
+better sizing of dialogs on small screens under X11, and Mac OS 10.5 adaptations.
+<LI> Added a .deb distribution.
+</UL>
+<P>
+
+<B>Version 4.18, November 1st 2007</B><P>
+
+<UL>
+<LI> Added debug reporting under Windows: if DialogBlocks crashes, the user can choose to send a report to Anthemion to
+help identify the problem.
+<LI> Fixed some wxAUI-related crashes.
+<LI> File dialog for adding source files now shows implementation and header files simultaneously.
+<LI> Added "Use identifier name for generated SetName" option in C++ Settings.
+<LI> Fixed a bug generating custom control identifiers (e.g. for Connect calls) when the custom control is based on an existing control.
+</UL>
+<P>
+
+<B>Version 4.17, October 11th 2007</B><P>
+
+<UL>
+<LI> DialogBlocks now generates range and initial value for wxSpinButton.
+<LI> Removed wxWizardPage from the list of classes that can be created as top-level elements, since this is not currently implemented.
+<LI> Corrected code generation for wxRichTextCtrl library files for non-wx-config GCC makefiles.
+<LI> Added new wxAuiNotebook events added in wxWidgets 2.8.5.
+<LI> Fixed event sources code generation, and duplicate event handlers.
+<LI> Added Event sources property to more window elements, and made it possible to edit in the multiline text editor.
+</UL>
+<P>
+
+<B>Version 4.16, September 28th 2007</B><P>
+
+<UL>
+<LI> Element panel "Use these defaults" checkbox now correctly reflects the state of the current selected element.
+<LI> Added --local-settings switch to store all settings and application files in the application directory, to make
+DialogBlocks portable between machines.
+<LI> Added CFG configuration property to Windows compiler configurations, to allow libraries to be compiled with different
+versions of a compiler, for example. The value of CFG is passed to the makefile.
+<LI> Added a path for each major version of VC++, to avoid switching MSVCDIR if you have multiple versions of the compiler.
+DialogBlocks will look at the specific path first, depending on the value of "Compiler version" in the configuration, and then MSVCDIR.
+<LI> Added "8 (Express)" setting for "Compiler version" in VC++ Project configurations.
+<LI> No longer closes all projects when creating a new project, if the multiple projects setting is checked.
+
+<!-- <LI> Fixed bug with editor sash position not being restored properly. -->
+
+<LI> Fixed code generation bug in wxAuiNotebook whereby GetBitmapResource was being used when GetIconResource returns the page icon.
+<LI> Added checks to avoid invalid grid bag sizer values.
+<LI> Fixed an infinite loop when invalid characters are entered into a property and the focus is changed.
+<LI> Now writes the <tt>dontattachtoframe</tt> XRC attribute if a toolbar is a child of an AUI container.
+<LI> Fixed a bug with finding the RC file within project.
+<LI> Now doesn't add the C++ XRC file to the makefile if there were no XRC filenames and therefore no corresponding C++ file to generate (fixes spurious C++ file in makefile problem).
+<LI> Now does AUI Update() recursively in preview so nested AUI layouts are updated.
+<LI> Moved the resource archive settings to the Resources page.
+<LI> Added "Generate id tag" option to XRC Settings page, to record identifier values. DialogBlocks will also read these values when importing from XRC. (This is a non-standard usage and the tags will be ignored by wxXRC.)
+<LI> Recompiled Linux version on wxWidets 2.8.6, elminating wxSpinCtrl bug.
+<LI> Bundle on Windows now contains wxWidgets 2.8.6.
+</UL>
+<P>
+
+<B>Version 4.15, August 22nd 2007</B><P>
+
+<UL>
+<LI> Added switcher dialog when pressing Ctrl+Tab on Windows, Ctrl+/ on Linux, and Alt+Tab on Mac.
+<LI> The -g option now generates XRC for individual windows as documented.
+<LI> wxLB_HSCROLL is no longer mutually exclusive with vertical scrolling styles.
+<LI> Added Name property for the window name (C++ generation only, since Id name is used for the window name
+for XRC output).
+<LI> Added a Comment field for variables; the comment is appended to the declaration.
+<LI> Corrected a crash bug when wxStatusBar is a top-level window.
+<LI> Corrected tab traversal in a number of DialogBlocks dialogs, and for property grid.
+<LI> Accelerators for inserting elements are now Ctrl + Alt + a key, to avoid clashes with other accelerators.
+<LI> Dialogs are now created with wxTAB_TRAVERSAL on by default.
+<LI> Fixed hanging when Watcom compile failed by suppressing file deletion prompts.
+<LI> Added -i flag to overwrite read-only files.
+<LI> No longer loses the focus in the project outline when navigating towards a wxPropertySheetDialog element.
+<LI> Fixed a crash bug on recent versions of Ubuntu due to a wrong GDK API use now fixed in wxWidgets SVN.
+<LI> Fixed display and application of defaults in the Elements panel.
+<LI> Separated project folder and name in the New Project Wizard.
+</UL>
+<P>
+
+<B>Version 4.14, July 30th 2007</B><P>
+
+<UL>
+<LI> Reduced flicker when changing wxAuiNotebook page properties.
+<LI> Fixed a duplication bug generating wxAuiManager member variable.
+<LI> Added wxNO_BORDER style to wxBitmapButton.
+<LI> Enabled wxMenu for submenu creation.
+<LI> Added data transfer properties for wxButton and wxStaticBitmap.
+<LI> Fixed a problem affecting some Linux systems (Ubuntu in particular),
+in the New Window dialog when generating filenames from the window title/class name.
+</UL>
+<P>
+
+<B>Version 4.13, July 21st 2007</B><P>
+
+<UL>
+<LI> Fixed the "Make Unicode strings source-friendly" option to actually take effect.
+<LI> Fixed a bug with the ShowToolTips() code generation fix.
+<LI> Now regenerates Visual Studio project files whether or not the relevant configuration is currently selected.
+<LI> Help filename separators are now replaced with forward slashes.
+</UL>
+<P>
+
+<B>Version 4.12, July 20th 2007</B><P>
+
+<UL>
+<LI> DialogBlocks now allows arbtrary window classes to be added to the Windows
+section, without first being added to a dialog or panel. Use <B>Add Window</B>
+in the Elements menu or drop-down menu on the toolbar.
+<LI> Added Analyze and Set Up DialogBlocks tasks to Tasks palette.
+<LI> Added Tasks menu.
+<LI> Added Add Function task.
+<LI> Added Global Defaults page to the settings dialog, to allow you to
+specify initial values when creating projects and top-level elements.
+<LI> Added ability to specify a bitmap texture to be applied to a dialog
+or panel background. Add a paint handler to complete the code generation.
+<LI> Added code generation for online help. See <a href="doc-0275.htm">How to add online help</a>
+for details.
+<LI> Suppressed log message when checking for installed compilers.
+<LI> Now builds and possibly runs project after building wxWidgets,
+instead of the user needing to wait for the wxWidgets build to end
+and then rebuild the project.
+<LI> Can now use the syntax "image.ext#xpmname_xpm" wherever bitmaps and
+icons are used, to specify a different XPM name from the filename.
+<LI> Can also use "image.ext$alias" to use an alias instead of the filename
+when retrieving a bitmap and inside the GetBitmapResource() function.
+<LI> Implemented gravity for wxSplitterWindow in XRC.
+<LI> Fixed a code generation bug in actions when generating C++ for XRC
+(missing XRCID macro).
+<LI> Corrected a problem calling ShowToolTips() from an arbitrary derived class's
+CreateControls().
+<LI> Improved wxPropertySheetDialog XRC export in preparation for its XRC handler.
+<LI> Fixed generation of scroll events for non-independent elements.
+<LI> Added "Pre-build command", "Post-build command" and "Pre-link command" properties
+to Visual C++ Project configurations.
+<LI> Now puts the correct bytes at the start of Visual Studio solution files.
+<LI> Echos the linker line in VC++ makefiles in order to make it easier to troubleshoot problems.
+<LI> Now regenerates out of date VC++ project files when the DialogBlocks project is saved.
+<LI> Unicode strings are emitted in hex if necessary, to allow embedding Unicode strings into
+source. This is controlled by the project-wide C++ Generation setting "Make Unicode strings source-friendly".
+</UL>
+<P>
+
+<B>Version 4.11, July 4th 2007</B><P>
+
+<UL>
+<LI> Fixed a bug in constructor signature generation leaving parts of default arguments.
+<LI> Fixed a bug causing compile error lines to be lost if non-ASCII characters are present in the source code.
+<LI> Fills in filenames automatically when checking "Separate files" property.
+<LI> Fixed a wxAUI code generation bug (missing AUI pin button in generated code).
+<LI> Added a drop-down menu button to palettes.
+<LI> Large numbers of custom controls are now split across multiple palettes.
+<LI> Fixed a hang bug on Mac when checking for externally-updated source file documents.
+<LI> Corrected a problem with custom controls losing their properties when moved or copied.
+<LI> Added wxALWAYS_SHOW_SB style.
+<LI> Added wxSearchCtrl.
+<LI> Removed Dialog from New Document dialog, since there are other ways of creating
+top-level elements.
+<LI> Added the ability to create a data class containing variables, to separate the data
+from the window implementation. The new properties are on a separate Data Transfer tab.
+See <a href="doc-0153.htm">How to implement data transfer</a>.
+<LI> Added a Tasks item to the tool palette, currently with a single task, for setting
+up data transfer.
+</UL>
+<P>
+
+<B>Version 4.10, June 15th 2007</B><P>
+
+<UL>
+<LI> Changed the suggested application class filenames to be consistent with the class name.
+<LI> Moved the 'all' target higher up in the makefiles, to make it the default target.
+<LI> The output directory is now created from the configuration name to reduce clashes.
+<LI> Added a tabbed palette of elements to replace the drop-down menus.
+<LI> Added an analysis tool for checking problems in your project and making suggestions.
+<LI> Fixed a crash in reference window options dialog on Windows.
+<LI> Added custom command keywords suffixed with BASE to denote the file without the extension.
+<LI> The Debug Project command can now invoke the Visual Studio debugger for the given configuration.
+<LI> Fixed a bug restoring the synchronous flag for custom commands.
+</UL>
+<P>
+
+<B>Version 4.09, May 31st 2007</B><P>
+
+<UL>
+<LI> Application filename now honours case preservation option.
+<LI> Fixed a problem with dependency generation when include files are specified relative to the source file.
+<LI> In GetBitmap/IconResource, now generates wxBITMAP_TYPE_BMP/ICO_RESOURCE type for image names with no extension.
+<LI> New VC++ Project configurations now honour the version found by the setup wizard.
+<LI> wxGenericDirCtrl constructor and Create function code generation fixed.
+<LI> Fixed file and dir picker event names.
+<LI> Now regenerates all of the makefiles in Regenerate All command.
+<LI> Fixed a crash when trying to paste after the root of the project.
+<LI> You can now check all the configurations that you wish a property edit to apply to.
+<LI> Fixed an infinite recursion problem when substituting variables.
+<LI> Now supports environment variables specified in the DialogBlocks WXWIN variable.
+<LI> Naming an identifier after the member variable name now happens when reassigning
+identifiers as well as when typing the member variable name.
+<LI> When naming identifiers after the member variable name, if neither prefix nor suffix
+is specified, ID_ is prepended to avoid name clashes.
+<LI> Changed the way XRC is specified in the New Project wizard and XRC Generation setting dialog
+so the user can specify that C++-specific code generation and prompts are kept to a minimum.
+</UL>
+<P>
+
+<B>Version 4.08, April 30th 2007</B><P>
+
+<UL>
+<LI> DialogBlocks no longer allows sizers to be added to an AUI-managed window since this causes crashes.
+<LI> New property editor honours property colouring setting.
+
+<LI> Fixed a crash when checking a non-existent setup.h file.
+<LI> Renamed wxTE_LINEWRAP to wxTE_CHARWRAP in wxTextCtrl properties.
+<LI> Fixed a problem loading XRC file into editor.
+<LI> Fixed bugs importing a wxPanel from an XRC file - empty title is now
+preserved, and the window kind is set appropriately so the generated XRC
+has the correct class.
+<LI> Fixed a bug creating a wxDirPickerCtrl.
+<LI> Fixed a crash on Linux when creating a wxColourPickerCtrl.
+<LI> wxBK_... styles are used in XRC as well as C++ generation for wxWidgets 2.7 and above.
+<LI> Added set and kill focus events to basic events.
+<LI> Corrected a code generation bug in bitmaps passed to wxAuiNotebook::AddPage.
+<LI> Added option to preserve generate filename case instead of making the names lower case.
+<LI> Fixed double generation of GetAuiManager() accessor when a non-independent AUI manager element is a child
+of a frame.
+<LI> DialogBlocks now uses "Header filename" property as the file to include, if present.
+<LI> Now saves application class sources before build.
+<LI> Added ability to customise function comments and C++ header and implementation file preambles.
+</UL>
+<P>
+
+<B>Version 4.07, April 6th 2007</B><P>
+
+<UL>
+<LI> Fixed a bug preventing output window sizing on Mac.
+<LI> Fixed an encoding conversion bug.
+<LI> Added Restore Default Layout command to the View menu for when windows
+accidentally get messed up.
+</UL>
+<P>
+
+<B>Version 4.06, March 26th 2007</B><P>
+
+<UL>
+<LI> Fixed dialog and top-level panel AUI updating.
+<LI> Added Setup Wizard.
+</UL>
+<P>
+
+<B>Version 4.0-4.05, March 19th 2007</B><P>
+
+Main new features for version 4:<p>
+
+<UL>
+<LI> DialogBlocks is compiled with wxWidgets 2.8.
+<LI> DialogBlocks now uses a property grid to edit element properties instead of regular grid, and divides properties into Basic,
+Class, Sizer, Size and AUI.
+<LI> DialogBlocks uses AUI for its own layout, so there is more flexibility in arranging windows (but windows cannot yet be undocked).
+To avoid a conflict with AUI behaviour, DialogBlocks' own docking facility for showing documents in separate windows has been removed.
+<LI> AUI features: any container window, including dialog, frame and panel, can have an AUI manager associated with it. Direct descendants of
+an AUI manager window have further AUI properties, which control how the panes are added to the manager.
+<LI> Further elements are available: wxAuiNotebook, wxCollapsiblePane, wxFontPicker, wxColourPicker, wxFilePicker, wxDirPicker, wxToolbook, wxTreebook, wxRichTextCtrl, wxHtmlListBox, wxSimpleHtmlListBox, wxComboCtrl, wxOwnerDrawnComboBox, wxBitmapComboBox, wxHyperLinkCtrl and wxMediaCtrl.
+<LI> DialogBlocks can now derive a class for any control. For abstract classes with pure virtual functions, DialogBlocks will generate stubs for these functions.
+If you add an element that must have a derived class, you will be prompted for the class name and C++ filenames.
+<LI> Added an Element Catalogue to DialogBlocks, as an alternate way to create sizers and windows, using a tree of all elements instead of menus.
+From this pane you can also choose defaults for common properties such as size, border and alignment, on a per-element basis.
+<LI> Added context menu to multi-document tab area with Close Document command.
+</UL>
+<p>
+
+Further fixes:<p>
+
+<UL>
+<LI> Fixed parenting in code generation for wxCollapsiblePanel children.
+<LI> Fixed DialogBlocks toolbar and status bar problems on Mac.
+<LI> Fixed lack of direct entry in bitmap and icon properties.
+</UL>
+<P>
+
+<B>Version 3.19, April 6th 2007</B><P>
+
+<UL>
+<LI> Fixed a crash in project file saving when encoding conversion fails.
+<LI> Fixed a bug whereby DialogBlocks interprets System encoding as the current
+locale encoding instead of UTF-8 as documented.
+<LI> Now hides output window after cleaning, if specified by "Hide output window after build".
+<LI> Added ability to create a custom control based on an existing control class.
+<LI> Fixed tooltip and help text XRC generation for top-level elements.
+<LI> DialogBlocks now regenerates RC file at makefile generation time if
+the RC file is not found on disk (useful when sending standalone .pjd files,
+for example).
+<LI> Added Default property to wxBitmapButton.
+</UL>
+<P>
+
+<B>Version 3.18, March 26th 2007</B><P>
+
+<UL>
+<lI> Changed default wxWidgets version and manual to 2.8.3.
+<LI> Added Setup Wizard to establish some commonly needed settings.
+<LI> Added Gravity property to wxSplitterWindow.
+<LI> Added DBPROJECTS path for specifying the default project path.
+<LI> Fixed encoding issue when loading external symbol files.
+<LI> Added separate XRC Encoding setting.
+<LI> Added test for encoding failure to fix a crash when an inappropriate
+conversion is specified.
+<LI> Fixed a problem clicking on toolbar tools in the editor.
+<LI> When modifying source code in an independent element, now saves that
+file when saving the project (e.g. with Ctrl+S).
+</UL>
+<P>
+
+<B>Version 3.17, March 19th 2007</B><P>
+
+<UL>
+<LI> Added auto-save and recovery on startup.
+<LI> Fixed project problem detection so it also works when opening recent files.
+<LI> Fixed a problem with shrinking comboboxes in the DialogBlocks main toolbar on Mac.
+<LI> Fixed a wxGridBagSizer display problem with non-zero column spacing.
+</UL>
+<P>
+
+<B>Version 3.16, March 15th 2007</B><P>
+
+<UL>
+<LI> Fixed a bug under Linux where clicking on Reference caused the mouse capture to be lost.
+<LI> Added ability to automatically append suffix to an identifier name, and added global
+option to make the identifier name from the member variable name.
+<LI> Fixed a crash when pasting a second sizer into a frame and then removing it.
+<LI> Fixed a crash when removing a notebook from a toolbar.
+<LI> Fixed bug creating a wxChoicebook.
+<LI> Fixed bug in renaming destructor when the class name changes.
+<LI> Fixed bug in reassignment of identifier values: now renumbers consecutively.
+<LI> Added BUILDPATHS to makefiles so if output and object paths are different, they
+will both be created.
+<LI> Clarified the message displayed when detecting a wxWidgets version conflict.
+<LI> Fixed a bug importing wxMenu and wxMenuBar XRC resources.
+<LI> Fixed blank imported resource titles if the title is present but empty in the XRC.
+<LI> Disabled Rename Document context menu item for projects.
+<LI> Improved the Configurations page in the New Project wizard.
+<LI> Extension .pjd added for new projects even if using a template.
+</UL>
+<P>
+
+
+<B>Version 3.15, February 26th 2007</B><P>
+
+<UL>
+<LI> Now checks for unrecognised elements on opening, and gives the option of deleting unrecognised elements.
+<LI> Adds libraries for wxRichTextCtrl and wxAUI to makefiles if the version is 2.8.0 or greater.
+<LI> Fixed a couple of wxPropertySheetDialog code generation bugs.
+<LI> Added "Generate AttachUnknownControl" option to Custom Control Definition dialog, to allow switching off unnecessary code generation
+if an XRC handler is provided.
+<LI> Added Hover bitmap button property.
+<LI> DialogBlocks now displays a progress dialog when loading manuals.
+<LI> The editor for string list properties lets the user type one item per line, instead of requiring pipe characters between items.
+<LI> Added "Static box class" to wxStaticBoxSizer, to allow custom static boxes to be used.
+<LI> Added "Fit to content" to wxScrolledWindow properties, behaving in a similar way to wxPanel, and fixed some bugs
+with wxScrolledWindow when used with child controls.
+<LI> You can now define book-like custom controls, by checking "This control is a book" in the Advanced tab of the custom
+control definition dialog. Pages will be displayed within a normal notebook in the DialogBlocks editor.
+<LI> Fixed a crash when deleting an element after having previously copied another element.
+<LI> Fixed a crash when deleting a source file.
+<LI> wxGridBagSizer now takes row and column spacing into account when drawing grid lines.
+</UL>
+<P>
+
+<B>Version 3.14, February 6th 2007</B><P>
+
+<UL>
+<LI> Corrected wxGrid XRC generation to use wxGrid as class.
+<LI> Fixed a bug when deleting notebook or property sheet dialog pages (the page was recreated but the original page was not deleted).
+<LI> Fixed code generation when using wxID_ANY identifier.
+<LI> Fixed typo in listbook event table entry generation.
+<LI> Focus is no longer lost when navigating to a wizard page within the project tree.
+<LI> Wizard page code now includes wizard.h to avoid compile error when generating wizard page code in separate files.
+<LI> Destructors are now generated, for future use.
+<LI> Some control creation commands have been moved to new menus, Books and Pickers.
+<LI> Fixed variable name generation when using a class with a namespace.
+<LI> Fixed a problem with checkboxes not showing in the property editor under wxMac.
+<LI> Fixed a crash before building if non-dialog elements were present in an element hierarchy.
+<LI> Disallows creation of top-level elements under other elements.
+<LI> Added "Add all images" option in XRC Generation dialog, to add all images to the archive regardless of whether they are used.
+<LI> Fixed code generation for tab icons, so that the icons are always associated with the notebook or property sheet dialog regardless of whether the page is an independent class.
+</UL>
+<P>
+
+<B>Version 3.13, December 15th 2006</B><P>
+
+<UL>
+<LI> Image names are now alphabetically sorted in the drop-down property list.
+<LI> Fixed erroneous shift of focus from project tree to notebook pages when navigating
+via the keyboard.
+<LI> Fixed a crash under Fedora Core 6 due to bug in notebook page removal.
+<LI> Fixed a bug generating enums for all panels in a hierarchy instead of just for the current one.
+<LI> Mac makefile content no longer generated for Cygwin makefiles.
+<LI> XRCID added for Connect calls in XRC mode.
+<LI> SetExtraStyle now called without OR-ing old values, since this made it impossible
+to override the default.
+</UL>
+<P>
+
+<B>Version 3.12, November 9th 2006</B><P>
+
+<UL>
+<LI> Fixed reload prompt after modifying a panel with separate files.
+<LI> Fixed bug in resource file encoding.
+<LI> Fixed bugs in custom commands (only one could be invoked from the context menu, and keyword insertion didn't work in the command editor) and made it possible to apply commands from the context menu for any document.
+<LI> Variable and event handler editors now respect the tooltip setting.
+<LI> Images with more than 256 colours no longer lose their mask.
+<LI> Fixed missing brace in application class's Init().
+<LI> Added wxNB_DEFAULT style to wxNotebook.
+<LI> Clicking on wxPropertySheetDialog tabs now shows the appropriate element.
+</UL>
+<P>
+
+<B>Version 3.11, October 12th 2006</B><P>
+
+<UL>
+<LI> Added "Use enums for identifiers" option to C++ Generation dialog.
+<LI> Now generates an Init() for each class, where member initialisation is done.
+<LI> Fixed a bug when deleting a sizer under a panel, when the sizer has further sizer siblings.
+<LI> Fixed a crash when replacing an element.
+<LI> Fixed typo in wxEVT_LEAVE_WINDOW.
+<LI> Added support for wxEVT_INIT_DIALOG.
+<LI> Now regenerates code in a timely fashion for separate-file elements after adding an event handler or building the project.
+<LI> Corrected encoding problem in resource C++ file (containing separate menus and menubars).
+<LI> If an identifier has mixed case, generated event function names now retain the case
+instead of converting to lower case.
+<LI> Sizer outlines are now also drawn on frames.
+<LI> Corrected hiding/disabling code generation for wxStaticBoxSizer.
+</UL>
+<P>
+
+<B>Version 3.10, September 20th 2006</B><P>
+
+<UL>
+<LI> Fixed a bug whereby arguments passed to custom controls were not honouring the 'translateable' option.
+<LI> Fixed crash when clicking on a wxStaticBoxSizer.
+</UL>
+<P>
+
+<B>Version 3.09, September 18th 2006</B><P>
+
+<UL>
+<LI> All elements now have low-level events associated with them, and where event tables cannot be used (such as intercepting a mouse click event for a wxButton), calls to Connect are generated within CreateControls.
+<LI> DialogBlocks now looks at the "Project makefile" property when choosing which configurations to add to a makefile or project file, allowing the user to have different sets of configurations for the same compiler, placed in different makefiles. For example, you could have different configuration sets for different VC++ versions.
+<LI> Spacers and sizers can now be shown as dotted rectangles in the editor. Use Show Sizers option in the View menu to toggle sizer boundary display on and off.
+<LI> Sizers and spacers can now be selected via the dialog editor, and not just the project tree. You can also click on the space surrounding the dialog to select the top-level element.
+<LI> Some wxGridBagSizer bugs fixed: spacers can be moved in project tree without error messages, and column/row deletion now deletes existing elements if necessary.
+<LI> Spacers can now be moved within a wxGridBagSizer.
+<LI> Added option in General Settings to switch off property colouring.
+<LI> Improved colour adaptation to current system colours on Windows.
+<LI> Added Add Element and further Paste options to context menu in dialog editor.
+<LI> Fixed a bug whereby element with separate files would not be regenerated automatically when building.
+<LI> Fixed a bug whereby cleaning a wxWidgets build didn't work on Unix.
+</UL>
+<P>
+
+<B>Version 3.08, September 4th 2006</B><P>
+
+<UL>
+<LI> Corrected erroneous code generation when scrolled window is an independent class.
+<LI> Corrected looping on Linux by avoiding recent 2.6 wxScrolledWindow changes.
+<LI> Corrected include generation for independent subwindows.
+<LI> Clicking on an error message to view the source now works for independent classes.
+<LI> Building the project now automatically saves an independent class's code edits.
+<LI> Makefiles no longer contain duplicate rules if sources are repeated in the project.
+<LI> Fixed bug whereby creating a new source file didn't correctly initialise the document.
+</UL>
+<P>
+
+<B>Version 3.07, August 28th 2006</B><P>
+
+<UL>
+<LI> wxGLCanvas code generation corrected to not declare dynamic RTTI.
+<LI> Added back "Member variable name" property to wxGridBagSizer.
+<LI> Fixed code generation for wxSplitterWindow when using as independent class.
+<LI> Fixed a bug relating to hidden items within wxGridBagSizer.
+<LI> LinkIncremental in VC++ project files is now set to 0.
+<LI> Corrected XRC loading code in OnInit() when individual XRC files are used.
+<LI> Corrected bitmap/icon code generation for custom controls that have a "Tab icon"
+value.
+<LI> Made include files relative to the current source, not to the project file location.
+<LI> Added new Settings dialog page, Formatting, and moved Indent size and tab option to this page.
+<LI> Added new setting, "Whitespace after function return type", to accomodate some custom formatting in the function signature. Also loosened search constraints for determining whether a function already exists, fixing a duplication bug.
+<LI> A default font size is now output as -1 to XRC files instead of being absent, to correct problems with default fonts on some platforms.
+<LI> Filenames in .dsp files are now quoted, to avoid problems with filenames containing spaces.
+<LI> User is now prompted before deleting top-level element.
+<LI> Added "Clear undo history on save" option to General Settings, affecting
+source and dialog editing.
+<LI> Initializes new dialog/frame identifier name from class name.
+<LI> Edits to non-element source files are now saved before a build.
+<LI> Find and replace edits are recognised as modifications in source file editor.
+<LI> Corrected problem where tabs could be replaced with empty strings if a zero indent
+was specified.
+<LI> Fixed code generation for wizard pages where there is a custom base class and wxWizardPageSimple window kind.
+<LI> Added ColumnSpacing, RowSpacing to wxGridBagSizer.
+<LI> Added "Empty cell width", "Empty cell height" properties to wxGridBagSizer.
+<LI> wxGridBagSizer import from XRC now works.
+<LI> In wxGridBagSizer, can now insert a row or column if there is only one row or column.
+<LI> Pasting now changes class names where necessary, fixing a problem where renaming a newly copied class caused the original class's functions to be renamed too.
+<LI> Regenerate All command now regenerates code for all independent files, not just top-level elements.
+<LI> Fixed a bug whereby symbol files would contain incorrectly named symbols.
+<LI> Fixed a bug adding a wxListBox instead wxListbook in the Element Selector dialog.
+<LI> Added Close Project command to project context menu.
+<LI> Made optimization value configurable in VC++ 7, 8 project files.
+</UL>
+<P>
+
+<B>Version 3.06, July 6th 2006</B><P>
+
+<UL>
+<LI> Fixed a further permissions problem.
+</UL>
+<P>
+
+<B>Version 3.05, July 5th 2006</B><P>
+
+<UL>
+<LI> Fixed a crash when changing some wxGrid properties within a wxSplitterWindow.
+<LI> Fixed a crash when hiding a child of a wxSplitterWindow.
+<LI> Fixed an editor drag and drop crash on Linux by applying CVS 2.6 changes to src/common/dobjcmn.cpp.
+<LI> Fixed a Unix problem where permissions of new files were not set correctly.
+<LI> Eliminated .bak file proliferation.
+</UL>
+<P>
+
+<B>Version 3.04, June 30th 2006</B><P>
+
+<UL>
+<LI> Relaxed match criterion for class declaration so the user can add mixin classes.
+<LI> Corrected code generation bug in property sheet dialog's CreateControls when
+there are tab icons.
+<LI> Fixed lack of refresh when replacing elements, if DialogBlocks is in multi-document mode.
+<LI> Added wxEVT_CREATE support for windows.
+<LI> Added wxEVT_ICONIZE and wxEVT_MAXIMIZE support for frames and dialogs.
+<LI> Fixed a crash when moving a property sheet dialog page.
+<LI> Corrected resources file code generation, including duplicate bitmap inclusion.
+<LI> Corrected absolute positioning feedback for gauge, slider and scrollbar.
+<LI> Fixed an occasional crash when book controls are deleted, especially after previewing.
+<LI> Restores focus in the code editor when switching back to DialogBlocks.
+<LI> Fixed code generation for wxGLCanvas (no default constructor).
+<LI> Made the label of a wxStaticBoxSizer clickable for the purposes of selection, on Windows.
+<LI> Recompiled DialogBlocks with wxWidgets 2.6.3 on Linux to avoid crash when double-clicking words in the editor.
+<LI> Added German and US English translations on all platforms (thanks to Jan Engelhardt).
+</UL>
+<P>
+
+<B>Version 3.03, June 22nd 2006</B><P>
+
+<UL>
+<LI> Added <B>Add element</B> and <B>Replace element</B> context menu items, invoking an element (window or sizer) selection dialog. Replacing an element preserves as many property values as possible. Note: this feature is experimental and no error checking is currently done to determine whether the replaced element is appropriate in this context.
+<LI> Fixed a crash when adding controls to a toolbar.
+<LI> Fixed cursor positioning when auto-indenting in an editor with tabs switched on.
+</UL>
+<P>
+
+<B>Version 3.02, June 20th 2006</B><P>
+
+<UL>
+<LI> Now adds makefiles to the Source folder after initial generation.
+<LI> wxStaticText now wraps text appropriately when setting the label if wrapping width is not -1.
+<LI> Fixed EVT_LISTBOOK_PAGE_CHANGED spelling error.
+<LI> Source file filter supports further C++ file extensions.
+<LI> Notebooks and other book controls now automatically adjust their wxImageList size arguments according to the size of the image associated with the first page.
+<LI> Corrected wxGridBagSizer code generation.
+<LI> Speeded up writing text files (epecially XRC), which had got very slow in 3.0.
+<LI> Corrected double-entry of letters when starting to edit properties on Mac, by using a corrected version of wxMac.
+<LI> Corrected a bug that could crash wxPropertySheetDialog when switching to another element.
+<LI> Fixed a crash that occasionally happened when deleting a dialog.
+<LI> Added Unicode builds to standard configuration dialog.
+<LI> Fixed initial display of configurations after creation of project, on Linux.
+</UL>
+<P>
+
+<B>Version 3.01, June 17th 2006</B><P>
+
+<UL>
+<LI> Regeneration of makefiles fixed (was stripping out tabs).
+<LI> wxRadioBox appearance wasn't responding immediately to strings or label changes.
+</UL>
+<P>
+
+<B>Version 3.0, June 16th 2006</B><P>
+
+<UL>
+<LI> This is the first DialogBlocks 2006 release.
+<LI> Added wxGridBagSizer support (DialogBlocks 2006 only).
+<LI> Added wxListbook support (DialogBlocks 2006 only).
+<LI> Added wxChoicebook support (DialogBlocks 2006 only).
+<LI> Added wxPropertySheetDialog (DialogBlocks 2006 only).
+<LI> Added ability to generate a C++ file embedding XRC resources (DialogBlocks 2006 only).
+<LI> Added -D UNICODE in Unicode mode for MinGW and other compilers.
+<LI> Added ability to provide the access keyword for custom variables defined in DialogBlocks.
+<LI> Added vc/PlatformSDK/include, vc/PlatformSDK/lib directories for non-free Visual Studio 2005.
+<LI> Added configuration import facility, to avoid tedious manual creation of configurations for each project.
+<LI> Added the ability to specify filenames for nested panels and wizard pages within a dialog hierarchy, activated using the "Separate files" property.
+<LI> Added Text File Type to project settings, allowing you to specify whether source files should be written with Unix or Windows line endings.
+<LI> Added Indent Size and Use Tabs options to project settings for generated code, distinct from source editor options.
+<LI> Added browse button to H, C++ and XRC code editor tabs to allow an alternate way of file specification in addition to the property editor.
+<LI> Added the ability to base a new project file on a template project.
+<LI> Fixed crash when deleting controls from a toolbar.
+<LI> Fixed code generation error if only the point size is specified in a Font property.
+<LI> Now allows keywords following the <tt>class</tt> keyword, to cater for DLL export declarations without generating a duplicate class declaration.
+<LI> Fixed initial disable of menu in C++ menubar code generation.
+<LI> Toolbar commands such as alignment are now undoable.
+<LI> Added duplicate filename checking to reduce the chance of accidentally overwriting existing files.
+<LI> Generated wizard code now adds all pages to the sizer returned
+by wxWizard::GetPageAreaSizer in both C++ and XRC mode, for 2.6.0 and above.
+<LI> Can now preview wizard in XRC mode.
+<LI> Fixed a problem with wxWizard page display in editor (controls on different pages showing simultaneously).
+<LI> Added "Member variable name" property to wxMenu.
+<LI> Fixed code generation bug where included XPM images are in a different
+directory than the source file.
+<LI> Added "Enable universal binaries" for GCC settings (Mac).
+<LI> Added the topic "How to customize your configurations".
+<LI> Eliminated obsolete --rez command for Mac builds.
+<LI> Passes parent window instead of NULL to window created for "Show window" action.
+<LI> Now adds content initialisation block if not found when generating XRC that contains foreign windows, in order to call AttachUnknownControl.
+<LI> Wizard pages can now have a custom base class.
+<LI> wxBK_... style constants are used for book controls if specified wxWidgets version is 2.7.0 or above.
+<LI> Fixed bug when loading .ico files on Unix.
+<LI> Fixed bug building (not rebuilding) using Visual Studio 2005.
+<LI> Fixed wxWidgets problem with process execution on Intel Macs that made
+DialogBlocks fail to detect build process termination.
+<LI> Now gives an error message if DialogBlocks could not write to a makefile, for example if the user is currently viewing it.
+<LI> Generates better code for <tt>%AUTO%,usersuppliedoption</tt> if %AUTO% is empty.
+<LI> Better support for controls inside wxScrolledWindow; now generates a <tt>FitInside</tt> call for a wxScrolledWindow containing a sizer. Please note that wxMac has problems with scrolling controls.
+<LI> Fixed allocation of window identifiers in XRC import.
+<LI> XRC import of foreign controls now sets the class name correctly.
+<LI> XRC import now takes account of custom control definitions.
+<LI> XRC import of unrecognised styles saves these styles in the "Custom styles" property.
+<LI> XRC import of foreign or custom controls no longer gives an error message.
+<LI> XRC import recognises wizards now.
+<LI> Added "Initial value" property for wxRadioBox.
+<LI> Added "Minimum pane size" property for wxSplitterWindow.
+<LI> DialogBlocks now allows the user to open an XRC file without explicit
+importing, and creates an accompanying project file automatically.
+<LI> Clicking on a notebook tab displays the properties for that page.
+<LI> Encodings now default to the more usual ISO-8859-1 for source, and either ISO-8859-1 or
+UTF-8 for the project depending on ANSI/Unicode DialogBlocks build.
+<LI> Generates warning if the encoding of the source file doesn't match
+the source encoding specified in the Project setting dialog.
+<LI> New files under <I>Sources</I> are added in alphabetical order.
+<LI> Added "Always generate XRC" XRC generation option, to allow the user
+to switch off time-consuming XRC generation if there is no XRC filename associated with that element.
+<LI> Fixed spontaneous outline label change when previewing.
+<LI> Added option to switch off image previews (.prv files).
+<LI> Now shows the expanded value for the selected property under the configuration properties window.
+<LI> Changed default optimization flag for gcc and MinGW from -O2 to -O since -O2 may generate wrong code.
+<LI> Added a new sample, <tt>Elements.pjd</tt>, with several dialogs
+showing various aspects of DialogBlocks.
+</UL>
+<P>
+
+<B>Version 2.13, March 30th 2006</B><P>
+
+<UL>
+<LI> Added "Retain relative paths" option to XRC settings page.
+<LI> Added support for system font and relative point size specification
+for "Font" properties.
+<LI> Fixed crash when deleting a sizer from the top-level of a dialog
+where the only other element at the top level is not a sizer.
+<LI> When finding or replacing, no longer sets the focus to the editor
+since it can lead to accidental editing.
+<LI> Now loads individual element XRC files if the global XRC filename is not specified.
+<LI> Now converts XRC filename backslashes to forward slashes.
+<LI> Fixed a bug in static text import/export if no label is present.
+<LI> Released universal binary (PowerPC/Intel) version of DialogBlocks for Mac.
+</UL>
+<P>
+
+<B>Version 2.12, February 20th 2006</B><P>
+
+<UL>
+<LI> Added "Wrapping width" property for wxStaticText.
+<LI> Removed original path from path set before DMC++ builds.
+<LI> Now outputs dimension to XRC for radio box.
+<LI> Really fixed "created" field in PJD files this time.
+<LI> Only include wxUnusedVar in generated code when used with
+wxWidgets 2.5.0 and above.
+<LI> Added "Use tabs" option to language settings dialog.
+<LI> Marked wxCHK_2STATE, wxCHK_3STATE and wxCHK_ALLOW_3RD_STATE_FOR_USER as
+from wxWidgets 2.5.0 and above.
+<LI> Removed erroneous version restriction on wxMINIMIZE_BOX, wxMAXIMIZE_BOX.
+<LI> Fixed incomplete wxSashLayoutWindow code generation.
+<LI> Fixed code generation for wxString custom control properties with image
+editor (assumes is a wxBitmap). Also doesn't generate call to set a property
+if the property has already been passed to the constructor.
+<LI> Now allows specification of bitmap for disabled tool in a toolbar.
+<LI> Fixed duplication of bitmaps in generated zip file.
+<LI> Adds images from custom controls for wxString properties that have the image editor type.
+<LI> Moved XRC archive settings to XRC settings page and simplified them, using radio buttons for alternate methods of generating XRC resources allowing for further methods in the future. Removed options to include XRC and image files since this is implicit.
+</UL>
+<P>
+
+<B>Version 2.11, January 14th 2006</B><P>
+
+<UL>
+<LI> Fixed wxBitmapButton XRC output (the same filename used for all states).
+<LI> Fixed loading of custom controls (spurious characters were being inserted
+in the Unicode build).
+</UL>
+<P>
+
+<B>Version 2.10, January 13th 2006</B><P>
+
+<UL>
+<LI> Added header and implementation file preamble templates.
+<LI> Corrected pragma code generation in file preamble.
+<LI> Fixed source file encoding problems.
+<LI> If in XRC generation mode, no longer generate bitmap or icon construction in GetBitmapResource or
+GetIconResource, since these bitmaps will be specified by location in the XRC.
+<LI> XPM writing bug in Unicode build corrected.
+<LI> Some translation glitches corrected (element menu positioning, non-appearance of
+HTML resources, and dialog layout ugliness).
+<LI> Settings dialog now auto-sizes the tree according to its contents.
+<LI> Improved document tab appearance in multi-document mode.
+<LI> Property editors improved on Windows and Linux.
+<LI> Corrected wxWizard Run() code generation to use wxWindowList::compatibility_iterator.
+<LI> wxCalendarCtrl now created with default size or layout goes wrong.
+<LI> Fixed out-by-one dates in project file.
+<LI> Default point size now written as -1 in XRC files.
+</UL>
+<P>
+
+<B>Version 2.09, December 20th 2005</B><P>
+
+<UL>
+<LI> Added more checking for bad MSVCDIR paths, since it's a very common error
+to use the wrong path.
+<LI> Added "Language" option to General Settings so user-contributed translations
+can be added.
+<LI> Added option for 7.1 (VS 2003).
+<LI> Corrected code generation for wxApp::OnExit, for base classes other than wxApp.
+<LI> wxDirCtrl EVT_TREE_SEL_CHANGED event now uses wxID_TREECTRL since the identifier
+should match the tree control and not the directory control.
+<LI> Code generation for wxSpinCtrl no longer translates the value string.
+<LI> Fixed code generation bug in GetIconResource for XPM icons.
+<LI> Source changes are now detected in floating frames.
+</UL>
+<P>
+
+<B>Version 2.08, December 10th 2005</B><P>
+
+<UL>
+<LI> Added checking for inconsistent versions in VC++ project configurations.
+<LI> Introduced "PATH variable" setting so the value of PATH can be changed
+according to the type of configuration (MinGW builds without MSYS require no existing
+path to be used).
+</UL>
+<P>
+
+<B>Version 2.07, December 8th 2005</B><P>
+
+<UL>
+<LI> The correct variable name inside an XPM file is now used in code generation.
+<LI> An image specified as an XPM is now always included rather than loaded.
+<LI> You can now specify a zip archive for storing XRC files and images: see the
+section "How to put your resources into a zip file".
+<LI> Added "Source Encoding" and "Project Encoding" settings to Project Settings and New Project Wizard, which affect how C++, XRC code and project files are written and read.
+<LI> XRC preview now works in Unicode mode with a non-ISO-8859-1 setting.
+<LI> Fixed encoding problem with XRC file in Unicode build.
+<LI> Fixed a crash when hiding control that's a child of a toolbar.
+<LI> Fixed project drag and drop problems on non-Windows platforms.
+<LI> The settings dialog now remembers its user-modified size.
+<LI> Enabled the context menu in source editor windows.
+<LI> Added right and middle click events to wxTreeCtrl.
+<LI> Fixed bug in code editor style selections (changing several
+styles to the same colour didn't register).
+<LI> Background and foreground colours in code editor now respond to Default style settings.
+<LI> Added button to apply Default background colour to all styles.
+<LI> Removed redundant "parent" attribute from XML files.
+<LI> Added "Show output window during build" option.
+<LI> Added "Hide output window after build" option.
+<LI> Replaced backslashes with forward slashes in generated MinGW makefiles.
+<LI> Added support for Visual C++ 2005 Express project files (the compiler version can be set to 8).
+<LI> Added "Project make command" to VC++ Project configurations to replace the erroneous usage "C++ command"
+for the IDE program name.
+<LI> Added "Project build command", "Project rebuild command" and "Project clean command" to VC++ Project
+configurations to allow for customisation of the command line.
+<LI> Fixed code generation for showing a wizard from an event handler.
+<LI> Enclosed makefile content in a comment block so only this block is regenerated.
+Delete your old generated makefiles to make DialogBlocks add the comment block.
+<LI> The location of the custom control and custom command definitions now defaults to
+the application data directory instead of the user document directory.
+</UL>
+<p>
+
+<B>Version 2.06, November 17th 2005</B><P>
+
+<UL>
+<LI> <B>Save As XML</B> option moved from General to Project settings, and now persists for each
+project.
+<LI> Reimplemented XML output so it no longer uses identifiers that change every time
+the project is saved. Loading and saving is also much faster, and leading and trailing
+space in property values is preserved. Note that DialogBlocks
+will automatically save in the new format, but will still load the old XML format
+and binary format. To open project files created with this version of DialogBlocks
+in older versions, save as binary first.
+<LI> Added Custom Commands facility and Tools menu. External commands can be defined
+on reaction to events such as writing to a read-only file, or executing a menu command.
+<LI> Added VC++ 7 project generation: select the <B>Compiler version</B> for VC++ Project
+configurations.
+<LI> Fixed wxStdDialogButtonSizer XRC generation (removed erroneous 'Proxy' from the class).
+<LI> Prepared for Unicode versions by implementing forward compatibility (in ANSI versions)
+with Unicode binary files.
+<LI> Now auto-generates filenames from class name in New Dialog dialog.
+<LI> Copy text in an editor window no longer causes the project to be marked as changed.
+<LI> Default location for custom control and command definitions is now the user's
+documents directory.
+<LI> Added brace matching to source editor.
+<LI> Added wxSashLayoutWindow (no layout yet performed by DialogBlocks).
+<LI> Fixed focus problem with drop-down menus in the property editor (a wxGTK bug).
+</UL>
+<P>
+
+<B>Version 2.05, November 3rd 2005</B><P>
+
+<UL>
+<LI> Removed wxFIXED_MINSIZE compatibility define from headers.
+<LI> Fixed OnInit XRC generation problem introduced in last release
+(no XRC handler initialisation and loading of XRC file).
+<LI> Fixed crash on Linux when deleting a menu item from a standalone menu.
+<LI> Fixed import of wxRadioBox label from XRC.
+<LI> Fixed crash related to wxSpinCtrl on wxMac.
+<LI> Added wxEVT_COMMAND_LISTBOX_DOUBLECLICKED to wxCheckListBox.
+<LI> Fixed a problem with setting a custom control definition's default width and height.
+<LI> Can now use property names in custom constructor arguments.
+<LI> Dragging to a sizer now puts the element in the sizer. Use Control to
+veto, or Shift to force adding as a child.
+<LI> Fixed incorrect escaping of ampersand in notebook tab labels.
+<LI> Fixed bad notebook sizing within editor.
+<LI> Fixed wxStdDialogButtonSizer XRC button generation ("sizeritem" becomes "button").
+</UL>
+<P>
+
+<B>Version 2.04, September 9th 2005</B><P>
+
+<UL>
+<LI> Fixed an over-zealous top-level window warning.
+<LI> Added icon property to XRC for dialogs and frames.
+<LI> When generating EndModal calls, takes into account whether
+using XRC.
+<LI> On Windows, wxSplitterWindow background now painted if there are no
+children.
+<LI> Improvements in display of notebooks and splitters.
+<LI> Removed warnings from GetBitmap/IconResource.
+<LI> Added Windows version (4.0) to DMC++ /su:windows command
+to avoid white dialogs.
+<LI> Added EVT_TEXT_ENTER for wxComboBox.
+<LI> No longer outputs spurious application XRC element.
+<LI> wxPython sample no longer generates subclass warnings.
+<LI> <B>Regenerate All</B> now generates XRC if the global filename is specified.
+<LI> Added <I>How to work with XRC resources</I> help topic.
+<LI> Added ability to override global C++/XRC generation setting, per element.
+<LI> Now regenerates makefiles when a source file is deleted.
+<LI> Added a check for empty filenames before a project is built.
+<LI> Fixed a bug whereby variable types sometimes don't get saved correctly.
+<LI> Added <B>Max length</B> property to wxTextCtrl.
+<LI> Added <B>Clear Project History</B> button to project settings.
+<LI> Improved property editor behaviour for checkboxes, so that the value is toggled immediately.
+<LI> Clarified the prompt in the Compiler Path dialog to minimize the chance of users including 'bin' in the path.
+<LI> Added <B>Hidden</B>, <B>Foreground colour</B> and <B>Font</B> properties to wxStaticBoxSizer.
+<LI> Added <B>Enabled</B> property to windows, wxStaticBoxSizer, toolbar items and menu items.
+<LI> Fixed a bug whereby property editor description window could not be shrunk below a certain size.
+<LI> Shows the Paths page when a path setting is missing or wrong.
+<LI> Added wxPanel to top-level elements since creating a wxDialog for a panel is not intuitive.
+<LI> Standardised on lower-case <B>true</B> and <B>false</B> in code generation.
+</UL>
+<P>
+
+<B>Version 2.03, August 16th 2005</B><P>
+
+<UL>
+<LI> Added wxDatePickerCtrl support.
+<LI> Added wxStdDialogButtonSizer support.
+<LI> Fixed toolbar button import.
+<LI> Added dialog styles to wxWizard.
+<LI> Fixed import of XRC files with non-ASCII characters.
+<LI> Added Cygwin configuration using /cygdrive notation.
+<LI> Fixed id name import bug for wxStaticBoxSizer.
+<LI> Fixed font size import bug.
+<li> Fixed problem with permanent focus when clicking on multiline text control
+on Linux.
+<LI> Fixed problem with changing event source not regenerating objects
+that refer to it in <B>Source events</B> property.
+<LI> Fixed hang bug when deleting an event handler (could not find comment for
+a function and went into a loop).
+<LI> Fixed a crash bug when editing radio buttons on wxMac (due to a
+bug in wxWidgets).
+<LI> Fixed a problem with double execution of some commands on wxMac.
+<LI> Removed an instance of needless regeneration of source.
+<LI> Saving a project regenerates all pending changes.
+<LI> Added <B>Regenerate All</B> menu command to <B>Element</B> menu to regenerate all code
+in a project.
+<LI> Changing window properties of the main window (such as wxDIALOG_MODAL) now regenerates the
+application class, if necessary.
+<LI> On Linux, renamed accelerators for elements that clash with
+menu accelerators such as Edit and View.
+<LI> Now writes "help" parameter to XRC in preparation for later versions of
+wxWidgets that will support it.
+<LI> Added checking for existence of <B>Main window</B> property,
+since it's a common cause of puzzlement.
+<LI> XPMs are now supported properly in the image browser.
+<LI> Improved display of transparent images in image browser.
+<LI> Fixed GTK+ 2 crash when adding custom control.
+</UL>
+<P>
+
+<B>Version 2.02, June 22nd 2005</B><P>
+
+<UL>
+<LI> Really fixed the crash on exit on Windows by reverting a MS HTML Help fix in 2.6.1.
+<LI> Various Windows refresh fixes. Now compiled with
+maximum refresh suppression (system option "msw.window.no-clip-children"
+is no longer set to 1).
+</UL>
+<P>
+
+<B>Version 2.01, June 17th 2005</B><P>
+
+<UL>
+<LI> New Project Wizard improvements: added a directory combobox
+and further filename checking.
+<LI> Recompiled Windows version with wxWidgets CVS head
+for crash on exit problem.
+</UL>
+<P>
+
+<B>Version 2.0, June 10th 2005</B><P>
+
+<UL>
+<LI> Fixed scroll problem with event handler editor
+and reference search list on Windows when smooth scrolling effect is enabled.
+<LI> Now removes filename spaces and periods in header guard symbols.
+<LI> Marks makefile for regeneration when a top-level element is deleted.
+<LI> Now regenerates file even when switching to another element while editing a property.
+<LI> Added wxNB_FLAT style (Windows CE only).
+<LI> Added EVT_TREE_ITEM_MENU event handler.
+<LI> Fixed Mac refresh glitch in property editor.
+</UL>
+<P>
+
+<B>Version 1.99, May 31st 2005</B><P>
+
+<UL>
+<LI> Personal Edition release for the wxWidgets book CD-ROM.
+<LI> Fixed bug when dragging an item to a new location.
+<LI> Fixed a frame layout bug.
+</UL>
+<P>
+
+<B>Version 1.98, May 19th 2005</B><P>
+
+<UL>
+<LI> Added option to allow disabling of the prompt for reloading source that has been changed externally.
+<LI> Corrected -fno-exceptions flag for MinGW and GCC configurations.
+<LI> Fixed a bug in wizard code generation (wrong type for lastPage).
+<LI> Fixed XRC loading for wxMDIParentFrame, wxMDIChildFrame.
+<LI> Don't generate code for loading images if using XRC.
+<LI> Fixed crash when deleting (not cutting) windows in splitters.
+<LI> Fixed saving of code editor font name and size.
+<LI> First FreeBSD release.
+</UL>
+<P>
+
+<B>Version 1.97, April 29th 2005</B><P>
+
+<UL>
+<LI> Restored red rectangles within static boxes on Windows.
+<LI> Various layout fixes for 2.6.0.
+<LI> Fit to content now works for frames.
+<LI> Added wxSL_INVERSE style for wxSlider and wxNB_NOPAGETHEME for wxNotebook.
+</UL>
+<P>
+
+<B>Version 1.96, April 26th 2005</B><P>
+
+<UL>
+<LI> Compiled DialogBlocks with wxWidgets 2.6.0, and enclosed manual for 2.6.0.
+</UL>
+<P>
+
+<B>Version 1.95, April 20th 2005</B><P>
+
+<UL>
+<LI> Personal Edition, compiled for readers of the book "Cross-Platform GUI Programming with wxWidgets".
+<LI> Fixed a bug assigning a foreign window with a member variable to a local variable.
+<LI> Fixed a crash when adding a wxToggleButton.
+<LI> Fixed a bug emitting AttachUnknownControl when generating C++ for XRC.
+</UL>
+<P>
+
+<B>Version 1.94, April 15th 2005</B><P>
+
+<UL>
+<LI> A toolbar that's a child of a frame is now created with CreateToolBar.
+<LI> Fixed RC object makefile problem for MinGW.
+<LI> Makefile generated for wxMac no longer copies wxWidgets .rsrc file
+in wxWidgets 2.6.0 and above.
+<LI> Fixed platform condition for notebooks and wizards.
+<LI> Fixed a crash when recreating wizard page.
+<LI> Added new --with-gtk=n syntax when making wxWidgets on Linux with wxWidgets 2.6.0 or above.
+</UL>
+
+<P>
+
+<B>Version 1.93, April 12th 2005</B><P>
+
+<UL>
+<LI> Improved support for free Microsoft Visual C++ Toolkit 2003.
+<LI> Now checks that OpenGL and ODBC settings in the configuration are consistent with setup.h, on Windows.
+<LI> Checks that the major and minor version numbers in the configuration are consistent with version.h, on Windows.
+<LI> Fixed bug writing minimum, maximum and default values for wxSpinCtrl
+and wxSlider.
+<LI> Fixed inability to change tab size in Editor Settings page.
+<LI> Fixed a bug whereby the list of configurations would not be refreshed
+when a project was initially loaded.
+<LI> Setting the configuration in the Configurations page now changes
+the setting in the toolbar configurations list.
+</UL>
+
+<P>
+
+<B>Version 1.92, April 7th 2005</B><P>
+
+<UL>
+<LI> Fixed some bugs with custom control event handlers.
+<LI> VC++ makefiles now use /EHsc.
+<LI> GCC makefiles use $(WXWIN) where possible.
+<LI> Added -ggdb -Wall -O0 to GCC makefiles even when using wx-config.
+<LI> Added <B>Use installed wxWidgets</B> and <B>Command for wx-config</B>
+to GCC configurations so that pre-installed wxWidgets libraries can be used.
+<LI> GTK+ configurations no longer have a <B>p</B> after the name (debuggtk instead of
+debuggtkp).
+<LI> Changed Code Editor settings so that word wrap, font size and so on are
+per-language and not global.
+<LI> Added Output and Debugger languages, used for configuring the output and
+debugger windows.
+</UL>
+
+<P>
+<B>Version 1.91, March 29th 2005</B><P>
+
+<UL>
+<LI> Added missing -v to Borland linker flags.
+<LI> VC++ project files now include headers.
+<LI> Fixed crash when adding splitter for GTK+ 2 and Mac versions.
+<LI> Added missing validator, name arguments to generated XML resource
+handler.
+<LI> Source files in makefiles are now relative to the project makefile, rather
+than to the project path.
+</UL>
+
+<P>
+<B>Version 1.90, March 22nd 2005</B><P>
+
+<UL>
+<LI> Added missing wxCheckBox styles.
+<LI> Fixed RC problem with DMC++ and Watcom makefile generation.
+</UL>
+
+<P>
+<B>Version 1.89, March 21st 2005</B><P>
+
+<UL>
+<LI> Fixed code generation bug for wxFlexGridSizer with
+associated member variable.
+<LI> Fixed BC++ and VC++ settings for Unicode.
+<LI> Searches for the executable name for different versions of Visual Studio,
+and the <B>C++ command</B> property is respected for Visual Studio.
+<LI> Added PLATFORMSDK path to make it easier to use Visual Studio Express.
+<LI> Fixed code generation bug causing missing event handler declarations.
+<LI> Now retains existing PATH when building or running projects.
+<LI> New Project Wizard now creates an RC file if one doesn't exist,
+and adds it to the source folder. DialogBlocks uses the first RC file found in the project.
+<LI> Corrected a tooltip bug when previewing dialogs.
+<LI> Font properties can now use the string "default" to get that
+property from wxNORMAL_FONT on the target platform (or omit the
+property when writing XRC).
+<LI> Added "image" editor type to custom control properties.
+<LI> Improved regeneration of makefiles after changes to the project.
+<LI> New frame dialog now allows specification of the base frame.
+<LI> Added selected, focused and disabled bitmaps to wxBitmapButton.
+<LI> Gives a clearer reason for the framework not having been built.
+</UL>
+
+<P>
+<B>Version 1.88, January 12th 2005</B><P>
+
+<UL>
+<LI> Fixed code generation for wxWizard invocation in application OnInit.
+<LI> Added ability to use shared libraries with wxWidgets 2.5.x.
+<LI> Added option for writing project to local file before copying to
+actual file (possibly on a network drive).
+<LI> Now handles loading .ico files into bitmaps under Windows.
+<LI> Custom control no longer loses its class when copied.
+<LI> XPMs no longer spuriously generated after XRC preview.
+<LI> wxHtmlWindow's "HTML Code" property now escaped in XRC.
+<LI> Now scrolls to view the last-selected property when clicking
+on a control.
+<LI> External symbols for resource code (standalone menus and menubars) now
+generated.
+</UL>
+
+<P>
+<B>Version 1.87, December 30th 2004</B><P>
+
+<UL>
+<LI> Added back compiler paths for VC++ Project generation, since
+it seems these are <I>not</I> added by VC++ after all.
+<LI> Added missing CreateControls call for Wizard page in XRC mode.
+<LI> Choice selection bug fixed (affecting configuration selection)
+for GTK+ 2 version.
+</UL>
+
+<P>
+
+<B>Version 1.86, December 21st 2004</B><P>
+
+<UL>
+<LI> Changed library order for MinGW and GCC to fix link
+errors when using XRC.
+<LI> Clicking on document tabs in multiple document mode now selects the relevant project outline item.
+<LI> "Libraries" and "Include path" properties now reflect the actual wx-config
+invocation, so extra libraries and includes can be added as required.
+<LI> Removed compiler include and lib paths from VC++ project file since these are
+already known to the IDE.
+<LI> Now replaces backslashes with forward slashes when importing images under Windows,
+for portability.
+<LI> On Windows, copy, cut and paste in a property editor combobox now works.
+<LI> Fixed a crash when closing the Custom Control editor dialog after deleting
+a property.
+</UL>
+
+<P>
+
+<B>Version 1.85, December 6th 2004</B><P>
+
+<UL>
+<LI> Suppresses configure command if only a make is required
+for a wxWidgets build.
+<LI> Now asks for confirmation before a wxWidgets clean command.
+<LI> Added toolbar button for Build and Run.
+<LI> Sets the compiler path before running the project,
+in case support files are needed.
+<LI> Now load toolhelp functions dynamically (for killing
+child processes) so DialogBlocks will run under Windows NT 4.0.
+<LI> No longer tries to include non-existent symbol file in application
+header file.
+<LI> In the Variables tab, the variables list now stretches to take
+the available height.
+<LI> DialogBlocks sets the INCLUDE variable before compiling wxWidgets,
+which allows e.g. Watcom C++ to compile wxWidgets without setting variables
+globally.
+<LI> Increased the range of fonts available via the font selector under Windows.
+<LI> You can now use Del to delete an item in the project tree if it is
+focused.
+<LI> Application can be run in directories that include spaces.
+</UL>
+
+<P>
+
+<B>Version 1.84, November 30th 2004</B><P>
+
+<UL>
+<LI> Corrected include file generation when using custom controls.
+<LI> Corrected odbc32.lib and opengl32.lib addition.
+<LI> Fixed INCLUDE path for building wxWidgets with VC++.
+<LI> Added error and warning count to Errors tab.
+<LI> On Windows, cleaning the current wxWidgets build
+also deletes the copy of setup.h under the lib directory,
+if it exists.
+<LI> Corrected bug generating non-default position for top-level window
+with dialog units on.
+</UL>
+
+<P>
+<B>Version 1.83, November 26th 2004</B><P>
+
+<UL>
+<LI> Corrected broken error parsing.
+<LI> Now automatically generates makefile before a build if not found.
+<LI> Improvements to makefile generation for Mac.
+<LI> Fixed debugger toolbar for Mac.
+</UL>
+
+<P>
+
+<B>Version 1.82, November 25th 2004</B><P>
+
+<UL>
+<LI> Added errors tab to output window.
+<LI> Use wxSTC for output window for better scrolling behaviour on Windows.
+<LI> Added gdb-in-a-window for MinGW and GCC configurations, and
+added GDB manual to the reference section.
+<LI> Improved parsing of errors.
+<LI> Fixed refresh problem on Support tab.
+<LI> Added <B>Load help on demand</B> option to speed up load times.
+<LI> Fixed handling of relative pathnames in makefiles.
+<LI> Don't add WIN32 ODBC and OpenGL libraries if not specified in
+the configuration.
+<LI> Image to XPM conversion now converts alpha to mask (images in
+compiled application could end up with black backgrounds).
+</UL>
+
+<P>
+<B>Version 1.81, November 23rd 2004</B><P>
+
+<UL>
+<LI> Fixed bug where --with-odbc, --with-opengl were always set.
+<LI> Use forward slashes in dependencies for MinGW and GCC.
+<LI> Fixed bug in makefiles with introduction of dependencies.
+</UL>
+
+<P>
+<B>Version 1.80, November 22nd 2004</B><P>
+
+<UL>
+<LI> Added OpenWatcom C++ support.
+<LI> Only tries to compile files of extension
+cpp or cxx now.
+<LI> Suggests a more sensible application class name.
+<LI> Added an application class and some configurations to the sample.
+<LI> Saves dialog or code changes before a project build.
+<LI> Added <B>Build and Run Project menu</B> option.
+<LI> Generates dependencies in makefiles (for files within the project).
+</UL>
+<P>
+
+<B>Version 1.79, November 20th 2004</B><P>
+
+<UL>
+<LI> Fixed problem showing/hiding output window.
+<LI> Added Digital Mars C++ template.
+<LI> Fixed BC++ error and warning parsing, and
+restored go-to-line functionality.
+<LI> Changed order of BC++ libraries to fix
+linking problem.
+</UL>
+<P>
+
+<B>Version 1.78, November 18th 2004</B><P>
+
+<UL>
+<LI> Fixed bad link to tools topic in the manual.
+<LI> Fixed a bug when clicking About in the configurations
+settings dialog after changing a setting.
+<LI> Added Use ODBC and Use OpenGL configuration settings.
+<LI> Now gives explanation for 'configuration not found' warning.
+<LI> Added <B>Prompt to build framework</B> setting to allow the
+prompt to be suppressed.
+<LI> Added <B>Support</B> tab with a browser under Windows and HTML window
+on other platforms. The browser can be switched off from the Help Settings
+page.
+</UL>
+<P>
+
+<B>Version 1.77, November 17th 2004</B><P>
+
+<UL>
+<LI> Added support for building and running
+applications from within DialogBlocks. Supports MinGW, BC++, GCC,
+VC++ 6, and VC++ 7. Static linking only is supported.
+<LI> Changed the toolbar icons and added a configuration combobox.
+<LI> Implemented notebook icons in XRC handler.
+<LI> Can now enter zero for number of rows and
+columns in wxGrid, so that CreateGrid will not
+be called (plug in your own table).
+<LI> Added wxListBox styles to wxCheckListBox.
+<LI> Added wxSashWindow support.
+</UL>
+<P>
+
+<B>Version 1.76, November 5th 2004</B><P>
+
+<UL>
+<LI> Added <I>custom controls</I> facility for defining how externally-implemented controls will
+be edited. This includes a first-pass XRC handler generator.
+<LI> When extracting symbols to a separate include file, the first equals sign in a label can now be escaped by preceding it with a percentage sign to avoid it being parsed as an identifier and value.
+<LI> Corrected OnPaint generation.
+<LI> Eliminated duplicate names in identifier name drop-down list.
+<LI> Corrected variable naming bug when generating AddControl for a toolbar control.
+</UL>
+<P>
+
+<B>Version 1.75, October 27th 2004</B><P>
+
+<UL>
+<LI> Enhanced the file format in preparation for
+future features: please upgrade on all platforms since
+new files cannot be edited by older versions of DialogBlocks.
+Old files remain backward compatible with this version of DialogBlocks.
+<LI> Corrected code generation for toolbar and
+status bar with member variables.
+<LI> Added missing EVT_TREE_END_DRAG event.
+<LI> Added Test, Test with XRC and Refresh
+menu items to top-level element  menu.
+<LI> Fixed a crash when deleting a notebook
+that's a child of another notebook.
+<LI> Fixed crash on right-clicking on <B>Projects</B> item and
+added New Project, Open Project items.
+<LI> Improved syntax highlighting; made styles
+and overall font size configurable via the new <B>Code Editor</B> and <B>Styles</B> settings dialogs.
+<LI> Added <B>Find</B> and <B>Find and Replace</B> commands within a single document.
+<LI> Added <B>Go To Line</B> command.
+<LI> In the Reference tool, can now use the space key to page down and traverse the help book.
+<LI> Added data variable and data validator properties to wxStaticText, for initialisation of the label.
+<LI> Added <B>Sources</B> node to each project, with a context menu for adding arbitrary source files.
+<LI> Worked around grid problem under GTK 1.x on recent
+Linux distributions.
+</UL>
+<P>
+
+<B>Version 1.74, October 17th 2004</B><P>
+
+<UL>
+<LI> Added <B>Custom ctor arguments</B> property,
+for passing arguments to the constructor before
+Create is called, in two-step construction mode.
+<LI> Added refresh window command (F7).
+<LI> Further editor sizing corrections.
+<LI> Added wxDEFAULT_DIALOG_STYLE and wxDEFAULT_FRAME_STYLE.
+<LI> Corrected XRCCTRL usage.
+<LI> Added <B>Add image files...</B> menu item
+for the Bitmaps folder context menu.
+</UL>
+<P>
+
+<B>Version 1.73, October 14th 2004</B><P>
+
+<UL>
+<LI> DialogBlocks is now built with wxWidgets 2.5.3 on Windows and Linux.
+<i>Please note that due to differences in sizing implementation, the sizes of some panels and windows may need to be set to (-1, -1) for correct sizing.</i>
+<LI> Copy and paste from reference window now works.
+<LI> Added <B>Help text</B> and <B>Tooltip</B> properties for wxStaticBitmap.
+<LI> Help text and tooltips work in preview.
+<LI> Fixed code generation bug in wxStaticBoxSizer.
+<LI> Added wxNO_BORDER style for wxButton.
+<LI> Added subclass to top-level elements in XRC output.
+<LI> Platform property recognised in XRC import.
+<LI> Dialog unit save/load bug fixed.
+<LI> Spurious size and styles no longer added on import.
+<LI> Now outputs subclass attribute to XRC.
+<LI> Spacer options and flags now imported.
+<LI> When a top-level panel is created, properties irrelevant to panels are set to false.
+<LI> Member initialisation in XRC code generation mode made less verbose, using XRCCTRL.
+<LI> Fixed bug where F6 preview window could not be
+closed on Linux.
+<LI> Added <B>Custom arguments</B> property to allow arbitrary data to be passed to most control constructors. 
+</UL>
+<P>
+
+<B>Version 1.72, October 8th 2004</B><P>
+
+<UL>
+<LI> Fixed two preview bugs for notebooks in dialogs.
+<LI> <B>Hidden</B> property now honoured in preview.
+<LI> Asks user to confirm opening a read-only project.
+<LI> Streamlined code generation so local variables are
+not used when member variables are specified.
+<LI> Added missing EVT_WIZARD_FINISHED event.
+<LI> XRC import corrections.
+<LI> Added <B>Leave project backups</B> option.
+</UL>
+<P>
+
+<B>Version 1.71, October 1st 2004</B><P>
+
+<UL>
+<LI> Fixed bug when removing an event handler from an application element.
+<LI> No longer complains if there's no wxWidgets manual to load.
+<LI> Added <B>Expand children on element selection</B> option
+in the general settings dialog.
+<LI> Fixed XRC import crash.
+<LI> Added <B>Rename document...</B> menu item to project context menu.
+</UL>
+<P>
+
+<B>Version 1.70, September 23rd 2004</B><P>
+
+<UL>
+<LI> Explicitly reallocating id names now forces a rename for all elements and not just those with unique id names.
+<LI> Destroy window action generates Destroy call for
+modeless dialogs, rather than Close.
+<LI> Added more specific comment around generated event handler code.
+<LI> Fixed spurious file reload prompt.
+<LI> Removed temporary file debug code accidentally
+left in before.
+</UL>
+<P>
+
+<B>Version 1.69, September 22nd 2004</B><P>
+
+<UL>
+<LI> Changed class help shortcut to F3 to avoid collision
+with property editing behaviour.
+<LI> Corrected a problem generating multiline text
+on Mac.
+<LI> Now generates an include for windows that are referenced via actions.
+<LI> Added choice for reassigning either identifier values alone, or
+identifier names and values.
+<LI> Corrected conversion of filenames to XPM variable names (replaces spaces and hyphens with underscores).
+<LI> Headers not rewritten if nothing changed, to save
+unnecessary compiles.
+<LI> Cleaned up XRC output for menubars and menus.
+<LI> Size hints are applied for F5 dialog preview.
+<LI> Symbol generation fixed when an element's identifier is in the global symbols file.
+</UL>
+<P>
+
+<B>Version 1.68, September 17th 2004</B><P>
+
+<UL>
+<LI> Code generation works around missing default constructor for wxDocMDIParentFrame and wxDocMDIChildFrame in wxWidgets 2.4.x, if version is set in DialogBlocks.
+<LI> Fixed tree update glitch when pasting.
+<LI> Fixed a bug when importing an image into
+an existing image document.
+<LI> Added simple prototyping features,
+including actions in the event editor and
+F5 preview for the application object.
+<LI> Added built-in wxWidgets reference, so you can
+now see the documentation for the currently edited
+element (or selected class name in a code editor) by selecting <B>Help On Class</B> from the help menu or by pressing F2.
+</UL>
+<P>
+
+<B>Version 1.67, September 12th 2004</B><P>
+
+<UL>
+<LI> Fixed disappearing toolbar command bug.
+<LI> Added XRC initialisation code to OnInit.
+</UL>
+<P>
+
+<B>Version 1.66, September 9th 2004</B><P>
+
+<UL>
+<LI> Fixed bug in standalone menu and menubar.
+<LI> Added IMPLEMENT_APP to application code.
+<LI> Fixed dialog editor scrollbars on Mac.
+</UL>
+<P>
+
+<B>Version 1.65, September 8th 2004</B><P>
+
+<UL>
+<LI> Fixed repeated custom styles bug in XRC output.
+<LI> Button's label is now updated if set as a stock label when changing id name property.
+<LI> Reduced jumpiness of C++ source code current position.
+<LI> Added bitmap and icon resource functions to application resource class.
+<LI> Added <B>Modal</B> property to dialog properties.
+<LI> Added application element.
+<LI> Replaced the New Project dialog with
+a wizard, with the option to create an application class.
+</UL>
+<P>
+
+<B>Version 1.64, September 5th 2004</B><P>
+
+<UL>
+<LI> wxNotebookSizer code not generated if version is 2.5.2 or above.
+<LI> Added <B>Custom styles</B> to all windows.
+<LI> Suppressed a spurious reload message on wxGTK.
+<LI> Corrected a bug in reallocation of identifiers where standard identifiers were renamed.
+<LI> Made edit control margin wider.
+<LI> Added ability to add standalone wxMenuBar and wxMenu resources.
+<LI> Added Resources settings page to allow specification
+of resource class and file names, for storing menus, menubars and potentially other resources.
+<LI> Added <B>Event sources</B> property to frames, dialogs and foreign windows to allow them to process
+the events for a given menu.
+<LI> Added <B>External symbol files</B> setting to code generation settings dialog, so DialogBlocks can be made aware of application-defined identifiers.
+<LI> All standard identifiers, and those found in external symbol files, now appear in the drop-down list for <B>Id name</B>.
+<LI> Selecting a standard <B>Id name</B> for a wxButton now fills in the label property, in line with the new stock buttons scheme in wxWidgets 2.5.3.
+</UL>
+<P>
+
+<B>Version 1.63, August 29th 2004</B><P>
+
+<UL>
+<LI> Added <B>Sizer member variable name</B> property to wxStaticBoxSizer.
+<LI> No longer removes filename information when dragging a dialog.
+<LI> Corrected a bug initializing new menu item identifiers.
+<LI> Added wxToggleButton.
+<LI> Fixed bug in generation of inline XPM images.
+<LI> Added wxMenuEvent handlers to wxFrame.
+<LI> No longer renames imported image file if it's already in the project folder.
+</UL>
+<P>
+
+<B>Version 1.62, August 23rd 2004</B><P>
+
+<UL>
+<LI> Made identifier allocation much more efficient for large
+projects.
+<LI> Added Templates settings page allowing some customisation of generated file comments.
+</UL>
+<P>
+
+<B>Version 1.61, August 17th 2004</B><P>
+
+<UL>
+<LI> Made the generated local variables more readable.
+<LI> Corrected a code generation problem with tabs in menu items.
+</UL>
+<P>
+
+<B>Version 1.60, August 15th 2004</B><P>
+
+<UL>
+<LI> By default, panel and foreign controls should
+have disabled wxHSCROLL and wxVSCROLL styles.
+<LI> Another backslash escaping fix.
+<LI> Added <B>Paste Preserving Identifiers</B> command, useful when specifying alternate layouts for the same UI elements.
+<LI> Added <B>Id Prefix</B> to C++ Code Generation dialog to make it easier to create unique identifiers.
+</UL>
+<P>
+
+<B>Version 1.59, August 13th 2004</B><P>
+
+<UL>
+<LI> Fixed incorrect escaping of newlines and tabs in symbols file,
+in XRC mode.
+<LI> Fixed escaping of backslashes.
+<LI> Added wxHSCROLL, wxVSCROLL styles for wxPanel and foreign controls.
+<LI> Fixed absolute frame sizing.
+<LI> Improved UI on Mac.
+</UL>
+<P>
+
+<B>Version 1.58, July 30th 2004</B><P>
+
+<UL>
+<LI> Added drop-down list to "Id name" property, to allow selection
+of an existing identifier in the same hierarchy.
+<LI> Fixed occasional layout bug under Windows when changing
+a style of a window.
+<LI> Improved navigation to event handler so function
+always appears at the top of the window.
+<LI> Fixed icon constructor bug in code generation.
+<LI> Improved colour handling when converting to XPM.
+<LI> Added wxWidgets target version to settings, plus
+various adaptations to the target version such as sizer style, wxCLOSE_BOX, etc.
+<LI> Added <B>Save as XML</B> option to General Settings
+dialog, to toggle between XML and fast binary saving.
+<LI> Linux only: added <B>Edit</B> field for editing event
+handler names, as a temporary workaround for a keyboard focus problem.
+<LI> Now adds event handlers even if the identifier is -1.
+</UL>
+<P>
+
+<B>Version 1.57, July 16th 2004</B><P>
+
+<UL>
+<LI> Fixed custom style XRC generation for foreign window.
+<LI> Added wxTB_HORZ_LAYOUT style (wxWidgets 2.5.x, Windows and GTK+ 2).
+<LI> Added a setting to determine position of property
+editor (for example to allow viewing the edited window on
+a different screen).
+<LI> Double-clicking on an event handler now goes to that function in the C++ file, if it exists.
+</UL>
+<P>
+
+<B>Version 1.56, July 4th 2004</B><P>
+
+<UL>
+<LI> Fixed problem changing toolbar buttons on Linux.
+<LI> Fixed wizard title reversion.
+<LI> Double quotes in labels are now escaped.
+<LI> Toolbar and menu items are now labelled with
+their id name in the project tree.
+<LI> Fixed refresh bug in New Project dialog.
+</UL>
+<P>
+
+<B>Version 1.55, June 28th 2004</B><P>
+
+<UL>
+<LI> Correction to top-level wxPanel code generation.
+<LI> Correction to member assignment code generation in
+XRC mode.
+<LI> URL property in wxHtmlWindow no longer prepends
+the project path; backslashes are converted to forward
+slashes in code generation.
+<LI> Added further icons for the project outline.
+</UL>
+<P>
+
+<B>Version 1.54, June 23rd 2004</B><P>
+
+<UL>
+<LI> Improved search and replace of class and function
+names so similar names will not accidentally get
+replaced.
+<LI> Base class combobox for New Frame dialog hidden again.
+<LI> Selection outlines are now shown in scrolled windows as
+well as panels (on Windows only).
+<LI> Added PPU X, PPU Y, Units X, Units Y properties to
+wxScrolledWindow; now window will support fit-inside behaviour
+to allow scrolling for contained controls.
+<LI> wxListCtrl has wxLC_REPORT by default now.
+</UL>
+<P>
+
+<B>Version 1.53, June 17th 2004</B><P>
+
+<UL>
+<LI> GetIconResource for wizard dialog now retrieves
+dialog icon.
+<LI> F6 preview dialog can now be cancelled on Linux.
+<LI> Fixed code generation for menu items that are
+checked by default.
+<LI> Fixed wxStaticLine code generation for Hidden property code.
+<LI> Fixed code generation for wizard icons.
+<LI> wxScrolledWindow, wxSplitterWindow and foreign windows now support derived classes.
+<LI> Added wxSplitterWindow sash events.
+<LI> Added size, paint, mouse and keyboard events for dialog,
+panel, scrolled window, splitter window, foreign window and frame.
+<LI> Added wxFIXED_MINSIZE flag for wxWidgets 2.5.2 and above (DialogBlocks
+is compiled against 2.5.2 on Mac only so this flag won't yet preview correctly
+on Windows and Linux).
+<LI> Fixed a wxSplitterWindow crash bug when deleting children or dragging.
+</UL>
+<P>
+
+<B>Version 1.52, June 8th 2004</B><P>
+
+<UL>
+<LI> Added <B>Custom styles</B> to foreign control.
+<LI> Added <B>Create in situ</B>
+properties to foreign control, so custom windows can
+be created at the appropriate point in the dialog.
+<LI> Added conditional creation to all elements, and
+not just the context help button. Use the <B>Platform</B>
+property to control whether a UI sub-hierarchy will
+be displayed on a given platform. Set the combobox
+on the toolbar to edit and preview the look for a particular
+platform.
+<LI> Using the same event handler function for multiple
+controls no longer generates multiple event table entries.
+<LI> Fixed a bug with tab character in menu preview.
+</UL>
+<P>
+
+<B>Version 1.51, May 31st 2004</B><P>
+
+<UL>
+<LI> Fixed a path generation bug.
+<LI> No longer allows creation of non-page children
+of wxWizard.
+<LI> When pasting, only renames identifiers
+when they are non-unique within the dialog
+and not the whole project, to avoid renaming
+when doing simple cut-paste operations.
+</UL>
+<P>
+
+<B>Version 1.50, May 26th 2004</B><P>
+
+<UL>
+<LI> Fixed another bug in GetIconResource code generation.
+<LI> Changed wxHSCROLL to wxLB_HSCROLL for wxListBox.
+<LI> No longer rename identifiers in a drag operation.
+<LI> Fixed a splitter window layout problem in the preview.
+</UL>
+<P>
+
+<B>Version 1.49, May 19th 2004</B><P>
+
+<UL>
+<LI> Fixed bugs in GetIconResource code generation.
+<LI> Generated position and window identifier for wxWizard now reflect changes.
+<LI> Changed wizard Run function to work
+on wxWidgets 2.5 as well 2.4.
+<LI> Dialog external-string symbol file now outputs strings that have no user-defined symbol, so that poEdit can scan the code for translations.
+</UL>
+<P>
+
+<B>Version 1.48, May 16th 2004</B><P>
+
+<UL>
+<LI> Fixed a crash when leaving a checkbox active in
+the property editor, and then cutting the element.
+<LI> Newlines now allowed in button labels.
+<LI> Added <B>Icon</B> property for dialogs and
+frames.
+<LI> Added <B>Tab icon</B> property for notebook
+pages.
+<LI> Now leaves the bitmap filename untouched in the XRC file, rather than stripping any relative path.
+<LI> Fixed spacer-related crash.
+<LI> Added GetBitmapResource, GetIconResource functions
+to dialogs and frames, to allow more flexibility in
+image loading.
+</UL>
+<P>
+
+<B>Version 1.47, May 11th 2004</B><P>
+
+<UL>
+<LI> Changing to and from wxID_ANY for "Id name"
+now changes "Id value" appropriately.
+<LI> Fixed bug in variable initialization (the code
+was generated from the wrong window).
+<LI> Now renames event handler functions for pasted
+items.
+<LI> Added wxLB_SORT property to wxCheckListBox.
+<LI> Global XRC file is now stored relative to the current
+project.
+<LI> Added Acme Python example (thanks to Hans Maerki).
+<LI> Generated window identifier names and values are now
+unique across a project, not just a dialog.
+<LI> Added the possibility of creating children of
+a wxScrolledWindow (not supported by XRC yet).
+</UL>
+<P>
+
+<B>Version 1.46, April 16th 2004</B><P>
+
+<UL>
+<LI> Fixed spacer deletion crash, when there are other
+spacers at the same level.
+</UL>
+<P>
+
+<B>Version 1.45, April 15th 2004</B><P>
+
+<UL>
+<LI> Dialogs in XRC now get bg and fg tags if appropriate.
+<LI> Added wxFRAME_FLOAT_ON_PARENT frame style.
+<LI> Added wxFULL_REPAINT_ON_RESIZE frame style.
+<LI> If you change the Class property for
+a foreign window, it will be reflected in
+the XRC output. If you leave it as wxWindow, it will remain "unknown".
+<LI> Fixed bad wxSplitterWindow behaviour
+when previewing (sash wasn't dragging properly
+due to events being intercepted by DialogBlocks).
+<LI> Added Member variable name to foreign control properties.
+<LI> Fixed bug whereby saving when editing a property
+didn't save the new value.
+<LI> Fixed erroneous EVT_COMBOBOX event macro in
+wxCheckListBox.
+<LI> When pasting a dialog or frame, now resets the filename
+fields so as not to overwrite existing files.
+<LI> Added Delete item to context menu. Deletion no longer
+saves to the clipboard.
+</UL>
+<P>
+
+<B>Version 1.44, March 25th 2004</B><P>
+
+<UL>
+<LI> Moved the "wx/wx.h" inclusion from the header to
+to the .cpp file. For existing dialogs, you may need
+to add the include to the .cpp file yourself.
+<LI> No longer changes filename extension
+back to .cpp.
+<LI> You can now create dialogs in folders, and
+drag them into folders, to help organise your
+projects. This also fixes a bug where
+dragging a dialog could consign it to oblivion.
+<LI> Added command-line options: -g (generate CPP), -o (overwrite), -r (generate XRC for project).
+<LI> Added X, Y properties to dialogs and frames.
+<LI> Improved colour reduction for converting to XPMs.
+<LI> Fitting to contents now works for frames.
+</UL>
+<P>
+
+<B>Version 1.43, March 7th 2004</B><P>
+
+<UL>
+<LI> Don't lose original title for top-level elements.
+<LI> Added <B>Id name</B>, <B>Id value</B> properties for wxStaticBoxSizer.
+</UL>
+<P>
+
+<B>Version 1.42, March 2nd 2004</B><P>
+
+<UL>
+<LI> Fixed a bug whereby editing in the C++ window
+could be lost.
+<LI> wxFrame base class is now editable, and
+code generation works for wxFrame,
+wxMDIParentFrame, wxMDIChildFrame, wxDocMDIParentFrame
+and wxDocMDIChildFrame.
+<LI> Fixed include generation bug.
+<LI> DialogBlocks now prevents the user from
+adding sizers as children of wxSplitterWindow.
+<LI> Added <B>Show Project Outline Window</B> option.
+<LI> wxFrame, wxDialog and wxPanel constructors
+now use symbols for identifier, style, size, position
+and title to allow the default values to reflect the current property values.
+<LI> Fixed some problems with scrolling large dialogs.
+<LI> Frames and dialogs now do member initialisation in Create function.
+</UL>
+<P>
+
+<B>Version 1.41, February 29th 2004</B><P>
+
+<UL>
+<LI> wxContextHelpButton code generation
+fixed in 2-step construction mode (no default
+constructor).
+<LI> Fixed a sizing bug in wxSpinCtrl under Windows.
+<LI> Added wxDIALOG_NO_PARENT style support.
+<LI> Added wxMINIMIZE_BOX, wxMAXIMIZE_BOX, wxTHICK_FRAME
+to wxDialog.
+<LI> Fixed bug when recreating wxCheckListBox.
+<LI> Fixed bug generating symbols for default
+choice, combobox and listbox values.
+<LI> Changed references to wxWindows to wxWidgets.
+<LI> Fixed bug where commands appeared on
+the Undo menu item after a preview.
+<LI> No longer generate control identifier definitions
+in XRC mode.
+<LI> Now puts control includes into header so that event classes
+are declared.
+<LI> Fixed a bug causing a crash when selecting a dialog containing a wxDirCtrl.
+</UL>
+<P>
+
+<B>Version 1.40, February 10th 2004</B><P>
+
+<UL>
+<LI> Controls are now displayed with their identifiers
+in the project tree.
+<LI> wx/treectrl.h inclusion now generated
+(DialogBlocks accidentally generated wx/spinctrl.h inclusion previously).
+<LI> Generates wxStatusBar XRC code for contributed
+XRC handler.
+<LI> The wizard's Run function now returns a boolean
+to indicate whether the user cancelled the wizard. You
+may need to change your existing Run functions to match
+the new signature.
+<LI> Added <B>Checked</B> property for menu items.
+<LI> Added version number to XRC resource.
+<LI> Now only generates one forward declaration
+for each custom class.
+<LI> User is offered the choice of trying again when
+saving C++ files fails.
+<LI> Added tooltips to XRC.
+<LI> Fixed crash when right-clicking over top
+tree item having previously copied an item.
+</UL>
+<P>
+
+<B>Version 1.39, January 14th 2004</B><P>
+
+<UL>
+<LI> Now generates menubar after other wxFrame
+children so premature size events don't disrupt
+layout.
+<LI> Corrected wizard page class in XRC output.
+<LI> Image resources can now be a copy of the
+original, or linked to the original image.
+<LI> Can drag an image to an image resource to import,
+or drag one or more images to the project outline
+to import several at once.
+<LI> Cutting or pasting an element now marks the project as modified.
+<LI> Added <I>How to work with image resources</I> topic to manual.
+<LI> Added <I>How to import dialog resources</I> topic to manual.
+<LI> Added some simple DDE command support.
+</UL>
+<P>
+
+<B>Version 1.38, January 5th 2004</B><P>
+
+<UL>
+<LI> Added wxWS_EX_BLOCK_EVENTS, wxWS_EX_TRANSIENT styles
+to dialogs.
+<LI> Corrected aesthetic dialog box glitches on Linux.
+</UL>
+<P>
+
+<B>Version 1.37, January 4th 2004</B><P>
+
+<UL>
+<LI> Fixed wxFlexGridSizer code generation.
+<LI> Fixed missing Create function declarations in
+wxWizard and wxWizardPage.
+<LI> Further measures to counter the BadMatch
+error under Linux.
+</UL>
+<P>
+
+<B>Version 1.36, December 31st 2003</B><P>
+
+<UL>
+<LI> Fixed wxMenuItem code generation.
+<LI> Fixed generation of tabs within menu labels.
+<LI> Added wxCLOSE_BOX definition (wxWidgets 2.5.x).
+<LI> Fixed gcc pragma in generated headers.
+<LI> (Hopefully) fixed crash in Linux version
+when window sizes momentarily go negative.
+</UL>
+<P>
+
+<B>Version 1.35, December 19th 2003</B><P>
+
+<UL>
+<LI> No longer uses real identifiers in
+XRC preview mode, to avoid controlling
+DialogBlocks accidentally.
+<LI> Implemented Bitmap property for
+menu items.
+<LI> Implemented wxStatusBar.
+<LI> Fixed incorrect code generation for
+loading a frame from XRC.
+<LI> Now saving the project saves any
+edits in code windows.
+</UL>
+<P>
+
+<B>Version 1.34, December 15th 2003</B><P>
+
+<UL>
+<LI> Variable type and default value could
+be lost when saving immediately; now fixed.
+<LI> Implemented Font property for windows.
+<LI> Fixed problem where elements didn't respond
+to mouse input in F5 preview.
+<LI> Changing the filename in the
+image properties dialog now updates the image window display.
+<LI> Fixed a crash when deleting a toolbar.
+<LI> Tree items get refreshed properly when a child is
+added.
+<LI> Renaming a variable now changes the variable
+name for elements that reference it.
+</UL>
+<P>
+
+<B>Version 1.33, December 12th 2003</B><P>
+
+<UL>
+<LI> Made sure putting negative numbers
+into wxGrid row and column count properties
+doesn't crash DialogBlocks.
+<LI> Now prompts user if source or header
+files need to be reloaded.
+<LI> Added wxWS_EX_VALIDATE_RECURSIVELY style
+to the relevant windows.
+<LI> Added further wxFrame styles.
+<LI> Now auto-saves XRC for the whole project
+if there's a filename present in the XRC Code Generation
+Settings dialog.
+</UL>
+<P>
+
+
+<B>Version 1.32, December 4th 2003</B><P>
+
+<UL>
+<LI> Fixed XRC generation for foreign windows
+(should not have a subclass).
+<LI> Fixed bug I introduced in the
+last release (new elements not showing
+up immediately in the property editor).
+<LI> Toolbar buttons were not generating
+tooltip text.
+</UL>
+<P>
+
+<B>Version 1.31, December 3rd 2003</B><P>
+
+<UL>
+<LI> Fixed crash bug when clicking
+on controls.
+</UL>
+<P>
+
+<B>Version 1.30, December 1st 2003</B><P>
+
+<UL>
+<LI> Fixed bug that caused DialogBlocks to
+crash when click on a control that is just about
+to be regenerated when a style changes.
+<LI> Now copies event handlers when copying
+and pasting.
+<LI> Fixed a bug in code generation when
+adding bitmap buttons to a toolbar.
+<LI> Fixed bug in wxFrame constructor generation.
+<LI> Fixed bug whereby menu identifiers were not
+defined in the header.
+</UL>
+<P>
+
+<B>Version 1.29, November 25th 2003</B><P>
+
+<UL>
+<LI> Fixed bug loading dialog instead of panel
+in XRC C++ generation mode.
+<LI> The wrong event table entry was generated for radio buttons.
+<LI> Clarified explanation of notebook sizers.
+<LI> Added "Window kind" property to wxDialog.
+"Base class" is now editable for wxDialog and
+wxPanel, so that custom classes can be used.
+<LI> Now saves currently-edited property value when
+a tab is clicked.
+<LI> Added frame, menubar and toolbar editing.
+<LI> Fixed dialog help invocation on Linux (the topics
+were not being displayed).
+<LI> Renamed the <I>Dialogs</I> container in the project
+outline to <I>Windows</I>.
+</UL>
+<P>
+
+<B>Version 1.28, November 6th 2003</B><P>
+
+<UL>
+<LI> Fixed bug in code generation for panels
+within wxSplitterWindows, where the panel children
+would only be created if the panel has a custom class
+name.
+<LI> No longer translates empty strings, since
+gettext will complain.
+<LI> When event handlers have been added or removed,
+marks the document for regeneration when the user clicks on a source tab.
+<LI> Copying a spacer no longer adds Id name and Id value properties.
+<LI> Fixed a problem reading some controls from a Windows RC file,
+whereby the window position and size would be misinterpreted.
+</UL>
+<P>
+
+
+<B>Version 1.27, October 14th 2003</B><P>
+
+<UL>
+<LI> No longer outputs multiple event handlers
+of the same name for a given class.
+<LI> F6 XRC preview now always allows the dialog
+to be closed.
+<LI> Grid event table entries should not take an id argument - corrected.
+<LI> Several bugs fixed in wxWizard creation using XRC files.
+<LI> Dialogs, wizard pages and panels now have default
+constructor and Create() functions to allow for two-step
+creation.
+<LI> Added <B>Use Two-Step Construction</B> C++ code generation
+setting.
+</UL>
+<P>
+
+<B>Version 1.26, September 12th 2003</B><P>
+
+<UL>
+<LI> Fixed a drag and drop bug when trying
+to drag a document to one of its children.
+<LI> Duplicate tool text for wxButton fixed.
+<LI> wxPanel::Create() signature corrected.
+<LI> Parses RC files with curly braces instead of BEGIN/END.
+<LI> Fixed wxSplitterWindow orientation in generated XRC.
+<LI> Fixed help text code generation bug.
+<LI> Fixed class declaration insertion code generation bug (inserted declaration inside pragma block).
+<LI> Now when you click on a control in the tree, any relevant tabs or wizard pages will be selected so the control always becomes visible.
+</UL>
+<P>
+
+<B>Version 1.25, August 18th 2003</B><P>
+
+<UL>
+<LI> Always use the class name given to a panel
+when creating an instance of it.
+<LI> Added <B>External implementation</B> property
+to suppress generation for a particular panel class.
+</UL>
+<P>
+
+<B>Version 1.24, August 18th 2003</B><P>
+
+<UL>
+<LI> Incorrect wxCheckBox event table entry corrected.
+<LI> When items are pasted, their identifier names and
+numbers are reallocated if necessary.
+<LI> Better renaming of event handler function names
+when the Id name changes.
+<LI> Default background and foreground colours restored
+properly when the colour is cleared in the property editor.
+<LI> XRC preview and normal preview now consistent
+for wxSplitterWindow orientation.
+<LI> Fixed multiple inclusion of validator headers.
+</UL>
+<P>
+
+<B>Version 1.23, August 14th 2003</B><P>
+
+<UL>
+<LI> Converts short (DOS) filename to long form
+when passed to DialogBlocks from Explorer.
+<LI> Considers a wxPanel to be a new derived
+class if either it has one or more sizer children (as
+before), or if the name has been customized.
+<LI> Only generates XRCID macro if identifier is not a standard
+wxWidgets identifier.
+<LI> Now generates appropriate precompiled header
+inclusion at the start of the cpp file.
+<LI> Fixed copyright in file headers, and added creation date.
+<LI> The image browser now remembers the last directory.
+</UL>
+<P>
+
+<B>Version 1.22, August 8th 2003</B><P>
+
+<UL>
+<LI> Corrected a bug in dialog preview.
+</UL>
+<P>
+
+<B>Version 1.21, August 6th 2003</B><P>
+
+<UL>
+<LI> Added the <B>Event handlers</B> page, so all relevant
+notification event handlers can be added, and not just
+the 'main' event. <B>Event handler</B> and <B>Update event handler</B>
+properties are therefore removed, but old handlers
+are converted to the new form.
+<LI> No longer uses wxXRC_USE_LOCALE flag for previewing XRC
+files, which should remove some special character
+display problems.
+<LI> No longer overwrites read-only .cpp, .h and .xrc files.
+<LI> Added sizer support for <B>Member variable name</B>.
+</UL>
+<P>
+
+<B>Version 1.20, August 4th 2003</B><P>
+
+<UL>
+<LI> GetNext and GetPrev functions for wxWizardPage
+now generated correctly as const functions.
+<LI> Calls to Fit, SetSizeHints and Centre are now
+put in constructor to allow custom code to be added to
+the end of CreateControls.
+<LI> Added C++ code generation honouring the Hidden
+property.
+<LI> Added SetParent call to code generation for XRC,
+otherwise XRC load operation will fail.
+<LI> Made it impossible to set both Rows and Columns
+to zero in a wxGridSizer or wxFlexGridSizer.
+<LI> Added back the zip file handler that somehow got lost, so that
+the manual works on Linux again.
+<LI> Fixed a crash when switching from multiple to
+single document mode.
+</UL>
+<P>
+
+<B>Version 1.19, July 23rd 2003</B><P>
+
+<UL>
+<LI> Fixed a crash when a wizard page is deleted.
+</UL>
+<P>
+
+<B>Version 1.18, July 22nd 2003</B><P>
+
+<UL>
+<LI> Corrected XRC wizard identifer code generation bug.
+<LI> Always add close box for XRC previews on Linux.
+<LI> Added XPM handler to avoid virtual filesystem warning
+on Linux when previewing XRC.
+<LI> Tooltips setting on General settings page taken into account.
+<LI> Can have header filenames with either .h or .hpp extension.
+<LI> Made validator field editable.
+<LI> Changed references to foreign control to foreign window.
+</UL>
+<P>
+
+<B>Version 1.17, July 14th 2003</B><P>
+
+<UL>
+<LI> Removed right-click New Document menu item.
+<LI> wxWizard dialogs now have their own icon.
+<LI> wxStaticBitmap and wxBitmapButton XRC import
+now work properly (the bitmaps are imported).
+<LI> Corrected three code generation bugs: inclusion
+of wx/xrc/xmlres.h, a missing bracket when finding
+a window in XRC resource mode, and double-creation
+of windows in XRC resource mode.
+</UL>
+<P>
+
+<B>Version 1.16, July 4th 2003</B><P>
+
+<UL>
+<LI> Fixed a bug causing a crash when deleting a dialog.
+</UL>
+<P>
+
+<B>Version 1.15, July 4th 2003</B><P>
+
+<UL>
+<LI> Fixed a bug in interpreting the user's XRC or RC resource
+selections.
+<LI> Now assumes single-line text control if importing
+an XRC text control node with no style.
+<LI> Assumes no sunken border for imported XRC panels
+with no style.
+<LI> Improved speed for destruction of dialogs containing
+notebooks (selecting another dialog could result in much
+refreshing of the dialog before it disappeared).
+<LI> Fixed a bug causing a crash when an independent
+document frame was closed.
+</UL>
+<P>
+
+<B>Version 1.14, June 26th 2003</B><P>
+
+<UL>
+<LI> Fixed code generation for wxCalendarCtrl.
+<LI> Fixed member variables for wxWizard.
+<LI> Cured crash in XRC and RC import.
+<LI> Cured a problem whereby spacers were getting
+created multiple times, particularly in wxWizard
+pages.
+</UL>
+<P>
+
+
+<B>Version 1.13, June 24th 2003</B><P>
+
+<UL>
+<LI> Added wxCalendarCtrl support.
+<LI> Added wxHtmlWindow support.
+<LI> Fixed spacer deletion bug.
+<LI> Fixed member initialisation bug.
+<LI> Fixed bitmap paths, so you can enter
+relative and absolute paths in the property editor.
+<LI> Code in constructors is now in a block
+so it can be regenerated.
+<LI> Extra classes can now be added after
+the C++ code has been saved to a file, for example
+if you later add pages to a wizard.
+</UL>
+<P>
+
+<B>Version 1.12, June 20th 2003</B><P>
+
+<UL>
+<LI> .h/.cpp confusion cured when New Dialog
+dialog is closed.
+<LI> Appropriate forward declarations are added
+to the header when member variables are specified.
+<LI> Added a better dialog to ask the user
+whether the files should be completely regenerated.
+<LI> Fixed a bug adding member variables when
+completely regenerating code.
+<LI> Added member variable editor tab, for adding
+your own member variables to classes.
+<LI> Added <B>Data variable</B> and <B>Data validator</B> properties,
+to make it easy to specify data transfer between a variable
+and a control.
+<LI>Window member variables now initialised when generating
+from XRC.
+</UL>
+<P>
+
+<B>Version 1.11, June 18th 2003</B><P>
+
+<UL>
+<LI> Fixed another issue with UI update events
+for static controls.
+<LI> Fixed crash on copy.
+</UL>
+<P>
+
+<B>Version 1.10, June 17th 2003</B><P>
+
+<UL>
+<LI> Added wxTAB_TRAVERSAL style to appropriate
+windows.
+<LI> Documented code blocks, in case they
+need to be added by hand.
+<LI> Prompts the user to save modified
+.h or .cpp files when deactivating a dialog.
+</UL>
+<P>
+
+<B>Version 1.09, June 15th 2003</B><P>
+
+<UL>
+<LI> Added UI update handlers to static items.
+<LI> Corrected wxStaticBox C++ code generation.
+<LI> Corrected notebook page resizing within the
+editor.
+<LI> Implemented the ability to set background
+and foreground colours.
+<LI> Fixed bugs with copying and pasting whole dialogs.
+<LI> Separated the code generation settings dialog into
+C++ and XRC settings dialogs.
+<LI> The <B>Title</B> property is now separate
+from the name of the dialog as it appears in the
+project.
+<LI> Now adds the appropriate include files to
+the generated C++ code.
+<LI> Added <B>Base Id</B> code generation setting,
+with the ability to regenerate the id values.
+<LI> Added <B>Member variable name</B> to each
+window element, as an optional way of accessing
+windows in C++ code.
+</UL>
+<P>
+
+<B>Version 1.08, June 5th 2003</B><P>
+
+<UL>
+<LI> No longer deletes images on project save, when
+the images have been deleted and then re-imported.
+<LI> Image properties show a drop-down list of filenames.
+<LI> The '...' edit button now replaced with 'Edit...' for
+clarity.
+<LI> Fixed wxStaticBoxSizer code generation bug.
+</UL>
+<P>
+
+<B>Version 1.07, May 30th 2003</B><P>
+
+<UL>
+<LI> A bug fix for previewing dialogs containing notebooks.
+</UL>
+<P>
+
+<B>Version 1.06, May 29th 2003</B><P>
+
+<UL>
+<LI> Further corrections to "Extract strings to separate include file" option.
+</UL>
+<P>
+
+<B>Version 1.05, May 29th 2003</B><P>
+
+<UL>
+<LI> Added "Extract strings to separate include file" option
+to code generation settings, to allow separation of string
+literals from the code.
+<LI> Radiobox strings can be edited in a multiline editor dialog.
+<LI> Property strings no longer limited by the size of the window.
+</UL>
+<P>
+
+<B>Version 1.04, May 27th 2003</B><P>
+
+<UL>
+<LI> Added wxWizard, wxWizardPage.
+<LI> Added wxGenericDirCtrl.
+<LI> Corrected some XRC import and export issues.
+<LI> Corrected crash on Linux when deleting documents.
+<LI> Fixed problem with config file being corrupted.
+</UL>
+<P>
+
+<B>Version 1.03, May 20th 2003</B><P>
+
+<UL>
+<LI> Fixed problem where imported control size
+was ignored.
+<LI> Properties are now reset before importing.
+<LI> Dialog unit mode may be switched on for
+each dialog, and imported dialogs.
+<LI> Absolute-positioned dialogs may be imported
+and created, though no drag and drop is available.
+<LI> The top-level sizer may now be replaced if required.
+<LI> Added <B>Use dialog units</B> to General Settings
+dialog.
+<LI> In XRC export, writes "subclass" where possible instead of exporting "unknown" controls.
+</UL>
+<P>
+
+<B>Version 1.02, May 17th 2003</B><P>
+
+<UL>
+<LI> Added wxScrollBar support.
+<LI> Added wxGrid support.
+<LI> Added wxNotebook styles.
+<LI> Added <B>Initial value</B> property to wxGauge.
+<LI> Corrected wxGauge's range XRC output (was output
+as 'max').
+<LI> Corrected a bug in sizer C++ generation.
+</UL>
+<P>
+
+<B>Version 1.01, May 16th 2003</B><P>
+
+<UL>
+<LI> Fixed problem whereby only the first
+resource preview (F6) reflected reality.
+<LI> Removed spurious id from spacer.
+<LI> Fixed some row/col bugs in wxGridSizer support.
+<LI> Divided Controls menu into Controls and Windows.
+<LI> Added wxCheckListBox.
+<LI> Added wxNotebook.
+<LI> Added XRC Import facility.
+</UL>
+<P>
+
+<B>Version 1.00, May 12th 2003</B><P>
+
+<UL>
+<LI> Code generation improvements, including better
+foreign control support in XRC. Added wxScrolledWindow
+and wxSplitterWindow support.
+<LI> First public release.
+</UL>
+<P>
+
+<B>Version 0.80, May 10th 2003</B><P>
+
+<UL>
+<LI> Initial beta release.
+</UL>
+<P>
+
+
+
+</FONT></BODY></HTML>

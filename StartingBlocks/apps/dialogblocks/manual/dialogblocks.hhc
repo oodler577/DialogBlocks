@@ -1,0 +1,611 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="GENERATOR" content="HelpBlocks">
+<!-- Sitemap 1.0 -->
+</HEAD><BODY>
+<OBJECT type="text/site properties">
+<param name="Font" value="MS Sans Serif,8,0">
+</OBJECT>
+<UL>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Contents">
+      <param name="Local" value="doc-0005.htm">
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Welcome to DialogBlocks">
+      <param name="Local" value="doc-0003.htm">
+      </OBJECT>
+  <UL>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Credits">
+        <param name="Local" value="doc-0106.htm">
+        </OBJECT>
+  </UL>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Contacts">
+      <param name="Local" value="doc-0010.htm">
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Installation">
+      <param name="Local" value="doc-0165.htm">
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Registration">
+      <param name="Local" value="doc-0015.htm">
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Release notes">
+      <param name="Local" value="doc-0016.htm">
+      </OBJECT>
+  <UL>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="What's new?">
+        <param name="Local" value="doc-0030.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Platform differences">
+        <param name="Local" value="doc-0032.htm">
+        </OBJECT>
+  </UL>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="DialogBlocks user interface">
+      <param name="Local" value="doc-0017.htm">
+      </OBJECT>
+  <UL>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Menubar">
+        <param name="Local" value="doc-0033.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Main toolbar">
+        <param name="Local" value="doc-0034.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Project outline view">
+        <param name="Local" value="doc-0036.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Element catalogue">
+        <param name="Local" value="doc-0251.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Output window">
+        <param name="Local" value="doc-0210.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Errors window">
+        <param name="Local" value="doc-0211.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Debugger window">
+        <param name="Local" value="doc-0212.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Analysis window">
+        <param name="Local" value="doc-0262.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Property editor">
+        <param name="Local" value="doc-0038.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Sizer toolbar">
+        <param name="Local" value="doc-0035.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Dialog editor window">
+        <param name="Local" value="doc-0037.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Element palette">
+        <param name="Local" value="doc-0264.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Code editor window">
+        <param name="Local" value="doc-0041.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Variables editor window">
+        <param name="Local" value="doc-0152.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Event handlers editor window">
+        <param name="Local" value="doc-0155.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Reference window">
+        <param name="Local" value="doc-0185.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Support window">
+        <param name="Local" value="doc-0206.htm">
+        </OBJECT>
+  </UL>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Getting started">
+      <param name="Local" value="doc-0018.htm">
+      </OBJECT>
+  <UL>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="What is DialogBlocks?">
+        <param name="Local" value="doc-0091.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="A look at the DialogBlocks sample project">
+        <param name="Local" value="doc-0092.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Creating a DialogBlocks project">
+        <param name="Local" value="doc-0093.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Creating a dialog">
+        <param name="Local" value="doc-0094.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Editing element properties">
+        <param name="Local" value="doc-0139.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Generating code">
+        <param name="Local" value="doc-0141.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Dealing with images">
+        <param name="Local" value="doc-0142.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Compiling your project">
+        <param name="Local" value="doc-0200.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Where next?">
+        <param name="Local" value="doc-0164.htm">
+        </OBJECT>
+  </UL>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Using menubar commands">
+      <param name="Local" value="doc-0022.htm">
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Using context menu commands">
+      <param name="Local" value="doc-0023.htm">
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Using toolbar commands">
+      <param name="Local" value="doc-0024.htm">
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Using dialogs">
+      <param name="Local" value="doc-0025.htm">
+      </OBJECT>
+  <UL>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Settings dialog">
+        <param name="Local" value="doc-0058.htm">
+        </OBJECT>
+    <UL>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="General settings">
+          <param name="Local" value="doc-0076.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Help settings">
+          <param name="Local" value="doc-0186.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Project settings">
+          <param name="Local" value="doc-0077.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="C++ generation settings">
+          <param name="Local" value="doc-0079.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="XRC generation settings">
+          <param name="Local" value="doc-0147.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Resources settings">
+          <param name="Local" value="doc-0175.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Custom controls settings">
+          <param name="Local" value="doc-0191.htm">
+          </OBJECT>
+      <UL>
+        <LI><OBJECT type="text/sitemap">
+            <param name="Name" value="Custom control definition dialog">
+            <param name="Local" value="doc-0192.htm">
+            </OBJECT>
+      </UL>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Custom commands settings">
+          <param name="Local" value="doc-0235.htm">
+          </OBJECT>
+      <UL>
+        <LI><OBJECT type="text/sitemap">
+            <param name="Name" value="Custom command definition dialog">
+            <param name="Local" value="doc-0236.htm">
+            </OBJECT>
+      </UL>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Templates settings">
+          <param name="Local" value="doc-0174.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Formatting settings">
+          <param name="Local" value="doc-0249.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Code editor settings">
+          <param name="Local" value="doc-0189.htm">
+          </OBJECT>
+      <UL>
+        <LI><OBJECT type="text/sitemap">
+            <param name="Name" value="Styles settings">
+            <param name="Local" value="doc-0190.htm">
+            </OBJECT>
+      </UL>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Configurations settings">
+          <param name="Local" value="doc-0194.htm">
+          </OBJECT>
+      <UL>
+        <LI><OBJECT type="text/sitemap">
+            <param name="Name" value="Add configuration dialog">
+            <param name="Local" value="doc-0195.htm">
+            </OBJECT>
+        <LI><OBJECT type="text/sitemap">
+            <param name="Name" value="Standard configurations dialog">
+            <param name="Local" value="doc-0196.htm">
+            </OBJECT>
+        <LI><OBJECT type="text/sitemap">
+            <param name="Name" value="Expand variables dialog">
+            <param name="Local" value="doc-0197.htm">
+            </OBJECT>
+        <LI><OBJECT type="text/sitemap">
+            <param name="Name" value="Import configurations dialog">
+            <param name="Local" value="doc-0245.htm">
+            </OBJECT>
+      </UL>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Paths settings">
+          <param name="Local" value="doc-0198.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Global defaults settings">
+          <param name="Local" value="doc-0273.htm">
+          </OBJECT>
+    </UL>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="New project dialog">
+        <param name="Local" value="doc-0073.htm">
+        </OBJECT>
+    <UL>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Project basics page">
+          <param name="Local" value="doc-0180.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="XRC page">
+          <param name="Local" value="doc-0181.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Application page">
+          <param name="Local" value="doc-0182.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Configuration page">
+          <param name="Local" value="doc-0201.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Encodings page">
+          <param name="Local" value="doc-0240.htm">
+          </OBJECT>
+    </UL>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="New dialog dialog">
+        <param name="Local" value="doc-0116.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="New wizard dialog">
+        <param name="Local" value="doc-0159.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="New frame dialog">
+        <param name="Local" value="doc-0160.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="New document dialog">
+        <param name="Local" value="doc-0059.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Import images dialog">
+        <param name="Local" value="doc-0060.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Registration dialog">
+        <param name="Local" value="doc-0063.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Image document properties dialog">
+        <param name="Local" value="doc-0065.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Regenerate source dialog">
+        <param name="Local" value="doc-0151.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="New application class dialog">
+        <param name="Local" value="doc-0178.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Reassign identifiers dialog">
+        <param name="Local" value="doc-0187.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Element selector dialog">
+        <param name="Local" value="doc-0247.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Element derivation dialog">
+        <param name="Local" value="doc-0254.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Project analysis options dialog">
+        <param name="Local" value="doc-0266.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Add function dialog">
+        <param name="Local" value="doc-0274.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Setup wizard">
+        <param name="Local" value="doc-0255.htm">
+        </OBJECT>
+    <UL>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Setup wizard initial details page">
+          <param name="Local" value="doc-0256.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Setup wizard location details page">
+          <param name="Local" value="doc-0257.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Setup wizard wxWidgets version page">
+          <param name="Local" value="doc-0258.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Setup wizard compiler locations page">
+          <param name="Local" value="doc-0259.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Setup wizard final page">
+          <param name="Local" value="doc-0260.htm">
+          </OBJECT>
+    </UL>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Data transfer wizard">
+        <param name="Local" value="doc-0267.htm">
+        </OBJECT>
+    <UL>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Data transfer wizard data class page">
+          <param name="Local" value="doc-0268.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Data transfer wizard data location page">
+          <param name="Local" value="doc-0269.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Data transfer wizard data source page">
+          <param name="Local" value="doc-0270.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Data transfer wizard files page">
+          <param name="Local" value="doc-0271.htm">
+          </OBJECT>
+      <LI><OBJECT type="text/sitemap">
+          <param name="Name" value="Data transfer wizard finish page">
+          <param name="Local" value="doc-0272.htm">
+          </OBJECT>
+    </UL>
+  </UL>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Using keyboard shortcuts">
+      <param name="Local" value="doc-0026.htm">
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Command-line options">
+      <param name="Local" value="doc-0088.htm">
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="How to...">
+      <param name="Local" value="doc-0027.htm">
+      </OBJECT>
+  <UL>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with XRC resources">
+        <param name="Local" value="doc-0234.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to put your resources into a zip file">
+        <param name="Local" value="doc-0241.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to resolve sizer problems">
+        <param name="Local" value="doc-0188.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with wxFrame windows">
+        <param name="Local" value="doc-0158.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with wxNotebook controls">
+        <param name="Local" value="doc-0144.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with wxWizard dialogs">
+        <param name="Local" value="doc-0145.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with wxPropertySheetDialog">
+        <param name="Local" value="doc-0244.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to add window elements at the top level">
+        <param name="Local" value="doc-0278.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with image resources">
+        <param name="Local" value="doc-0166.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with menu and menubar resources">
+        <param name="Local" value="doc-0176.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with static boxes">
+        <param name="Local" value="doc-0169.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with custom controls">
+        <param name="Local" value="doc-0193.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to use custom window and base classes">
+        <param name="Local" value="doc-0143.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with the wxApp class">
+        <param name="Local" value="doc-0183.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with wxAUI">
+        <param name="Local" value="doc-0250.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to import dialog resources">
+        <param name="Local" value="doc-0167.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to eliminate redundant files from the project folder">
+        <param name="Local" value="doc-0108.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to edit the global settings file">
+        <param name="Local" value="doc-0117.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to stop DialogBlocks from inserting C++ sections">
+        <param name="Local" value="doc-0118.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to create a context help button">
+        <param name="Local" value="doc-0132.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to access windows in a dialog">
+        <param name="Local" value="doc-0148.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with member variable names">
+        <param name="Local" value="doc-0276.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with label strings">
+        <param name="Local" value="doc-0277.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to use identifiers defined in other files">
+        <param name="Local" value="doc-0177.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to use identifiers for string literals">
+        <param name="Local" value="doc-0149.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to make generated code translation-friendly">
+        <param name="Local" value="doc-0171.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to implement data transfer">
+        <param name="Local" value="doc-0153.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to rename a dialog">
+        <param name="Local" value="doc-0157.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to manage documents in DialogBlocks">
+        <param name="Local" value="doc-0107.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to use DialogBlocks with wxPython">
+        <param name="Local" value="doc-0170.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to create platform-sensitive interfaces">
+        <param name="Local" value="doc-0172.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to target different versions of wxWidgets">
+        <param name="Local" value="doc-0173.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to do simple prototyping with DialogBlocks">
+        <param name="Local" value="doc-0184.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to compile and run your project">
+        <param name="Local" value="doc-0202.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to customise your configurations">
+        <param name="Local" value="doc-0246.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to change fonts">
+        <param name="Local" value="doc-0217.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to find tools to use with DialogBlocks">
+        <param name="Local" value="doc-0203.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with custom commands">
+        <param name="Local" value="doc-0238.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to work with character encodings">
+        <param name="Local" value="doc-0239.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="How to add online help to your application">
+        <param name="Local" value="doc-0275.htm">
+        </OBJECT>
+  </UL>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Reference">
+      <param name="Local" value="doc-0028.htm">
+      </OBJECT>
+  <UL>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="A brief guide to sizers">
+        <param name="Local" value="doc-0103.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="Code block types">
+        <param name="Local" value="doc-0150.htm">
+        </OBJECT>
+    <LI><OBJECT type="text/sitemap">
+        <param name="Name" value="DDE commands">
+        <param name="Local" value="doc-0168.htm">
+        </OBJECT>
+  </UL>
+</UL>
+</BODY></HTML>

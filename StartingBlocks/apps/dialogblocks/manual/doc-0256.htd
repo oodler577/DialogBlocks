@@ -1,0 +1,14 @@
+#include "pagestart.h"
+
+This dialog asks for a few initial details.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Author, The author name to be used in new projects.)
+MENUITEM(Copyright, The copyright message to be used in new projects.)
+MENUITEM(Default projects folder, The default folder to be used for new projects\, which can be overridden in the New Project wizard.)
+</TABLE>
+
+
+PAGE_END

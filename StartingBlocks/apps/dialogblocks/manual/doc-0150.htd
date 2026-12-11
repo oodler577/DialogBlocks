@@ -1,0 +1,146 @@
+#include "pagestart.h"
+
+This section describes the code blocks that DialogBlocks inserts into header and implementation files. If you accidentally delete a block, or DialogBlocks implements a new type of block that is not already in your dialog, you may need to add the empty block manually, for DialogBlocks to fill.<P>
+
+Where you see CLASSNAME, substitute your class name.<P>
+
+<H2>Header file<HR></H2>
+
+<H3>Includes</H3>
+
+<pre>
+////@begin includes
+////@end includes
+</pre>
+
+Inserts appropriate include directives.
+This block goes near the beginning of the file.
+
+<H3>Forward declarations</H3>
+
+<pre>
+////@begin forward declarations
+////@end forward declarations
+</pre>
+
+Inserts forward declarations.
+This block goes near the beginning of the file.
+
+<H3>Control identifiers</H3>
+
+<pre>
+////@begin control identifiers
+////@end control identifiers
+</pre>
+
+Inserts control identifiers.
+This block goes near the beginning of the file.
+
+<H3>Event handler declarations</H3>
+
+<pre>
+////@begin CLASSNAME event handler declarations
+////@end CLASSNAME event handler declarations
+</pre>
+
+Inserts event handler function declarations.
+This block goes after the declaration of CreateControls().
+
+<H3>Member function declarations</H3>
+
+<pre>
+////@begin CLASSNAME member function declarations
+////@end CLASSNAME member function declarations
+</pre>
+
+Inserts any special member functions that
+need to be declared for this class. For example,
+GetNext() in a wizard page.<P>
+
+This block goes after 'event handler declarations'.
+
+<H3>Member variables</H3>
+
+<pre>
+////@begin CLASSNAME member variables
+////@end CLASSNAME member variables
+</pre>
+
+Inserts member variables for accessing controls.
+Thi blocks goes near the end of the class declaration.
+
+
+<H2>Implementation file<HR></H2>
+
+<H3>Includes</H3>
+
+<pre>
+////@begin includes
+////@end includes
+</pre>
+
+Inserts appropriate include directives.
+This block goes near the start of the file.
+
+<H3>XPM images</H3>
+
+<pre>
+////@begin XPM images
+////@end XPM images
+</pre>
+
+Inserts inline or includes for XPM images.
+This block goes near the start of the file.
+
+<H3>Event table entries</H3>
+
+<pre>
+////@begin CLASSNAME event table enties
+////@end CLASSNAME event table enties
+</pre>
+
+Inserts event table entries for the named
+class. This block goes at the start of the
+class implementation.
+
+<H3>Content construction</H3>
+
+<pre>
+////@begin CLASSNAME content construction
+////@end CLASSNAME content construction
+</pre>
+
+Inserts dialog content construction. This goes
+inside CreateControls() for the named class.
+
+<H3>Content initialisation</H3>
+
+<pre>
+////@begin CLASSNAME content initialisation
+////@end CLASSNAME content initialisation
+</pre>
+
+Inserts content initialisation after
+content construction in an XRC dialog wrapper.
+
+<H3>Member initialisation</H3>
+
+<pre>
+////@begin CLASSNAME member initialisation
+////@end CLASSNAME member initialisation
+</pre>
+
+Inserts data member initialisation in
+the class constructor.
+
+<H3>Creation</H3>
+
+<pre>
+////@begin CLASSNAME creation
+////@end CLASSNAME creation
+</pre>
+
+Code inserted into the constructor.
+
+
+PAGE_END

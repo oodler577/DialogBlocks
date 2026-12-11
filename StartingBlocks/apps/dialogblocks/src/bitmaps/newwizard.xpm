@@ -1,0 +1,23 @@
+/* XPM */
+static char *newwizard_xpm[] = {
+"16 15 5 1",
+" 	c None",
+".	c #0000FF",
+"X	c #C0C0C0",
+"o	c #800000",
+"O	c #000000",
+" .............. ",
+"................",
+"..XXXXXXXXXXXX..",
+".XooooXOOXXXXXX.",
+".XooooXXXXXXXXX.",
+".XooooXOXOXOOXX.",
+".XooooXXXXOXXXX.",
+".XooooXOXOXXXXX.",
+".XooooXXXXXXXXX.",
+".XooooXXXXXXXXX.",
+".XooooXXXXXXXXX.",
+".XooooXXXXXXXXX.",
+".XXXXXOOXOOXOOX.",
+"..XXXXXXXXXXXX..",
+" .............. "};

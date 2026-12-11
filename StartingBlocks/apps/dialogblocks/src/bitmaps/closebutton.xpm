@@ -1,0 +1,22 @@
+/* XPM */
+static char *closebutton_xpm[] = {
+"16 15 4 1",
+" 	c None",
+".	c #FFFFFF",
+"X	c #808080",
+"o	c #000000",
+"                ",
+"  ...........   ",
+" .           X  ",
+" .  oo    oo X  ",
+" .   oo  oo  X  ",
+" .    oooo   X  ",
+" .     oo    X  ",
+" .    oooo   X  ",
+" .   oo  oo  X  ",
+" .  oo    oo X  ",
+" .           X  ",
+" .           X  ",
+" .           X  ",
+"..           ...",
+"                "};

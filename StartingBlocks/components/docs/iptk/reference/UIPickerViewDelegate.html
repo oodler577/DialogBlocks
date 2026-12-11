@@ -1,0 +1,240 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UIPickerViewDelegate Protocol Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UIPickerViewDelegate Protocol Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UIPickerViewDelegate_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UIPickerViewDelegate_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIPickerViewDelegate_files/scriptaculous.js"></script><script type="text/javascript" src="UIPickerViewDelegate_files/builder.js"></script><script type="text/javascript" src="UIPickerViewDelegate_files/effects.js"></script><script type="text/javascript" src="UIPickerViewDelegate_files/dragdrop.js"></script><script type="text/javascript" src="UIPickerViewDelegate_files/controls.js"></script><script type="text/javascript" src="UIPickerViewDelegate_files/slider.js"></script><script type="text/javascript" src="UIPickerViewDelegate_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIPickerViewDelegate_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIPickerViewDelegate_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006924-CH3" title="UIPickerViewDelegate"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Controls</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerViewDelegate_Protocol/index.html" target="_top">UIPickerViewDelegate Protocol Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerViewDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIPickerViewDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/intf/UIPickerViewDelegate" title="UIPickerViewDelegate"></a><a name="//apple_ref/doc/uid/TP40006924-CH3-SW3" title="UIPickerViewDelegate"></a><h1>UIPickerViewDelegate Protocol Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UIPickerView.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/avTouch/index.html#//apple_ref/doc/uid/DTS40008636" target="_top">avTouch</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006924-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">The delegate of a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerView_Class/Reference/UIPickerView.html#//apple_ref/occ/cl/UIPickerView" target="_top">UIPickerView</a></code>
+object must adopt this protocol and implement at least some of its
+methods to provide the picker view with the data it needs to construct
+itself.</p><p>The delegate implements the required methods of the
+protocol to return height, width, row title, and the view content for
+the rows in each component. It must also provide the content for each
+component’s row, either as a string or a view. Typically the delegate
+implements other optional methods to respond to new selections or
+deselections of component rows.</p><p>See the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerView_Class/Reference/UIPickerView.html#//apple_ref/occ/cl/UIPickerView" target="_top">UIPickerView</a></code> class reference for a discussion of components, rows, row content, and row selection.</p><a name="//apple_ref/doc/uid/TP40006924-CH3-DontLinkElementID_2" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006924-CH3-SW4" title="Setting the Dimensions of the Picker View"></a>
+		<h3 class="tasks">Setting the Dimensions of the Picker View</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerViewDelegate_Protocol/Reference/UIPickerViewDelegate.html#//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:rowHeightForComponent:">–&nbsp;pickerView:rowHeightForComponent:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIPickerViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate to return the row height to use for drawing row content. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerViewDelegate_Protocol/Reference/UIPickerViewDelegate.html#//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:widthForComponent:">–&nbsp;pickerView:widthForComponent:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIPickerViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate to return the row width to use for drawing row content. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006924-CH3-SW7" title="Setting the Content of Component Rows"></a>
+		<h3 class="tasks">Setting the Content of Component Rows</h3>
+		
+		
+		
+			<p>Although they are marked <code>@optional</code>, you must implement either <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerViewDelegate_Protocol/Reference/UIPickerViewDelegate.html#//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:titleForRow:forComponent:">pickerView:titleForRow:forComponent:</a></code> or <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerViewDelegate_Protocol/Reference/UIPickerViewDelegate.html#//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:viewForRow:forComponent:reusingView:">pickerView:viewForRow:forComponent:reusingView:</a></code> to provide the content of component rows.</p>
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerViewDelegate_Protocol/Reference/UIPickerViewDelegate.html#//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:titleForRow:forComponent:">–&nbsp;pickerView:titleForRow:forComponent:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIPickerViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate to return the title to use for a given row in a given component. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerViewDelegate_Protocol/Reference/UIPickerViewDelegate.html#//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:viewForRow:forComponent:reusingView:">–&nbsp;pickerView:viewForRow:forComponent:reusingView:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIPickerViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate to return the view to use for a given row in a given component. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006924-CH3-SW8" title="Responding to Row Selection"></a>
+		<h3 class="tasks">Responding to Row Selection</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerViewDelegate_Protocol/Reference/UIPickerViewDelegate.html#//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:didSelectRow:inComponent:">–&nbsp;pickerView:didSelectRow:inComponent:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIPickerViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate to respond to the user selecting a specific row in a component of a picker view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006924-CH3-DontLinkElementID_3" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:didSelectRow:inComponent:" title="pickerView:didSelectRow:inComponent:"></a><a name="//apple_ref/doc/uid/TP40006924-CH3-SW9" title="pickerView:didSelectRow:inComponent:"></a><a name="//apple_ref/doc/uid/TP40006924-CH3-DontLinkElementID_4"></a><h3 class="verytight">pickerView:didSelectRow:inComponent:</h3><p class="spaceabove">Asks the delegate to respond to the user selecting a specific row in a component of a picker view. This method is optional.</p><p class="spaceabovemethod">- (void)pickerView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerView_Class/Reference/UIPickerView.html#//apple_ref/doc/c_ref/UIPickerView" target="_top">UIPickerView</a> *)<em>pickerView</em> didSelectRow:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>row</em> inComponent:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>component</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>pickerView</em></dt><dd><p>An object representing the picker view requesting the data.</p></dd><dt><em>row</em></dt><dd><p>An index number identifying a row of <em>component</em>.</p></dd><dt><em>component</em></dt><dd><p>An index number identifying a component of <em>pickerView</em>.</p></dd></dl><h5 class="tight">Discussion</h5><p>To determine what value the user selected, the delegate uses the <em>row</em> index to access the value at the corresponding position in the array used to construct the component.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIPickerView.h</code><a name="//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:rowHeightForComponent:" title="pickerView:rowHeightForComponent:"></a><a name="//apple_ref/doc/uid/TP40006924-CH3-SW5" title="pickerView:rowHeightForComponent:"></a><a name="//apple_ref/doc/uid/TP40006924-CH3-DontLinkElementID_5"></a><h3 class="verytight">pickerView:rowHeightForComponent:</h3><p class="spaceabove">Asks the delegate to return the row height to use for drawing row content. This method is optional.</p><p class="spaceabovemethod">- (<!--a  -->CGFloat<!--/a-->)pickerView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerView_Class/Reference/UIPickerView.html#//apple_ref/doc/c_ref/UIPickerView" target="_top">UIPickerView</a> *)<em>pickerView</em> rowHeightForComponent:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>component</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>pickerView</em></dt><dd><p>The picker view requesting this information.</p></dd><dt><em>component</em></dt><dd><p>An index number identifying a component of <em>pickerView</em>.</p></dd></dl><h5 class="tight">Return Value</h5><p>A float value indicating the height of the row in points.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIPickerView.h</code><a name="//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:titleForRow:forComponent:" title="pickerView:titleForRow:forComponent:"></a><a name="//apple_ref/doc/uid/TP40006924-CH3-SW1" title="pickerView:titleForRow:forComponent:"></a><a name="//apple_ref/doc/uid/TP40006924-CH3-DontLinkElementID_6"></a><h3 class="verytight">pickerView:titleForRow:forComponent:</h3><p class="spaceabove">Asks the delegate to return the title to use for a given row in a given component. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)pickerView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerView_Class/Reference/UIPickerView.html#//apple_ref/doc/c_ref/UIPickerView" target="_top">UIPickerView</a> *)<em>pickerView</em> titleForRow:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>row</em> forComponent:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>component</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>pickerView</em></dt><dd><p>An object representing the picker view requesting the data.</p></dd><dt><em>row</em></dt><dd><p>An index number identifying a row of <em>component</em>.</p></dd><dt><em>component</em></dt><dd><p>An index number identifying a component of <em>pickerView</em>.</p></dd></dl><h5 class="tight">Return Value</h5><p>The string to use as the title of the indicated component row.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIPickerView.h</code><a name="//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:viewForRow:forComponent:reusingView:" title="pickerView:viewForRow:forComponent:reusingView:"></a><a name="//apple_ref/doc/uid/TP40006924-CH3-SW2" title="pickerView:viewForRow:forComponent:reusingView:"></a><a name="//apple_ref/doc/uid/TP40006924-CH3-DontLinkElementID_7"></a><h3 class="verytight">pickerView:viewForRow:forComponent:reusingView:</h3><p class="spaceabove">Asks the delegate to return the view to use for a given row in a given component. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *)pickerView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerView_Class/Reference/UIPickerView.html#//apple_ref/doc/c_ref/UIPickerView" target="_top">UIPickerView</a> *)<em>pickerView</em> viewForRow:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>row</em> forComponent:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>component</em> reusingView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *)<em>view</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>pickerView</em></dt><dd><p>An object representing the picker view requesting the data.</p></dd><dt><em>row</em></dt><dd><p>An index number identifying a row of <em>component</em>.</p></dd><dt><em>component</em></dt><dd><p>An index number identifying a component of <em>pickerView</em>.</p></dd><dt><em>view</em></dt><dd><p>A view object that was previously used for this row, but is now hidden and cached by the picker view.</p></dd></dl><h5 class="tight">Return Value</h5><p>A view object to use as the content of <em>row</em>. The object can be any subclass of <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/cl/UIView" target="_top">UIView</a></code>, such as <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UILabel_Class/Reference/UILabel.html#//apple_ref/occ/cl/UILabel" target="_top">UILabel</a></code>, <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImageView_Class/Reference/Reference.html#//apple_ref/occ/cl/UIImageView" target="_top">UIImageView</a></code>, or even a custom view. </p><h5 class="tight">Discussion</h5><p>If the previously used view (the <em>view</em>
+parameter) is adequate, return that. If you return a different view,
+the previously used view is released. The picker view centers the
+returned view in the rectangle for <em>row</em>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIPickerView.h</code><a name="//apple_ref/occ/intfm/UIPickerViewDelegate/pickerView:widthForComponent:" title="pickerView:widthForComponent:"></a><a name="//apple_ref/doc/uid/TP40006924-CH3-SW6" title="pickerView:widthForComponent:"></a><a name="//apple_ref/doc/uid/TP40006924-CH3-DontLinkElementID_8"></a><h3 class="verytight">pickerView:widthForComponent:</h3><p class="spaceabove">Asks the delegate to return the row width to use for drawing row content. This method is optional.</p><p class="spaceabovemethod">- (<!--a  -->CGFloat<!--/a-->)pickerView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerView_Class/Reference/UIPickerView.html#//apple_ref/doc/c_ref/UIPickerView" target="_top">UIPickerView</a> *)<em>pickerView </em>widthForComponent:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>component</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>pickerView</em></dt><dd><p>The picker view requesting this information.</p></dd><dt><em>component</em></dt><dd><p>An index number identifying a component of the picker view.</p></dd></dl><h5 class="tight">Return Value</h5><p>A float value indicating the width of the row in points.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIPickerView.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIPickerViewDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIPickerViewDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-06-23</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UIPickerViewDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UIPickerViewDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UIPickerViewDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UIPickerViewDelegate_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UIPickerViewDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UIPickerViewDelegate_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UIPickerViewDelegate_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

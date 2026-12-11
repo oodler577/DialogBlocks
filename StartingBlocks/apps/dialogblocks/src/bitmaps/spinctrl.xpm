@@ -1,0 +1,23 @@
+/* XPM */
+static char *spinctrl_xpm[] = {
+"16 16 4 1",
+" 	c None",
+".	c #000000",
+"X	c #FFFFFF",
+"o	c #808080",
+"                ",
+"                ",
+"                ",
+"................",
+".XXXXXXXXXXXXXX.",
+".XXX.XXXXXXoXXX.",
+".XX..XXXXXoooXX.",
+".XXX.XXXXoooooX.",
+".XXX.XXXXXXXXXX.",
+".XXX.XXXXoooooX.",
+".XXX.XXXXXoooXX.",
+".XX...XXXXXoXXX.",
+".XXXXXXXXXXXXXX.",
+"................",
+"                ",
+"                "};

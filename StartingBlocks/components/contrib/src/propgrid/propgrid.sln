@@ -1,0 +1,32 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual C++ Express 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "propgrid", "propgrid.vcxproj", "{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug 28 Enh Unicode|Win32 = Debug 28 Enh Unicode|Win32
+		Debug 28 Unicode|Win32 = Debug 28 Unicode|Win32
+		Debug 29 Unicode|Win32 = Debug 29 Unicode|Win32
+		Release 28 Enh Unicode|Win32 = Release 28 Enh Unicode|Win32
+		Release 28 Unicode|Win32 = Release 28 Unicode|Win32
+		Release 29 Unicode|Win32 = Release 29 Unicode|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Debug 28 Enh Unicode|Win32.ActiveCfg = Debug 28 Enh Unicode|Win32
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Debug 28 Enh Unicode|Win32.Build.0 = Debug 28 Enh Unicode|Win32
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Debug 28 Unicode|Win32.ActiveCfg = Debug 28 Unicode|Win32
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Debug 28 Unicode|Win32.Build.0 = Debug 28 Unicode|Win32
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Debug 29 Unicode|Win32.ActiveCfg = Debug 29 Unicode|Win32
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Debug 29 Unicode|Win32.Build.0 = Debug 29 Unicode|Win32
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Release 28 Enh Unicode|Win32.ActiveCfg = Release 28 Enh Unicode|Win32
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Release 28 Enh Unicode|Win32.Build.0 = Release 28 Enh Unicode|Win32
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Release 28 Unicode|Win32.ActiveCfg = Release 28 Unicode|Win32
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Release 28 Unicode|Win32.Build.0 = Release 28 Unicode|Win32
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Release 29 Unicode|Win32.ActiveCfg = Release 29 Unicode|Win32
+		{C6C7AD73-5BB8-4EBF-A79B-D4EC48B977EB}.Release 29 Unicode|Win32.Build.0 = Release 29 Unicode|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

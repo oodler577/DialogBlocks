@@ -1,0 +1,52 @@
+
+
+
+<HTML>
+<head><title>How to work with character encodings</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0238.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0275.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to work with character encodings</H2>
+DialogBlocks lets you choose source and project encodings in the Project settings dialog
+and New Project wizard. The source encoding is used
+to specify how source files and XRC files are read and written, and the project encoding
+allows you to specify how project files are encoded (but only when using the XML format for project files).<P>
+
+If you specify <b>&lt;System&gt;</b>, the Unicode build of DialogBlocks will write files in UTF-8,
+and the ANSI build will write files in the current encoding.<P>
+
+Note that most compilers can't cope with non-ASCII characters embedded directly into C++ source code
+(XRC doesn't have this problem). If you use non-ASCII characters in your strings, by default DialogBlocks
+will emit hex numbers to create these strings. You can turn this behaviour
+off from the C++ Settings dialog, by unchecking "Make Unicode strings source-friendly".
+
+
+
+
+
+</FONT></BODY></HTML>

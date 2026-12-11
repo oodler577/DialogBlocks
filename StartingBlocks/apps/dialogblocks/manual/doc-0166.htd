@@ -1,0 +1,108 @@
+#include "pagestart.h"
+
+<center>
+<a href="#adding">Adding images</a> |
+<a href="#resourcefunctions">Resource functions</a> |
+<a href="#format">Image format</a> |
+<a href="#converting">Converting images</a> |
+<a href="#storing">Storing images</a> |
+<a href="#aliases">Using image aliases</a> |
+<a href="#aliases">Using standard art</a>
+</center>
+<P>
+
+Image resources live under the <B>Bitmaps</B> section of the project, and are used for bitmap buttons, menu and toolbar button images, static bitmaps, and wizard dialog images.<P>
+
+<H3><a name="adding">Adding image resources</a></H3>
+
+You can add image resources in a number of different ways:<P>
+
+<ol>
+<li> Click on <B>File | Import Images</B> to show the <a href="doc-0060.htm">Import Images Dialog</a>. This lets you select one or more images to import.
+<li> Click on <B>Edit | New | Image Resource</B> or the <img src="easel_tool.png"> &nbsp; toolbar button to create a new blank image. Now import an image using the <img src="open.png"> &nbsp; button on the image toolbar (not the main toolbar), or, under Windows, drag an image from the Explorer to the image view. Or, paste an image from the clipboard with <B>Edit | Paste</B> or the <img src="paste.png"> &nbsp; button.
+<li> Under Windows, drag one or more images from Explorer to the project outline window.
+<li> Use <B>Edit | Paste New Image</B> to paste an image from the clipboard into a new image resource.
+</ol>
+<P>
+
+Note that you can import images either by creating a completely new copy that DialogBlocks will manage, or by linking to an existing image. Most image import methods will give you a Yes/No choice for creating a new copy or linking, and in the <a href="doc-0060.htm">Import Images Dialog</a> you select <B>Take Copies</B> or <B>Link to Existing Files</B> in a drop-down control.<P>
+
+If you take a copy, or paste from the clipboard into a new blank image, DialogBlocks will manage the image: that is, it will delete the image file when the image resource is deleted. If you link to an existing image, the image file will not be deleted if the resource is deleted.<P>
+
+<H3><a name="resourcefunctions">Resource functions</a></H3>
+
+When an image is used in generated code, the function <tt>GetBitmapResource()</tt> or <tt>GetIconResource()</tt> is called with the filename or <a href="#aliases">alias</a> to retrieve the image.
+DialogBlocks generates default code for these functions (for each new class created by DialogBlocks), loading images from disk or creating them from an XPM, but you
+may wish to replace the body of each function with your own image management code. For example, the image might be loaded from a zip file.<p>
+
+<H3><a name="format">What image format should be used?</a></H3>
+
+For large images, you can use JPEG or PNG. For smaller images, for example toolbar buttons, popular choices are PNG and XPM. XPM is favoured because it can be included into C++ source code, and all platforms support XPM.<P>
+
+PNG and XPM can both contain transparency information, but editors for XPM files are rare, especially on Windows. Therefore it's convenient to store small images as PNG files within DialogBlocks, and have DialogBlocks convert them to XPM at code-generation time (see below).<P>
+
+From DialogBlocks 4.33, you can use JPEG and PNG files and include them as binary data within your source files, avoiding the need to load them separately. This is particularly useful for loading PNG images with alpha transparency information - a higher quality solution than using XPM images, which only support mask transparency (either a pixel is transparent or it isn't).<P>
+
+If you use XPM, for XPMs that DialogBlocks generates, the C++ variable name within the XPM is the same as the filename root, with <tt>_xpm appended</tt>. For example, a file called <tt>my_image.xpm</tt> is assumed to contain the variable <tt>my_image_xpm</tt>. Avoid dashes and other special characters apart from underscores in XPM filenames, since they may result in an invalid C++ variable name. If you want to use existing XPMs, DialogBlocks will use whatever variable name it finds inside the XPM. To override the XPM variable name that DialogBlocks generates and uses, append <tt>"#name_xpm"</tt> to the image filename. The suffix <tt>"_xpm"</tt> will always be added to the name if not already present.<P>
+
+Similarly, if you use JPEGs or PNGs and elect to include them as binary data, a file called <tt>myimage.png</tt> will be converted to <tt>myimage.inc</tt> with the name <tt>myimage_png</tt>.<P>
+
+Note that when pasting an image into DialogBlocks, full-colour images are stored, so you may wish to reduce the number of colours in a paint application (for example, PaintShop Pro), save it to a file, and then import it.<P>
+
+You can change the image format by clicking on <B>File | Document properties</B> for an image, or clicking on the <img src="switch.png"> &nbsp; toolbar button in the image view.<P>
+
+<H3><a name="converting">Telling DialogBlocks to convert images</a></H3>
+
+In <a href="doc-0079.htm">C++ Generation Settings Dialog</a>, the <b>Image mode</b> control can be used to specify how your project loads images in the generated <tt>GetBitmapResource</tt> and <tt>GetIconResource</tt> functions. You can choose one of:<P>
+
+<ol>
+<li>Load image from file;
+<li>If not XPM, convert to XPM;
+<li>If not XPM, convert to C data.
+</ol>
+<P>
+
+The first option doesn't apply any conversion to images. XPM files are included in the source, while other kinds of image are simply loaded at run-time from the file. For the latter case, the generated code is not very reliable as-is, since it relies on the current directory containing the file. If you use this method, change the generated code and remove the comment block markers, for example with code to load the image from a zip file supplied alongside the program.<p>
+
+The second option specifies that image files will be converted to XPM files when the code is regenerated. This conversion may fail if the number of colours in the original image is greater than XPM can cope with (around 240), in which case you need to reduce the number of colours using an external editor. Again, the converted XPM files will be included in the source file.<P>
+
+The third option specifies that DialogBlocks should convert all non-XPM image files to C++ data, which is then included into the project source code and loaded using <tt>wxMemoryInputStream</tt> from within <tt>GetBitmapResource</tt> or <tt>GetIconResource</tt>.
+<P>
+
+For more information on embedding PNG and other images, please see the <a href="http://wiki.wxwidgets.org/Embedding_PNG_Images">Embedding PNG Images</a> topic on the wxWidgets Wiki. The article contains source for a command-line application to convert images to C++ data (built in to DialogBlocks).
+<P>
+
+<H3><a name="storing">Telling DialogBlocks where to store images</a></H3>
+
+Often you will wish to store images in a separate folder under your main source directory. To do this, show the <a href="doc-0065.htm">Image Document Properties Dialog</a> and prepend a path to the image file. For example change <tt>open.png</tt> to <tt>bitmaps/open.png</tt>. Now both the source image and generated image (if any) will live in the <tt>bitmaps</tt> folder.
+
+<H3><a name="aliases">Using image aliases</a></H3>
+
+You may have your own way of retrieving bitmaps and icons, relying on names that are different from the image filenames. In this case, you can use the syntax <tt>image.ext$alias</tt> and the alias will be used in the GetBitmapResource()/GetIconResource() functions instead of the filename. You can replace the generated code in the resource functions with your own resource management.
+<p>
+
+<H3><a name="art">Using standard art</a></H3>
+
+Instead of providing a bitmap filename, you can use the syntax:
+
+<pre>
+  ArtId,ArtClient
+</pre>
+
+or
+
+<pre>
+  ArtId,ArtClient,width,height
+</pre>
+
+For example,
+
+<pre>
+  wxART_QUESTION,wxART_BUTTON
+</pre>
+
+See the wxWidgets documentation for wxArtProvider for supported art id and art client values.
+
+<p>
+
+PAGE_END

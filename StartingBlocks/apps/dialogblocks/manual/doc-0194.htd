@@ -1,0 +1,35 @@
+#include "pagestart.h"
+
+This dialog allows you to add, edit and delete configurations. A configuration
+tells DialogBlocks how to compile a project, and contains information
+about the compiler and editable settings. DialogBlocks knows about
+a fixed set of compilers.
+<P>
+High-level options are shown in yellow, and lower-level settings (usually computed from the higher-level ones) are shown in blue. A value of %AUTO% indicates that value will be computed. You can find out what that value will be by clicking on <B>Expand</B>.<P>
+
+Lists, such as include paths or libraries, are comma-separated.
+<P>
+
+Most high-level settings have drop-down menus: on Windows, don't press OK to confirm your choice
+for these settings; click on another setting instead. Otherwise the dialog will be dismissed.
+<P>
+
+For more information, please see <a href="doc-0202.htm">How to compile and run your project</a>.
+<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Compiler configurations, Shows a list of configurations for the current project. This is a check list box. When editing properties\, you can check any other configurations you want the edited properties to apply to\, to avoid having to repeat the edits for multiple configurations.)
+MENUITEM(Add, Shows the Add Configuration dialog.)
+MENUITEM(Standard, Shows the Standard Configurations dialog\, allowing you to quick add standard configurations for a selected compiler.)
+MENUITEM(Delete, Deletes the selected configuration.)
+MENUITEM(Rename, Shows a dialog allowing you to rename the selected configuration.)
+MENUITEM(Import, Shows the <a href="doc-0245.htm">Import Configurations Dialog</a>\, prompting for a project and configurations to import from it into the current project.)
+MENUITEM(About, Shows a dialog describing the current configuration and the compiler associated with it. It shows information about build commands and paths.)
+MENUITEM(Configuration settings, This property list allows you to edit each configuration setting.)
+MENUITEM(Expand, Click on this to show a dialog that lets you see what the currently selected setting will expand to. By clicking on OK\, you can set the setting value to this expanded string\, and make edits.)
+</TABLE>
+<P>
+
+PAGE_END

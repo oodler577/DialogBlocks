@@ -1,0 +1,2315 @@
+Changes to wxWidgets
+====================
+
+Changes that may need to be applied when migrating to newer versions of wxWidgets.
+
+===
+
+wxOSX changes:
+
+treectlg.cpp, Sept 2026, to make tree more compact on macOS (should probably add __WXOSX__ guards:
+
+*** /Users/juliansmart/wxWidgets-3.2.9/src/generic/treectlg.cpp	Sun Dec  7 22:59:42 2025
+--- treectlg.cpp	Fri Sep 11 19:43:08 2026
+***************
+*** 37,42 ****
+--- 37,43 ----
+  #include "wx/itemattr.h"
+  
+  #include "wx/renderer.h"
++ #include "wx/msgdlg.h"
+  
+  #include "wx/generic/private/drawbitmap.h"
+  
+***************
+*** 982,988 ****
+  
+      m_lineHeight = 10;
+      m_indent = 15;
+!     m_spacing = 18;
+  
+      m_dragCount = 0;
+      m_isDragging = false;
+--- 983,991 ----
+  
+      m_lineHeight = 10;
+      m_indent = 15;
+!     //m_spacing = 18;
+!     // JACS
+!     m_spacing = 10;
+  
+      m_dragCount = 0;
+      m_isDragging = false;
+***************
+*** 2770,2775 ****
+--- 2772,2781 ----
+                                int &y)
+  {
+      int x = level*m_indent;
++     
++     // JACS
++     x -= m_spacing/2;
++     
+      if (!HasFlag(wxTR_HIDE_ROOT))
+      {
+          x += m_indent;
+***************
+*** 3995,4000 ****
+--- 4001,4009 ----
+                                    int &y )
+  {
+      int x = level*m_indent;
++     // JACS
++     x -= m_spacing/2;
++     
+      if (!HasFlag(wxTR_HIDE_ROOT))
+      {
+          x += m_indent;
+--
+Renderer improvement in dark mode:
+
+*** /Users/juliansmart/wxWidgets-3.2.9/src/osx/carbon/renderer.cpp	Sun Dec  7 22:59:42 2025
+--- renderer.cpp	Mon Jul 27 21:04:34 2026
+***************
+*** 413,418 ****
+--- 413,425 ----
+      wxColour col( wxMacCreateCGColorFromHITheme( (flags & wxCONTROL_FOCUSED) ?
+                                                   kThemeBrushAlternatePrimaryHighlightColor
+                                                                               : kThemeBrushSecondaryHighlightColor ) );
++     // JACS: unfocused selection is too light in dark mode.
++ #if 1 // ndef __x86_64__
++     wxSystemSettings settings;
++     if ((flags & wxCONTROL_FOCUSED) == 0 && settings.GetAppearance().IsDark())
++         col = wxColour(100, 100, 100);
++ #endif
++ 
+      wxBrush selBrush( col );
+  
+      wxDCPenChanger setPen(dc, *wxTRANSPARENT_PEN);
+
+
+--
+
+Revert change by adding to src/osx/cocoa/nonownedwnd.cpp in 3.2.9, L 981:
+
+                    if ( parentNSWindow ) {
+                        // JACS: try adding it back to avoid modeless windows disappearing under the frame
+                        // Could test if it's being called from ShowModal, and suppress this
+                        // call.
+                        [parentNSWindow addChildWindow:m_macWindow ordered:NSWindowAbove];
+                        // we used to call [parentNSWindow addChildWindow:m_macWindow here
+
+The fix for disappearing modeless windows seems worth it for very occasional modal dialog glitches - which I can't
+reproduce when dragging Jutoh to a new Space.
+
+--
+In src/osx/carbon/fontdlg.cpp, added code to allow the wxRTC font dialog to be used as an option.
+We have been getting some weird behaviour and crashes after using the native font dialog via Overall Font commands.
+At one point, the native font dialog was left behind on the screen when Jutoh closed.
+
+// JACS 2026-02-23
+#define USE_RICHTEXT_FONTDLG 1
+
+#if USE_RICHTEXT_FONTDLG
+
+#include "wx/richtext/richtextformatdlg.h"
+#include "wx/sysopt.h"
+
+#endif
+    // USE_RICHTEXT_FONTDLG
+
+
+// ---------------------------------------------------------------------------
+// wxFontDialog
+// ---------------------------------------------------------------------------
+
+wxFontDialog::~wxFontDialog()
+{
+}
+
+int wxFontDialog::ShowModal()
+{
+    // JACS 2026-02-23
+#if USE_RICHTEXT_FONTDLG
+    if (wxSystemOptions::HasOption(wxT("osx.fontdialog.generic")) && wxSystemOptions::GetOptionInt(wxT("osx.fontdialog.generic")) == 1)
+    {
+        int pages = wxRICHTEXT_FORMAT_FONT;
+        wxTextAttrEx attr;
+        if (m_fontData.m_initialFont.Ok())
+        {
+            attr.SetFont(m_fontData.m_initialFont);
+            attr.SetFlags(wxTEXT_ATTR_FONT_FACE|wxTEXT_ATTR_FONT_SIZE|wxTEXT_ATTR_FONT_WEIGHT|wxTEXT_ATTR_FONT_ITALIC|wxTEXT_ATTR_FONT_UNDERLINE);
+        }
+
+        if (m_fontData.m_fontColour.IsOk())
+        {
+            attr.SetTextColour(m_fontData.m_fontColour);
+        }
+        
+        wxRichTextFormattingDialog dialog(pages, GetParent());
+        dialog.SetAttributes(wxRichTextAttr(attr));
+        
+        if (dialog.ShowModal() == wxID_OK)
+        {
+            attr = dialog.GetAttributes();
+            if (attr.HasFont())
+            {
+                m_fontData.m_chosenFont = attr.GetFont();
+            }
+
+            if (attr.HasTextColour())
+            {
+                m_fontData.m_fontColour = attr.GetTextColour();
+            }
+            
+            return wxID_OK;
+        }
+        else
+            return wxID_CANCEL;    
+    }
+    else
+#endif
+
+    {
+        WX_HOOK_MODAL_DIALOG();
+
+        OSXBeginModalDialog();
+        int retval = RunMixedFontDialog(this);
+        OSXEndModalDialog();
+
+        return retval ;
+    }
+}
+
+
+
+-----
+
+Switching to new wxWidgets, December 2025.
+
+Files edited:
+
+src/osx/cocoa/toolbar.mm
+src/osx/cocoa/window.mm
+src/osx/carbon/colordlgosx.mm
+src/ribbon/panel.cpp
+src/propgrid/editors.cpp
+src/generic/treectlg.cpp [coded but not enabled]
+src/aui/tabart.cpp [coded but not enabled]
+
+src/osx/carbon/fontdlg.cpp [not yet done, may not be necessary]
+
+Command:
+
+zip MacFixes-2025-12-09.zip src\osx\cocoa\toolbar.mm src\osx\cocoa\window.mm src\osx\carbon\colordlgosx.mm src\ribbon\panel.cpp src\propgrid\editors.cpp src\generic\treectlg.cpp src\aui\tabart.cpp
+
+Applied to wxWidgets-3.3.1-Custom so far:
+
+1. wxRibbonPanel::Realize() in in src/ribbon/panel.cpp: comment out line.
+
+    // Reset it before calling GetPanelSizerMinSize() below as it shouldn't use
+    // the old value, if we had any.
+    //m_smallest_unminimised_size = wxDefaultSize;
+
+2. Prevent oversize wxAuiNotebook tabs when there are bitmaps in them.
+
+In src/aui/tabart.cpp, wxAuiGenericTabArt::GetPageTabSize:
+
+NOT YET DONE but if there's a problem, consider changing it as follows:
+
+    // if there's a bitmap, add space for it
+    if (page.bitmap.IsOk())
+    {
+        // we need the correct size of the bitmap to be used on this window in
+        // logical dimensions for drawing
+        //const wxSize bitmapSize = page.bitmap.GetPreferredLogicalSizeFor(wnd);
+
+        wxBitmap bmp = bitmap.GetBitmapFor(wnd);
+        wxSize bitmapSize = bmp.GetLogicalSize();
+        ...
+    }
+
+3. Allow application to expand the toolbar instead of having it joined to the menubar and frame caption.
+
+diff --git a/src/osx/cocoa/toolbar.mm b/src/osx/cocoa/toolbar.mm
+index 52eca6f00c..b4dc488ab7 100644
+--- a/src/osx/cocoa/toolbar.mm
++++ b/src/osx/cocoa/toolbar.mm
+@@ -977,6 +977,16 @@ bool wxToolBar::MacInstallNativeToolbar(bool usesNative)
+         if (curToolbarRef == NULL)
+         {
+             bResult = true;
++
++#if __MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_16
++            if ( WX_IS_MACOS_AVAILABLE(11,0) )
++            {
++                if (wxSystemOptions::HasOption(wxT("osx.toolbar.expanded")) && wxSystemOptions::GetOptionInt(wxT("osx.toolbar.expanded")) == 1)
++                {
++                    [tlw setToolbarStyle:NSWindowToolbarStyleExpanded];
++                }
++            }
++#endif
+             [tlw setToolbar:(NSToolbar*) m_macToolbar];
+             [(NSToolbar*) m_macToolbar setVisible:YES];
+
+4. Crash in Mojave (not sure if necessary but should do no harm)
+
+src/propgrid/editors.cpp:
+
+void wxPropertyGrid::OnComboItemPaint( const wxPGComboBox* pCb,
+                                       int item,
+                                       wxDC* pDc,
+                                       wxRect& rect,
+                                       int flags )
+{
+    wxPGProperty* p = pCb->GetProperty();
+
+    // Test for existence
+    if (!p)
+        return;
+
+5. Test for menus in modal dialogs and look into PopUp fix, but probably OK in latest version.
+
+6. Check if we need to apply the font dialog fix to use wxRTC font dialog on Mac (src/osx/carbon/fontdlg.cpp).
+   Not done in old Mac custom code so should be OK.
+
+7. Added this for better mouse wheel behaviour.
+
+src/osx/cocoa/window.mm, wxWidgetCocoaImpl::DoHandleMouseEvent:
+
+    // JACS
+    int eventType = [event type];
+    //if (eventType == NSScrollWheel && wxSystemOptions::HasOption("mousewheel.send-to-focus") && wxSystemOptions::GetOptionInt("mousewheel.send-to-focus") == 1 && wxWindow::FindFocus())
+    if (eventType == NSScrollWheel && wxWindow::FindFocus() && wxWindow::GetCapture() && wxWindow::FindFocus() == wxWindow::GetCapture())
+    {
+        wxWidgetCocoaImpl* impl = ((wxWidgetCocoaImpl*) wxWindow::FindFocus()->GetPeer());
+	impl->SetupCursor(event);
+
+        wxMouseEvent wxevent(wxEVT_LEFT_DOWN);
+        impl->SetupMouseEvent(wxevent , event) ;
+        return impl->GetWXPeer()->HandleWindowEvent(wxevent);
+    }
+
+8. If we have tree control problems, apply this:
+
+src/generic/treectlg.cpp
+
+void wxGenericTreeCtrl::InitVisualAttributes()
+{
+    // We want to use the default system colours/fonts here unless the user
+    // explicitly configured something different. We also need to reset the
+    // various m_hasXXX variables to false to prevent them from being left set
+    // to "true", as otherwise we wouldn't update the colours/fonts the next
+    // time the system colours change.
+    const wxVisualAttributes attr(GetDefaultAttributes());
+
+    // JACS: restore previous behaviour
+#if 1
+    SetOwnForegroundColour(attr.colFg);
+    SetOwnBackgroundColour(attr.colBg);
+    SetOwnFont(attr.font);
+#else
+    if ( !m_hasFgCol )
+    {
+        SetOwnForegroundColour(attr.colFg);
+        m_hasFgCol = false;
+    }
+
+    if ( !m_hasBgCol )
+    {
+        SetOwnBackgroundColour(attr.colBg);
+        m_hasBgCol = false;
+    }
+
+    if ( !m_hasFont )
+    {
+        SetOwnFont(attr.font);
+        m_hasFont = false;
+    }
+#endif
+
+9. Colour dialog fix
+
+Return the RGB colour, discarding native colour
+
+src/osx/carbon/colordlgosx.mm
+
+#if 1
+    // JACS: return the RGB colour, discarding native colour
+    wxColour col([theColorPanel color]);
+    m_colourData.GetColour() = wxColour(col.Red(), col.Green(), col.Blue(), col.Alpha());    
+#else
+    //Get the shared color panel along with the chosen color and set the chosen color
+    m_colourData.GetColour() = wxColour([theColorPanel color]);
+#endif
+
+===
+
+Since wxWidgets 2.8.12:
+-------------------------------------------------
+
+- in wxWidgets-2.8.12-enhanced/src/msw/mimetype.cpp, transplaned ::GetCommand from wxWidgets 3 since
+  it uses file association API that works better.
+
+- Accounting for beta Unicode setting in regional settings whereby the current encoding becomes UTF-8, in src/common/intl.cpp:
+
+/* static */
+wxFontEncoding wxLocale::GetSystemEncoding()
+{
+#if defined(__WIN32__) && !defined(__WXMICROWIN__)
+    UINT codepage = ::GetACP();
+
+	// JACS 2024-10-09
+	if (codepage == 65001)
+		return wxFONTENCODING_UTF8;
+
+
+- wxGauge fix (Windows only)
+  src/msw/gauge95.cpp
+
+wxSize wxGauge95::DoGetBestSize() const
+{
+    // VZ: no idea where does 28 come from, it was there before my changes and
+    //     as nobody ever complained I guess we can leave it...
+    // JACS: scale. Was 28 x 100 pixels.
+    wxSize minorMajorDimensions = wxDLG_UNIT(GetParent(), wxSize(16, 60));
+    if (HasFlag(wxGA_VERTICAL))
+        return wxSize(minorMajorDimensions.x, minorMajorDimensions.y);
+    else
+        return wxSize(minorMajorDimensions.y, minorMajorDimensions.x);
+}
+
+- Progress dialog layout fixes
+  src/generic/progdlgg.cpp
+
+// JACS
+// #define LAYOUT_MARGIN wxLARGESMALL(8,2)
+#define LAYOUT_MARGIN_DLG_UNITS wxLARGESMALL(5,2)
+
+...
+
+Then in ctor:
+
+    m_hasSkipButton = (style & wxPD_CAN_SKIP) != 0;
+
+    const int LAYOUT_MARGIN = wxDLG_UNIT(this, wxSize(LAYOUT_MARGIN_DLG_UNITS, -1)).x;
+
+In CreateLabel:
+
+    wxStaticText *label = new wxStaticText(this, wxID_ANY, _("unknown"));
+
+    const int LAYOUT_MARGIN = wxDLG_UNIT(this, wxSize(LAYOUT_MARGIN_DLG_UNITS, -1)).x;
+
+- src/choicdlgg.cpp:
+
+    In two places:
+
+	if (wxSystemSettings::GetScreenType() > wxSYS_SCREEN_PDA)
+		size = wxDLG_UNIT(this, wxSize(188, 125));
+
+- src/html/helpwnd.cpp
+
+  Various changes to add wxDLG_UNITS
+
+- src/generic/busyinfo.cpp
+
+  #else
+    SetClientSize(wxMax(sizeText.x, wxDLG_UNIT(this, wxSize(212, -1)).x) + wxDLG_UNIT(this, wxSize(38, -1)).x, wxMax(sizeText.y, wxDLG_UNIT(this, wxSize(25, -1)).x) + wxDLG_UNIT(this, wxSize(25, -1)).x);
+
+- wxWidgets 2.8.12, src/generic/textdlgg.cpp, 2024-06-10:
+  TODO: apply to wxGTK
+
+    m_textctrl = new wxTextCtrl(this, wxID_TEXT, value,
+                                wxDefaultPosition, wxSize(wxDLG_UNIT(this, wxSize(180, -1)).x, wxDefaultCoord),
+                                style & ~wxTextEntryDialogStyle);
+
+
+- Trunk/wxOSX:
+
+  src/osx/carbon/colordlgos.mm:
+
+  TODO get actual code for creating a new wxColour object when returning a colour since
+  otherwise it will have an inconsistent native shade, even though the underlying RGB values
+  are the same.
+
+- Trunk:
+
+  This change in wxRibbonPanel::Realize() in src/ribbon/panel.cpp (in the last couple of years or so)
+  caused 2nd expansion of panel in a ribbonbar to be incorrectly sized.
+  So comment out.
+
+    // Reset it before calling GetPanelSizerMinSize() below as it shouldn't use
+    // the old value, if we had any.
+    //m_smallest_unminimised_size = wxDefaultSize;
+
+  Not sure what bug it was fixing, but is better with this commented out. Also fixes anomaly
+  where font/style panels were hidden initially, and then never hidden after resizing.
+
+- Allow mouse wheel events to be directed to the focus window, since Windows 10 always sends them
+  to the window under the pointer. windows.cpp:
+
+#if wxUSE_MOUSEWHEEL
+        case WM_MOUSEWHEEL:
+        {
+            // JACS: send to focus window if specified, since on Windows 10 it always gets sent to window under the pointer
+            if (wxSystemOptions::HasOption(wxT("mousewheel.send-to-focus")) && wxSystemOptions::GetOptionInt(wxT("mousewheel.send-to-focus")) == 1 && wxWindow::FindFocus())
+                processed = wxWindow::FindFocus()->HandleMouseWheel(wxMOUSE_WHEEL_VERTICAL, wParam, lParam);
+            else
+                processed = HandleMouseWheel(wxMOUSE_WHEEL_VERTICAL, wParam, lParam);
+            break;
+        }
+
+        case WM_MOUSEHWHEEL:
+        {
+            // JACS: send to focus window if specified, since on Windows 10 it always gets sent to window under the pointer
+            if (wxSystemOptions::HasOption(wxT("mousewheel.send-to-focus")) && wxSystemOptions::GetOptionInt(wxT("mousewheel.send-to-focus")) == 1 && wxWindow::FindFocus())
+                processed = wxWindow::FindFocus()->HandleMouseWheel(wxMOUSE_WHEEL_HORIZONTAL, wParam, lParam);
+            else
+                processed = HandleMouseWheel(wxMOUSE_WHEEL_HORIZONTAL, wParam, lParam);
+            break;
+        }
+        
+#endif // wxUSE_MOUSEWHEEL
+
+- wxRTC: in richtextstyles.cpp, added wxRichTextGetTypeSeparatorString to use ASCII 8 instead of pipe character
+  to improve sorting (Some comes before Some Thing).
+
+- wxWidgets 3.2.0:
+
+* Prevent oversize wxAuiNotebook tabs when there are bitmaps in them.
+
+In tabart.cpp, wxAuiGenericTabArt::GetTabSize (wxAuiGenericTabArt::GetPageTabSize in recent versions):
+
+if (bitmap.IsOk())
+{
+   ...
+   if (bitmap.IsOk())
+   {
+       // const wxSize bitmapSize = bitmap.GetPreferredLogicalSizeFor(wnd);
+       wxBitmap bmp = bitmap.GetBitmapFor(wnd);
+       wxSize bitmapSize = bmp.GetLogicalSize();
+       ...
+   }
+}
+
+- wxWidgets 3.1.4:
+
+* Fix Bug Sur+ crash (fixed in or before 3.3.1)
+
+Fixing crash under BigSur: We get a late redraw event in the current 11.X versions, fixes #19030
+
+src/osx/cocoa/window.mm
+
+@@ -2310,6 +2310,9 @@ When dragging the bottom part of the DND sample ("Drag text from here!")
+    // Restrict the update region to the shape of the window, if any, and also
+    // remember the region that we need to clear later.
+    wxNonOwnedWindow* const tlwParent = wxpeer->MacGetTopLevelWindow();
+
+    // INSERT 2 lines
+    if ( tlwParent == NULL )
+        return;
+
+    const bool isTopLevel = tlwParent == wxpeer;
+    wxRegion clearRgn;
+    if ( tlwParent->GetWindowStyle() & wxFRAME_SHAPED )
+
+* Allow application to expand the toolbar instead of having it joined to the menubar and frame caption.
+
+diff --git a/src/osx/cocoa/toolbar.mm b/src/osx/cocoa/toolbar.mm
+index 52eca6f00c..b4dc488ab7 100644
+--- a/src/osx/cocoa/toolbar.mm
++++ b/src/osx/cocoa/toolbar.mm
+@@ -977,6 +977,16 @@ bool wxToolBar::MacInstallNativeToolbar(bool usesNative)
+         if (curToolbarRef == NULL)
+         {
+             bResult = true;
++
++#if __MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_16
++            if ( WX_IS_MACOS_AVAILABLE(11,0) )
++            {
++                if (wxSystemOptions::HasOption(wxT("osx.toolbar.expanded")) && wxSystemOptions::GetOptionInt(wxT("osx.toolbar.expanded")) == 1)
++                {
++                    [tlw setToolbarStyle:NSWindowToolbarStyleExpanded];
++                }
++            }
++#endif
+             [tlw setToolbar:(NSToolbar*) m_macToolbar];
+             [(NSToolbar*) m_macToolbar setVisible:YES];
+ 
+
+
+* richtextctrl.cpp, speed up by testing for IsFrozen:
+
+/// Move the caret to the given character position
+bool wxRichTextCtrl::MoveCaret(long pos, bool showAtLineStart, wxRichTextParagraphLayoutBox* container)
+{
+    //// JACS: add test for IsFrozen
+    if (GetBuffer().IsDirty() && !IsFrozen())
+        LayoutContent();
+...
+
+Added PositionCaret in Thaw():
+
+void wxRichTextCtrl::Thaw()
+{
+    m_freezeCount --;
+
+    if (m_freezeCount == 0)
+    {
+        if (GetBuffer().IsDirty())
+            LayoutContent();
+        else
+            SetupScrollbars();
+
+        // JACS: position the caret since it may not have been accurately
+        // positioned during frozen operations
+        if (GetFocusObject())
+            PositionCaret(GetFocusObject());
+
+        Refresh(false);
+    }
+}
+
+
+* Changes to window.mm in wxWidgets 3:
+
+bool wxWidgetCocoaImpl::CanFocus() const
+{
+    // JACS copied from focus fix from Github, to avoid the wrong controls
+    // getting the child focus.
+    if (!IsVisible())
+    {
+        bool b = [NSApp isFullKeyboardAccessEnabled];
+        //if (!b)
+        //  wxLogError(wxString::Format(wxT("isFullKeyboardAccessEnabled failed")));
+        //return b;
+        // JACS: If Full Keyboard Access is off, this fix fails, so always return true at this point.
+        // *** THIS _IS_ IN LATEST wxWidgets (at least 3.3.1)
+        return true;
+    }
+
+    NSView* targetView = m_osxView;
+    if ( [m_osxView isKindOfClass:[NSScrollView class] ] )
+        targetView = [(NSScrollView*) m_osxView documentView];
+    bool b = [targetView canBecomeKeyView] == YES;
+    return b;
+}
+
+// JACS copied from recent window.mm fix child focus problems
+// See trac.wxwidgets.org/ticket/17340
+bool wxWidgetCocoaImpl::SetFocus()
+{
+    NSView* targetView = m_osxView;
+    if ( [m_osxView isKindOfClass:[NSScrollView class] ] )
+        targetView = [(NSScrollView*) m_osxView documentView];
+
+    if ( [targetView canBecomeKeyView] )
+    {
+        wxLogTrace(TRACE_FOCUS, "Setting focus to %s", wxDumpNSView(m_osxView));
+
+        [[m_osxView window] makeFirstResponder: targetView] ;
+    }
+    else // can't become key view
+    {
+        // This most commonly happens because the window is still hidden, as
+        // canBecomeKeyView: always returns NO in this case, so schedule this
+        // window to become focused when it's shown later in this case.
+        //
+        // Note that this may still fail to work: if full keyboard access is
+        // off and this window is not a text control or similar, setting
+        // initial first responder won't do anything. But this is not really a
+        // problem and at least it will do the right thing if the window turns
+        // out to be focusable (i.e. it's a text control or full keyboard
+        // access is on).
+        if ( !IsVisible() )
+        {
+            wxLogTrace(TRACE_FOCUS, "Setting initial focus to %s",
+                       wxDumpNSView(m_osxView));
+
+            [[m_osxView window] setInitialFirstResponder: targetView] ;
+        }
+        else // window is shown but doesn't accept focus
+        {
+            // Not sure when exactly can this happen, for now just don't do
+            // anything in this case.
+            wxLogTrace(TRACE_FOCUS, "Not setting focus to %s",
+                       wxDumpNSView(m_osxView));
+            return false;
+        }
+    }
+
+    return true;
+}
+
+
+--
+
+    richtextstyles.cpp. wxRichTextStyleListBox::ApplyStyle:
+
+    void wxRichTextStyleListBox::ApplyStyle(int item)
+    {
+        if ( item != wxNOT_FOUND )
+        {
+            wxRichTextStyleDefinition* def = GetStyle(item);
+            if (def && GetRichTextCtrl())
+            {
+                // JACS 2020-11-12: improve efficiency
+                GetRichTextCtrl()->Freeze();
+                GetRichTextCtrl()->ApplyStyle(def);
+                GetRichTextCtrl()->Thaw();
+                GetRichTextCtrl()->SetFocus();
+            }
+        }
+    }
+
+    Fix for wrong wxComboCtrl height (rich text style combo in Jutoh) when showing
+    in HiDPI e.g. x3 scaling on Windows.
+
+    For Windows: in combocmn.cpp, wxComboCtrlBase::DoGetBestSize():
+
+    int fhei;
+    if ( m_font.Ok() )
+        fhei = (m_font.GetPointSize()*2) + 5;
+    else if ( wxNORMAL_FONT->Ok() )
+        fhei = (wxNORMAL_FONT->GetPointSize()*2) + 5;
+    else
+        fhei = sizeText.y + 4;
+
+    // JACS
+#ifdef __WXMSW__
+    fhei = EDIT_HEIGHT_FROM_CHAR_HEIGHT(GetCharHeight());
+#endif
+
+  (from latest wxWidgets 3 code)
+
+---
+
+richtext/src/richtextbuffer.cpp:
+
+Added generic version of GetPartialTextExtents because wxGTK one is POOR. Causes
+word wrap to fail, the longer the text string. Estimates too short an extent so words
+disappear off the right hand side.
+
+Near top of file:
+
+// Use generic get partial text extents since can be more accurate than native function
+#ifdef __WXGTK__
+#define wxRICHTEXT_USE_GENERIC_PARTIAL_TEXT_EXTENTS 1
+#else
+#define wxRICHTEXT_USE_GENERIC_PARTIAL_TEXT_EXTENTS 0
+#endif
+
+#if wxRICHTEXT_USE_GENERIC_PARTIAL_TEXT_EXTENTS
+bool wxRichTextGenericGetPartialTextExtents(wxDC& dc, const wxString& text, wxArrayInt& extents);
+#endif
+
+wxRichTextPlainText::GetRangeSize:
+
+#if wxRICHTEXT_USE_GENERIC_PARTIAL_TEXT_EXTENTS
+                wxRichTextGenericGetPartialTextExtents(dc, stringFragment, p);
+#else
+                dc.GetPartialTextExtents(stringFragment, p);
+#endif
+
+and
+
+#if wxRICHTEXT_USE_GENERIC_PARTIAL_TEXT_EXTENTS
+            wxRichTextGenericGetPartialTextExtents(dc, stringChunk, p);
+#else
+            dc.GetPartialTextExtents(stringChunk, p);
+#endif
+
+
+End of file:
+
+#define RICHTEXT_FWC_SIZE 256
+
+class RichTextFontWidthCache
+{
+public:
+    RichTextFontWidthCache() : m_scaleX(1), m_widths(NULL) { }
+    ~RichTextFontWidthCache() { delete []m_widths; }
+
+    void Reset()
+    {
+        if (!m_widths)
+            m_widths = new int[RICHTEXT_FWC_SIZE];
+
+        memset(m_widths, 0, sizeof(int)*RICHTEXT_FWC_SIZE);
+    }
+
+    wxFont m_font;
+    double m_scaleX;
+    int *m_widths;
+};
+
+static RichTextFontWidthCache s_fontWidthCache;
+
+#if wxRICHTEXT_USE_GENERIC_PARTIAL_TEXT_EXTENTS
+bool wxRichTextGenericGetPartialTextExtents(wxDC& dc, const wxString& text, wxArrayInt& widths)
+{
+#if 1
+    double scaleX = 1.0, userScaleX, userScaleY, logicalScaleX, logicalScaleY;
+    dc.GetUserScale(& userScaleX, & userScaleY);
+    dc.GetLogicalScale(& logicalScaleX, & logicalScaleY);
+    scaleX = userScaleX * logicalScaleX;
+
+    int totalWidth = 0;
+
+    const size_t len = text.length();
+    widths.Empty();
+    widths.Add(0, len);
+
+    // reset the cache if font or horizontal scale have changed
+    if ( !s_fontWidthCache.m_widths ||
+         !wxIsSameDouble(s_fontWidthCache.m_scaleX, scaleX) ||
+         (s_fontWidthCache.m_font != dc.GetFont()) )
+    {
+        s_fontWidthCache.Reset();
+        s_fontWidthCache.m_font = dc.GetFont();
+        s_fontWidthCache.m_scaleX = scaleX;
+    }
+
+    // Calculate the position of each character based on the widths of
+    // the previous characters
+    int w, h;
+    for ( size_t i = 0; i < len; i++ )
+    {
+        const wxChar c = text[i];
+        unsigned int c_int = (unsigned int)c;
+
+        if ((c_int < RICHTEXT_FWC_SIZE) && (s_fontWidthCache.m_widths[c_int] != 0))
+        {
+            w = s_fontWidthCache.m_widths[c_int];
+        }
+        else
+        {
+            dc.GetTextExtent(c, &w, &h);
+            if (c_int < RICHTEXT_FWC_SIZE)
+                s_fontWidthCache.m_widths[c_int] = w;
+        }
+
+        totalWidth += w;
+        widths[i] = totalWidth;
+    }
+
+    return true;
+#else
+    // Accurate but horribly slow
+    widths.clear();
+    size_t i;
+    size_t len = text.Length();
+    for (i = 0; i < len; i++)
+    {
+        wxString str(text.Mid(0, i+1));
+        wxCoord w = 0, h = 0, maxDescent = 0;
+        dc.GetTextExtent(str, & w, & h, & maxDescent);
+        widths.Add(w);
+    }
+    return true;
+#endif
+}
+#endif
+
+
+src/msw/gtk/checklst.cpp:
+
+Changed 20 to 22 in this line:
+
+      gtk_tree_view_column_set_fixed_width(column, 20);
+
+to avoid checkmarks getting cut off.
+
+src/msw/fontenum.cpp
+// JACS: LONG -> LPARAM as per https://trac.wxwidgets.org/attachment/ticket/15650/fontenum.cpp.patch
+int CALLBACK wxFontEnumeratorProc(LPLOGFONT lplf, LPTEXTMETRIC lptm,
+                                  DWORD WXUNUSED(dwStyle), LPARAM lParam)
+
+
+Avoidance of repeating paragraph break, in richtextbuffer.cpp:
+
+/// Get the style that is appropriate for a new paragraph at this position.
+/// If the previous paragraph has a paragraph style name, look up the next-paragraph
+/// style.
+wxRichTextAttr wxRichTextParagraphLayoutBox::GetStyleForNewParagraph(wxRichTextBuffer* buffer, long pos, bool caretPosition, bool lookUpNewParaStyle) const
+{
+    wxRichTextParagraph* para = GetParagraphAtPosition(pos, caretPosition);
+    if (para)
+    {
+        wxRichTextAttr attr;
+        bool foundAttributes = false;
+
+        // Look for a matching paragraph style
+        if (lookUpNewParaStyle && !para->GetAttributes().GetParagraphStyleName().IsEmpty() && buffer->GetStyleSheet())
+        {
+            wxRichTextParagraphStyleDefinition* paraDef = buffer->GetStyleSheet()->FindParagraphStyle(para->GetAttributes().GetParagraphStyleName());
+            // JACS 2020-05-19: if all that the current style has is a page break, assume that we don't want another one
+            if (paraDef && paraDef->GetNextStyle().IsEmpty() && !paraDef->GetBaseStyle().IsEmpty() && (paraDef->GetStyle().GetFlags() & ~wxTEXT_ATTR_PARAGRAPH_STYLE_NAME) == wxTEXT_ATTR_PAGE_BREAK)
+            {
+                paraDef = buffer->GetStyleSheet()->FindParagraphStyle(paraDef->GetBaseStyle());
+            }
+
+
+
+Fixing a bug in floating objects layout: wxRichTextObject::LayoutToBestSize.
+
+static void wxRichTextInvalidateAllExceptFloats(wxRichTextObject* obj)
+{
+    // If floating, don't invalid this or subobjects.
+    if (obj->IsFloating())
+        return;
+
+    obj->wxRichTextObject::Invalidate(wxRICHTEXT_ALL);
+
+    wxRichTextParagraphLayoutBox* box = wxDynamicCast(obj, wxRichTextParagraphLayoutBox);
+    if (box)
+        box->DoInvalidate(wxRICHTEXT_ALL);
+
+    wxRichTextCompositeObject* composite = wxDynamicCast(obj, wxRichTextCompositeObject);
+    if (composite)
+    {
+        wxRichTextObjectList::compatibility_iterator node = composite->GetChildren().GetFirst();
+        while (node)
+        {
+            wxRichTextObject* child = node->GetData();
+            wxRichTextInvalidateAllExceptFloats(child);
+            node = node->GetNext();
+        }
+    }
+}
+
+// Lays out the object first with a given amount of space, and then if no width was specified in attr,
+// lays out the object again using the maximum ('best') size
+bool wxRichTextObject::LayoutToBestSize(wxDC& dc, wxRichTextDrawingContext& context, wxRichTextBuffer* buffer,
+...
+
+    // Don't ignore if maxSize.x is zero, since we need to redo the paragraph's lines
+    // on this basis
+    if (!attr.GetTextBoxAttr().GetWidth().IsValid() && maxSize.x < availableChildRect.width)
+    {
+        // JACS experimental
+        if (!attr.HasAlignment() || attr.GetAlignment() == wxTEXT_ALIGNMENT_LEFT)
+        {
+            // Redo the layout with a fixed, minimum size this time.
+            // JACS 2020-05-17: don't invalidate the floating objects and their children
+            // or they may disappear, since they won't be collected and laid out again.
+            wxRichTextInvalidateAllExceptFloats(this);
+            //Invalidate(wxRICHTEXT_ALL);
+
+
+Making system colours work, richtextformatdlg.cpp:
+
+/// Creates a suitable HTML fragment for a definition
+wxString wxRichTextFontListBox::CreateHTML(const wxString& facename) const
+{
+    // JACS 2020-05-07
+    // Added system colours
+    wxColour fgCol(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT));
+    wxColour bgCol(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW));
+
+    wxString str;
+
+    str << wxT("<html><body bgcolor=\"") << bgCol.GetAsString(wxC2S_HTML_SYNTAX) << wxT("\">");
+
+    str << wxT("<font");
+    str << wxT(" color=\"") << fgCol.GetAsString(wxC2S_HTML_SYNTAX) << wxT("\"");
+
+    str << wxT(" size=\"+2\"");;
+
+    if (!facename.IsEmpty() && facename != _("(none)"))
+        str << wxT(" face=\"") << facename << wxT("\"");
+/*
+    if (def->GetStyle().GetTextColour().IsOk())
+        str << wxT(" color=\"#") << ColourToHexString(def->GetStyle().GetTextColour()) << wxT("\"");
+*/
+
+    str << wxT(">");
+
+    bool hasBold = false;
+
+    if (hasBold)
+        str << wxT("<b>");
+
+    str += facename;
+
+    if (hasBold)
+        str << wxT("</b>");
+
+    str << wxT("</font>");
+    str << wxT("</body></html>");
+    return str;
+}
+
+For Windows, work around black text on black background. treectrl.cpp:
+
+#if wxUSE_COMCTL32_SAFELY
+    wxWindow::SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW));
+    // JACS 2020-04-27: show text correctly if window background is black
+    wxWindow::SetForegroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT));
+    //wxWindow::SetForegroundColour(wxWindow::GetParent()->GetForegroundColour());
+#elif 1
+    SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW));
+    // JACS 2020-04-27: show text correctly if window background is black
+    wxWindow::SetForegroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT));
+    //SetForegroundColour(wxWindow::GetParent()->GetForegroundColour());
+#else
+
+
+In wxRTC:
+
+2020-03-29: in SetSelection, calls SetDefaultStyleToCursorStyle(), otherwise typing after e.g. a search
+can use the wrong attributes.
+
+void wxRichTextCtrl::SetSelection(long from, long to)
+{
+    // if from and to are both -1, it means (in wxWidgets) that all text should
+    // be selected.
+    if ( (from == -1) && (to == -1) )
+    {
+        from = 0;
+        to = GetLastPosition()+1;
+    }
+
+    if (from == to)
+    {
+        SelectNone();
+    }
+    else
+    {
+        wxRichTextSelection oldSelection = m_selection;
+
+        m_selectionAnchor = from-1;
+        m_selectionAnchorObject = NULL;
+        m_selection.Set(wxRichTextRange(from, to-1), GetFocusObject());
+
+        m_caretPosition = wxMax(-1, to-1);
+
+        RefreshForSelectionChange(oldSelection, m_selection);
+        PositionCaret();
+
+        // JACS 2020-03-29
+        SetDefaultStyleToCursorStyle();
+    }
+}
+
+
+2020-03-07: take into account base attributes, otherwise default attributes
+won't take effect for e.g. right-alignment.
+
+/// Lay the item out
+bool wxRichTextParagraphLayoutBox::Layout(wxDC& dc, wxRichTextDrawingContext& context, const wxRect& rect, const wxRect& parentRect, int style)
+{
+	...
+	
+
+        if (child && child->IsShown())
+        {
+            // TODO: what if the child hasn't been laid out (e.g. involved in Undo) but still has 'old' lines
+            if ( !forceQuickLayout &&
+                    (layoutAll ||
+                        child->GetLines().IsEmpty() ||
+                            !child->GetRange().IsOutside(invalidRange)) )
+            {
+                child->SetImpactedByFloatingObjects(-1);
+
+                // JACS 2020-03-07: take into account base attributes
+                wxRichTextAttr childAttr(attr);
+#if wxHAVE_RICHTEXT2
+                childAttr.SetTextBoxAttr(wxTextBoxAttr());
+#endif
+                childAttr.Apply(child->GetAttributes());
+
+
+2018: dcclient.cpp, to compile with recent gcc:
+
+    if (!hatch_bitmap)
+    {
+#define CREATE_FROM_XBM_DATA(name) \
+      gdk_bitmap_create_from_data \
+	( \
+	NULL, \
+	reinterpret_cast<const gchar *>(name ## _bits), \
+	name ## _width, \
+	name ## _height \
+	  )
+      
+        hatch_bitmap    = hatches;
+        hatch_bitmap[0] = CREATE_FROM_XBM_DATA(bdiag);
+        hatch_bitmap[1] = CREATE_FROM_XBM_DATA(cdiag);
+        hatch_bitmap[2] = CREATE_FROM_XBM_DATA(fdiag);
+        hatch_bitmap[3] = CREATE_FROM_XBM_DATA(cross);
+        hatch_bitmap[4] = CREATE_FROM_XBM_DATA(horiz);
+        hatch_bitmap[5] = CREATE_FROM_XBM_DATA(verti);
+    }
+
+  Also XBMs changed. See StartingBlocks/docs/wxchanges/dclient_changes.zip.
+
+2018-09-02: Note this bug and fix for wxWidgets 2.8.12 and 3.x.
+
+Apparently shouldn't be necessary now. TEST!
+https://trac.wxwidgets.org/ticket/18211
+
+ [wx-dev] #18211: wxPropertyGrid crash on Mojave
+CC: wx-dev@googlegroups.com
+
+> #18211: wxPropertyGrid crash on Mojave
+> --------------------+--------------------
+> Reporter:  dkulp   |       Owner:
+>     Type:  defect  |      Status:  new
+> Priority:  normal  |   Milestone:
+> Component:  wxOSX   |     Version:  3.1.1
+> Keywords:          |  Blocked By:
+> Blocking:          |       Patch:  1
+> --------------------+--------------------
+> On Mojave, the events for combo box/choice in a wxPropertyGrid are coming
+> in a different order and is causing a crash in my application.
+>
+> What's happening is when a user selects an option from the choice, we get
+> the "changed" event where we may adjust other aspects of the grid
+> depending on the option selected.   On older version of OSX, the view for
+> the drop down goes away prior to our adjusting things.   However, on
+> Mojave, it's getting an additional paint event after the changed event and
+> with our adjustments, the selection may be different.   This causes a
+> crash.
+>
+> A simple fix for my case is:
+>
+>
+> {{{
+> diff --git a/src/propgrid/editors.cpp b/src/propgrid/editors.cpp
+> index 6d4fcbd8fa..0002c3380f 100644
+> --- a/src/propgrid/editors.cpp
+> +++ b/src/propgrid/editors.cpp
+> @@ -742,6 +742,8 @@ void wxPropertyGrid::OnComboItemPaint( const
+> wxPGComboBox* pCb,
+>                                         int flags )
+>  {
+>      wxPGProperty* p = GetSelection();
+> +    if (!p) return;
+> +
+>      wxString text;
+>
+>      const wxPGChoices& choices = p->GetChoices();
+> }}} 
+
+
+
+2018-08-21, wxRichTextObject::DrawBoxAttributes, richtextbuffer.cpp:
+    improved the guideline border drawing so not so disjointed while
+    not overwriting where there are borders
+
+    if (flags & wxRICHTEXT_DRAW_GUIDELINES)
+    {
+        wxRichTextAttr editBorderAttr;
+        // TODO: make guideline colour configurable
+        editBorderAttr.GetTextBoxAttr().GetBorder().SetColour(*wxLIGHT_GREY);
+        editBorderAttr.GetTextBoxAttr().GetBorder().SetWidth(1, wxTEXT_ATTR_UNITS_PIXELS);
+        editBorderAttr.GetTextBoxAttr().GetBorder().SetStyle(wxTEXT_BOX_ATTR_BORDER_SOLID);
+
+        if (obj)
+        {
+            wxRichTextCell* cell = wxDynamicCast(obj, wxRichTextCell);
+            if (cell)
+            {
+                // This ensures that thin lines drawn by adjacent cells (left and above)
+                // don't get overwritten by the guidelines.
+                // JACS
+#if 1
+                bool isCollapsed = false;
+                if (cell->GetParent() && cell->GetParent()->GetAttributes().GetTextBoxAttr().HasCollapseBorders()
+                    && cell->GetParent()->GetAttributes().GetTextBoxAttr().GetCollapseBorders() == wxTEXT_BOX_ATTR_COLLAPSE_FULL)
+                    isCollapsed = true;
+
+                if (cell->GetAttributes().GetTextBoxAttr().GetBorder().GetLeft().IsValid() || isCollapsed)
+                    editBorderAttr.GetTextBoxAttr().GetBorder().GetLeft().Reset();
+
+                if (cell->GetAttributes().GetTextBoxAttr().GetBorder().GetTop().IsValid() || isCollapsed)
+                    editBorderAttr.GetTextBoxAttr().GetBorder().GetTop().Reset();
+
+                if (cell->GetAttributes().GetTextBoxAttr().GetBorder().GetRight().IsValid())
+                    editBorderAttr.GetTextBoxAttr().GetBorder().GetRight().Reset();
+
+                if (cell->GetAttributes().GetTextBoxAttr().GetBorder().GetBottom().IsValid())
+                    editBorderAttr.GetTextBoxAttr().GetBorder().GetBottom().Reset();
+#else
+                editBorderAttr.GetTextBoxAttr().GetBorder().GetLeft().Reset();
+                editBorderAttr.GetTextBoxAttr().GetBorder().GetTop().Reset();
+#endif
+            }
+        }
+
+
+2018-06-30
+
+In own wxRTC source, richtextstylepage.cpp, wxRichTextStylePage::TransferDataToWindow(),
+have sorted the styles in Based on and Next style fields. Not yet applied to git.
+
+Also in richtextstylepage.cpp, wxRichTextStyleListBox::CreateHTML, have added Has... tests e.g. attr.HasFontFaceName()
+instead of just testing the values.
+
+2017-06-15
+
+In Master, for Cocoa:
+
+Reinstated old popup menu code as per:
+http://trac.wxwidgets.org/ticket/17459#comment:14
+
+Find:
+
+[m_osxMenu popUpMenuPositioningItem:nil atLocation:NSMakePoint(x, y) inView:view];
+
+in void PopUp( wxWindow *win, int x, int y ) wxOVERRIDE within menu.mm and replace this line with:
+
+NSRect frame = [view frame];
+frame.origin.x = x;
+frame.origin.y = y;
+frame.size.width = 1;
+frame.size.height = 1;
+NSPopUpButtonCell *popUpButtonCell = [[NSPopUpButtonCell alloc] initTextCell:@"" pullsDown:NO];
+[popUpButtonCell setAutoenablesItems:NO];
+[popUpButtonCell setAltersStateOfSelectedItem:NO];
+[popUpButtonCell setMenu:m_osxMenu];
+[popUpButtonCell selectItem:nil];
+[popUpButtonCell performClickWithFrame:frame inView:view];
+[popUpButtonCell release];
+
+Otherwise menu items are disabled for a menu invoked in a modal dialog.
+
+2017-05-25
+
+  src/generic/dirctrlg.cpp:
+
+  In wxGenericDirCtrl::Create:
+
+      long filterStyle = 0;
+    // JACS: Should not be a border around a wxChoice!
+    // Changed in 3.x, so may no longer need changing on 3.x+
+/*
+    if ((style & wxDIRCTRL_3D_INTERNAL) == 0)
+        filterStyle |= wxNO_BORDER;
+    else
+        filterStyle |= wxBORDER_SUNKEN;
+*/
+
+  2020-11-23: Actually in wxOSX 3.1.4, seems OK now so don't need to add.
+    
+  In wxGenericDirCtrl::DoResize, fix cramped sizing on Mac:
+  
+        if (m_filterListCtrl)
+        {
+            filterSz = m_filterListCtrl->GetSize();
+            sz.y -= (filterSz.y + verticalSpacing);
+#ifdef __WXMAC__
+            // JACS
+            // Because wxChoice size has 3 pixels subtracted to help alignment,
+            // have to add them back here, i.e. leave extra space.
+            if (GetWindowVariant() == wxWINDOW_VARIANT_SMALL)
+                sz.y -= 3;
+#endif
+
+
+2017-05-23
+
+include/wx/generic/dirctrlg.h
+src/generic/dirctrlg.cpp
+
+SetSize, better icon sizing code, backported from 3.x but improved
+at the same time.
+
+Some time in 2016-ish, now in Master:
+
+src/osx/bmpbuttn_osx.cpp:
+
+wxSize wxBitmapButton::DoGetBestSize() const
+{
+    wxSize best(m_marginX, m_marginY);
+
+    best *= 2;
+
+    if ( GetBitmapLabel().IsOk() )
+    {
+        // Hack to stop 16x16 bitmap being clipped
+        if (GetBitmapLabel().GetScaledSize().x == 16)
+            best += wxSize(4,0);
+
+
+2017-05:
+
+  Use generic wxCollapsiblePane on wxGTK since layout is more reliable.
+
+  include/wx/collpane.h:
+
+  #if 0 // defined(__WXGTK24__) && !defined(__WXUNIVERSAL__)
+    #include "wx/gtk/collpane.h"
+  #else
+
+  src/gtk/collpane.cpp:
+
+  #if 0 // wxUSE_COLLPANE && defined(__WXGTK24__) && !defined(__WXUNIVERSAL__)
+
+  NB on wxWidgets 3.x+, will need different solution as generic collpane.cpp is not
+  included in makefile.
+
+2017-05:
+
+  Changes for emulated scaling. Allows us to change
+  the size of fonts throughout an application, if we call wxSystemOptions
+
+  in App::Initialize():
+
+        double dpiScale = 1.0;
+        if (config.Read(wxT("AdvancedSettings/Emulated DPI scale"), & dpiScale) && dpiScale != 1.0)
+        {
+            wxFont::SetGlobalFontScale(wxRound(dpiScale*100.0));
+        }
+
+
+  include/wx/msw/font.h:
+
+    /// JACS: global font scaling as a percentage.
+    static int GetGlobalFontScale() { return sm_globalFontScale; }
+    static void SetGlobalFontScale(int scale) { sm_globalFontScale = scale; }
+
+    ...
+    static int sm_globalFontScale;
+
+  font.cpp in wxMSW 2.8:
+
+  // JACS
+  int wxFont::sm_globalFontScale = 100;
+
+
+  // JACS
+  // Apply a custom scale value to all fonts
+  // 100 is 100%, 133 is 133%
+#define SCALEFONT(value) (wxFont::GetGlobalFontScale() == 100 ? value : wxRound((float) value * (float) wxFont::GetGlobalFontScale() / 100.0))
+#define UNSCALEFONT(value) (wxFont::GetGlobalFontScale() == 100 ? value : wxRound(((100.0 * (float) value) / (float) wxFont::GetGlobalFontScale())))
+
+int wxNativeFontInfo::GetPointSize() const
+{
+    // FIXME: using the screen here results in incorrect font size calculation
+    //        for printing!
+    // JACS
+    const int ppInch = SCALEFONT(::GetDeviceCaps(ScreenHDC(), LOGPIXELSY));
+    ...
+
+void wxNativeFontInfo::SetPointSize(int pointsize)
+{
+    // FIXME: using the screen here results in incorrect font size calculation
+    //        for printing!
+    // JACS
+    const int ppInch = SCALEFONT(::GetDeviceCaps(ScreenHDC(), LOGPIXELSY));
+    ..
+
+In settings.cpp:
+
+#define SCALEFONT(value) (wxFont::GetGlobalFontScale() == 100 ? value : wxRound((float) value * (float) wxFont::GetGlobalFontScale() / 100.0))
+#define UNSCALEFONT(value) (wxFont::GetGlobalFontScale() == 100 ? value : wxRound(((100.0 * (float) value) / (float) wxFont::GetGlobalFontScale())))
+
+wxFont wxCreateFontFromStockObject(int index)
+{
+    wxFont font;
+
+    HFONT hFont = (HFONT) ::GetStockObject(index);
+    if ( hFont )
+    {
+        LOGFONT lf;
+        if ( ::GetObject(hFont, sizeof(LOGFONT), &lf) != 0 )
+        {
+            wxNativeFontInfo info;
+            info.lf = lf;
+            
+            // JACS
+#if 1
+            if (info.lf.lfHeight < 0)
+                info.lf.lfHeight = - SCALEFONT(abs(info.lf.lfHeight));
+            else if (info.lf.lfHeight > 0)
+                info.lf.lfHeight = SCALEFONT(info.lf.lfHeight);
+            if (info.lf.lfWidth > 0)
+                info.lf.lfWidth = SCALEFONT(info.lf.lfWidth);
+#endif
+...
+
+wxFont wxSystemSettingsNative::GetFont(wxSystemFont index)
+{
+#if 1
+    // Use newer font that scales properly
+    if ( index == wxSYS_DEFAULT_GUI_FONT )
+    {
+        if ( !gs_fontDefault )
+        {
+            // http://blogs.msdn.com/oldnewthing/archive/2005/07/07/436435.aspx
+            // explains why neither SYSTEM_FONT nor DEFAULT_GUI_FONT should be
+            // used here
+            //
+            // the message box font seems to be the one which should be used
+            // for most (simple) controls, e.g. buttons and such but other
+            // controls may prefer to use lfStatusFont or lfCaptionFont if it
+            // is more appropriate for them
+            wxNativeFontInfo info;
+            info.lf = GetNonClientMetrics().lfMessageFont;
+
+            // JACS
+#if 1
+            if (info.lf.lfHeight < 0)
+                info.lf.lfHeight = - SCALEFONT(abs(info.lf.lfHeight));
+            else if (info.lf.lfHeight > 0)
+                info.lf.lfHeight = SCALEFONT(info.lf.lfHeight);
+            if (info.lf.lfWidth > 0)
+                info.lf.lfWidth = SCALEFONT(info.lf.lfWidth);
+#endif
+...
+
+In menu.cpp:
+
+// append a new item or submenu to the menu
+bool wxMenu::DoInsertOrAppend(wxMenuItem *pItem, size_t pos)
+{
+#if wxUSE_ACCEL
+    UpdateAccel(pItem);
+#endif // wxUSE_ACCEL
+
+    // JACS
+    if (pItem->GetKind() != wxITEM_SEPARATOR && wxFont::GetGlobalFontScale() != 100 && !pItem->GetFont().IsOk())
+    {
+        // Make owner-draw
+        pItem->SetFont(wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT));
+    }
+...
+
+
+2016-10:
+
+Font dialog fix for Mac Carbon in fontdlg.cpp:
+
+// JACS
+// Can no longer rely on the native font dialog working in macOS 10.12 Sierra,
+// so use wxRTC font dialog instead.
+#define wxMAC_USE_RICHTEXT_FONTDIALOG 1
+
+#if wxMAC_USE_RICHTEXT_FONTDIALOG
+#include "wx/richtext/richtextformatdlg.h"
+#endif
+
+...
+
+int wxFontDialog::ShowModal()
+{
+#if wxMAC_USE_RICHTEXT_FONTDIALOG
+    int pages = wxRICHTEXT_FORMAT_FONT;
+    wxTextAttrEx attr;
+    if (m_fontData.m_initialFont.Ok())
+    {
+        attr.SetFont(m_fontData.m_initialFont);
+        attr.SetFlags(wxTEXT_ATTR_FONT_FACE|wxTEXT_ATTR_FONT_SIZE|wxTEXT_ATTR_FONT_WEIGHT|wxTEXT_ATTR_FONT_ITALIC|wxTEXT_ATTR_FONT_UNDERLINE);
+    }
+
+    if (m_fontData.m_fontColour.IsOk())
+    {
+        attr.SetTextColour(m_fontData.m_fontColour);
+    }
+    
+    wxRichTextFormattingDialog dialog(pages, GetParent());
+    dialog.SetAttributes(wxRichTextAttr(attr));
+    
+    if (dialog.ShowModal() == wxID_OK)
+    {
+        attr = dialog.GetAttributes();
+        if (attr.HasFont())
+        {
+            m_fontData.m_chosenFont = attr.GetFont();
+        }
+
+        if (attr.HasTextColour())
+        {
+            m_fontData.m_fontColour = attr.GetTextColour();
+        }
+        
+        return wxID_OK;
+    }
+    else
+        return wxID_CANCEL;    
+#else
+...
+
+
+2015-10-25: propgrid.cpp
+
+Avoid double-paste when using keyboard shortcut by not compiling the
+paste code in GTK+ and MSW. Check Mac.
+
+bool wxPropertyGrid::HandleChildKey( wxKeyEvent& event )
+...
+    else if ( action == wxPG_ACTION_PASTE )
+    {
+        // JACS avoid double-paste by not using this in GTK+ and MSW.
+        // Check Mac.
+#if !defined(__WXGTK__) && !defined(__WXMSW__)
+
+
+
+2015-09-28: Don't hide/destroy the caret twice in contrib/src/stc/ScintillaWX.cpp,
+to avoid submarining caret when a window is destroyed on idle after another window
+has received the focus.
+
+bool ScintillaWX::DestroySystemCaret() {
+#ifdef __WXMSW__
+    if (sysCaretBitmap)
+    {
+        ::HideCaret(GetHwndOf(stc));
+        BOOL retval = ::DestroyCaret();
+        if (sysCaretBitmap) {
+            ::DeleteObject(sysCaretBitmap);
+            sysCaretBitmap = 0;
+        }
+        return retval != 0;
+    }
+    else
+        return false;
+#else
+    return false;
+#endif
+}
+
+
+2015-03-28: On Windows at least, wxBookctrl calculates controller height incorrectly (initially)
+because subtracting client size from size yields a border size that is too big (21).
+So set y border size to x size:
+
+// Lay out controls
+void wxBookCtrlBase::DoSize()
+{
+    if ( !m_bookctrl )
+    {
+        // we're not fully created yet or OnSize() should be hidden by derived class
+        return;
+    }
+
+    if (GetSizer())
+        Layout();
+    else
+    {
+        // resize controller and the page area to fit inside our new size
+        wxSize sizeClient( GetClientSize() ),
+                    sizeBorder( m_bookctrl->GetSize() - m_bookctrl->GetClientSize() ),
+                    sizeCtrl( GetControllerSize() );
+
+#ifdef __WXMSW__
+        // *** HERE ***
+        // Seems to be a bug during sizing whereby the y border is reported incorrectly;
+        // so override this.
+        sizeBorder.y = sizeBorder.x;
+#endif
+
+        m_bookctrl->SetClientSize( sizeCtrl.x - sizeBorder.x, sizeCtrl.y - sizeBorder.y );
+        // if this changes the visibility of the scrollbars the best size changes, relayout in this case
+        wxSize sizeCtrl2 = GetControllerSize();
+        if ( sizeCtrl != sizeCtrl2 )
+        {
+            wxSize sizeBorder2 = m_bookctrl->GetSize() - m_bookctrl->GetClientSize();
+#ifdef __WXMSW__
+            // *** HERE ***
+            // Seems to be a bug during sizing whereby the y border is reported incorrectly;
+            // so override this.
+            sizeBorder2.y = sizeBorder2.x;
+#endif
+            m_bookctrl->SetClientSize( sizeCtrl2.x - sizeBorder2.x, sizeCtrl2.y - sizeBorder2.y );
+        }
+
+        const wxSize sizeNew = m_bookctrl->GetSize();
+        wxPoint posCtrl;
+        switch ( GetWindowStyle() & wxBK_ALIGN_MASK )
+        {
+            default:
+                wxFAIL_MSG( _T("unexpected alignment") );
+                // fall through
+
+            case wxBK_TOP:
+            case wxBK_LEFT:
+                // posCtrl is already ok
+                break;
+
+            case wxBK_BOTTOM:
+                posCtrl.y = sizeClient.y - sizeNew.y;
+                break;
+
+            case wxBK_RIGHT:
+                posCtrl.x = sizeClient.x - sizeNew.x;
+                break;
+        }
+
+        if ( m_bookctrl->GetPosition() != posCtrl )
+            m_bookctrl->Move(posCtrl);
+    }
+
+    // resize all pages to fit the new control size
+    const wxRect pageRect = GetPageRect();
+    const unsigned pagesCount = m_pages.Count();
+    for ( unsigned int i = 0; i < pagesCount; ++i )
+    {
+        wxWindow * const page = m_pages[i];
+        if ( !page )
+        {
+            wxASSERT_MSG( AllowNullPage(),
+                _T("Null page in a control that does not allow null pages?") );
+            continue;
+        }
+
+        page->SetSize(pageRect);
+    }
+}
+
+
+-------------------------------------------------
+
+2014-01-08: Return true from OnCellClicked if we clicked a link, or we
+always reset the focus back to an HTML list control when we may have
+wanted to set it elsewhere (e.g. clicking a link in the help listbox
+to insert an object in a rich text control).
+
+2020-11-23: NO LONGER NEEDED in latest wxWidgets, already fixed
+
+htmlwin.cpp:
+
+bool wxHtmlWindowMouseHelper::OnCellClicked(wxHtmlCell *cell,
+                                            wxCoord x, wxCoord y,
+                                            const wxMouseEvent& event)
+{
+    wxHtmlCellEvent ev(wxEVT_COMMAND_HTML_CELL_CLICKED,
+                       m_interface->GetHTMLWindow()->GetId(),
+                       cell, wxPoint(x,y), event);
+
+    if (!m_interface->GetHTMLWindow()->GetEventHandler()->ProcessEvent(ev))
+    {
+        // if the event wasn't handled, do the default processing here:
+
+        wxASSERT_MSG( cell, _T("can't be called with NULL cell") );
+
+        // JACS 2014-01-08: if we don't return true, HTML listboxes will always think that they should take
+        // the focus
+->      if (cell->ProcessMouseClick(m_interface, ev.GetPoint(), ev.GetMouseEvent()))
+            return true;
+    }
+
+    // true if a link was clicked, false otherwise
+    return ev.GetLinkClicked();
+}
+
+
+2013-10-11 Backport of fix from 2.9, for correcting non-ASCII output from tools.
+
+src/common/utilscmn.cpp
+
+#if wxUSE_STREAMS
+static bool ReadAll(wxInputStream *is, wxArrayString& output)
+{
+    wxCHECK_MSG( is, false, _T("NULL stream in wxExecute()?") );
+
+    // the stream could be already at EOF or in wxSTREAM_BROKEN_PIPE state
+    is->Reset();
+
+#if 1
+    // Notice that wxTextInputStream doesn't work correctly with wxConvAuto
+    // currently, see #14720, so use the current locale conversion explicitly
+    // under assumption that any external program should be using it too.
+    // JACS: backport from (VZ)[74946] Fix capturing non-ASCII output using wxExecute().
+    wxTextInputStream tis(*is, wxT(" \t"), wxConvLibc);
+#else
+    wxTextInputStream tis(*is);
+#endif
+
+
+2013-07-11
+
+Made this change to end of wxHtmlWindow::OnMouseUp in src/html/htmlwin.cpp to allow for context menus:
+
+    if (!wxHtmlWindowMouseHelper::HandleMouseClick(m_Cell, pos, event))
+        event.Skip();
+
+Already done in wxWidgets 2.9.
+
+2013-06-25
+
+On Mac, 3D splitter looks bad, so removing from wxHtmlHelpWindow::Create:
+
+2020-11-23: already in wxWidgets 3.x
+
+src/html/helpwnd.cpp
+
+    if (helpStyle & (wxHF_CONTENTS | wxHF_INDEX | wxHF_SEARCH))
+    {
+        // traditional help controller; splitter window with html page on the
+        // right and a notebook containing various pages on the left
+        long splitterStyle = wxSP_3D;
+        // Drawing moving sash can cause problems on wxMac
+#ifdef __WXMAC__
+->      splitterStyle = 0; // 3D style looks poor on Mac
+        splitterStyle |= wxSP_LIVE_UPDATE;
+#endif
+
+
+
+2013-06-17
+
+src/html/helpdata.cpp
+
+Needed to add page.Find(wxT("file:")) == 0 part in order to specify full HTML files with the specific book.
+
+Already in wxWidgets 3.x.
+
+wxString wxHtmlBookRecord::GetFullPath(const wxString &page) const
+{
+    if (wxIsAbsolutePath(page) || page.Find(wxT("file:")) == 0)
+        return page;
+    else
+        return m_BasePath + page;
+}
+
+
+2013-06-06
+
+When compiling wxWidgets, use this:
+
+make SHARED=0 BUILD=release UNICODE=1 DEBUG_INFO=1 all
+
+in order to add further source information.
+
+2013-01-19
+
+Added "|| sel == wxRICHTEXT_BULLETINDEX_BITMAP" in order to allow the standard name control to be
+editable when bitmap is selected.
+
+/// Update for standard bullet-related controls
+void wxRichTextBulletsPage::OnStandardBulletUpdate( wxUpdateUIEvent& event )
+{
+    int sel = m_styleListBox->GetSelection();
+    event.Enable( sel == wxRICHTEXT_BULLETINDEX_STANDARD || sel == wxRICHTEXT_BULLETINDEX_BITMAP );
+}
+
+Also, in wxRichTextBulletsPage::TransferDataFromWindow():
+
+        else if (index == wxRICHTEXT_BULLETINDEX_BITMAP)
+        {
+            bulletStyle |= wxTEXT_ATTR_BULLET_STYLE_BITMAP;
+            if (m_bulletNameCtrl->GetValue().IsEmpty())
+                attr->SetFlags(attr->GetFlags() & ~wxTEXT_ATTR_BULLET_NAME);
+            else
+                attr->SetBulletName(m_bulletNameCtrl->GetValue());
+        }
+
+Similarly in wxRichTextListStylePage::OnStandardBulletUpdate.
+
+In wxRichTextListStylePage::TransferDataFromWindow:
+
+        else if (index == wxRICHTEXT_BULLETINDEX_BITMAP)
+        {
+            bulletStyle |= wxTEXT_ATTR_BULLET_STYLE_BITMAP;
+            if (m_bulletNameCtrl->GetValue().IsEmpty())
+                attr->SetFlags(attr->GetFlags() & ~wxTEXT_ATTR_BULLET_NAME);
+            else
+                attr->SetBulletName(m_bulletNameCtrl->GetValue());
+        }
+
+
+2013-01-08
+
+In wxRichTextCtrl::OnMoveMouse, detect whether the mouse is still captured
+even though dragging has stopped (especially on Linux, dragging can be interrupted):
+
+    if (!event.Dragging())
+    {
+        // We may have accidentally lost a mouse-up event, especially on Linux
+        if (m_dragging)
+        {
+            m_dragging = false;
+            if (GetCapture() == this)
+                ReleaseMouse();
+        }
+        event.Skip();
+        return;
+    }
+
+For this to work, we also had to fix wxAutoScrollTimer::Notify() in scrlwing.cpp:
+
+            wxMouseState mouseState = wxGetMouseState();
+
+            event2.m_leftDown = mouseState.LeftDown();
+            event2.m_middleDown = mouseState.MiddleDown();
+            event2.m_rightDown = mouseState.RightDown();
+
+            event2.m_shiftDown = mouseState.ShiftDown();
+            event2.m_controlDown = mouseState.ControlDown();
+            event2.m_altDown = mouseState.AltDown();
+            event2.m_metaDown = mouseState.MetaDown();
+
+otherwise auto-scrolling will cause spurious motion events to be generated,
+and wxRTC will think that the capture should be released.
+
+
+2012-11-29
+
+In wxHtmlHelpData::AddBook, need to do title conversion or get incorrect title string
+in book selection:
+
+    if (charset == wxT("utf-8") && !title.IsEmpty())
+    {
+        char *buf = new char[title.Length()+1];
+        size_t i;
+        for (i = 0; i < title.Length(); i++)
+            buf[i] = (char) title[i];
+        buf[i] = 0;
+        title = wxString::FromUTF8(buf);
+        delete[] buf;
+    }
+
+
+2012-10-24
+
+wxGTK: Ubuntu 12.04 and above break menu item updating, so need to use OnIdle method.
+Edit include/wx/platform.h as follows. Note that we only need to do this on platforms
+that will run on Ubuntu, i.e. compiled on 8.04 32 and 64-bit: not others.
+
+/* Choose which method we will use for updating menus
+- in OnIdle, or when we receive a wxEVT_MENU_OPEN event.
+Presently, only Windows and GTK+ support wxEVT_MENU_OPEN. */
+#ifndef wxUSE_IDLEMENUUPDATES
+# if (defined(WXMSW) /* defined(WXGTK)*/) && !defined(WXUNIVERSAL)
+
+===
+
+wxMac (not yet in 2.8 branch):
+
+Small control fixes: the problem is that
+
+a) Buttons in small variant mode have a 1-pixel space/border at the top which we can't seem to remove.
+   No other controls have this AFAIK (not sure about wxTextCtrl). Also, this problem doesn't
+   occur in normal variant mode.
+
+b) Buttons in small variant mode are too small, because if we show
+   one button above the other, the top button has a 1-pixel space between the window border and
+   the button, but the button below has no such border. This must mean that the button
+   height is being misreported to sizers, so we add 2 pixels.
+
+c) Combobox height in small variant mode is too big (see About box of tweaked minimal sample),
+   causing too much space below the underlying control(s), so subtract 2 pixels.
+
+d) Comboboxes don't look good next to buttons if the button is a pixel lower. So,
+   give comboboxes an extra pixel at the top, and increase the height accordingly.
+
+With these adjustments, buttons and comboboxes line up correctly.
+It would be nicer if we could remove the space above buttons instead of trying
+to compensate by adjusting other controls, but maybe there's a reason for the space.
+
+Comboboxes and buttons look especially bad if misaligned; others not so much.
+Where choice controls are used, they can be replaced by read-only comboboxes.
+
+OK, now we fix it by positioning the button a pixel higher (as well as increasing the button height).
+This means overriding DoMoveWindow and DoGetPosition to adjust the actual m_peer position.
+
+Tested on 10.3 (PPC), 10.6, 10.7
+
+See macsmallcontrolfixes2.zip
+
+OBSOLETE: this is my first attempt. No longer change combobox position.
+
+See macsmallcontrolfixes.zip:
+
+button.cpp:
+
+--- button.cpp	Tue Sep 04 16:20:23 2012
++++ \wx28\wxWidgets\src\mac\carbon\button.cpp	Wed Jan 07 08:40:31 2009
+@@ -22,7 +22,6 @@
+ #include "wx/stockitem.h"
+
+ #include "wx/mac/uma.h"
+-#include "wx/log.h"
+
+ IMPLEMENT_DYNAMIC_CLASS(wxButton, wxControl)
+
+@@ -71,11 +70,8 @@
+         }
+         else if ( GetWindowVariant() == wxWINDOW_VARIANT_SMALL )
+         {
+-            int h = 17;
+-            // JACS: this is more realistic on Mac OS X Lion at least
+-            h += 2;
+-            bounds.bottom = bounds.top + h ;
+-            m_maxHeight = h ;
++            bounds.bottom = bounds.top + 17 ;
++            m_maxHeight = 17 ;
+         }
+         else if ( GetWindowVariant() == wxWINDOW_VARIANT_MINI )
+         {
+@@ -138,8 +134,6 @@
+
+         case wxWINDOW_VARIANT_SMALL:
+             sz.y = 17 ;
+-            // JACS: this is more realistic on Mac OS X Lion at least
+-            sz.y += 2;
+             break;
+
+         case wxWINDOW_VARIANT_MINI:
+
+choice.cpp:
+
+--- choice.cpp	Tue Sep 04 16:19:35 2012
++++ \wx28\wxWidgets\src\mac\carbon\choice.cpp	Thu Jul 02 11:14:03 2009
+@@ -21,7 +21,6 @@
+ #endif
+
+ #include "wx/mac/uma.h"
+-#include "wx/log.h"
+
+ extern MenuHandle NewUniqueMenu() ;
+
+@@ -365,12 +364,6 @@
+         int cx = ::TextWidth( "X" , 0 , 1 ) ;
+ #endif
+         lbWidth += cx ;
+-    }
+-
+-    if (GetWindowVariant() == wxWINDOW_VARIANT_SMALL)
+-    {
+-        // JACS: make this 3 if we don't move choice to 0, 1, in combobox
+-        lbHeight -= 2;
+     }
+
+     return wxSize( lbWidth, lbHeight );
+
+combobox.cpp:
+
+--- combobox.cpp	Tue Sep 04 15:41:50 2012
++++ \wx28\wxWidgets\src\mac\carbon\combobox.cpp	Thu Jul 02 11:14:03 2009
+@@ -289,10 +289,6 @@
+         size.x = m_choice->GetPopupWidth() + sizeText.x + MARGIN;
+         size.x += TEXTFOCUSBORDER ;
+         size.y += 2 * TEXTFOCUSBORDER ;
+-        // JACS: allowance for an extra pixel height to align with buttons
+-        // that have a 1-pixel border in small variant
+-        if (GetWindowVariant() == wxWINDOW_VARIANT_SMALL)
+-            size.y += 1;
+     }
+     else
+     {
+@@ -311,27 +307,15 @@
+     {
+         // we might not be fully constructed yet, therefore watch out...
+         if ( m_choice )
+-        {
+-            // JACS: for small variants, wxButton has a
+-            // 1-pixel border, causing comboboxes to be positioned
+-            // badly when lined up horizontally.
+-            // Give the combobox a border also.
+-            if (GetWindowVariant() == wxWINDOW_VARIANT_SMALL)
+-                m_choice->SetSize(0, 1 , width, -1); // JACS
+-            else
+                 m_choice->SetSize(0, 0 , width, -1);
+         }
+-    }
+     else
+     {
+         wxCoord wText = width - m_choice->GetPopupWidth() - MARGIN;
+-        int yy = TEXTFOCUSBORDER;
+-        if (GetWindowVariant() == wxWINDOW_VARIANT_SMALL)
+-            yy += 1; // To align with buttons
+-        m_text->SetSize(TEXTFOCUSBORDER, yy, wText, -1);
++        m_text->SetSize(TEXTFOCUSBORDER, TEXTFOCUSBORDER, wText, -1);
+
+         // put it at an inset of 1 to have outer area shadows drawn as well
+-        m_choice->SetSize(TEXTFOCUSBORDER + wText + MARGIN - 1 , yy, m_choice->GetPopupWidth() , -1);
++        m_choice->SetSize(TEXTFOCUSBORDER + wText + MARGIN - 1 , TEXTFOCUSBORDER, m_choice->GetPopupWidth() , -1);
+     }
+ }
+
+
+
+wxMac (in 2.8 branch):
+
+*** wxWidgets/branches/WX_2_8_BRANCH/src/mac/carbon/settings.cpp	2008/12/25 13:03:24	57542
+--- wxWidgets/branches/WX_2_8_BRANCH/src/mac/carbon/settings.cpp	2011/02/25 09:37:28	67017
+***************
+*** 106,111 ****
+--- 106,112 ----
+              break ;
+
+          case wxSYS_COLOUR_HIGHLIGHTTEXT :
++         case wxSYS_COLOUR_LISTBOXHIGHLIGHTTEXT :
+  #if 0 && (MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_3)
+              // NB: enable this case as desired
+              resultColor = *wxWHITE ;
+
+wxRTC: added AttributeToXML to various strings in richtextxml.cpp to save in XML-compatible way.
+wxRTC: fixed wxRichTextImageBlock::WriteHex.
+wxRTC: fixed added "name" attribute for style definitions. (Was already fixed in 2.9.)
+wxRTC: set correct position before sending command event in wxRichTextCtrl::OnChar, after
+ possibly deleting text.
+
+wxMac: added code so toolbar bitmap won't be re-laid out if the y position was set (i.e. non -1)
+wxMac: in addition to generic/common code below, patch for horizontal wheel scrolling, in src/mac/carbon/toplevel.cpp:
+
+wxevent.m_wheelRotation = delta;
+                     wxevent.m_wheelDelta = 1;
+                     wxevent.m_linesPerAction = 1;
++                    if ( axis == kEventMouseWheelAxisX )
++                        wxevent.m_wheelAxis = wxMOUSE_WHEEL_HORIZONTAL;
++
+                 }
+                 else
+                 {
+
+wxMac/wxMSW: horizontal wheel scrolling MSW and generic/common code backported from 2.9, affecting
+
+    include/wx/event.h
+    src/common/event.cpp
+    include/wx/msw/window.h
+    include/wx/msw/missing.h
+    src/msw/window.cpp
+    src/generic/scrlwing.cpp
+    src/mac/carbon/toplevel.cpp
+
+These files are in docs/wxchanges/mousewheel-13-07-2012.zip.
+
+TODO possibly:
+
+*** wxWidgets/branches/WX_2_8_BRANCH/src/mac/carbon/font.cpp	2009/09/25 13:13:59	62122
+--- wxWidgets/branches/WX_2_8_BRANCH/src/mac/carbon/font.cpp	2011/11/16 16:57:56	69764
+***************
+*** 195,201 ****
+      m_weight = weight;
+      m_underlined = underlined;
+      m_faceName = faceName;
+!     m_encoding = encoding;
+  #ifdef __LP64__
+      m_macUIFontType = kCTFontNoFontType;
+      m_macFontRef = 0;
+--- 195,204 ----
+      m_weight = weight;
+      m_underlined = underlined;
+      m_faceName = faceName;
+!     if ( encoding == wxFONTENCODING_DEFAULT )
+!         m_encoding = wxFont::GetDefaultEncoding();
+!     else
+!         m_encoding = encoding;
+  #ifdef __LP64__
+      m_macUIFontType = kCTFontNoFontType;
+      m_macFontRef = 0;
+
+
+===
+
+Currently, SuSE 9.2 has 'reference' version of 2.6.2 (i.e., use this for
+other VMs). Changes made to this version:
+
+- src/common/image.cpp: file type checking
+- src/xrc/xmlres.cpp: wxALWAYS_SHOW_SB
+- src/common/strconv.cpp: no error log for __FreeBSD__
+- src/gtk/scrolwin.cpp: add dc.SetUserScale( m_scaleX, m_scaleY) in DoPrepareDC
+
+TODO: need to recompile everything with --with-gnomeprint. Check in config.log.
+  DONE FOR: Debian Sarge, SuSE 9.2, Red Hat Linux, FreeBSD (i.e. all)
+
+TODO: apply SetInSetFocus fix to grid.cpp, in 2.6 and 2.7, and VMs.
+  DONE FOR: 2.6, 2.7, SuSE 9.2, Red Hat Linux, Debian, FreeBSD (i.e. all)
+
+TODO: apply wxTreeCtrl drop event position/EnsureVisible fix to 2.6, 2.7 and VMs.
+  DONE FOR: 2.6, 2.7, SuSE 9.2, Red Hat Linux, Debian, Mac, FreeBSD
+
+TODO: apply intl.cpp Unicode fix to all 2.6.2 distributions:
+  DONE FOR: SuSE 9.2, Mac, Debian, FreeBSD, RHL, Windows
+
+TODO: apply m_list.cpp fix to all 2.6.2 distributions:
+  DONE FOR: Windows, Mac, SuSE 9.2, FreeBSD, Debian, RHL
+
+TODO: apply printing fixes to all wxGTK 2.6.2 distributions:
+  DONE FOR: SuSE 9.2, FreeBSD, Debian, RHL
+
+TODO: dirctlg.cpp resizewindows fix
+
+TODO: src/gtk/window.cpp wxAddGrab, wxRemoveGrab (applied to CVS head and 2.6)
+
+
+Things to be applied to 2.6.2 distribution:
+
+- src/common/image.cpp: file type checking - DONE
+- src/xrc/xmlres.cpp: wxALWAYS_SHOW_SB - DONE
+- src/xrc/xh_menu.cpp: check for "enabled" for wxMenu - DONE
+- src/msw/helpchm.cpp, include/wx/msw/helpchm.h: SetParentWindow *** TODO
+
+All
+===
+
+src/common/image.cpp: checks file type in LoadImage (x2) [will be in 2.6.3]
+src/xrc/xmlres.cpp: add XRC_ADD_STYLE(wxALWAYS_SHOW_SB); [will be in 2.6.3]
+
+src/common/intl.cpp:
+http://cvs.wxwidgets.org/viewcvs.cgi/wxWidgets/src/common/intl.cpp.diff?r1=1.166&r2=1.166.2.1
+
+src/html/m_list.cpp:
+changed
+                markStr.Printf(wxT("%i."), m_Numbering);
+to
+                markStr.Printf(wxT("%i. "), m_Numbering);
+
+wxMSW
+=====
+
+src/msw/tbar95.cpp: separators re-enabled [in 2.6.2]
+
+wxGTK
+=====
+
+src/common/strconv.cpp: comment out block generating wxLogError message:
+"Cannot convert from..." (otherwise get US-ASCII message in FreeBSD)
+src/gtk/scrolwin.cpp: add dc.SetUserScale( m_scaleX, m_scaleY) in DoPrepareDC
+ [will be in 2.6.3]
+src/generic/prntdlgg.cpp:
+
+#if wxUSE_LIBGNOMEPRINT
+#include "wx/html/forcelnk.h"
+FORCE_LINK(gnome_print)
+#endif [will be in 2.6.3] [needs copying to RHL, Debian, FreeBSD] DONE
+
+Change to src/generic/grid.cpp due to focus quirks with wxGTK's wxComboBox
+popup menu. In wxGridCellChoiceEditor::BeginEdit, end of function:
+
+    if (evtHandler)
+    {
+        // When dropping down the menu, a kill focus event
+        // happen after this point, so we can't reset the flag yet.
+#if !defined(__WXGTK20__)
+        evtHandler->SetInSetFocus(false);
+        //printf(wxT("Cancelled in-set-focus\n"));
+#endif
+    }
+
+DONE for 2.6, 2.7
+
+src/generic/treectlg.cpp: use CalcScrolledPosition(pt) for _all_ m_pointDrag
+occurrences, i.e. 2 extra occurrences.
+
+src/generic/treectlg.cpp: in DoSelectItem, EnsureVisible must be done
+after selection otherwise yield can cause idle even processing to select
+the root since it thinks there is no selection.
+
+src/generic/dcpsg.cpp: L. 1976: add cast and test
+
+wxPostScriptPrintNativeData *data =
+    wxDynamicCast(m_printData.GetNativeData(), wxPostScriptPrintNativeData);
+
+if (data && !data->GetFontMetricPath().empty())
+{
+ ...
+
+src/generic/printps.cpp: Change Print:
+
+bool wxPostScriptPrintPreview::Print(bool interactive)
+{
+    if (!m_printPrintout)
+        return false;
+
+    // Assume that on Unix, the preview may use the PostScript
+    // (generic) version, but printing using the native system is required.
+    // TODO: make a generic print preview class from which wxPostScriptPrintPreview
+    // is derived.
+#ifdef __UNIX__
+    wxPrinter printer(& m_printDialogData);
+#else
+    wxPostScriptPrinter printer(& m_printDialogData);
+#endif
+    return printer.Print(m_previewFrame, m_printPrintout, interactive);
+}
+
+
+wxMac
+=====
+
+src/mac/carbon/spinctrl.cpp: recursion prevention in OnTextChange. In
+  CVS head, but needs to be put in 2.6 CVS.
+
+Changes to wxPropertyGrid
+=========================
+
+1) odcombo.cpp, L. 1420, in this code:
+
+    else // no popup
+    {
+        if ( keycode == WXK_NUMPAD_ENTER ||
+             keycode == WXK_UP || keycode == WXK_DOWN /* || keycode == WXK_RETURN */ )
+        {
+            m_combo->SendShowPopupSignal();
+        }
+        else
+            event.Skip();
+    }
+
+Comment out the WXK_RETURN test so we don't show the popup when return is pressed.
+Instead it just confirms the value.
+
+2) odcombobox.cpp, L. 1549, added wxTE_PROCESS_TAB style, e.g.
+
+        m_text = new wxTextCtrl(this,id,value,
+                                wxDefaultPosition,wxDefaultSize,
+                                wxTE_PROCESS_TAB| // Added by JACS
+                            #if wxODC_BORDER_STYLE == 0
+                                wxNO_BORDER,
+                            #else
+                                border,
+                            #endif
+                                validator);
+
+This is needed because on Windows, wxTAB_TRAVERSAL is not
+used by the wxPropertyGrid and therefore the tab is processed
+by looking at ancestors to see if they have wxTAB_TRAVERSAL.
+The navigation event is then sent to the wrong window.
+
+3) In wxPropertyGrid::OnNavigationKey, the combobox's text control is
+focussed, but selecting the next focus is wrong since it compares
+the current focus window with the main combobox window and not the
+text control. Add these lines before the test:
+
+            // Added by JACS
+            if (m_wndPrimary->IsKindOf(CLASSINFO(wxPGOwnerDrawnComboBox)))
+                wndToCheck = ((wxPGOwnerDrawnComboBox*)m_wndPrimary)->GetTextCtrl();
+
+            if ( focused != wndToCheck )
+            {
+                ...
+4) Add test for escape when popup is shown:
+
+void wxVListBoxComboPopup::OnKey(wxKeyEvent& event)
+{
+    if ( event.GetKeyCode() == WXK_RETURN || event.GetKeyCode() == WXK_NUMPAD_ENTER )
+        wxVListBoxComboPopup::SendSelectedEvent();
+    // Added by JACS
+    else if (event.GetKeyCode() == WXK_ESCAPE)
+        m_iface->m_combo->HidePopup();
+    else
+        event.Skip();
+}
+
+5) Added code to avoid setting combobox selection wrongly if no value:
+
+propgrid.cpp, wxPGChoiceEditor::CreateControlsBase, L. 2280:
+
+    if ( property->GetFlags() & wxPG_PROP_UNSPECIFIED )
+        index = -1;
+    else
+    {
+        defstring = property->GetDisplayedString();
+
+        // JACS code: override wrong value of index
+        if (choiceinfo.m_itemCount > 0)
+        {
+            index = -1;
+            int k;
+            for (k = 0; k < choiceinfo.m_itemCount; k++)
+            {
+                if (defstring == choiceinfo.m_arrWxString[k])
+                    index = k;
+            }
+        }
+    }
+
+
+===
+
+Problem with wxPropertyGrid/DB interaction: it posts events,
+so when we are editing and switch away to another view,
+the posted event is processed on non-existent data.
+
+The event is wxPropertyGridEvent, EVT_PG_CHANGED. Let's see where this
+originates. The problem is that when we clear the grid before deleting
+and closing, the PG_CHANGED event is sent as pending event. We need
+to process pending events immediately. OK, fixed by clearing the selection,
+then processing pending changes, then clearing the grid.
+
+Other issues with wxPropertyGrid:
+
+- can't just start typing when a row is selected, unless it's focused already.
+- nor can we use up and down arrow keys when a row is focused.
+- selected row background is always white, even if row background is normally something else.
+- can't tab away from focused combobox (fixed) or unfocused checkbox (not fixed).
+  Can't apply combobox fix to checkbox because can't specify that a checkbox
+  should grab tabs, so they're swallowed by the panel (or rather an ancestor).
+- when tabbing into a combobox, if there is nothing in the value part, simply
+  focusing the combobox will cause the first value in the list to appear in the value
+  part, if only temporarily. This should not happen - it's confusing. On Windows,
+  the value of a real combobox remains blank even when the list is shown, until
+  the user makes a selection. If you click away from the list without making a selection,
+  orginal selection (or none) is kept.
+- double-clicking on row label doesn't bring up editor. wxPropertyGrid ought to send
+  an event that we can catch.
+- pressing ESC on combobox menu doesn't pop it down (fixed).
+
+Combobox not processing tabs because when preprocessing message,
+looks for an ancestor that has wxTAB_TRAVERSAL (in this case a wxSplitterWindow)
+and sends this window (and not the combobox or prop grid) a traversal event.
+But the property grid did have wxTAB_TRAVERSAL, so why did it
+miss this parent out?
+Put breakpoint in wxTextCtrl::MSWShouldPreProcessMessage
+since this is called by wxEventLoop::PreProcessMessage.
+
+This comment in wxEventLoop::PreProcessMessage seems wrong:
+
+        if (wnd != wndThis) // Skip the first since wndThis->MSWProcessMessage() was called above
+
+MSWProcessMessage hasn't already been called, has it?
+
+Hm, it seems wxPropertyGrid may remove the tab traversal style
+since when tested, it seems not to have it. Yes, it's removed
+to avoid a W2K crash, but this then causes the tab
+to be eaten by a higher-level tab traversal window. Try
+removing tab traversal for higher ancestors. However we'll
+still want tabbing to work for notebooks.
+
+So, we need to make sure tab is explicitly processed.
+
+---
+
+Problem when initialising editable choices: m_index is
+initialized to 0 in wxEnumPropertyClass::wxEnumPropertyClass,
+so the assumption is made that it's one of these values.
+
+Bug seems partly in wxPGChoiceEditor::CreateControlsBase,
+which gets an index via property->GetChoiceInfo that's
+always zero. So the combobox selection always gets set to
+zero, and SetSelection causes the combobox value to be set
+to the zeroth string. So, if there is no string in the property,
+the first string will be shown anyway.
+
+Changes to wxAUI
+=================
+
+To avoid crashes when dragging panes and frame background is
+showing through, manager.cpp. L. 2682:
+
+    wxDockUIPart* part = HitTest(pt.x, pt.y);
+
+    // JACS
+    if (!part->pane)
+        return false;
+
+    if (drop.IsToolbar())
+
+
+
+
+UNRESOLVED in 2.6.3:
+htmlwin.cpp:
+
+Need to do this on Linux, Mac
+
+void wxHtmlWindow::CreateLayout()
+{
+    int ClientWidth, ClientHeight;
+
+    if (!m_Cell) return;
+
+    if (m_Style & wxHW_SCROLLBAR_NEVER)
+    {
+        // Need to set the horiz. scrollbar to zero too!!
+        //SetScrollbars(wxHTML_SCROLL_STEP, 1, m_Cell->GetWidth() / wxHTML_SCROLL_STEP, 0); // always off
+        SetScrollbars(1, 1, 0, 0); // always off
+        GetClientSize(&ClientWidth, &ClientHeight);
+        m_Cell->Layout(ClientWidth);
+    }

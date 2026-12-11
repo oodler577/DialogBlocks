@@ -1,0 +1,20 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual C++ Express 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "richtext", "richtext.vcxproj", "{F8A5D1A3-A471-40EC-9A16-74CD95FD0A47}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug 28 Unicode|Win32 = Debug 28 Unicode|Win32
+		Release 28 Unicode|Win32 = Release 28 Unicode|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F8A5D1A3-A471-40EC-9A16-74CD95FD0A47}.Debug 28 Unicode|Win32.ActiveCfg = Debug 28 Unicode|Win32
+		{F8A5D1A3-A471-40EC-9A16-74CD95FD0A47}.Debug 28 Unicode|Win32.Build.0 = Debug 28 Unicode|Win32
+		{F8A5D1A3-A471-40EC-9A16-74CD95FD0A47}.Release 28 Unicode|Win32.ActiveCfg = Release 28 Unicode|Win32
+		{F8A5D1A3-A471-40EC-9A16-74CD95FD0A47}.Release 28 Unicode|Win32.Build.0 = Release 28 Unicode|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

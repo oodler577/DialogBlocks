@@ -1,0 +1,35 @@
+/* XPM */
+static char *choice24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 5 1",
+"X c Black",
+"o c #FFFFFF",
+"O c #C6C6C6",
+"  c None",
+". c #848484",
+/* pixels */
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"    ................    ",
+"    .XXXXXXXXXXXXXX.    ",
+"    .XooooooooOOOOO.    ",
+"    .XooooooooXXXXX.    ",
+"    .XooooooooOXXXO.    ",
+"    .XooooooooOOXOO.    ",
+"    .XOOOOOOOOOOOOO.    ",
+"    ................    ",
+"      oooooooooooooo    ",
+"      XXXXXXXXXXXXXX    ",
+"      XoooooooooOXOX    ",
+"      XoooooooooXXXX    ",
+"      XoooooooooOOOX    ",
+"      XoooooooooXXXX    ",
+"      XoooooooooOXOX    ",
+"      XXXXXXXXXXXXXX    ",
+"                        ",
+"                        ",
+"                        ",
+"                        "
+};

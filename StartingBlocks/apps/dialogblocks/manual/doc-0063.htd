@@ -1,0 +1,10 @@
+#include "pagestart.h"
+
+This dialog allows you to enter your user
+name and serial number.<P>
+
+If you have registered your copy of DialogBlocks,
+you can paste this information from your
+confirmation email.
+
+PAGE_END

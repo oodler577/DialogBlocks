@@ -1,0 +1,38 @@
+/* XPM */
+static char *auitoolbar_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 16 1",
+"O c Black",
+"@ c #FFFFFF",
+"& c #ADADA5",
+"% c #B5B5AD",
+"$ c #BDBDB5",
+"* c #848400",
+"# c #FFFF00",
+"+ c #C6C6BD",
+"  c None",
+"o c #D6D6C6",
+"X c #DEDECE",
+": c #848484",
+"; c #8C8C8C",
+"- c #949494",
+". c #E7E7D6",
+"= c #9C9C9C",
+/* pixels */
+"                ",
+"                ",
+"................",
+"XXXXXXXXXXXXXXXX",
+"oOOOOOOooOOooooo",
+"+O@@@O@O+O#OOOOO",
+"$O@@@OOO$O######",
+"%O@@@@@O%O##OOOO",
+"&O@@@@@O&O#O****",
+"=O@@@@@O=OO*****",
+"-OOOOOOO-OOOOOOO",
+";;;;;;;;;;;;;;;;",
+"::::::::::::::::",
+"                ",
+"                ",
+"                "
+};

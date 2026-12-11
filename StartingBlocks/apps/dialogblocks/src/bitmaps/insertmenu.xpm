@@ -1,0 +1,26 @@
+/* XPM */
+static char *insertmenu_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 15 5 1",
+". c Black",
+"X c #FFFFFF",
+"O c #808080",
+"o c None",
+"  c #C0C0C0",
+/* pixels */
+" ..   .         ",
+" .. . . ..      ",
+" .  . . .       ",
+"                ",
+" XXXXXXXXX      ",
+"oXXXXXXXXXoooooo",
+"oX..X.X..Xo.....",
+"oXXXXXXXXXoo...o",
+"oXXXXXXXXXooo.oo",
+"oXOOOOOOOXoooooo",
+"oXXXXXXXXXoooooo",
+"oXXXXXXXXXoooooo",
+"oX.X..X.XXoooooo",
+"oXXXXXXXXXoooooo",
+"oooooooooooooooo"
+};

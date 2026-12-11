@@ -1,0 +1,25 @@
+/* XPM */
+static char *unchecked_dis_win_plain_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 3 1",
+". c #BDBDBD",
+"  c None",
+"X c #E7E7E7",
+/* pixels */
+"                ",
+"                ",
+" .............  ",
+" .XXXXXXXXXXX.  ",
+" .XXXXXXXXXXX.  ",
+" .XXXXXXXXXXX.  ",
+" .XXXXXXXXXXX.  ",
+" .XXXXXXXXXXX.  ",
+" .XXXXXXXXXXX.  ",
+" .XXXXXXXXXXX.  ",
+" .XXXXXXXXXXX.  ",
+" .XXXXXXXXXXX.  ",
+" .XXXXXXXXXXX.  ",
+" .XXXXXXXXXXX.  ",
+" .............  ",
+"                "
+};

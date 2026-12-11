@@ -1,0 +1,26 @@
+#include "pagestart.h"
+
+DialogBlocks lets you define <I>custom commands</I>,
+which are definitions for external commands that can be executed when
+certain events are detected.<p>
+
+This dialog lists the custom commands that you have previously defined, and lets you add, edit and rename command definitions.<P>
+
+For more information on using custom commands, see <a href="doc-0238.htm">How to work with custom commands</a>.
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Custom commands, Lists the custom commands currently defined.)
+MENUITEM(Add, Click to add a new custom commands definition using the <a href="doc-0236.htm">Custom commands definition dialog</a>..)
+MENUITEM(Edit, Click to edit the selected custom commands definition using the <a href="doc-0236.htm">Custom commands definition dialog</a>.)
+MENUITEM(Delete, Click to delete the selected custom commands definition.)
+MENUITEM(Rename, Click to rename the selected custom commands definition.)
+MENUITEM(Definitions Filename, The name of the current command definitions file.)
+MENUITEM(Load, Click to load an alternative command definitions file.)
+MENUITEM(Merge, Click to merge a command definitions file with the current one.)
+MENUITEM(Save As, Click to save the current command definitions to a new file.)
+</TABLE>
+
+
+PAGE_END

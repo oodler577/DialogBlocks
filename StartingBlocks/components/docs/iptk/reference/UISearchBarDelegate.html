@@ -1,0 +1,253 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UISearchBarDelegate Protocol Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UISearchBarDelegate Protocol Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UISearchBarDelegate_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UISearchBarDelegate_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UISearchBarDelegate_files/scriptaculous.js"></script><script type="text/javascript" src="UISearchBarDelegate_files/builder.js"></script><script type="text/javascript" src="UISearchBarDelegate_files/effects.js"></script><script type="text/javascript" src="UISearchBarDelegate_files/dragdrop.js"></script><script type="text/javascript" src="UISearchBarDelegate_files/controls.js"></script><script type="text/javascript" src="UISearchBarDelegate_files/slider.js"></script><script type="text/javascript" src="UISearchBarDelegate_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UISearchBarDelegate_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UISearchBarDelegate_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40007530-CH3" title="UISearchBarDelegate"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Windows &amp; Views</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/index.html" target="_top">UISearchBarDelegate Protocol Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UISearchBarDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/intf/UISearchBarDelegate" title="UISearchBarDelegate"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-SW4" title="UISearchBarDelegate"></a><h1>UISearchBarDelegate Protocol Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UISearchBar.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40007530-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">The <code>UISearchBarDelegate</code> protocol defines the optional methods you implement to make a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/occ/cl/UISearchBar" target="_top">UISearchBar</a></code> control functional. A <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/occ/cl/UISearchBar" target="_top">UISearchBar</a></code>
+object provides the user interface for a search field on a bar, but
+it’s the application’s responsibility to implement the actions when
+buttons are tapped. At a minimum, the delegate needs to perform the
+actual search when text is entered in the text field.</p><a name="//apple_ref/doc/uid/TP40007530-CH3-DontLinkElementID_2" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40007530-CH3-SW5" title="Editing Text"></a>
+		<h3 class="tasks">Editing Text</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBar:textDidChange:">–&nbsp;searchBar:textDidChange:</a></code>
+                    
+                    			
+                        <img src="UISearchBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate after the user changed the search text." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarShouldBeginEditing:">–&nbsp;searchBarShouldBeginEditing:</a></code>
+                    
+                    			
+                        <img src="UISearchBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate if editing should begin in the specified search bar." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarTextDidBeginEditing:">–&nbsp;searchBarTextDidBeginEditing:</a></code>
+                    
+                    			
+                        <img src="UISearchBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate when the user begins editing the search text." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarShouldEndEditing:">–&nbsp;searchBarShouldEndEditing:</a></code>
+                    
+                    			
+                        <img src="UISearchBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate if editing should stop in the specified search bar. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarTextDidEndEditing:">–&nbsp;searchBarTextDidEndEditing:</a></code>
+                    
+                    			
+                        <img src="UISearchBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate when the user finishes editing the search text." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40007530-CH3-SW6" title="Clicking Buttons"></a>
+		<h3 class="tasks">Clicking Buttons</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarBookmarkButtonClicked:">–&nbsp;searchBarBookmarkButtonClicked:</a></code>
+                    
+                    			
+                        <img src="UISearchBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate when the bookmark button is tapped." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarCancelButtonClicked:">–&nbsp;searchBarCancelButtonClicked:</a></code>
+                    
+                    			
+                        <img src="UISearchBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate when the cancel button is tapped." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarSearchButtonClicked:">–&nbsp;searchBarSearchButtonClicked:</a></code>
+                    
+                    			
+                        <img src="UISearchBarDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate when the search button is tapped." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40007530-CH3-DontLinkElementID_3" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/intfm/UISearchBarDelegate/searchBar:textDidChange:" title="searchBar:textDidChange:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-SW3" title="searchBar:textDidChange:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-DontLinkElementID_4"></a><h3 class="verytight">searchBar:textDidChange:</h3><p class="spaceabove">Sent to the delegate after the user changed the search text.</p><p class="spaceabovemethod">- (void)searchBar:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UISearchBar" target="_top">UISearchBar</a> *)<em>searchBar</em> textDidChange:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)<em>searchText</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>searchBar</em></dt><dd><p>The search bar that is being edited.</p></dd><dt><em>searchText</em></dt><dd><p>The current text in the search text field.</p></dd></dl><h5 class="tight">Discussion</h5><p>This method is also invoked when text is cleared from the search text field.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UISearchBar.h</code><a name="//apple_ref/occ/intfm/UISearchBarDelegate/searchBarBookmarkButtonClicked:" title="searchBarBookmarkButtonClicked:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-SW7" title="searchBarBookmarkButtonClicked:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-DontLinkElementID_5"></a><h3 class="verytight">searchBarBookmarkButtonClicked:</h3><p class="spaceabove">Sent to the delegate when the bookmark button is tapped.</p><p class="spaceabovemethod">- (void)searchBarBookmarkButtonClicked:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UISearchBar" target="_top">UISearchBar</a> *)<em>searchBar</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>searchBar</em></dt><dd><p>The search bar that was tapped.</p></dd></dl><h5 class="tight">Discussion</h5><p>There
+is no automatic bookmark support provided by the search bar. It’s the
+application’s responsibility to implement this method to perform some
+action if the bookmark button is tapped by the user.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/occ/instp/UISearchBar/showsBookmarkButton" target="_top">&nbsp;&nbsp;@property&nbsp;showsBookmarkButton</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISearchBar.h</code><a name="//apple_ref/occ/intfm/UISearchBarDelegate/searchBarCancelButtonClicked:" title="searchBarCancelButtonClicked:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-SW8" title="searchBarCancelButtonClicked:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-DontLinkElementID_6"></a><h3 class="verytight">searchBarCancelButtonClicked:</h3><p class="spaceabove">Sent to the delegate when the cancel button is tapped.</p><p class="spaceabovemethod">- (void)searchBarCancelButtonClicked:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UISearchBar" target="_top">UISearchBar</a> *)<em>searchBar</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>searchBar</em></dt><dd><p>The search bar that was tapped.</p></dd></dl><h5 class="tight">Discussion</h5><p>Typically, you implement this method to dismiss the search bar.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/occ/instp/UISearchBar/showsCancelButton" target="_top">&nbsp;&nbsp;@property&nbsp;showsCancelButton</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISearchBar.h</code><a name="//apple_ref/occ/intfm/UISearchBarDelegate/searchBarSearchButtonClicked:" title="searchBarSearchButtonClicked:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-SW9" title="searchBarSearchButtonClicked:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-DontLinkElementID_7"></a><h3 class="verytight">searchBarSearchButtonClicked:</h3><p class="spaceabove">Sent to the delegate when the search button is tapped.</p><p class="spaceabovemethod">- (void)searchBarSearchButtonClicked:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UISearchBar" target="_top">UISearchBar</a> *)<em>searchBar</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>searchBar</em></dt><dd><p>The search bar that was tapped.</p></dd></dl><h5 class="tight">Discussion</h5><p>You should implement this method to begin the search. Use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/occ/instp/UISearchBar/text" target="_top">text</a></code> property of the search bar to get the text. You can also send <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/occ/instm/UIResponder/becomeFirstResponder" target="_top">becomeFirstResponder</a></code> to the search bar to begin editing programmatically.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UISearchBar.h</code><a name="//apple_ref/occ/intfm/UISearchBarDelegate/searchBarShouldBeginEditing:" title="searchBarShouldBeginEditing:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-SW11" title="searchBarShouldBeginEditing:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-DontLinkElementID_8"></a><h3 class="verytight">searchBarShouldBeginEditing:</h3><p class="spaceabove">Asks the delegate if editing should begin in the specified search bar.</p><p class="spaceabovemethod">- (BOOL)searchBarShouldBeginEditing:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UISearchBar" target="_top">UISearchBar</a> *)<em>searchBar</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>searchBar</em></dt><dd><p>The search bar that is being edited.</p></dd></dl><h5 class="tight">Return Value</h5><p><code>YES</code> if an editing session should be initiated; otherwise, <code>NO</code> to disallow editing. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarTextDidBeginEditing:">–&nbsp;searchBarTextDidBeginEditing:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarShouldEndEditing:">–&nbsp;searchBarShouldEndEditing:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarTextDidEndEditing:">–&nbsp;searchBarTextDidEndEditing:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISearchBar.h</code><a name="//apple_ref/occ/intfm/UISearchBarDelegate/searchBarShouldEndEditing:" title="searchBarShouldEndEditing:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-SW10" title="searchBarShouldEndEditing:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-DontLinkElementID_9"></a><h3 class="verytight">searchBarShouldEndEditing:</h3><p class="spaceabove">Asks the delegate if editing should stop in the specified search bar. </p><p class="spaceabovemethod">- (BOOL)searchBarShouldEndEditing:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UISearchBar" target="_top">UISearchBar</a> *)<em>searchBar</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>searchBar</em></dt><dd><p>The search bar that is being edited.</p></dd></dl><h5 class="tight">Return Value</h5><p><code>YES</code> if editing should stop; otherwise, <code>NO</code> if the editing session should continue</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarShouldBeginEditing:">–&nbsp;searchBarShouldBeginEditing:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarTextDidBeginEditing:">–&nbsp;searchBarTextDidBeginEditing:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarTextDidEndEditing:">–&nbsp;searchBarTextDidEndEditing:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISearchBar.h</code><a name="//apple_ref/occ/intfm/UISearchBarDelegate/searchBarTextDidBeginEditing:" title="searchBarTextDidBeginEditing:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-SW1" title="searchBarTextDidBeginEditing:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-DontLinkElementID_10"></a><h3 class="verytight">searchBarTextDidBeginEditing:</h3><p class="spaceabove">Sent to the delegate when the user begins editing the search text.</p><p class="spaceabovemethod">- (void)searchBarTextDidBeginEditing:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UISearchBar" target="_top">UISearchBar</a> *)<em>searchBar</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>searchBar</em></dt><dd><p>The search bar that is being edited.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarShouldBeginEditing:">–&nbsp;searchBarShouldBeginEditing:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarShouldEndEditing:">–&nbsp;searchBarShouldEndEditing:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarTextDidEndEditing:">–&nbsp;searchBarTextDidEndEditing:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISearchBar.h</code><a name="//apple_ref/occ/intfm/UISearchBarDelegate/searchBarTextDidEndEditing:" title="searchBarTextDidEndEditing:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-SW2" title="searchBarTextDidEndEditing:"></a><a name="//apple_ref/doc/uid/TP40007530-CH3-DontLinkElementID_11"></a><h3 class="verytight">searchBarTextDidEndEditing:</h3><p class="spaceabove">Sent to the delegate when the user finishes editing the search text.</p><p class="spaceabovemethod">- (void)searchBarTextDidEndEditing:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UISearchBar" target="_top">UISearchBar</a> *)<em>searchBar</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>searchBar</em></dt><dd><p>The search bar that is being edited.</p></dd></dl><h5 class="tight">Discussion</h5><p>Typically, you implement this method to perform the text-based search.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarShouldBeginEditing:">–&nbsp;searchBarShouldBeginEditing:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarTextDidBeginEditing:">–&nbsp;searchBarTextDidBeginEditing:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UISearchBarDelegate/searchBarShouldEndEditing:">–&nbsp;searchBarShouldEndEditing:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISearchBar.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBarDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UISearchBarDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-05-16</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UISearchBarDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UISearchBarDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UISearchBarDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UISearchBarDelegate_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UISearchBarDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UISearchBarDelegate_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UISearchBarDelegate_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

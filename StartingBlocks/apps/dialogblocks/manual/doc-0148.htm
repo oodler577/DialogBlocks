@@ -1,0 +1,53 @@
+
+
+
+<HTML>
+<head><title>How to access windows in a dialog</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0132.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0177.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to access windows in a dialog</H2>
+One way is to use this kind of syntax
+from within your event handlers and other code:
+
+<pre>
+  // C++
+  wxButton* button = wxDynamicCast(FindWindow(ID_MYBUTTON), wxButton);
+  
+  // XRC
+  wxButton* button = wxDynamicCast(FindWindow(XRCID("ID_MYBUTTON")), wxButton);
+</pre>
+
+Or you can specify a name in the <B>Member variable name</B>
+property for a window. This will tell DialogBlocks
+to add an appropriate variable to the class, and initialise
+it in the CreateControls() function.
+
+
+
+</FONT></BODY></HTML>

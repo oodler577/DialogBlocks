@@ -1,0 +1,116 @@
+
+
+
+<HTML>
+<head><title>Creating a dialog</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0018.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0093.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0139.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Creating a dialog</H2>
+Click on the <B>Windows</B> item (the top level for
+any elements you create). Now you can use one of
+two methods to create your first dialogs.<P>
+
+<OL>
+<LI>Select the <B>Element | Add Dialog</B> menu command, or
+<LI>click on the <img src="newelement_large.png"> toolbar command and then click on <B>Dialog</B>.
+</OL>
+<P>
+
+You will then see the <A HREF="doc-0116.htm">New Dialog dialog</A>,
+prompting you for a few details. <B>Window title</B> is the
+string that will appear in the dialog caption. <B>C++ class name</B>
+is the name of the new class that will encapsulate the dialog.
+Specify a <B>C++ code filename</B> if you're interested in saving
+the dialog to a .cpp file, and similarly a <B>C++ header filename</B>
+for the .h file. Finally, you can choose between wxDialog and wxPanel
+for the <B>Base class</B>. Then press <B>OK</B>.<P>
+
+<IMG SRC="image0134.png" BORDER="0">
+<P><BR CLEAR=ALL>
+
+Initially you'll see a small grey square in the dialog preview
+pane. It's small because you haven't yet added any controls
+to it. However, it has an initial sizer, and you can start adding
+controls and sizers. Click on the <B>Buttons</B> tab in the element palette and then click on a control type to add, for example, a wxButton.<P>
+
+<IMG SRC="image0135.png" BORDER="0">
+<P><BR CLEAR=ALL>
+
+
+It will appear on the dialog, which will grow to fit around it.
+Next, click on the <b>Sizers</b> palette tab and try adding a horizontal wxBoxSizer.<P>
+
+<IMG SRC="image0137.png" BORDER="0">
+<P><BR CLEAR=ALL>
+
+Even if the new wxButton
+is currently selected, the box sizer will be created as a child
+of the initial sizer, since DialogBlocks is aware that buttons
+may not contain child sizers.<P>
+
+Now select the new sizer, and try adding controls to it.<P>
+
+<IMG SRC="image0138.png" BORDER="0">
+<P><BR CLEAR=ALL>
+
+
+The sizer and the dialog grow to accomodate the new controls.
+Notice how the currently selected element is marked in red,
+and the parent marked in blue (if it's not the dialog itself)
+in order to make the containment hierarchy clearer.
+<P>
+
+The sizer toolbar above the property editor is handy for
+changing sizer-related properties, such as alignment
+or stretchiness. You can change these in the property editor
+also, from the <b>Sizers</b> property page. Experiment with changing the sizer properties. For
+example, the very first button you created is centred, but
+it can be left or right aligned; and also it can be set to
+expand to fill the width of the vertical sizer (or the
+height of a vertical sizer).<P>
+
+Often you will have to remember to make the sizers themselves
+expandable, too, or you will wonder why controls are
+not expanding.<P>
+
+You can get a better of idea of how the dialog will look
+by pressing <B>F5</B> or selecting <B>Element | Test dialog</B>,
+to show the dialog as it will appear. If you have
+selected the <B>wxRESIZE_BORDER</B> style, you will
+be able to resize the dialog.<P>
+
+You can also test the dialog by reloading it from
+XRC, using <B>Element | Test XRC Dialog</B> or <B>F6</B>.<P>
+
+Note that by default, border and spacer sizes are 5 pixels or dialog units equivalent if using dialog units.
+To change the defaults for these dimensions, go to <B>Preferences/Global Defaults</B> and edit the settings <B>Border size</B> and <B>Spacer size</B>.<P>
+
+
+
+</FONT></BODY></HTML>

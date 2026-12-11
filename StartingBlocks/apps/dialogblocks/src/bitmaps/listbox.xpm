@@ -1,0 +1,23 @@
+/* XPM */
+static char *listbox_xpm[] = {
+"16 16 4 1",
+" 	c None",
+".	c #000000",
+"X	c #FFFFFF",
+"o	c #C0C0C0",
+"                ",
+"                ",
+"................",
+".XXXXXXXXXX.ooo.",
+".XXXXXXXXXX.o.o.",
+"................",
+".XXXXXXXXXX.ooo.",
+".XXXXXXXXXX.ooo.",
+"............ooo.",
+".XXXXXXXXXX.ooo.",
+".XXXXXXXXXX.ooo.",
+"................",
+".XXXXXXXXXX.o.o.",
+".XXXXXXXXXX.ooo.",
+"................",
+"                "};

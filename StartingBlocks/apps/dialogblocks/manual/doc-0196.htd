@@ -1,0 +1,22 @@
+#include "pagestart.h"
+
+This dialog allows you to add standard configurations for a particular
+compiler. Currently, it allows you to add Debug and Release configurations,
+but further standard configurations may be added in future.
+<P>
+For more information, please see <a href="doc-0202.htm">How to compile and run your project</a>.
+<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Compiler, Select the compiler for which you to create the configurations.)
+MENUITEM(Standard configurations, Check the configurations you wish to add.)
+MENUITEM(OK, Confirms the operation.)
+MENUITEM(Cancel, Cancels the operation.)
+MENUITEM(Help, Shows this help topic.)
+</TABLE>
+<P>
+
+
+PAGE_END

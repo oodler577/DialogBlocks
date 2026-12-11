@@ -1,0 +1,103 @@
+#include "pagestart.h"
+
+Keyboard shortcuts are a great way to speed up your work.
+Look for them when you use menu commands, and try
+to remember them for next time you use the commands.<P>
+
+
+<CENTER>
+<A HREF="#standard">Basic shortcuts</A> |
+<A HREF="#element">Element shortcuts</A>
+</CENTER><P>
+
+<H3><A NAME="standard">Basic shortcuts</A></H3>
+
+These are the basic shortcuts for navigating the DialogBlocks
+user interface.<P>
+
+<TABLE>
+MENUITEM(Ctrl+Tab, (Windows) Shows a list of windows for quick navigation to a specific pane or tab.)
+MENUITEM(Ctrl+/, (Linux) Shows a list of windows for quick navigation to a specific pane or tab.)
+MENUITEM(Alt+Tab, (Mac OS X) Shows a list of windows for quick navigation to a specific pane or tab.)
+MENUITEM(Ctrl+C, If a text control is selected\, copies the selected text to the clipboard.
+If an image document is selected\, the image is copied to the clipboard. If a dialog
+element is selected\, it is copied to an internal clipboard.)
+MENUITEM(Ctrl+F, If a source editor control is focused\, shows the Find dialog to search for text.)
+MENUITEM(Ctrl+G, If a source editor control is focused\, prompts for a line number to go to.)
+MENUITEM(Shift+Ctrl+G, If the cursor is on the output window at a warning or error\, shows the associated source file at the given line.)
+MENUITEM(Ctrl+N, Creates a new document, prompting for type and title.)
+MENUITEM(Ctrl+R, If a source editor control is focused\, shows the Find and Replace dialog to replace text.)
+MENUITEM(Ctrl+S, Saves the active DialogBlocks project and all its documents.)
+MENUITEM(Ctrl+T, Invokes the Settings dialog.)
+MENUITEM(Ctrl+V, If the active document is a text control\,
+pastes text from the clipboard to the current document. If a dialog element
+is selected and another dialog element has been copied to the clipboard
+previously, the clipboard element will be pasted after the selected
+element (or as a child if this is appropriate).)
+MENUITEM(Ctrl+W, Closes the current document if DialogBlocks is in multi-document mode.)
+MENUITEM(Ctrl+X, If a text control is selected\, copies the selected text to the clipboard
+and deletes the text. If a dialog element is selected\, copies it to an internal clipboard
+and deletes it.)
+MENUITEM(Ctrl+Y, Redoes the last undone action.)
+MENUITEM(Ctrl+Z, Undoes the last action.)
+MENUITEM(Alt+1, Displays the dialog editor for the current dialog.)
+MENUITEM(Alt+2, Displays the header source for the current dialog.)
+MENUITEM(Alt+3, Displays the implementation source for the current dialog.)
+MENUITEM(Alt+4, Displays the XRC source for the current dialog.)
+MENUITEM(Del, Deletes the active document if the project tree is focused.)
+MENUITEM(Alt+Del, Deletes the active document\, after prompting.)
+MENUITEM(Alt+Enter, Shows the current document properties dialog, if appropriate.)
+MENUITEM(Alt+F4, Quits DialogBlocks.)
+MENUITEM(Shift+Ctrl+V, If there is image data on the
+clipboard\, it will be pasted into a new image document.)
+MENUITEM(Shift+Ctrl+O, Toggles the output window on and off.)
+MENUITEM(Shift+Ctrl+Z, Toggles sizer boundary display on and off.)
+<!-- MENUITEM(Ctrl+R, Replaces text in multiple documents.) -->
+<!-- MENUITEM(Ctrl+F, Finds text in multiple documents.) -->
+MENUITEM(F2, Starts editing the highlighted property in the property editor.)
+MENUITEM(F3, Shows the help for the currently edited class or selected class name in the reference window.)
+MENUITEM(F5, Tests the current element.)
+MENUITEM(F6, Tests the current element by reloading from XRC.)
+MENUITEM(F7, Refreshes the current element.)
+MENUITEM(F8, Builds the project using current configuration.)
+MENUITEM(Ctrl+F8, Cleans and builds the project using current configuration.)
+MENUITEM(F9, Runs the project using the current configuration.)
+MENUITEM(Ctrl+F9, Builds and then runs the project using the current configuration.)
+MENUITEM(F11, Toggles full screen mode on or off.)
+MENUITEM(F12, Stops the current clean or build task.)
+MENUITEM(Alt+Up, Goes to the previous document.)
+MENUITEM(Alt+Down, Goes to the next document.)
+</TABLE>
+
+<H3><A NAME="formatting">Element shortcuts</A></H3>
+
+These are the shortcuts for inserting elements into your dialog.<P>
+
+<TABLE>
+MENUITEM(Ctrl+Alt+A, wxStaticText)
+MENUITEM(Ctrl+Alt+B, wxButton)
+MENUITEM(Ctrl+Alt+C, wxCheckBox)
+MENUITEM(Ctrl+Alt+E, wxSlider)
+MENUITEM(Ctrl+Alt+F, Foreign control)
+MENUITEM(Ctrl+Alt+G, wxGauge)
+MENUITEM(Ctrl+Alt+H, wxBoxSizer (horizontal)
+MENUITEM(Ctrl+Alt+I, wxStaticLine (horizontal))
+MENUITEM(Ctrl+Alt+J, wxStaticLine (vertical))
+MENUITEM(Ctrl+Alt+K, wxStaticBox)
+MENUITEM(Ctrl+Alt+L, wxListBox)
+MENUITEM(Ctrl+Alt+M, wxTextCtrl (multi-line))
+MENUITEM(Ctrl+Alt+N, wxSpinButton)
+MENUITEM(Ctrl+Alt+O, wxRadioBox)
+MENUITEM(Ctrl+Alt+P, wxBitmapButton)
+MENUITEM(Ctrl+Alt+Q, wxStaticBitmap)
+MENUITEM(Ctrl+Alt+R, wxRadioButton)
+MENUITEM(Ctrl+Alt+S, wxSpinCtrl)
+MENUITEM(Ctrl+Alt+T, wxTextCtrl (single-line))
+MENUITEM(Ctrl+Alt+U, wxChoice)
+MENUITEM(Ctrl+Alt+V, wxBoxSizer (vertical)
+MENUITEM(Ctrl+Alt+Y, wxComboBox)
+MENUITEM(Ctrl+Alt+Z, wxPanel)
+MENUITEM(Ctrl+Alt+Space, Spacer)
+</TABLE>
+
+PAGE_END

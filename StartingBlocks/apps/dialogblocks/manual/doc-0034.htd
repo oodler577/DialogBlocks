@@ -1,0 +1,15 @@
+#include "pagestart.h"
+
+<img src="image0043.jpg"></A>
+
+<P>
+
+The main toolbar gives quick access to commonly-used commands.
+If you hold your mouse pointer over the toolbar buttons, a tooltip pops up with a short description
+of the button's function. You can choose to hide the toolbar altogether
+using the <B>View | Show Main Toolbar</B> menu command.<P>
+You can find out more about in the <A HREF="doc-0024.htm">main toolbar commands</A> topic.<P>
+
+
+
+PAGE_END

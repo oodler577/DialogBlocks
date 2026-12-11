@@ -1,0 +1,18 @@
+#include "pagestart.h"
+
+This dialog gives you the opportunity to select a compiler and standard configurations for your project. If you don't intend to compile projects or wxWidgets via DialogBlocks, you can skip this page.
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Compiler configurations, Shows a list of configurations for the current project.)
+MENUITEM(Add, Shows the Add Configuration dialog.)
+MENUITEM(Standard, Shows the Standard Configurations dialog\, allowing you to quick add standard configurations for a selected compiler.)
+MENUITEM(Delete, Deletes the selected configuration.)
+MENUITEM(Rename, Shows a dialog allowing you to rename the selected configuration.)
+MENUITEM(Import, Shows the <a href="doc-0245.htm">Import Configurations Dialog</a>\, prompting for a project and configurations to import from it into the current project.)
+MENUITEM(About, Shows a dialog describing the current configuration and the compiler associated with it. It shows information about build commands and paths.)
+</TABLE>
+<P>
+
+PAGE_END

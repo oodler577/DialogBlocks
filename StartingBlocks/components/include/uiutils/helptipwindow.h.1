@@ -1,0 +1,106 @@
+///////////////////////////////////////////////////////////////////////////////
+// Name:        htmltipwindow.h
+// Purpose:     A wxHTML tip window
+// Author:      Julian Smart
+// Modified by:
+// Created:     2008-05-29
+// RCS-ID:      $$
+// Copyright:   (c) 2008 Julian Smart
+// Licence:     wxWindows licence
+///////////////////////////////////////////////////////////////////////////////
+
+#ifndef _WX_HTMLTIPWINDOW_H_
+#define _WX_HTMLTIPWINDOW_H_
+
+// ----------------------------------------------------------------------------
+// headers
+// ----------------------------------------------------------------------------
+
+#include "wx/html/htmlwin.h"
+#include "wx/timer.h"
+
+#if wxUSE_POPUPWIN
+#include "wx/popupwin.h"
+#endif
+
+// ----------------------------------------------------------------------------
+// wxHtmlToolTip
+// ----------------------------------------------------------------------------
+
+/*!
+ * Floating 'tooltip' window
+ */
+
+#if wxUSE_POPUPWIN
+class wxHtmlToolTip: public wxPopupWindow
+#else
+class wxHtmlToolTip: public wxFrame
+#endif
+{
+    DECLARE_EVENT_TABLE()
+    DECLARE_CLASS(wxHtmlToolTip)
+public:
+    wxHtmlToolTip(wxWindow* window);
+    wxHtmlToolTip() { Init(); }
+    ~wxHtmlToolTip();
+
+    void Init();
+
+    bool CreateWindow();
+
+    virtual wxHtmlWindow* CreateHtmlWindow();
+
+    void OnCloseWindow(wxCloseEvent& event);
+
+    // Set the plain text or HTML
+    void SetTip(const wxString& tip);
+
+    // Use this to start showing the tip
+    void StartShowing();
+
+    // Hide tip
+    void HideTip();
+
+    // Move the tip to a suitable position relative to the object whose size
+    // is defined by rect
+    void MoveToGoodPosition(const wxRect& rect);
+
+    // Set width
+    void SetWidth(int width) { m_htmlWidth = width; }
+    int GetWidth() const { return m_htmlWidth; }
+
+    // Set margin between object and tip
+    void SetMargin(int margin) { m_margin = margin; }
+    int GetMargin() const { return m_margin; }
+
+    // Set show duration in milliseconds
+    void SetShowDuration(int duration) { m_showDuration = duration; }
+    int GetShowDuration() const { return m_showDuration; }
+
+    // Set auto-destroy
+    void SetAutoDestroy(bool autoDestroy) { m_autoDestroy = autoDestroy; }
+    bool GetAutoDestroy() const { return m_autoDestroy; }
+
+    // Set/get calling window
+    void SetCallingWindow(wxWindow* callingWindow) { m_callingWindow = callingWindow; }
+    wxWindow* GetCallingWindow() const { return m_callingWindow; }
+
+    // Set/get HTML window
+    void SetHtmlWindow(wxHtmlWindow* win) { m_htmlWindow = win; }
+    wxHtmlWindow* GetHtmlWindow() const { return m_htmlWindow; }
+
+    void OnTimeout(wxTimerEvent& event);
+    void OnChar(wxKeyEvent& event);
+
+    wxHtmlWindow*   m_htmlWindow;
+    wxWindow*       m_callingWindow;
+    int             m_htmlWidth;
+    int             m_margin;
+    wxTimer         m_timer;
+    int             m_showDuration;
+    bool            m_autoDestroy; // destroy on timeout
+};
+
+
+#endif
+  // _WX_HTMLTIPWINDOW_H_

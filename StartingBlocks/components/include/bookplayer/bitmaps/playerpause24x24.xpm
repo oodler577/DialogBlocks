@@ -1,0 +1,33 @@
+/* XPM */
+static char *playerpause24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 3 1",
+". c Black",
+"X c #08C608",
+"  c None",
+/* pixels */
+"                        ",
+"                        ",
+"                        ",
+"     .....   .....      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .XXX.   .XXX.      ",
+"     .....   .....      ",
+"                        ",
+"                        "
+};

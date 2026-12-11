@@ -1,0 +1,16 @@
+#include "pagestart.h"
+
+This section walks you through various aspects
+of DialogBlocks.<P>
+
+<A HREF="doc-0091.htm">What is DialogBlocks?</A><BR>
+<A HREF="doc-0092.htm">A look at the DialogBlocks sample project</A><BR>
+<A HREF="doc-0093.htm">Creating a DialogBlocks project</A><BR>
+<A HREF="doc-0094.htm">Creating a dialog</A><BR>
+<A HREF="doc-0139.htm">Editing element properties</A><BR>
+<A HREF="doc-0141.htm">Generating code</A><BR>
+<A HREF="doc-0142.htm">Dealing with images</A><BR>
+<A HREF="doc-0200.htm">Compiling your project</A><BR>
+<A HREF="doc-0164.htm">Where next?</A><BR>
+
+PAGE_END

@@ -1,0 +1,287 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UIScrollViewDelegate Protocol Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UIScrollViewDelegate Protocol Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UIScrollViewDelegate_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UIScrollViewDelegate_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIScrollViewDelegate_files/scriptaculous.js"></script><script type="text/javascript" src="UIScrollViewDelegate_files/builder.js"></script><script type="text/javascript" src="UIScrollViewDelegate_files/effects.js"></script><script type="text/javascript" src="UIScrollViewDelegate_files/dragdrop.js"></script><script type="text/javascript" src="UIScrollViewDelegate_files/controls.js"></script><script type="text/javascript" src="UIScrollViewDelegate_files/slider.js"></script><script type="text/javascript" src="UIScrollViewDelegate_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIScrollViewDelegate_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIScrollViewDelegate_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006923-CH3" title="UIScrollViewDelegate"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Windows &amp; Views</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/index.html" target="_top">UIScrollViewDelegate Protocol Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIScrollViewDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/intf/UIScrollViewDelegate" title="UIScrollViewDelegate"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-SW8" title="UIScrollViewDelegate"></a><h1>UIScrollViewDelegate Protocol Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UIScrollView.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PageControl/index.html#//apple_ref/doc/uid/DTS40007795" target="_top">PageControl</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">The methods declared by the <code>UIScrollViewDelegate</code> protocol allow the adopting delegate to respond to messages from the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/cl/UIScrollView" target="_top">UIScrollView</a></code>
+class and thus respond to, and in some affect, operations such as
+scrolling, zooming, deceleration of scrolled content, and scrolling
+animations.</p><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_2" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006923-CH3-SW9" title="Responding to Scrolling and Dragging"></a>
+		<h3 class="tasks">Responding to Scrolling and Dragging</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidScroll:">–&nbsp;scrollViewDidScroll:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIScrollViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate when the user scrolls the content view within the receiver. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewWillBeginDragging:">–&nbsp;scrollViewWillBeginDragging:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIScrollViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate when the scroll view is about to start scrolling the content. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndDragging:willDecelerate:">–&nbsp;scrollViewDidEndDragging:willDecelerate:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIScrollViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate when dragging ended in the scroll view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewShouldScrollToTop:">–&nbsp;scrollViewShouldScrollToTop:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIScrollViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate if the scroll view should scroll to the top of the content. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidScrollToTop:">–&nbsp;scrollViewDidScrollToTop:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIScrollViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate that the scroll view scrolled to the top of the content. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewWillBeginDecelerating:">–&nbsp;scrollViewWillBeginDecelerating:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIScrollViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate that the scroll view is starting to decelerate the scrolling movement. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndDecelerating:">–&nbsp;scrollViewDidEndDecelerating:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIScrollViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate that the scroll view has ended decelerating the scrolling movement. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006923-CH3-SW10" title="Managing Zooming"></a>
+		<h3 class="tasks">Managing Zooming</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/viewForZoomingInScrollView:">–&nbsp;viewForZoomingInScrollView:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIScrollViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate for the view to scale when zooming is about to occur in the scroll view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndZooming:withView:atScale:">–&nbsp;scrollViewDidEndZooming:withView:atScale:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIScrollViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate when zooming of the content in the scroll view completed. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006923-CH3-SW11" title="Responding to Scrolling Animations"></a>
+		<h3 class="tasks">Responding to Scrolling Animations</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndScrollingAnimation:">–&nbsp;scrollViewDidEndScrollingAnimation:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIScrollViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate when a scrolling animation in the scroll view concludes. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_3" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndDecelerating:" title="scrollViewDidEndDecelerating:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-SW5" title="scrollViewDidEndDecelerating:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_4"></a><h3 class="verytight">scrollViewDidEndDecelerating:</h3><p class="spaceabove">Tells the delegate that the scroll view has ended decelerating the scrolling movement. This method is optional.</p><p class="spaceabovemethod">- (void)scrollViewDidEndDecelerating:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollView" target="_top">UIScrollView</a> *)<em>scrollView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>scrollView</em></dt><dd><p>The scroll-view object that is decelerating the scrolling of the content view.</p></dd></dl><h5 class="tight">Discussion</h5><p>The scroll view calls this method when the scrolling movement comes to a halt. The <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/decelerating" target="_top">decelerating</a></code> property of <code>UIScrollView</code> controls deceleration.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewWillBeginDecelerating:">–&nbsp;scrollViewWillBeginDecelerating:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndDragging:willDecelerate:" title="scrollViewDidEndDragging:willDecelerate:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-SW2" title="scrollViewDidEndDragging:willDecelerate:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_5"></a><h3 class="verytight">scrollViewDidEndDragging:willDecelerate:</h3><p class="spaceabove">Tells the delegate when dragging ended in the scroll view. This method is optional.</p><p class="spaceabovemethod">- (void)scrollViewDidEndDragging:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollView" target="_top">UIScrollView</a> *)<em>scrollView</em> willDecelerate:(BOOL)<em>decelerate</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>scrollView</em></dt><dd><p>The scroll-view object that finished scrolling the content view.</p></dd><dt><em>decelerate</em></dt><dd><p><code>YES</code> if the scrolling movement will continue, but decelerate, after a touch-up gesture during a dragging operation. If the value is <code>NO</code>, scrolling stops immediately upon touch-up.</p></dd></dl><h5 class="tight">Discussion</h5><p>The scroll view sends this message when the user’s finger touches up after dragging content. The <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/decelerating" target="_top">decelerating</a></code> property of <code>UIScrollView</code> controls deceleration.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidScroll:">–&nbsp;scrollViewDidScroll:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewWillBeginDragging:">–&nbsp;scrollViewWillBeginDragging:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewWillBeginDecelerating:">–&nbsp;scrollViewWillBeginDecelerating:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndScrollingAnimation:" title="scrollViewDidEndScrollingAnimation:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-SW12" title="scrollViewDidEndScrollingAnimation:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_6"></a><h3 class="verytight">scrollViewDidEndScrollingAnimation:</h3><p class="spaceabove">Tells the delegate when a scrolling animation in the scroll view concludes. This method is optional.</p><p class="spaceabovemethod">- (void)scrollViewDidEndScrollingAnimation:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollView" target="_top">UIScrollView</a> *)<em>scrollView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>scrollView</em></dt><dd><p>The scroll-view object that is performing the scrolling animation.</p></dd></dl><h5 class="tight">Discussion</h5><p>The scroll view calls this method at the end of its implementations of the <code>UIScrollView</code> and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/setContentOffset:animated:" target="_top">setContentOffset:animated:</a></code> and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/scrollRectToVisible:animated:" target="_top">scrollRectToVisible:animated:</a></code> methods, but only if animations are requested.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndZooming:withView:atScale:" title="scrollViewDidEndZooming:withView:atScale:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-SW6" title="scrollViewDidEndZooming:withView:atScale:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_7"></a><h3 class="verytight">scrollViewDidEndZooming:withView:atScale:</h3><p class="spaceabove">Tells the delegate when zooming of the content in the scroll view completed. This method is optional.</p><p class="spaceabovemethod">- (void)scrollViewDidEndZooming:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollView" target="_top">UIScrollView</a> *)<em>scrollView</em> withView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *)<em>view</em> atScale:(float)<em>scale</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>scrollView</em></dt><dd><p>The scroll-view object displaying the content view.</p></dd><dt><em>view</em></dt><dd><p>The view object representing that part of the content view that needs to be scaled.</p></dd><dt><em>scale</em></dt><dd><p>The scale factor to use for scaling; this value must be between the limits established by the <code>UIScrollView</code> properties <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/maximumZoomScale" target="_top">maximumZoomScale</a></code> and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/minimumZoomScale" target="_top">minimumZoomScale</a></code>.</p></dd></dl><h5 class="tight">Discussion</h5><p>The scroll view also calls this method after any “bounce” animations.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/viewForZoomingInScrollView:">–&nbsp;scrollViewWillBeginZooming:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidScroll:" title="scrollViewDidScroll:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-SW3" title="scrollViewDidScroll:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_8"></a><h3 class="verytight">scrollViewDidScroll:</h3><p class="spaceabove">Tells the delegate when the user scrolls the content view within the receiver. This method is optional.</p><p class="spaceabovemethod">- (void)scrollViewDidScroll:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollView" target="_top">UIScrollView</a> *)<em>scrollView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>scrollView</em></dt><dd><p>The scroll-view object in which the scrolling occurred.</p></dd></dl><h5 class="tight">Discussion</h5><p>The delegate typically implements this method to obtain the change in content offset from <em>scrollView</em> and draw the affected portion of the content view. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewWillBeginDragging:">–&nbsp;scrollViewWillBeginDragging:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndDragging:willDecelerate:">–&nbsp;scrollViewDidEndDragging:willDecelerate:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidScrollToTop:" title="scrollViewDidScrollToTop:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-SW13" title="scrollViewDidScrollToTop:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_9"></a><h3 class="verytight">scrollViewDidScrollToTop:</h3><p class="spaceabove">Tells the delegate that the scroll view scrolled to the top of the content. This method is optional.</p><p class="spaceabovemethod">- (void)scrollViewDidScrollToTop:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollView" target="_top">UIScrollView</a> *)<em>scrollView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>scrollView</em></dt><dd><p>The scroll-view object that perform the scrolling operation.</p></dd></dl><h5 class="tight">Discussion</h5><p>The
+scroll view sends this message when it finishes scrolling to the top of
+the content. It might call it immediately if the top of the content is
+already shown. For the scroll-to-top gesture (a tap on the status bar)
+to be effective, the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/scrollsToTop" target="_top">scrollsToTop</a></code> property of the <code>UIScrollView</code> must be set to YES.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewShouldScrollToTop:">–&nbsp;scrollViewWillScrollToTop:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidScroll:">–&nbsp;scrollViewDidScroll:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewShouldScrollToTop:" title="scrollViewShouldScrollToTop:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-SW14" title="scrollViewShouldScrollToTop:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_10"></a><h3 class="verytight">scrollViewShouldScrollToTop:</h3><p class="spaceabove">Asks the delegate if the scroll view should scroll to the top of the content. This method is optional.</p><p class="spaceabovemethod">- (BOOL)scrollViewShouldScrollToTop:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollView" target="_top">UIScrollView</a> *)<em>scrollView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>scrollView</em></dt><dd><p>The scroll-view object requesting this information.</p></dd></dl><h5 class="tight">Return Value</h5><p><code>YES</code> to permit scrolling to the top of the content, <code>NO</code> to disallow it.</p><h5 class="tight">Discussion</h5><p>If the delegate doesn’t implement this method, <code>YES</code> is assumed. For the scroll-to-top gesture (a tap on the status bar) to be effective, the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/scrollsToTop" target="_top">scrollsToTop</a></code> property of the <code>UIScrollView</code> must be set to YES. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidScrollToTop:">–&nbsp;scrollViewDidScrollToTop:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidScroll:">–&nbsp;scrollViewDidScroll:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewWillBeginDecelerating:" title="scrollViewWillBeginDecelerating:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-SW4" title="scrollViewWillBeginDecelerating:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_11"></a><h3 class="verytight">scrollViewWillBeginDecelerating:</h3><p class="spaceabove">Tells the delegate that the scroll view is starting to decelerate the scrolling movement. This method is optional.</p><p class="spaceabovemethod">- (void)scrollViewWillBeginDecelerating:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollView" target="_top">UIScrollView</a> *)<em>scrollView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>scrollView</em></dt><dd><p>The scroll-view object that is decelerating the scrolling of the content view.</p></dd></dl><h5 class="tight">Discussion</h5><p>The
+scroll view calls this method as the user’s finger touches up as it is
+moving during a scrolling operation; the scroll view will continue to
+move a short distance afterwards. The <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/decelerating" target="_top">decelerating</a></code> property of <code>UIScrollView</code> controls deceleration.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndDecelerating:">–&nbsp;scrollViewDidEndDecelerating:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewWillBeginDragging:" title="scrollViewWillBeginDragging:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-SW1" title="scrollViewWillBeginDragging:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_12"></a><h3 class="verytight">scrollViewWillBeginDragging:</h3><p class="spaceabove">Tells the delegate when the scroll view is about to start scrolling the content. This method is optional.</p><p class="spaceabovemethod">- (void)scrollViewWillBeginDragging:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollView" target="_top">UIScrollView</a> *)<em>scrollView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>scrollView</em></dt><dd><p>The scroll-view object that is about to scroll the content view.</p></dd></dl><h5 class="tight">Discussion</h5><p>The delegate might not receive this message until dragging has occurred over a small distance.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidScroll:">–&nbsp;scrollViewDidScroll:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndDragging:willDecelerate:">–&nbsp;scrollViewDidEndDragging:willDecelerate:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/intfm/UIScrollViewDelegate/viewForZoomingInScrollView:" title="viewForZoomingInScrollView:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-SW7" title="viewForZoomingInScrollView:"></a><a name="//apple_ref/doc/uid/TP40006923-CH3-DontLinkElementID_13"></a><h3 class="verytight">viewForZoomingInScrollView:</h3><p class="spaceabove">Asks the delegate for the view to scale when zooming is about to occur in the scroll view. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *)viewForZoomingInScrollView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollView" target="_top">UIScrollView</a> *)<em>scrollView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>scrollView</em></dt><dd><p>The scroll-view object displaying the content view.</p></dd></dl><h5 class="tight">Return Value</h5><p>A <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/cl/UIView" target="_top">UIView</a></code> object that will be scaled as a result of the zooming gesture. Return <code>nil</code> if you don’t want zooming to occur.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndZooming:withView:atScale:">–&nbsp;scrollViewDidEndZooming:withView:atScale:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIScrollViewDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-07-06</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UIScrollViewDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UIScrollViewDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UIScrollViewDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UIScrollViewDelegate_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UIScrollViewDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UIScrollViewDelegate_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UIScrollViewDelegate_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

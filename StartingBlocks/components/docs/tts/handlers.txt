@@ -1,0 +1,46 @@
+How to write a new speech engine handler for wxTextToSpeech
+
+Take an existing implementation as a template, such as tts_espeak.h/cpp.
+wxTTSExternalCommandHandler (tts_process.h) is provided as a base class
+to make it easier to write handlers that invoke an external process.
+Otherwise, derive from wxTTSHandler.
+
+Here are some points to remember when implementing a handler:
+
+- Initialize all supported properties in the handler constructor, for
+  example:
+
+    SetProgramLocation(wxT("speak"));
+    SetVoice(wxT("en-rp"));
+    SetSpeed(170);      // Speed in words per minute, 80-390
+    SetVolume(100);     // 0-200
+    SetPitch(50);       // 0-99
+    SetVoiceVariant(wxT("None"));
+
+    // Initialize generic properties
+
+    SetProperty(wxTTS_PROP_INPUT_FORMAT, wxTTS_PROP_INPUT_FORMAT_TEXT);
+    SetProperty(wxTTS_PROP_NO_SUBSTITUTIONS, false);
+    SetProperty(wxTTS_PROP_SIMPLIFY_PUNCTUATION, false);
+    SetProperty(wxTTS_PROP_TEXT_ENCODING, wxString(wxT("utf-8")));
+    SetProperty(wxTTS_PROP_ENGINE_WEBSITE, wxString(wxT("http://espeak.sourceforge.net/download.html")));
+
+    // Initialize eSpeak properties
+
+    SetProperty(wxTTS_PROP_ESPEAK_8BIT_ENCODING, false);
+    SetProperty(wxTTS_PROP_ESPEAK_QUIET_OPERATION, false);
+    SetProperty(wxTTS_PROP_ESPEAK_NO_FINAL_PAUSE, false);
+
+- Implement these modes:
+
+    wxTTS_SPEAK_SYNC: synchronous operation - the Speak call blocks
+    wxTTS_SPEAK_SYNC_YIELD: the call blocks but events are processed
+    wxTTS_SPEAK_ASYNC: asynchronous operation - the Speak call returns
+      immediately
+
+    wxTTSExternalCommandHandler pretty much handles this itself, if
+    you use the Launch function from Speak or SpeakFile.
+
+- Implement wxTTS_PROP_INPUT_FORMAT and wxTTS_PROP_SIMPLIFY_PUNCTUATION,
+  and pronunciation substitution, via the wxTTSTranformer class, if necessary
+  writing a temporary file with the results of this transformation.

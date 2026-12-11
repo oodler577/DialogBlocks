@@ -1,0 +1,37 @@
+/* XPM */
+static char *warning16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 15 1",
+". c #6F6FDE",
+"X c #4242D6",
+"; c #A5A5EF",
+"= c #ADADEF",
+"  c None",
+"o c #0000C6",
+"- c #C6C6EF",
+"O c #1010C6",
+"+ c #D6D6F7",
+"# c #5656DA",
+"& c #2121CE",
+"% c #8484E7",
+"$ c #2929CE",
+"@ c #E7E7F7",
+"* c #8C8CE7",
+/* pixels */
+"                ",
+"                ",
+"    .XooOX+     ",
+"    ooooooO@    ",
+"    #+ @$oo%    ",
+"        %oo%    ",
+"       @&oo@    ",
+"     @*OoO=     ",
+"     -oo.@      ",
+"     -oo-       ",
+"     @--@       ",
+"     ;XX;       ",
+"     %oo%       ",
+"     @--@       ",
+"                ",
+"                "
+};

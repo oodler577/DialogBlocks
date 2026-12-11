@@ -1,0 +1,19 @@
+From xfig:
+
+    /* now set the clipping region for the subsequent drawing of the object */
+    if (obj->for_arrow || obj->back_arrow) {
+	/* install a temporary error handler to ignore any BadMatch error
+	   from the buggy R5 Xlib XSetRegion() */
+	XSetErrorHandler (tempXErrorHandler);
+	XSetRegion(tool_d, gccache[op], mainregion);
+	/* restore original error handler */
+	if (!appres.DEBUG)
+	    XSetErrorHandler(X_error_handler);
+	XDestroyRegion(mainregion);
+    }
+
+However, I don't see how it helps if asynchronous
+operation means the error won't be flagged until later.
+
+Maybe check the depth of the GC.
+

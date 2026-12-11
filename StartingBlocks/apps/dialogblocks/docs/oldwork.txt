@@ -1,0 +1,3656 @@
+
+- Look into this ASAP:
+
+    Upgrading our application to wxWidgets 2.9.5 from 2.8.12 and our application was crashing when
+    a wxSpinCtrl is created on Mac.  This happens because the spin control's Create() causes an
+    event to get sent and processed before the control's creation is finished.  This meant the
+    static command text event handler for the spin control we had would get called before the
+    member variable to refer to the spin control could be assigned.
+
+    I found this bug about the issue: http://trac.wxwidgets.org/ticket/13589
+
+    The event won't get sent if the text value is an empty string. Dialog Blocks generates a
+    constructor call that has _T("0") for this argument.  Changing the code generation to use
+    wxEmptyString for the initial value string argument and just relying on the the later int
+    argument to set the value handles this problem.
+
+    Example:
+
+    m_spnEndpointSize = new wxSpinCtrl( itemPanel1, ID_ENDPOINTSIZE, _T("0"), wxDefaultPosition,
+    wxDefaultSize, wxSP_ARROW_KEYS, 0, 100, 0 );
+
+    to:
+
+    m_spnEndpointSize = new wxSpinCtrl( itemPanel1, ID_ENDPOINTSIZE, wxEmptyString,
+    wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 0, 100, 0 );
+
+    I can work around it easily enough but it'd be a nice tweak in the future.
+
+    Regards, Brad Anderson 29-07-2013
+
+    JACS: check for version and use empty string. DONE. Also fixed in 2.9 SVN (post 2.9.5)
+
+- Unicode flag in ANSI mode. lsoltero@globalmarinenet.com 2013-08-07
+
+Hello Julian,
+
+Its been a while since we last corresponded.  I would like to report a small issue with dialogblocks 5.03.0 when compiling ANSI code (i.e. NON-Unicode) on windows with VC++ 6 -> 11.
+
+Dialogblocks correctly compiles the wxWidgets library with /DwxUSE_UNICODE=0.  However, it never puts this flag in the VC project.  So... when you compile your code you get all kinds of UNICODE errors since the default in setup.h is to set this flag to 1 if its not defined.  Adding the flag to "Processor Flags" in the dialogblocks config fixes the issue.
+
+This issue will be resolved in 3.0 when ANSI mode is no longer supported.  In the mean time you might keep this in mind.
+
+Take care.
+
+--luis
+
+  JACS: I think this is now fixed
+
+- Complaint about Undo after save always being cleared despite option not to.
+  Referring to text editing.
+
+  void wbDialogEditorCodeWindow::SetText(const wxString& text)
+
+  Should check contents and if same, don't set again, but clear if parameter true.
+  FIXED
+
+- Bug: on Mac in a drop-down control in DialogBlocks, need at least two characters before it registers something
+  has changed. E.g. Id name, Platform. If you type a letter, delete, type letter again, then it works.
+
+  Check wbPropertyEditor::OnIdle in wbpropeditor.cpp and also wxPGTextCtrlEditor::OnTextCtrlEvent in
+  propgrid/editors.cpp.
+
+  FIXED by always sending an event in DoSetValue in src/carbon/textctrl.cpp even if the value
+  was identical, otherwise the event-disabling in combobox will have a left-over event to disable
+  and the first keypress will be ignored as far as updating the modified state is concerned.
+
+- When a dialog is moved, the wxDIALOG_MODAL property loses its max/min info so this gets generated.
+  Why does it lose the info?
+  Must hardwire it so if no min/max info, then doesn't get generated, for backward compatibility.
+  DONE
+
+- Consider using standard button sizer within DB dialogs (request).
+  DONE
+
+- Add wxRESERVE_SPACE_EVEN_IF_HIDDEN.
+  DONE
+
+- Report of program being run after stopping the compile. Need to flush the queue of actions?
+  DONE flushing, hopefully that will do it.
+
+- Custom controls don't work on wxAuiToolBar, or wxToolBar. At least for code generation.
+  FIXED
+
+- Really need to set the left column size individually for each page, since
+  otherwise it's a waste of space.
+  DONE
+
+  REOPENED - not working properly, OK for initial dialog and then for a control the splitter is not updated.
+  FIXED - ignore once-time-only variable
+
+- Verified that wxDIALOG_MODAL disappears if you set version in Settings to 2.8 from earlier version.
+
+- Need to add --beta flag so we don't get the situation where we no longer have a matching binary.
+  DONE
+
+- Why doesn't static runtime option generate /MTd? See message from Chad Nelson/Ian Ian Simpson.
+
+Output:
+
+  If I first use DB and then edit in VC10 and make Configuration|C/C++|Code Generation|Runtime Library:
+    /MT and /MTd, there are lines like this in the .vcxproj file:
+
+  <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+
+  They come at the end of the blocks <C1Compile>.....</C1Compile> for debug and release.
+  
+  DONE
+
+- I have a wxComboBox that I have set to hidden, and every time I open the dialog again
+  in DialogBlocks (like switch away and back) the hidden flag is unchecked.
+
+  DB 4.42, both Linux Mint 11 and Fedora 15 same behaviour.
+
+  FIXED
+
+- Double-pasting reported on Linux in property grid.
+  FIXED
+
+- Add "Extra dependencies" property.
+
+  Space-separated. Will this work in projects? No, that probably happens automatically.
+  Restrict to makefiles.
+
+  DONE
+
+- That works.  Thanks!
+
+There's one problem with forward declarations.  I have a member variable:
+
+    Apago::wxControlWithItemsAndType<wxChoice, Apago::wxViewer::AlphaHandling>* m_choImageBackground;
+
+...which results in this at the top of the header:
+
+namespace Apago::wxControlWithItemsAndType<wxChoice, Apago::wxViewer { class AlphaHandling>; }
+
+I just delete them whenever I make changes to the DialogBlocks project, but I thought I would tell you about
+it while I was thinking about it.  :-)
+
+Thanks,
+
+Phillip
+
+JACS: original class was:
+
+  Apago::wxControlWithItemsAndType<wxChoice, Apago::wxViewer::AlphaHandling>
+
+  FIXED, probably, by ignoring this kind of complexity
+
+- Request - custom number of icons per custom control tab. 20 is too few.
+  DONE
+  
+- List variables in alphebetic order.
+  DONE
+
+- Help is not appearing in separate window. For some reason was compiled out on Windows.
+  FIXED
+
+- Raanan Barzel: DB 4.40, which I just installed on Vista, displays its help pages as HTML code
+  instead of formatted text. The same goes for 4.39. Is there a seting which needs to be set?
+
+  Can't reproduce on Win7 and WinXP.
+  Seems to be a bad Windows configuraton setting for HTML.
+
+- Update DB with 2.8.12 when it is released.
+  DOWNLOAD HTB manual before 4.40 release. COPY to all machines.
+  CHECK TDM-GCC install. Where is msys placed?
+
+- When compiling for Mac, if the version is 2.9 then warn if we currently have the wxMac toolkit set.
+  DONE (in wbConfigDataTemplateGCC::CheckBeforeBuild).
+
+- check for "ranlib" and "has no symbols" and recognise as a warning, not error. Happens when compiling wxWidgets 2.9.
+  DONE
+
+- Need to support creating controls as children of wxStaticBox. What would this take?
+  Probably very little, just an option to generate code differently. Or maybe take cue from
+  wxWidgets version (2.9+).
+
+  Somewhere we need to say, if a control is an ancestor of a wxStaticBoxSizer, it needs
+  to use the static box as the parent. Probably in wbProxy::FindPanelAncestorProxy.
+
+  See also wbProxy::FindSuitableAncestorWindowVariable(),
+  wbWindowProxy::GenerateCPPNewWindow
+
+  May need to do similar test to that used for wbCollapsiblePaneProxy.
+  Search for FindPanelAncestorProxy in wbwindowproxy.cpp.
+
+  DONE
+
+- Have compiler version as an %AUTO% setting (or explicit version). Have a global compiler version value
+  that uses setup value.
+  DONE
+
+- Dave: I've found a minor bug... If you remove/change the base for Get/Set functions in Variables, DB does not register it as a change that needs to be addressed
+  (or write it to the PJD at all, apparently)
+  FIXED
+
+- Apparently Unicode mode is always Unicode in both e.g. GCC Debug and GCC Debug Unicode.
+  FIXED
+
+- Use correct locations for samples:
+
+The recommended (since Vista: enforced) location for this stuff is
+either common documents (for all users) or documents for a single user.
+You can query for both of them using SHGetKnownFolderPath(...). See
+http://msdn.microsoft.com/en-us/library/bb762188%28VS.85%29.aspx
+
+In InnoSetup (which you apparently use for DB's win dist), those are
+builtin constants named {userdocs} and {commondocs}. See
+http://www.jrsoftware.org/ishelp/topic_consts.htm
+
+Cheers
+Fritz
+
+  DONE
+
+- Static bitmap changed in size when using dialog units, so distorting the
+  image. Reverts -1, -1 when opening file.
+  FIXED
+
+- Implement wxMediaCtrl where not available, i.e. as dummy window.
+  DONE
+
+- Hello,
+
+  since a while (I don't remember exactly, but I think since around version 4.33), DialogBlocks is showing a warning message dialog when I generate the Makefiles on Mac OS X. Here's one such message:
+
+  Environment variables expansion failed: missing ')' at position 48 in '/projects/svn/hilti/GUI/tools/cmdzipper/$(shell ../../extern/wxWidgets/build-release/wx-config --inplace --cxxflags)/memory'
+
+  Because we now generate the Makefiles from command line, this has become a problem for us: because the message has to be confirmed manually, it's not possible at the moment to use DialogBlocks in an automated build process. It seems that DialogBlock tries to expand a variable in a place where it shouldn't do that. Any help would be appreciated ;)
+
+  Kind Regards
+  ProgTec GmbH
+  Markus Ribi
+
+  FIXED
+
+- Clarify prompt for WXWIN if user is going to be using wx-config instead of source.
+  DONE
+
+- For console apps, the warning 'No main window is selected in your application object.'
+  when pressing F8 for these kind of applications is still present.
+  FIXED
+
+- Fix bug when changing border style for panel child of wxAuiNotebook.
+  The wxPropertyGrid m_selected member is garbage, so a property was
+  destroyed without resetting the selection.
+
+  Problem is that we're clearing the editor from inside DoSelectProperty
+  and this has a recursion check. How can we fix this?
+
+  We're calling ClearEditor because the page was deleted and the selection
+  changed, causing the editor to be repopulated.
+
+  FIXED by responding to a property change in idle time.  
+
+- Add Subpage boolean option to wxTreebook pages, to add as subpage of last
+  top-level page. Or, more generally, a level number so we could
+  get an arbitrary hierarchy using wxTreebook::InsertSubPage.
+  Aha - XRC treebook implementation can specify levels.
+
+  http://docs.wxwidgets.org/trunk/overview_xrcformat.html#xrc_wxtreebook
+
+  Algorithm in xh_treebk.cpp:
+
+  Say we have
+
+  0
+  |-- 1
+      |--- 2
+      |--- 3
+
+
+  1) Depth = 0
+     m_treeContext.Count() == 0
+     Adds Page (0) at Level 0
+     m_treeContext = [0]
+
+  2) Depth = 1
+     m_treeContext.Count() == 1
+     Adds Page (1) at Level 1
+     m_treeContext = [0, 1]
+
+  3) Depth = 2
+     m_treeContext.Count() == 2
+     Adds Page (2) at Level 2
+     m_treeContext = [0, 1, 2]
+
+  4) Depth = 2
+     m_treeContext.Count() ==3
+     *** m_treeContext.RemoveAt(2, 1 ) -> m_treeContext = [0, 1]
+     Adds Page (3) at Level 2
+     m_treeContext = [0, 1, 3]
+
+
+  So m_treeContext is an array of the last page index for each depth.
+  That's why it's always the length of the current depth.
+     
+  DONE
+
+- One more small issue with wxAppConsole development with DialogBlocks.
+
+I normally use OnRun method as the entry point (what used to be main
+in other console applications).
+But for every application I create, I have to add it by hand.
+If OnRun is the usual entry point for a wxAppConsole application, it
+would be nice to have it generated by DialogBlocks.
+Something like this:
+
+int TheClass::OnRun()
+{
+    // add your code here and change the return value if necessary.
+    return 0;
+}
+
+and the corresponding declaration in the header file.
+
+kind regards
+
+Domingo Becker
+
+   DONE
+
+
+- "Quick question. Would you add wxITEM_DROPDOWN and string setting for the
+   corresponding menu of the buttons on the wxToolBar??" - Eduardo J. Andres
+   DONE
+
+- Consider changing compiler version (for %AUTO% when minimal version is set to 10.4.
+  DONE
+
+- On Mac, get lines wrongly detected as errors:
+
+*** rm: conftest.dSYM is a directory
+/Users/ju...../gauge.cpp: instantiated from here
+/Users/........toplevel.cpp: At global scope:
+
+  DONE
+
+- Test DB compiling wxMac/wxOSX on 10.6.
+  DONE
+
+- Bug in property editor when expanding window - scrollbars allow whitespace
+  above first item, if scrollbar position is not at top.
+
+  It seems that when resizing, it's not taking into account the scrollbar
+  position when refreshing.
+
+  FIXED (by reverting my change to set canvas to 0,0 when resizing).
+
+- Another bug in propgrid, if in non-tabbed mode, grid doesn't show until
+  resized.
+
+  FIXED by using Freeze/Thaw.
+
+- User reports no icon after installing RPM in Red Hat Enterprise Linux 5.4.
+  FIXED (supply 22x22 icon)
+
+- Use e.g. wx-config --libs std,richtext,html to add further libraries instead of
+  adding explicitly. Also add component options for Ribbon, AUI, etc.
+
+  2.8: libs are richtext, aui, xrc, html, adv, core, xml, net, base
+  2.9: above + ribbon, stc, propgrid, media, qa
+
+  Added html, xrc, aui (2.8+), stc (2.9+), ribbon (2.9.1+), propgrid (2.9+)
+
+  Or, use all to use all compiled libs, but only in 2.9.
+
+  Consider making it a tabbed property grid (may have to add to simple property grid
+  class). Divide into pages:
+  
+  Basic
+  Components
+  Details
+
+  Use same colouring as dialog editor grid.
+
+  Or - use non-tabbed categories, and divide into more categories:
+
+  Basic
+  Components
+  Locations
+  Commands
+  Flags
+  Customization - e.g. CFG, Suppress source rules, Enable makefile generation
+  Project - name, arguments etc.
+  Mac
+
+  Or,
+
+  Basic
+  Components
+  Locations
+  Compiler
+  Linker
+  Mac
+
+  Or similar.
+
+  Move wxWidgets version to Basic.
+
+  Should probably add Resource compiler command.
+
+  DONE
+
+- Add wxBORDER_THEME!!
+  DONE
+
+- Define events for wxHtmlWindow.
+  DONE
+
+- Problem introduced with new wxPropertyGrid: the current property tab doesn't stay the same when changing elements.
+  DONE
+
+- For 2.9 and above, must use the -O2 optimization for MinGW builds, or we get an ambiguity compile error.
+  DONE
+
+- Have some way of editing default 400x300 window size, at least for standard palette set.
+  DONE
+
+- wxNotebook with image list and separate panels needs imaglist.h include
+  for pages.
+  DONE
+
+- Consider request to add option in DB to reassociate .pjd extension on Windows.
+  DONE
+
+- Look into suggestions.txt: "Any text related element that has a color associated with it should have the option of changing that color."
+  Basically need to allow customisation for (a) selection colour and (b) brace match colour.
+
+  DONE
+
+- Add option to make event handlers virtual, for next release. For Matthew Christie.
+  DONE
+
+- Request to test for Makefile, not for config.log, in case configure failed to work properly.
+  See suggestions.txt for details.
+
+  DONE
+
+- Investigate working MinGW install for bundle.
+  DONE (seems fine now)
+
+- Need to check for conflict if wxMINIMIZE and wxMAXIMIZE are both specified in frame.
+  DONE
+
+- When using a wxWizard-derived class, I checked the wxWIZARD_EX_HELPBUTTON style, so it added the following line to my Create() function:
+    SetExtraStyle(wxWIZARD_EX_HELPBUTTON);
+The problem is that that cleared the wxWS_EX_BLOCK_EVENTS extra style, which resulted in some very odd behavior.  Since I have some controls with the same ID's as toolbar buttons and menu items from the parent frame, they were using the parent frame's update UI event handlers.
+Some of my controls got disabled and some got their text changed.  :-)  Took me a minute to figure out what was going on -- fortunately, I recognized the text for one of the menu items.
+Anyway, I think it should probably be:  "SetExtraStyle(GetExtraStyle() | wxWIZARD_EX_HELPBUTTON);"  There may be other bugs of this type...
+Phillip
+  DONE by adding wxWS_EX_BLOCK_EVENTS to wxWizard - it was commented out, I'm not sure why.
+
+
+- if you add xpm file to the project, the resulting code is wrong.
+indeed it add 'const' before the name.
+it is not occurred if  you add 'bmp' and let DB to convert it XPM.
+
+if you try to delete these 'const', after save it regenerate!
+so you should delete @ from the block and it is not good ...
+
+FIXED (extra const in XPM, now taken into account)
+
+- Add --with-libiconv-prefix, Media control options, rich text(?),
+  threads(?), disable-no_rtti(?). For some reason we get errors if we _don't_ enable universal binary.
+
+  DONE --with-libiconv-prefix, rich text, media control.
+
+- Further on hidden objects: when a wxStaticBoxSizer is marked hidden in DB it disappears with the
+  objects it contains when F5 is pressed, and the undelying window is adjusted to the remaining objects, producing a correct view.
+
+  This is not what happens in the compiled application, where:
+
+  1. contained objects must be hidden individually
+
+  2. the size of the undelying window (wxDialog) is not adjusted. Elements are simply moved
+  up to use the space freed by Hide(), and a big space is left between the last element and the bottom of the window.
+
+  It looks like when compiled, the sizer is overtaken by the static box, which does not allow Fit() to operate correctly.
+
+  Regards,
+
+  Raanan
+
+  JACS: could set the hidden flag to all static box children when a sizer's hidden flag is set.
+  If we do this immediately in the UI, then the generated code should just work.
+
+  DONE, but we should add the Hidden property to all sizers.
+
+- Need to modify project when selecting a different configuration.
+  Apparently doesn't get saved currently.
+
+  DS: In order to actually get a change that is registered in DB such that
+  it generates a rewrite of the .pjd, you have to do the switch from
+  Build > Configurations... > Compiler Configurations. It would seem to
+  me that changing from, say, MinGW Debug to GCC Debug should necessitate
+  a regeneration of the .pjd in that case, but also in the case where
+  you make the change in the toolbar dropdown. Both, in effect, are saying
+  you want the compiler configuration changed, but you only get the change
+  through the property sheets!:-o
+
+  DONE
+
+- Upgrade to 2.8.10 and implement AUI toolbar.
+
+  DONE
+
+- Change x86_64 to amd64 in DB and HelpBlocks.
+  DONE
+
+- Check Mac installation on external drive problem on WC affecting DB.
+  Check FindDistributionsInFolderDB - add another for Content/...
+  
+  DONE I think, but test
+
+- Hajo - paint event handler generation for non-independent classes:
+
+  But in the actual OnPaint method the generated code reads
+
+    wxPaintDC dc(this);
+  which is wrong, if the OnPaint method is connected to a different object.
+
+  I replaced it with
+    wxPaintDC dc(wxDynamicCast(event.GetEventObject(), wxWindow));
+
+  JACS: Note that we need to somehow change this in the default generated
+  code too.
+
+  DONE
+
+- wxEffects is deprecated in 2.9 so use full code in texture painting.
+
+  DONE
+
+- If using XRC, calls AddTranslatableSymbolsRecursively) but this ends up with duplicated symbols for
+  independent classes.
+  FIXED
+
+- Add CFG for GCC, and add its value to the build directory.
+  DONE
+
+- What's the purpose of all those "created" tags in the PJD file:
+
+       <string name="created">"13/4/2005"</string>
+
+They seem to change whenever I save the file, which then gets checked into CVS
+as a lot of changes. I just find them annoying, and would prefer to see only
+channges I have made being committed. But I assume they serve some internal function for DB and have to behave the way they do.
+
+Mike
+
+  FIXED - no longer set or save this.
+
+- Hi.
+This is a small bug report for DialogBlocks v4.28
+
+1. Centre wxFrame in XRC seems not working
+
+When importing an XRC, it shouldn't (in my opinion):
+
+  DONE
+
+2.1. Fail to recognize wxFilePickerCtrl
+  DONE
+
+2.2. Change wxStatusBar.IdName to ID_STATUSBAR (forgets to load it properly?)
+  DONE
+
+2.3. Sets all dialogs (frames, panels) to "fit to content"
+  Partially done by switching off fit to content if there's no top level sizer,
+  but can't easily tell whether it should fit to content.
+  Actually, should not write window size if we're fitting to content,
+  and use default size to indicate fit to content.
+  DONE
+
+2.4. Create spare buttons in wxStdDialogButtonSizer
+  DONE
+
+- Hi Julian,
+
+Just thought of giving you this info in case you want to fix that in your
+app on Mac OS X (nothing major).
+
+1. I noticed that the "About..." has the "..." which is not used on Mac OS
+X for About.
+
+Generally used: "About AppName"
+
+2. Your Info.plist assigns the code for the app as: PJDA but in your
+PkgInfo you seem to be using the ID frim your HelpBlocks app: APPLWXHA
+
+br, Tim (hamel)
+
+  FIXED
+
+- in DB 4.28, registration now has a problem with accented characters,
+  after I thought I fixed it... maybe #ifdef the fix for Linux/Mac.
+
+  FIXED
+
+- On Mac, check for updates doesn't work although valid .inf files seem to be present.
+
+  FIXED
+
+- Need "Extra compile flags" which is passed directly to compiler.
+
+  DO for next release if possible.
+
+  DONE
+
+- Currently can't compile C files with MinGW because DB uses g++. Should use gcc,
+  with CC variable. Presumably for regular gcc makefile too. VC++ probably OK.
+  DONE
+
+  Also add "C command" to configurations.
+  DONE
+
+- *** Related to above: must eliminate duplicate object files, e.g. if app_resources.cpp is
+  added as a source.
+  DONE
+
+- Add a note about Post-build Command etc. not being available on VC++ 6 and makefiles.
+  DONE
+
+- Add PostBuild cmd to VC++ 6 thusly: Sorry, I am not familiar with the syntax in details, so far I was not
+interested in writing MS VC project files. But it seems, all what
+you need is just to add the following section:
+
+# Begin Special Build Tool
+SOURCE="$(InputPath)"
+PostBuild_Desc=Custom step
+PostBuild_Cmds=copy c:\a.txt  d:\a.txt  copy d:\a.txt c:\a1.txt
+# End Special Build Tool
+
+"PostBuild_Desc" will be shown in the property settings, all commands
+should be listed in the line "PostBuild_Cmds".
+
+  DONE
+
+- BUG: if copy item and paste with name change, does a function name change. Need to suppress this.
+  FIXED
+
+- kumaran@totalphase.com: When the XRC is generated, the 'name' attribute on objects is not populated with
+  the value given for 'Name' in the property sheet.  In all cases, the 'name' attribute
+  is populated only with the 'Id name' value.  This is problematic because when cutting
+  and pasting elements, the ID changes.  It is hard to use Paste Preserving Identifiers
+  when trying to move an element between parent and child.
+
+  JACS - presumably we should just improve identifier generation. Copy and paste should
+  preserve identifiers UNLESS there is an identifier clash.
+- Add project name to title, and also make DialogBlocks show up at the end.
+  DONE
+
+- *** PRIORITY ***
+
+  No-tab property editor mode is broken since "Class" is used twice.
+  Rename "Class" category as e.g. "Class and Files"
+  DONE
+
+- Brian Palmer - I also wanted to ask you for a feature in DialogBlocks -- I would like a global control id
+  header file maintained by DialogBlocks. What I'm seeing is if I create a dialog and use
+  the control id name ID_TEXT_CONTROL (for example) and then create a totally different
+  dialog, but use the same control id name, chances are that it gets assigned a different
+  numeric value. If I then include both of the dialogs in one .cpp file I get a #define
+  'name' has be redefined warning.
+  REJECTED
+
+- User complains that espec on Mac, dragging in tree doesn't do what's expected espec. when a line appears under an item
+  but DB drops before.
+  DONE
+
+- Consider configuration option to suppress .o rule generation so custom rules can be inserted by user.
+  DONE
+
+- DialogBlocks on Eee PC:
+
+ 	* Edit Title should show dialog if the title isn't shown.
+
+ 	* Add Function dialog needs to scroll.
+
+ 	* remove ? buttons from dialogs?
+
+ 	* why doesn't F1 help work in dialogs, e.g. New Dialog dialog, New Project wizard?
+
+ 	* Consider making top-level AUI tabs small also.
+
+ 	* custom controls dialog in settings doesn't scroll - misses out buttons
+	  DONE (removed Fit from page ctor)
+
+ 	* configurations settings grid should have bigger default height - goes too small
+	  DONE
+
+ 	* global defaults - omit some of the text on small displays
+	  DONE (text compressed a bit)
+
+ 	* resources page - move "packages" on to next line to avoid horiz scrollbar
+	  DONE
+
+ 	* in setup wizard, bitmp overlaps static line. Use new wxScrollingWizard class.
+	  DONE
+
+ 	* Import Images is broken - listbox is too big and dialog doesn't fit. Also Link to existing file dropdown is too narrow.
+	  DONE (mostly - check, espec. link choice control)
+
+ 	* Border should be sunken not simple in Customise Toolbars dialog.
+	  DONE
+
+ 	* Elements panel is messed up. Needs to scroll. Also, set small variant size so e.g. tabs are smaller.
+	  DONE
+
+- Carsten Thun - fonts not being correctly imported from XRC. DB misinterprets fontspec; it should
+  be within the font object and not parallel to it.
+  DONE
+
+- Add these to Mac makefile generation:
+
+  MACOS_DEPLOYMENT_TARGET=10.3
+
+  --with-macosx-version-min=10.3
+
+  since if you use universal binaries, you almost certainly want it to work on 10.3.
+  Also, add "OS deployment version" to configurations so we can set this.
+  Also, add "SDK" to pass to -isysroot, e.g.
+  GCCFLAGS: -isysroot /Developer/SDKs/MacOSX10.4u.sdk (for GCCFLAGS)
+  Linker flags: -syslibroot,${SDK}
+
+  Invoke configure with --with-macosx-sdk=...
+
+  To set the deployment target in a makefile, use another makefile variable of the form:
+
+  ENVP= MACOSX_DEPLOYMENT_TARGET=10.3
+
+  The value you specify for MACOSX_DEPLOYMENT_TARGET determines the minimum target system for your software. In the preceding example, the target system is 10.3 . To use this variable in your makefile, include it in front of your compile and link commands. For example, a simple C program might use the following build commands:
+
+  testapp: main.o
+
+      ${ENVP} ${CC} ${LDFLAGS} -o testapp main.o
+
+  main.o:
+
+      ${ENVP} ${CC} ${CFLAGS} -c main.c -o main.o
+
+  See: http://developer.apple.com/documentation/DeveloperTools/Conceptual/cross_development/Using/chapter_3_section_2.html
+
+  DONE
+
+- variable types change when you delete variables.
+  DONE
+
+- *** scrollbars disappear when window resized small. In fact whole editor space
+  doesn't resize small.
+  DONE
+
+- Consider using a scrolling window for preview.
+  DONE
+
+- Need border around Elements tree control on wxGTK. Also Defaults under Elements.
+  Using internal grey border doesn't really give enough border on wxGTK.
+  So maybe use normal border on non-Windows.
+  DONE
+
+- Ralph Pass - when adding source files, have filter for both .h and .cpp.
+  DONE
+
+- Hajo and others - optionally, if Name is empty, have C++ generation use Id name for name instead.
+  Per-project option.
+  DONE
+
+- Crash on Vista when making a frame an AUI manager, then previewing, then switching AUI manager off.
+  FIXED by adding a few tests but not sure why it works.
+
+- On Mac, when pressing a checkbox, e.g. to change a style, and the property grid is scrolled, the value is shown
+  below the control.
+  FIXED by replacing client dc drawing with refresh.
+
+- Need to eliminate checks from list box in new project dialog. Allow it to use a wxListBox.
+  DONE
+
+- Have command line option to suppress read-only file prompt when generating XRC
+  DONE
+
+- Request - add Comment field to variables and append to declaration, e.g. wxString m_thing; // this is a thing
+  DONE
+
+- Make folder and file fields separately in DB New Project wizard.
+  DONE
+
+- Fix wxAuiNotebook bad recursive refresh when recreate a tab (e.g. changing style or background colour).
+  DONE
+
+- Seem to be duplicating wxAuiManager m_auiManager code, and also generating it
+  unnecessarily if not AUI.
+  DONE
+
+- Replace separators in helpfile filename
+  DONE
+
+- Michael Ost would like centred/tiled/stretched options for texture. Could use yet another keyword after bitmap, e.g. bitmap.png,stretch
+  DONE (apart from stretch)
+
+- Add alias to image name, e.g. thing.png$myalias and pass myalias to GetBitmap/IconResource instead of filename.
+  DONE
+
+- Bug: I changed the class name of a wxTextCtrl to wxTextCtrlDim w/out 'External implementation' set in order to create a new
+derived class (a very nice feature.)  This created:
+
+    void wxTextCtrlDim::CreateControls()
+    {
+    ////@begin wxTextCtrlDim content construction
+        this->SetHelpText(_("Frame Builder ..."));
+        if (ShowToolTips())
+            this->SetToolTip(_("Frame Builder ..."));
+    ////@end wxTextCtrlDim content construction
+    }
+
+This doe not compile as ShowToolTips is not defined in this context.
+  DONE
+
+
+FIXED
+=====
+
+- For Photon Design: Make the check for wxWidgets version optional as it can get the location wrong if you have
+  headers in a non-standard place.
+  OLD Oops, this already existed in General Settings: "Prompt to build framework"
+
+- Implement 'platform' XRC attribute
+  DONE
+
+- Implement member variables for sizers
+  DONE (except for wxStaticBoxSizer: NOW DONE)
+
+- Remove files from the to-delete-list that
+  have been explicitly re-added. DONE
+
+- Adding static control gives wrong ID
+  FIXED
+
+- Don't overwrite a read-only file.
+
+  DONE
+
+- Allow creation of other event handlers,
+  and allow the user to choose a name for them.
+  NEW TAB or add to member variable window.
+
+  UI:
+
+  wxCheckListBox of available event handlers for the
+  selected window. Checked ones will be generated.
+
+  Description window.
+
+  Function name. If selected for the first time,
+  the name will be generated.
+
+  Implementation:
+
+  Each proxy class has a function to enumerate
+  all event types for this window:
+
+  - event type, e.g. wxEVT_COMMAND_BUTTON_CLICKED 
+  - default prefix, e.g. OnSelect...
+  - string for event table, e.g.
+    EVT_BUTTON(%ID%, %FUNCTION%)
+  - event class, e.g. wxCommandEvent
+  - default body for this function
+
+  DONE
+
+- Allow user code to be inserted in front of:
+
+                            GetSizer()->Fit(this);
+                            GetSizer()->SetSizeHints(this);
+                            Centre();
+  DONE 
+
+- Misc from Luc Lemaire:
+ 		- artprov.xrc : the icon is lost ;
+		FIXED
+		- controls.xrc : the wxSUNKEN_BORDER attribute is applied wrongly to the
+wxNoteBook ; FIXED
+		- derivdlg.xrc : the wxTE_MULTILINE attribute is applied to both. FIXED
+wxTextCtrl. It should be applied only to the first one ;
+		- resource.xrc : when I choose to import "dlg2", "dlg1" is still loaded ;
+		  FIXED
+
+- Implement bitmap/icon import in XRC import.
+  DONE
+
+- Remove New Document from menu.
+  DONE
+
+- Closing independent doc frame on Linux --> crash
+  DONE
+
+- Extend member variables to XRC. Need to
+  add code to assign result of FindWindow to
+  variable.
+  DONE
+
+- Redesign regeneration dialog
+  DONE
+  
+- Insert class declarations if missing, or warn user
+  to regenerate fully. Better to insert them of course,
+  otherwise you can't easily add new wizard pages.
+  DONE
+
+- Document code blocks so can be added by hand
+  DONE
+
+- in wbDialogView::Deactivate, prompt user to
+  save text if anything is modified in the
+  .h or .cpp windows. Only then should it regenerate
+  the file if necessary.
+  DONE
+
+- "Also, I've had a couple instances of DialogBlocks crashing on me this
+morning.  One was when I was trying to make a copy of a dialog by
+copying and pasting it in the main tree control, and the other was when
+I tried to do a "Element->Test XRC Dialog" on a dialog that didn't have
+any sizers in it."
+DONE
+
+- Separate C++ and XRC code generation settings
+  pages. Move filename properties to this dialog,
+  so some settings will be per-dialog.
+  DONE
+
+  - "I inserted a wxListCtrl into a dialog and when I tried to compile the
+source code, I got a whole bunch of errors.  When I looked, I discovered
+that DialogBlocks had neglected to #include <wx/listctrl.h> in the
+source code.  I put it in manually, and everything worked fine."
+
+We can have a global string array of "wx/xxxx.h" strings, and
+add one every time we generate a particular kind of window.
+Add these inside a special section.
+DONE
+
+- Allow specification of a base ID number too, in code
+  generation dialog, maybe with 're-assign' button when
+  have changed the value. This is PER DIALOG.
+  Different name -> different id
+  DONE
+
+- Consider generating member variables for
+  items. Could have optional "Member variable"
+  property. In fact, then we don't need to
+  have a setting for this, we just need to
+  check whether it's empty or not. What about
+  XRC? Could initialise variables after loading,
+  assuming names are unique.
+  DONE
+
+- Adding validators: either have a property for validator,
+property for variable, or have a prop. for validator
+and a separate tab for variables:
+  DONE
+
+- Finally a usability feature. An existing nice touch with the designer is
+that clicking on the tab panel in the dialog tree will select that tab
+within the dialog preview pane. However selecting an element within a tab
+panel doesn't switch the displayed tab of a notebook in the preview to be
+the one where the element belongs if that's not the one being shown
+currently. Switching when clicking on any element of the notebook pane
+would be cool. (Nick Lindridge)
+  DONE
+
+- Create a Yahoo mailing list for announcements.
+  DONE
+
+- If using the same event handler function for several
+  events, don't duplicate the handler.
+  How do we manage this? We would need to keep a list
+  or hash table of all function names that have (a)
+  been used for declarations, and (b) used for implementations,
+  during this dialog's code generation.
+  DONE
+
+- bug. wxWizard doesn't work with XRC because pages
+cannot be associated with the appropriate classes.
+Solution: use subclass:
+
+<object class="wxNotebookPage" subclass="MyPage">
+
+Problem: cannot setup help strings, colours, member
+variables etc. from within constructor of page. In fact should
+do nothing in constructor.
+
+MUST USE DECLARE/IMPLEMENT_DYNAMIC_CLASS for
+notebook pages. Maybe have a 'IsDynamic' member.
+
+  DONE
+
+- BUG (see anthemion-devtools): I've just tried this
+  hierarchy, and the two wxPanels are created in the
+  C++ code, but the children of the second panel aren't.
+  A workaround: after changing the Class property to
+  e.g. MyPanel, the MyPanel class is generated, complete
+  with controls. I'll look into the bug that prevents
+  DialogBlocks from generating the controls when the panel
+  isn't a derived class.
+
+  FIXED
+
+- Bug: A further quirk here is that code generation of
+the constructor for the toplevel panel (the dialog item is a panel) turns
+the call to wxPanel::Create into NewClass::Create, where NewClass is the
+name of the class that I had previously turned one of the Notebook tab
+panels into. I've seen this happen on a few occasions whilst I've been
+building things. (Nick Lindridge)
+  MAY BE FIXED
+
+- Always add title/close in F5 OR always intercept
+  ESC in dialog so preview can work without
+  titlebar or Close button. OR, preview in a frame.
+  DONE
+
+- Stefan Kowski: "if I change certain values in the property editor, e.g. InitialValue of a
+  radiobutton, the implementation files will not be marked for regeneration."
+  This is probably because user doesn't finish editing properly.
+  Need to finish editing when click on tab.
+  DONE
+
+- Make it possible to derive dialog/panel from a
+  custom class.
+  Currently we have: Base class = wxPanel/wxDialog
+  We could also have: Window type = wxPanel/wxDialog.
+  Allow user modification of Base class, and if going
+  to wxPanel or wxDialog, set Window type too.
+  Similarly, if Window type goes from wxDialog to
+  wxPanel, and Base class = wxDialog, set Base class
+  to wxPanel (and vice versa). Hm, confusing.
+  What about having a checkbox for window type?
+  E.g. "Panel" or "Dialog". Then "Base class"
+  is user-editable.
+
+  Latest idea: "Window kind" property, so we can extend
+  the type of base class if necessary. For compatibility,
+  we need to set this property when we read in
+  the old files.
+
+  DONE (except for wxWizardPages)
+
+- BUG: when copying and pasting, doesn't
+  preserve the event handlers.
+  FIXED
+
+- BUG: if you select a rich edit style, keep the
+  checkbox focussed, then click on the multiline
+  text control, GPF because the window/event handler is
+  deleted by changing the style, but the event
+  has already been sent to the event handler.
+  FIXED
+
+- Implement auto-reload when switching back
+  to DialogBlocks.
+  Each wbProxy stores several timestamp/filename
+  associations, updated whenever a file 
+  is written.
+  In OnActivate for the main frame, and in
+  idle time, we look at the currently selected
+  dialog and call CheckFilesUpdated(). Reload into
+  appropriate text window. See:
+  wxDateTime wxFileName::GetModificationTime() const.
+  DONE
+
+- toolbar deletion causes crash but seemingly in
+  release mode only (?)
+  FIXED
+
+- Fonts
+  FIXED
+
+- Sometimes tree needs to be refreshed:
+  "if I cut a control and insert it as a *first* child of a sizer, the [+]
+  sign of the sizer will not be displayed until another object gets the focus
+  (i.e. the tree display needs to be updated)"
+  FIXED
+
+- editing an image title changes the filename internally
+  but not the displayed title
+  FIXED
+
+- when variable is renamed, need to change in control.
+  FIXED
+
+- implement menu icons
+  DONE
+
+- PROJECT SAVE should save all modified code editors.
+  DONE
+
+- Ctrl+S shortcut for code editors.
+  FIXED (saving the project now saves any edits)
+
+- Add a toolbar button for adding wizard
+  DONE
+
+- Need to add this to headers, maybe 2.4.2 also:
+  #define wxCLOSE_BOX                 0x1000
+  DONE
+
+- BUG: there is an issue with the handling of the label property field for menu
+items. backslash characters (\) are emitted to the cpp file escaped (\\),
+which prevents the user from embedding '\t' into the label. IMO this
+translation should be turned off, and the comment for the label field can
+indicate that '\\' can be used to get a single '\'.
+
+interestingly, double clicking on the label field brings up the editor
+window that *does* show the \t as a real tab (i.e. a wide space). this tab
+can be deleted, but not inserted again. this is not really a problem, it's
+just a small inconsistency.
+
+(Russell Smith)
+  FIXED
+
+- BUG: doesn't set wxWS_EX_... styles in constructor.
+  Has the chance to do this before Create is called.
+
+  Add wxWS_EX_BLOCK_EVENTS etc. (see wxWindow doc)
+  DONE
+
+- shouldn't we do VC++-style addition
+  of resources, not contained within the
+  project file?
+  Image doc could have an 'ownership' mode:
+  if owns own image, then can delete it etc.
+  If not owned, then treated as a shortcut.
+  Import dialog should determine whether is
+  linked or owned. Status line should give
+  path of image relative to project.
+  DONE
+
+- Crash in DialogBlocks (Mario Beaulieu)
+
+  I tried to copy directly in the Project Root an item of  a project.
+
+  1) Open a project;
+  2) Select a dialog (or frame, panel) item in the opened project under the Windows Directory by clicking
+  on the right side of the mouse, the menu with <Copy> and <Cut> should be visible;
+  3) Copy the item;
+  4) Click the same way (right) on the Projects Root at the beginning of the list,  an error should occure
+  FIXED
+
+- The myframe_symbols.h file is empty (only contain the header block) even
+  when I checked the box to extract strings to separate include file in the
+  C++ generation settings dialog. Not a bug: use special syntax a="b"
+
+- Must prevent wxSplitterWindow from getting
+  sizer children.
+  DONE
+
+- On a mis-click I accidentally selected wxNO_BORDER on a
+  wxCheckListBox. DB immediately didn't like me. I was able to reproduce
+  the occurence, so I think it might be a DB thing.
+  FIXED
+
+- If I create a wxSpinCtrl in DB I get a two-line "textctrl" with two
+  spinbuttons on the right side. If I create the same in C++ I get a
+  single-line control with two, admittedly very small, spinbuttons. Is
+  DB's version intended? I rarely use numbers large enough to warrant
+  two lines in a SpinCtrl to display them.
+  FIXED in wxWindows
+
+- Add helptext to XRC (patch on SF and in 2.5)
+  FIXED
+
+- Enhancements for wxVisualSetup collaboration.
+  "Could you add a commandline
+  switch to it to generate the XRC file from a PJD file? I could then set up
+  the project so that the resources could be build from the PDJ file directly
+  and the user wouldn't have to remember to create them after using
+  DialogBlocks. Additionally, - if it is easy to do, possibly via DDE - I
+  might be able to add a macro to visual studio so that every time the user
+  chooses 'build', this macro tells DialogBlocks to save its data to the PJD
+  file before the build starts."
+  DONE
+
+- BUG: "I am also seeing an intermittent problem with the
+  source files. Occasionally I will make changes which
+  will require DB to make changes to a .cpp or a .h file.
+  Then I click on the tab for the .cpp or .h file and I get
+  an error that says "access is denied" or sometimes "the file
+  is not found" and the source window comes up blank. I then
+  check the project directory and there exists a .tmp file with
+  the changes to that source file, and the source file is gone.
+  So I rename it back and everything works correctly again.
+  I am only seeing this problem every now and then and I have not
+  isolated it enough to give you steps to dupe. I am running WinXP
+  and I have MSVC++ 6.0 open with the source files open in that editor
+  as well. I also have WndTabs installed, but I don't know if that
+  makes any difference, (I'm not sure if it could have an open handle
+  to the file or something)." Brian Palmer.
+  Maybe DB should give a Retry/Abort messagebox?
+  MAY BE FIXED (addition of Retry box)
+
+- Bug: doesn't regenerate default window style.
+  So should either put this in a block, or set
+  it inside the ctor. Or something.
+  Same as:
+  "if I modify a dialog style property, especially deactivate
+  wxRESIZE_BORDER, the constructor code in the header file will not be
+  generated again, so I have to remove it manually."
+
+  Could have:
+
+  #define FRAMECLASS_STYLE ...
+  #define FRAMECLASS_ID ...
+  #define FRAMECLASS_POSITION ...
+  #define FRAMECLASS_SIZE ...
+  #define FRAMECLASS_CAPTION ...
+
+  When the name is changed, schedule a name change in the
+  header file for these names.
+
+  FIXED
+
+- Terry Farnham: I have been generating "wide" dialogs that do not fit within
+  the "dialog editor" region.  This makes it so I have to use the scroll bar to view the
+  portion that is outside the region.  No big deal, except that every time I
+  change a property on a control, the scroll bar resets back to the zero point
+  making it so I have to scroll back to the part of the dialog I was editing.
+  I wish that after it refreshed the visual it would put the scroll bar back
+  to it's last known position.
+  [Also allow hiding of project tree to save space]
+  DONE
+
+- Don't reset dialog editor scrollbars when relaying out
+  window: preserve previous position if possible
+  (otherwise jumps back to 0, 0 whenever something
+  is edited)
+  DONE
+
+- Save property editor splitter position.
+  WORKS FOR ME
+
+- allow .cc and .hh to be used (or .cxx, etc.).
+  Don't lose original filenames.
+  DONE
+
+- Allow dialogs/frames to be grouped under
+  folders
+  DONE
+
+- Add command-line switch for generate-and-exit,
+  plus a switch for overwriting rather than merging
+  (John Boers)
+  DONE
+
+- Jeroen Lankheet: I have noticed that when I 'cut' part of a tree,
+  then delete something else, then want to paste my clipboard, the deleted
+  part shows up instead of my clipboard contents. Apparently deleting is the
+  same as cut. This is not what I expect.
+  FIXED
+
+- Make global XRC filename relative. See wbsettings.cpp.
+  DONE
+
+- Very Strong Suggestion: make the identifiers (both Id name and Id value) globally unique,
+  or add a seperate option per dialog/frame to make/keep them globallly unique, including for
+  those for the child controls. It's easier to regenerate Id's afterward than having to sort
+  through all the controls to find which ones are unique and having to make them so. This is
+  tedious work best left to a machine. I have a frame which creates lots of generated dialogs
+  and I keep getting errors about the button and textbox names and Id's not being unique (because
+  I include all the dialog include files into the frame's .cpp file).
+  DONE
+
+- Make it possible to add children to a wxScrolledWindow,
+  calling FitInside() as appropriate.
+  PARTIALLY DONE (FitInside() can be added by hand)
+
+- When pasting a dialog, check for duplicate
+  filenames and warn user. Or blank them.
+  DONE
+
+- Suggestion: there should be a 'Delete' in the context menu for an item
+  DONE
+
+- Nasty bug - when copying a dialog, old filenames are
+  used. Change to new names, e.g. file1-copy.cpp, file1-copy.h.
+  NOW BLANKED
+
+- Have wxBitmap Dialog::GetBitmapResource(int bitmapId) function to
+  separate out loading of bitmaps from the GUI.
+
+  How would this work?
+  Instead of a filename, use a bitmap id
+  that is associated with the bitmap.
+  This means an altered image note to add
+  an id property as well the filename.
+
+  wxBitmap MyDialog::GetBitmapResource(int bitmapId)
+  {
+    // If loading from a file, replace this with
+	// a suitable root name
+	wxString projectRoot = wxT("");
+
+    ////@begin MyDialog bitmap resources
+	if (bitmapId == MY_BUTTON_BITMAP)
+	{
+		wxBitmap bitmap(my_button_xpm);
+		return bitmap;
+	}
+    ////@end MyDialog bitmap resources
+
+	return wxNullBitmap;
+  }
+
+  wxIcon MyDialog::GetIconResource(int iconId)
+  {
+    ...
+  }
+
+  Now when we specify a symbol for the bitmap,
+  this doesn't have to be associated with a
+  bitmap present in the project; it could be
+  extracted from a zip file for example.
+  Could we use a string instead of an ID?
+  Then the existing filename property can easily
+  be replaced by a "Bitmap resource" string property.
+  However, the downside is the possibility of spelling
+  mistakes. But you could leave the strings as
+  filenames in order to load them from a zip file,
+  for example.
+
+  wxBitmap MyDialog::GetBitmapResource(const wxString& resourceName)
+  {
+    // If loading from a file, replace this with
+	// a suitable root name
+	wxString projectRoot = wxT("");
+
+    ////@begin MyDialog bitmap resources
+	if (resourceName == wxT("button1"))
+	{
+		wxBitmap bitmap(my_button_xpm);
+		return bitmap;
+	}
+    ////@end MyDialog bitmap resources
+
+	return wxNullBitmap;
+  }
+
+  Related to this: where should bitmaps be
+  stored? Should they be copied to the
+  destination directory (if different) when
+  generating?
+
+  DONE
+
+- Cutting and pasting a widget can generate a new ID
+  (to stop it clashing with others in the project)
+  and then the old event handler is ignored, and
+  a new one generated. But if we kept the same
+  id, then pasting multiple copies would overwrite
+  the old event handlers.
+  POSSIBLE SOLUTION: when pasting, only make
+  the identifiers unique within the dialog, not
+  globally to the project.
+  FIXED
+
+- \t for menu items doesn't work in preview
+  DONE
+
+- Think about how to specify shared event handlers.
+  Maybe specify the id of the control whose handlers
+  should be used.
+  DONE (avoids duplication)
+
+- Bug: when dragging a splitter that's a child of a panel
+  in a splitter, to the top splitter, crash.
+
+  Also: cut 3rd splitter. Then delete panel. Crash.
+  DONE (wasn't initialising last child to NULL)
+
+- Bug: DB seems to crash if writing to a header file that already exists and is
+zero length.
+I created a new project. x.cpp and x.h existed already. The .h file was
+empty.
+I created a dialog, specified x.cpp as the impl file and saved. No prob.
+I assigned x.h as the header file and saved. Crash.
+  DONE (wxMax wasn't working, had to rearrange code)
+
+- Bug: when renaming WizardPage to WizardPageSomething,
+  and WizardPage1 exists, then the wrong things will
+  also be renamed. Need cleverer renaming scheme, e.g.
+  append space.
+  FIXED (hopefully)
+
+- DO FOR NEXT VERSION: have an option in the settings for
+  wxWidgets version to use (combobox with 2.4.2, 2.5.1 etc.)
+
+  Take care of:
+  1) wxCheckList/wxCheckListBox
+  2) wxCLOSE_BOX
+  3) ...
+
+  Need to add min/max version info to window styles
+  DONE
+
+- Support use of bitmaps in standalone menu items.
+  DONE
+
+- The line numbering in the .h an .cpp editor window only shows two numbers. So 
+  after 99 it starts again at 00. Hard to find the right line.
+  DONE
+  
+- Need a way to use externally-defined identifiers so don't
+  get duplicates. One way is to give a list of #includes to
+  look at, and add to a list of identifiers not to define.
+  DONE
+
+- Add Custom Styles to all controls.
+  DONE
+
+- Add wxToggleButton
+  DONE
+
+- BUG IN MENU HANDLING -- no longer generates identifiers. Just -1.
+  DONE
+
+- Add EVT_MENU_OPEN, EVT_MENU_CLOSE, etc. (wxMenuEvent) to wxFrame.
+  DONE
+
+- Speed problem: when reallocating identifiers, must find an alternative
+  way to check for existing identifiers. Existing method is hopeless for
+  large projects, especially when copying a panel with a lot of elements.
+  Could keep a hash table of all identifiers, or simply an integer array
+  (for id values) and a string array (for id names). However, could also
+  save time by trying to choose a name which is more likely to be
+  unique first time (and not incrementing and looping). So could append
+  some unique name in the first place.
+
+  Could have a hash table that's initialized at the beginning of an allocation
+  function, so only one traversal of the dialog or project is required.
+  If the dialog uses a prefix, don't look at the whole project.
+  For identifiers, maybe don't look at the whole project; when creating
+  a new dialog, scan through top-level dialogs and set the prefix to the next
+  thousand.
+
+  DONE
+
+- Use class names for local variables, e.g.
+
+  wxPanel * itemPanel4 = new wxPanel ...
+  wxNotebook * itemNoteBook5 = new wxNoteBook ...
+  DONE
+
+- Fix backslash escaping e.g. in wxTextCtrl default value.
+  DONE
+
+- Support stock buttons by assigning the correct label for
+  the new identifier. Copy stockitem.cpp/h for pre-2.5.3.
+  DONE
+
+- Test for 2.5.3 in DB generated code and don't set wxNotebookSizer.
+  DONE
+
+- Bug: When uncheking the external implementation for a wxGrid derived class (
+myGrid ), I have the following error on compilation :
+
+error C2660: 'Create' : function does not take 5 parameters
+The problematic code is :
+
+bool myGrid::Create( wxWindow* parent, wxWindowID id, const wxPoint& pos,
+					const wxSize& size, long style)
+{
+////@begin myGrid member initialisation
+////@end myGrid member initialisation
+
+////@begin myGrid creation
+    wxGrid::Create( parent, id, pos, size, style );
+
+    CreateControls();
+////@end myGrid creation
+    return TRUE;
+}
+
+  NEED TO GENERATE DIFFERENT CODE FOR 2.4.x
+
+  DONE
+
+- Important: reuse identifiers if already
+  exists. Need to find that identifier in the
+  project. Hmm. But what if it's in a separate
+  dialog and is _supposed_ to be the same
+  with a different id? Should sort out the globalisation
+  of identifiers and make assumption that
+  all identifiers with the same name
+  have the same id. Could have the policy
+  as a global option.
+  
+  DONE (by means of specifying symbols files)
+
+- Add wxNotebook icon
+  DONE
+
+- Ability to add icon to frame/dialog
+  DONE
+
+- Ability to edit wxMenu
+  DONE
+
+- Suggestion: put the regeneration of Id's (from a base value) in a seperate menu item. It's
+  illogical to put it in a settings dialog subpage, especially since it relies on a dialog being
+  selected before you run it.
+  REJECTED
+
+- Have a button for jumping to the event handler text.
+  DONE
+
+- Implement wxToggleButton (Windows, GTK+)
+  DONE
+
+- If a choice/combobox/whatever string has a quotation
+  mark, quote it with backslash in code gen.
+  DONE
+
+- *** Can't close panel preview (F6) on Linux.
+  DONE
+
+- Add more event handlers, e.g. OnMouseEvent, OnChar
+  DONE
+
+- Check correct setting of preview frame size if specified with no fit-to-content,
+  e.g. George's sample. 
+  FIXED
+
+* C++ output for XRC contains code like this:
+
+    if (FindWindow(XRCID("ID_BUTTON")))
+        m_btn = wxDynamicCast(FindWindow(XRCID("ID_BUTTON")), 
+wxButton);
+
+   This can be replaced with
+
+   m_btn = XRCCTRL(*this, "ID_BUTTON", wxButton);
+
+DONE
+
+And one very minor I found that is unrelated to XRC: wxButton doesn't 
+support wxNO_BORDER style.
+
+DONE
+
+> * Class is ignored. An object with Base class=wxFrame and
+>   Class=MyFrame should be <object ... class="wxFrame"
+>   subclass="MyFrame"> in XRC, but it doesn't have subclass property 
+>   now.
+
+DONE
+
+> * Platform property is ignored (despite the documentation listing
+>    values supported by XRC).
+
+DONE
+
+6) bogus style=wxSIMPLE_BORDER and size=50,50 were added to unknown 
+classes during import from XRC
+
+DONE
+
+7) something is wrong with the way dialogs are rendered in the editor 
+(in 1.72, GTK2; see attached project and screenshot); F5-preview is 
+also affected
+
+DONE (simply change sizes to -1, -1)
+
+8) "Stretch factor" aka "option" is not imported for spacers (I had a 
+spacer with option=1, was imported with =0)
+
+DONE
+
+9) I wasn't able to close the previes (F6, I think) of 
+panel_expression in GTK2 version
+
+DONE
+
+10) Enabling dialog units in a panel (why not on every window, btw?) 
+causes it to output useless stuff like <size>-1,-1d</size> in XRC.
+
+DONE
+
+11) Dialogs are imported with size=400,300 even though the XRC file 
+didn't specify their size
+
+DONE
+
+12) The "centered" attribute is set on dialogs during import, even 
+though it wasn't set in the XRC file
+
+DONE
+
+13) DB doesn't save&load dialog units setting correctly in some 
+situations: in attached project, I enable "dialog units" property of 
+wxDialog: dlg_edit_list, then choose the "list" wxListBox under it 
+and set its height to 100 (dlg units). In the designer, the size is 
+now correct, but when I save & load the project, "dialog units" will 
+be unchecked for dlg_edit_list and the listbox will be too small 
+again.
+
+DONE
+
+14) panels have titles inthe form "wxPanel <xrc_name>" set, output XRC 
+contains meaningless <title> tag
+
+DONE
+
+15) DB sticks (during the import) wxWS_EX_BLOCK_EVENTS style to 
+everything in sight, including wxPanels. Generated XRC files contain 
+<exstyle> tag with this style even though it's not needed for 
+wxDialog where it's the default.
+
+DONE
+
+- Bugs:
+There are some bugs in the import, it seems it 
+doesn't get dimensions and borders right. See attached screenshot and 
+test file (the difference in titles is normal, it's kwin thing). I 
+noticed that most dialogs were smaller after import, but I didn't 
+attach them as I'd like to get client's permission first, just in 
+case (this one is a template for several dialogs and is so 
+informationless I don't think it can be considered confidential ;-)
+  DONE
+
+- Warn if project to be opened is read-only.
+  DONE
+
+- Honour Hidden flag in preview
+  DONE
+
+- Port to 2.5.3!!!!
+  DONE
+
+- Make creation of .bak files optional.
+  DONE
+
+* this hurts:
+   <style></style>
+   <size>0,0</size>  <!-- on menubar! -->
+   <title></title> <!-- ditto -->
+   DONE
+
+- For prototyping: need to add includes to any referenced
+  windows. EnumerateIncludes needs to check all actions.
+  BUT: may need to separate out includes in header versus cpp.
+  Otherwise can get circular dependencies and unnecessary compilation.
+  DONE
+
+- Change F2 -> F3
+  DONE
+
+- Build GTK+2 version!! automate.
+  DONE
+
+- Mac: multiple lines in mutliline text control default generated
+  wrong on Mac
+  FIXED
+
+- Convert - to _ when generating XPMs
+  DONE
+
+- The serious one is that XRC import doesn't work at all here, the app 
+promptly crashes when I try to import a dialog from (valid) XRC file. 
+Try for example controls.xrc from $(wx)/samples/xrc. 
+  DONE
+
+- Eliminate local variable if a member variable name is present.
+  DONE
+
+- Increase templates text control height
+  DONE
+
+- Consider option for not expanding everything when a
+  dialog is selected: don't call ExpandAllChildren
+  in wbDialogView.
+  DONE
+
+- F5 preview apparently can be resized smaller, F6 works
+  DONE
+
+- Need button to reassign identifier names after e.g.
+  copy and paste of a top-level element.
+  DONE
+
+- Can we determine whether a .h file has changed and
+  not save it if it hasn't? (Compare 2 strings.)
+  DONE
+
+- Add app class generation!!!
+  DONE
+
+-Generate a skeleton main cpp file for the application and select which
+window is the main application window.
+
+  DONE
+
+- Import menus from XRC.
+  DONE
+
+- Updating the dialog being displayed (Stefan Kowski)
+
+  If I create a static text control with the property AdjustMinsize=FALSE and
+  edit the label or width, the static text in the dialog will not be updated
+  (to the new width). Maybe an Update toolbar icon (as in web browsers) the
+  redraws the dialog is a solution.
+  DONE
+
+- Add wxDEFAULT_DIALOG_STYLE, wxDEFAULT_FRAME_STYLE as separate style.
+  DONE
+
+- Suggestion from Brian Schmidt:
+
+I have an enhancement request to add to your To-Do list if you're
+interested:   =)
+
+Enhance DialogBlocks to automatically generate all code necessary to create
+a compilable GUI prototype.
+
+-Allow the user to tie window control events to show/hide calls for other
+windows (modal and modeless) in the project.  Perhaps from the Event
+handlers tab for certain controls (e.g. buttons) a drop down could display
+all other windows in the project from which the user could choose to show
+and in which mode.  Then another control (cancel button?) on the shown
+window could be selected to then hide the window.  DialogBlocks would then
+simply generate the appropriate calls to show/hide windows.
+
+[NB couldn't use real ids apart from standard ones since they could clash
+with DB; instead tie to a single handler that can be aware of which button
+was pressed... maybe use client data? - for buttons only. Can set client
+data to wbProxy pointer. How to specify...  similar to wxBuilder.
+Have list of actions:
+
+Create and show window
+Hide this window
+End modal dialog (using standard id, or wxID_OK if non-standard)
+Show message: "...."
+
+How would generated code keep track of windows to show?
+If modeless, could generate variable to keep track of it.
+Or, use wxWindow::FindWindowById -- better.
+
+Could use event handler page for these actions. But would need
+to add a string to the event handler item, for ACTION|PARAMETER
+]
+
+Nothing more and nothing fancy!  Just a way to quickly generate a GUI
+prototype using DialogBlocks, tying all the various project windows together
+automatically.  The generated code would then be compiled and the
+executables could then be shown to users to demonstrate the basic navigation
+of the prototype.  Without having to go in and maually put in calls to
+show/hide windows would be a BIG timesaver as the GUI design changes and
+evolves.  Then later this code would the a terrific starting framework for
+the finaly project!
+
+DONE
+
+- Have space-bar page through the help viewer, then go to the
+  next page at the end. Would need to traverse the index hierarchy...
+  or use the tree control functions.
+  DONE (for extended help controller)
+
+- Dialog to change fonts and highlighting colours.
+  DONE
+
+- Make source tab settable, and make fonts settable.
+  DONE
+
+- Need to edit indent width (and auto-indent) seperately for each lang.
+  DONE
+
+- Add a Refresh menu item/toolbar button which is the equivalent of
+  switching away and back to the item.
+  DONE
+
+- Is it possible to alter the fonts in the .cpp and .h windows? I like 
+  my comments in red, class names in bold, and I find the light gray 
+  font used for preprocessor a little hard to see.
+  LOOK AT OTTO'S WXGUIDE STUFF FOR CONFIGURATION,
+  AND/OR CODEDRAGON
+  DONE
+
+- apparently XPMs are generated even if the XPM conversion option is not checked.
+  COULD NOT REPRODUCE. May be when XRC preview is generated, should be fixed now.
+
+- wxHtmlWindow has wxHSCROLL/wxVSCROLL set, but XRC does not seem to recognize these flags. I get an error message.
+  REJECTED - wxHtmlWindow sets these itself.
+
+- HTML code specified in the HTML code field is written verbatim into the XRC file. This causes problems, as < > and other xml characters should be escaped but aren't.
+  DONE
+
+- Need to explicitly delete the setup.h under the lib on wxWidgets clean.
+  DONE
+
+- Mac application to run and debug -- should be the one in the bundle.
+  So on Mac, add PROGRAM.app/Contents/MacOS.
+  What should working directory be?
+  DONE
+
+- Need to generate extra stuff in makefile for Mac bundle!
+  DONE (but need to generate bundle from user settings)
+
+- Add Yahoo group to Support
+  DONE
+
+- For next release: option to save to a temp file, then
+  copy to the real location (to speed up network access).
+  DONE
+
+- Crash in custom property editor when deleting property.
+  DONE
+
+- *** Use of wx-config to get extra libs needs to be reflected in
+  the settings since otherwise the user can't add own libs
+  (as Libraries is ignored).
+  DONE
+
+- Document the fact that images with alpha layers do not have transparency
+  preserved when converted to transparent XPMs. So image can look OK
+  in DialogBlocks, but not in compiled app. Should allow specification
+  of transparent colour in image document, or somehow convert alpha to
+  transparency. Aha! Use wxImage::ConvertAlphaToMask
+  FIXED
+
+- Look at Troy's custom control forgetting bug:
+
+  Hi Julian,
+ 
+  Some time ago I wrote to anthemion-devtools about losing custom controls in the .pjd file from time-to-time.  I still haven’t been able to come up with a reproducible sample, but it is happening quite frequently (once a day on average) with my projects.  I’ve attached a couple of my projects and my CustomControls.cst file for you to look at.
+ 
+  Just as a reminder, occasionally lines in the .pjd that should read
+ 
+  <value name="proxy-type" type="string">wbCustomCtrlProxy:ControlLib</value>
+ 
+  Become
+ 
+  <value name="proxy-type" type="string">wbCustomCtrlProxy:</value>
+ 
+  Regards
+ 
+  Troy Schrapel
+  Visual Realm Software
+
+  Could be that m_customControlClassName is not copied when the object
+  is copied.
+  FIXED
+
+- Building projects/wxWidgets: check for presence of setup.h on Windows and Mac,
+  copy from setup0.h if needed. Also, prompt for compiler path when generating makefile,
+  if necessary.
+  DONE
+
+- One suggestion for processing the output errors is to make the output 
+  window a tabbed notebook and parse the errors into a list control on a 
+  separate tab. Selecting an error could then bounce you into the 
+  associated file and line.
+  DONE
+
+- Tibor Gats: Can you please put a button onto the toolbar in DB for "regenerate,
+  rebuild and run", which:  saves all unsaved .c and .h files, regenerates with merge the
+  files for the windows which have been changed (in the editor), regenerates the makefile,
+  rebuilds the project and then runs it? It can save a lot of time for me if I can
+  do this job with one click.
+  DONE (added Build and Run Project; now saves files before building.)
+
+- automatically save current dialog or source file before build
+  DONE
+
+- Add property to grid (or interpret rows=0, cols=0) to NOT call CreateGrid.
+  At present, doesn't allow 0 to be entered.
+  DONE
+
+- notebook icons. Add suggested code to handle them to XRC.
+  DONE
+
+- Add ebuild script to release script: rename/upload. Must be of
+  form: dialogblocks-1.75.ebuild
+  DONE
+
+- Make a generic handler that can recognise custom classes, so
+  preview works.
+  DONE
+
+- Add wxSashWindow.
+  DONE
+
+- RC file bug: RC file has whole filename including any spaces.
+  Should only be relative filename.
+  DONE
+
+- How can we make wxWidgets only pass changed values to font in XRC file?
+  David Norris:
+  Well, it's *almost* there. It appears that if I leave off the
+rightmost properties (from right to left, the font name, underline
+flag, etc.) it does fall back to the defaults for those. Maybe a
+simple fix would be to add a keyword "default" or "dontcare" that you
+can insert into any of the comma-separated fields. For example:
+
+   Font: default,default,default,wxBOLD,default,default
+
+It may not be the most aesthetically pleasing solution, but it would
+work perfectly for me and shouldn't be too hard to code. For now I'm
+just working around this adding code to the constructors that does
+GetFont() + SetWeight() + SetFont() where appropriate.
+
+  DONE
+
+- VC++ compiler names: devenv.exe for VS .NET, VCExpress.exe for VS Express.
+  See e.g. VSExpress -version
+  Also, need to use .sln based on version.
+  How are we going to convert to .sln...
+  Add to configuration setting, but maybe %AUTO% can search
+  for appropriate one; and also project extension.
+  DONE
+
+- Convert all backslashes to forward slashes e.g.
+  having chosen an image or added file
+  DONE
+
+- Popup up custom controls dialog (or message box) when clicking on an empty
+  custom control menu
+  DONE
+
+- MUST provide drop-down choice of frame class because doesn't
+  regenerate prototypes
+  DONE
+
+- BUG: tab not working in source, recent changes?
+  DONE
+
+- BUG: load riffle, then load examples/chap02/minimal. The
+  configurations are not updated in the toolbar (need to close
+  the project and reopen it before all configurations appear).
+  DONE
+
+- Need to generate source files for VC++ project files relative to
+  where project file is and not where project root is. Similarly
+  for makefiles. Find absolute source file path, absolute makefile
+  path, then make it relative to that. Can do this when finding source
+  files, or simply do the conversion in the generation part.
+  DONE
+
+- Bug: when setting Text style, shouldn't alter things like the
+  margin in the Debug window. Have Console style perhaps.
+  DONE
+
+- The wxWidgets build directory should be more configurable maybe.
+  Have "Use installed wxWidgets" option and in that case, assume
+  wx-config is in path. May need "wx-config command" low-level option
+  so can use in-situ build dir or assume on path. Or "Command for wx-config";
+  put in wbConfigDataTemplateGCC::PopulateProperties along with
+  "Use installed wxWidgets". Split PopulateProperties into 2 so
+  we can add at different points.
+  DONE
+
+- Bug: Whenever I try to remove a list box from a splitter window DB crashes.
+  Steps to reproduce:
+  * open DB and create a new project 
+  * add a new frame to the project 
+  * add a wxSplitterWindow to the new frame 
+  * add a wxListBox to the wxSplitterWindow 
+  * delete the wxListBox
+  DONE
+
+- Need to generate special XRC-using code for wxMDIParent/ChildFrame,
+  e.g. wxMDIParentFrame* frame = (wxMDIParentFrame*) CreateResFromNode(FindResource(name, wxT("wxMDIParentFrame"), parent, NULL);
+  DONE
+
+- Request: an option to suppress reload prompts (e.g. if
+  editing externally all the time).
+  DONE
+
+- Solve crash when adding wxSplitterWindow on Mac and GTK+
+  DONE
+
+- Bug: wbFunctionNameAndPlatformNameFound is wrong, since we don't want to
+  ignore e.g. 2 OnSize declarations in a hierarchy. functionNames ought to
+  be initialised with Class::Func to make it unique.
+  DONE
+
+- selected, focus, disabled properties for wxBitmapButton.
+  DONE
+
+- Hajo: remember last position in grid and scroll to it
+  when other window is highlighted. Remember last pos (1st visible
+  property), or last edited property name? Or both?
+  Hint: use wxGrid::MakeCellVisible to show cell, then ::SelectRow
+  DONE
+
+- If spaces are in folder name, project won't run (Mac).
+  DONE
+
+- Add error/warning count to errors list control, white background.
+  DONE
+
+- Add further styles e.g. for wxNotebook
+  DONE
+
+- XRC Resources
+
+I am using xrc files for my resources. However it seems as if the
+compiled program requires a single .xrc file (as set in the settings
+dialog). This is not clearly explained, perhaps if there was an error
+generated if that file has not been specified at compile time?
+
+Also, I could not figure out the correlation between the individual xrc
+files for each window and the global app xrc file, as updating the
+dialogs (and thus there xrc files) does not seem to update the global
+app xrc file unless I first delete that file.
+
+JACS - clarify, and have option to regenerate whole XRC file
+when a dialog is changed.
+DONE - added help topic, regenerated XRC file on Regenerate All.
+
+- Need to use XRCID around ids in DestroyWindow, EndModal etc.
+  DONE
+
+- When adding wxSplitterWindow, doesn't refresh background on wxMSW since
+  contains no window. Perhaps use a class derived from wxSplitterWindow,
+  or set background colour?
+  DONE
+
+- Cannot add custom controls.
+   Open Acme project and try to add some custom control.
+   DialogBlocks stops inmediately: "Bus error, generating core".
+   Systems: FreeBSD, Ubuntu Linux.
+   DONE
+
+- request for generating XRC/C++ widget code in the same project
+  DONE
+
+- If we change certain aspects of a dialog or frame, we should
+  regenerate the app object. These include:
+
+  wxDIALOG_MODAL
+  the name or header filename of the class
+  Id name (set it to the new name?)
+
+  So need a wbModule::MakeAppDirtyIfNecessary function.
+
+  DONE
+
+- Bug on SuSE Linux - click on multiline wxTextCtrl and it stops responding.
+  OK, for now we'll simplify the code if not working in grid bag sizer mode.
+  BUT we need to get this code right in grid bag sizer mode. Problems may only
+  manifest themselves on Linux, so TEST. It would appear not to be doing the
+  right Skipping.
+  FIXED by skipping if IsLive.
+
+- Problem with menus and event sources. If you change the menu after adding
+  event handlers to the menu, the code won't be regenerated in the associated
+  object. So need to regenerate the dialog - or mark it out of date - when
+  editing the menu.
+  FIXED but must regenerate _all_ modified documents when saving project file: DONE
+
+- Some people report checklistbox in Event handlers (and elsewhere)
+  not displaying properly when scrolling. Try to reproduce.
+  FIXED by setting the checklistbox background explicitly.
+
+- Fix hang bug when deleting event handler, see list.
+  DONE (infinite loop when searching back for comment)
+
+- Add Cygwin compiler type that uses /cygdrive. Also check paths in makefile are /
+  DONE
+
+- (wxWidgets problem) resolve separator lines on toolbar, and control spacing.
+  DONE
+
+- Must do something about running prog/nothing appearing -- give a warning
+  that no window is yet associated with the app.
+  ALSO, warn if source has no implementation, when trying to compile.
+  Need to make warning optional. Maybe new warnings page in settings,
+  or have one setting for "Extra checks"
+  DONE
+
+- In 2.03 DB still doesn't regenerate makefiles when extra sources are deleted
+  FIXED
+
+- If a dialog is changed and app code depends on it, the app
+  code is not regenerated. Need to at least have a command
+  for 'regenerate all' but also probably need to regenerate app code
+  for any top-level window change.
+  DONE
+
+- Removing paint handler from panel sometimes causes infinite loop (can't reproduce)
+  PROBABLY FIXED
+
+- Antonio Martino ha scritto:
+> 
+> There is something wrong with type of memeber variables added 
+> thorugh the editor: when I insert a double variable often I find 
+> myself with a wxString variable! only after "telling" him many times 
+> that it's double variables DD understrand ant makes it a double!
+> 
+
+The same happens to me... but I didn't remember to report the problem.
+
+To reproduce the problem:
+* Create an empty dialog
+* Create a member variable "foo" (leave the default type to "wxString")
+* Create a member variable "bar" (leave the default type to "wxString")
+* Select "foo" and change the type to "double"
+* Select "bar" and change the type to "double"
+* Select "foo", then "bar" and check the type
+
+Interestingly enough, sometimes happens and some not...!
+
+If you are not able to reproduce, remove the two variables than
+insert again them using the same sequence with different types...
+
+FIXED - related to not setting the combobox selection (only the value)
+so when the user pulls down the menu for a new variable, the selection doesn't change
+and so doesn't register.
+
+- I found a bug in DB 1.88. In a dialog box, if you add a new variable, which
+  is initally set to be a wxString, and set it to bool. It will reset it back
+  to wxString when you save or click elsewhere. If you change it to something
+  else, such as a long and then to a bool. It will work. Seems like a bug to
+  me. Eric Chen
+  FIXED (see above)
+
+- changing wxWidgets version doesn't regenerate the makefile.
+  Must mark all makefiles as out of date at this point.
+  Need to save "dirty flag" with configuration. When the makefile
+  is regenerated for that compiler type, set all dirty flags for this
+  compiler to false.
+
+  Set it to true if:
+
+  - the configuration changes (this config only)
+  - the paths change (all configs)
+  - files are added or deleted (all configs)
+  - Top-level UI elements are added or deleted
+
+  So Set/GetMakefileDirty has to be changed to be per compiler,
+  optionally setting or resetting all.
+
+  DONE (but needs testing)
+
+- Add other state bitmaps for wxBitmapButton
+  DONE
+
+- add MaxLength property for wxTextCtrl
+  DONE
+
+- request to add button to Settings to empty history.
+  DONE
+
+- Support wxStdDialogButtonSizer
+  DONE
+
+- TODO SOON! Another request to generate filenames from the class name in the
+  new dialog dialog.
+  DONE
+
+- Consider auto-completing ClassName and
+  filename fields as the user types in
+  the title field.
+  DONE
+
+- TODO: test strings with quotation marks/&amp; etc. in XML saving.
+  Quotation marks are OK, but &amp; is translated to & when read in. Need some way of
+  quoting these so they don't get translated.
+  DONE
+
+- In project 'general settings' if the the option 'Save as XML' is unchecked the second time
+  the file is opened and then saved the project will be saved with the XML format and not in binary format.
+  To save the project in binary format is necessary all the times push 'OK' on the 'general settings' project properties.
+  FIXED
+
+- Alt+B for wxButton doesn't work on Linux (Build menu is shown).
+  Should avoid using letters of menu titles as shortcuts.
+  DONE (but check on Mac)
+
+- Disable draggable status bar in Linux since it makes whole frame
+  resize.
+  DONE
+
+- Bug - if delete source file, then press F8 to rebuild, doesn't automatically
+  regenerate makefile.
+  DONE
+
+- Consider showing Paths and Configurations dialog instead of
+  just an error message. E.g. "WXWIN not set - show Paths dialog?"
+  DONE
+
+- Check why F6 preview doesn't display the bitmap any more for the
+  Acme sample.
+  Trying to get memory:image0001.xpm in resource handler. Not found.
+  FIXED (was not enumerating images if in XRC mode)
+
+- Add "Regenerate all source" button (using merge option,
+  or maybe showing the dialog).
+  DONE
+
+- *** Need to be able to use installed version of wxWidgets
+  DONE
+
+- Hajo: use WXWIN in makefile, allow setting to different value
+  from command line.
+  DONE
+
+- Really must do something about ids changing for small changes: redo project file
+  generation and reading with a system that doesn't use temporary ids.
+  DONE
+
+- Allow for leading spaces in labels, e.g. by doing conversion
+  to/from special character.
+  DONE (thanks to new XML system)
+
+- INSTALL Debian and compile DB for it. DB 2.04 crashes periodically on Debian
+  currently.
+  DONE
+
+- checkboxes are a pain - maybe do custom grid handler or use
+  alternate property list control.
+  DONE
+
+- BUG: if have fit-to-content dialog with notebook, one panel, small
+  content inside, then underneath a sizer with buttons, the notebook
+  shrinks too much in editor (OK in preview/actual code). The trouble
+  is that in the recursive sizing, the notebook shrinks to fit its content,
+  but should presumably be sized back to fit the eventual size of the dialog,
+  whose width is determined by the width of the button row. See e.g.
+  tests/sigala/foo.pjd.
+  FIXED (by removing size code)
+
+- Modifications to a .pjd file by DialogBlocks
+  can result in a large diffs due to the rearrangement of the "name"
+  attributes on "path" elements.
+
+  <path name="ID000001">
+  <path name="ID000002">
+  ...
+  <path name="ID000012">
+
+  For example, if I add a control at the very top, then all the controls
+  below it get renumbered.  I'm not sure if this numbering is important
+  in any way.
+  DONE with new XML format
+
+Tom Palan:
+
+...and there is one thing i noticed: when i'm using the GTK+2 theme "Crux", DialogBlocks
+dies with a segfault when i click "open project". i have no idea if this a bug in the theme
+or in DialogBlocks, i just wanted to inform you.
+WON'T FIX since not reported widely
+
+- Auto-complete .cpp, .h fields when creating dialog.
+  DONE
+
+- Add menu item help for status bar.
+  DONE
+
+- Add (Unicode) to About box version for all Anthemion apps
+  DONE
+
+- Change custom commands and controls default filename to be in the Documents
+  directory.
+  DONE
+
+- Check if we can avoid saving object identifiers to XML. However, binary saving might
+  be affected.
+  DONE
+
+- Request: add brace matching, see notes.txt.
+  DONE
+
+- Request/Bug: don't change dirty flag in editor when typing e.g. Ctrl-C.
+  DONE
+
+- Suggestion: global options for output window
+
+  * Close Output Window after successful builds (on/off).
+  * Display Output Window during build (on/off).
+
+  DONE
+
+- Suggestion: button to change all background colours in code styles dialog.
+  DONE
+
+- BUG: apparently source, makefiles being saved in UTF-8. Should not be.
+
+- BUG: on Linux, drag and drop doesn't (always) work. See also treectrl
+  example for use of separator line showing where the drop will take place.
+  Problem is that HitTest calls CalcUnscrolledPosition - but the generic control
+  has already translated the point. Hm. Then how does it work in wxGenericTreeCtrl::OnMouse??
+
+  wxTreeCtrl::HitTest should take physical (original) point, not logical point.
+  This seems to be the case with TreeView_HitTest on Windows too.
+  So is the generic ctrl doing translation when invoking drop event, and
+  Windows version not?
+  This seems to fix it, but we still have to figure out how we can prevent
+  setting selection to root. Presumably because we delete the selected object.
+  Problem seems to be that we select the item we've dragged, but then
+  in mouse up code, there is code to Unselect current item and select the
+  one under the mouse. This is a motion event - called right after we've dropped
+  the item! Add print statements to figure out why Select is being called.
+  AAagh. SelectItem causes a yield if needed, which means some events will be
+  processed before gets out of the mouse event.
+  DONE
+
+- TODO URGENT: make the settings dialog remember its size!!!!!
+  DONE
+
+- BEFORE NEXT RELEASE test that MinGW makefiles still work with
+  forward slashes.
+  DONE
+
+- URGENT: wizard code gen, wxWindowListNode not recognised in 2.6.2,
+must be wxWindowList::compatibility_iterator node;
+  DONE
+
+- URGENT: Unicode version (at least on Mac) writes binary file for
+XPM.
+  DONE
+
+- Bug: I saw today the following string in my .pjd file:
+<string name="created">"23/11/2005"</string>
+Instead of
+<string name="created">"23/12/2005"</string>
+  DONE
+
+- Warn about inconsistent versions, and also output MSVCDIR and PLATFORMSDK
+  commented in project file/makefile so we can troubleshoot it.
+  DONE
+
+- Have new "PATH variable" setting. %AUTO% defines it to %PATH%;compiler bin dirs
+  or for MinGW, just compiler bin dirs. %PATH% is replaced when setting PATH.
+  DONE
+
+- DISTRIBUTE .PO FILES with all new releases, downloadable separately
+  from web site, and make DB recognise .mo catalogs.
+  Need to have different resource files, too. Could put dialogblocks.bin
+  into each dir, e.g. fr_FR/dialogblocks.bin
+  DONE
+
+- wxCalendarCtrl must have -1, -1 size or it triggers a bug in the control.
+  DONE
+
+Mac (amiceli@lingolessons.com):
+
+  Just another quick one for you, again with the Mac version (have verified that
+  it applies to v2.03 also): If I edit the files generated by DialogBlocks in,
+  eg, XCode, when I switch back to DialogBlocks it refuses to accept input and
+  requires a manual kill of the process.  Looks to me like it's trying to show a
+  dialog or something but maybe it's off screen or behind it's main window and
+  not visible?
+  CAN'T YET REPRODUCE
+  DONE, needed to give message box a parent
+
+
+- BUG: DB does not create code in the header nor implementation files for
+variables defined in the "Variables" tab for Wizard Pages
+(wxWizardPageSimple).  It works to define them in the wxWizard, but
+that doesn't help for the pages, unless you want to do a little more
+work for access.  Known issue?  Add to ToDo? ;-)  Thanx.
+NOTE: user reports this now works
+
+- BUG: if XRC file doesn't exist, app crashes instead of saying what
+  the problem was.
+  FIXED
+
+- BUG: crash when delete combobox on toolbar, because it calls
+  wbDialogDocument::Unlink() which calls DestroyElements _before_
+  clearing the toolbar.
+  FIXED (wbproxywindows.cpp, wbWindowProxy::DestroyElement)
+
+- BUG: must warn if we assign the same filename to multiple sources.
+  FIXED
+
+- BUG/FEATURE: add "Class keyword" for each dialog so can specify extra
+  keywords (e.g. WXDLLEXPORT) without causing DB to add another declaration.
+  Or, just be cleverer in search for dialog. Should be able to recognise
+  class .... MyDialog
+  FIXED by using wxString::Matches and wildcards
+
+- BUG(ish): language setting for tabs/spaces should also affect code generation.
+  DONE
+
+- BUG: initial Enabled value for wxMenu not taking effect.
+  FIXED
+
+- CODE GEN: must use page area in wxWizard gen
+  DONE
+
+- URGENT: Add ability to customise line-endings
+  DONE
+
+- Would it be possible to add a function to DB so that a configuration can
+be cloned. Copying parameters from on configuration to another is a pain
+and very error prone.
+  DONE
+
+- Bug: when generating code XRC filenames, must convert \ into \\ (or /).
+  DONE
+
+- Question: what if a dialog has its own XRC filename, does the code
+  get generated to load from it? In which case we shouldn't prompt for
+  a global filename...
+  DONE
+
+- Still bug in creation date, possibly
+  DONE
+
+- BUG: wxSashLayoutWindow doesn't generate
+SetDefaultSize(wxSize(1000, 30));
+SetOrientation(wxLAYOUT_HORIZONTAL);
+SetAlignment(wxLAYOUT_BOTTOM);
+Fix
+wxString wbSashLayoutWindowProxy::GenerateCPPCode(int codeStyle)
+
+  DONE
+
+- BUG: custom control property image type causes this to be generated:
+
+itemThingy8->SetBitmap(itemDialog1->GetBitmapResource(wxT("_("copy.xpm")")));
+
+if the property is set as a bitmap.
+(a) the wrong arg will be passed to SetBitmap, and (b) we wrapping
+up a string that's already translated.
+Could either introduce wxBitmap type, or assume that a wxString type
+with an image editor is a wxBitmap. I think the latter fits better.
+
+Further problems. If your new property is called e.g. Bitmap, you can reference
+%Bitmap% in your constructor so it will be passed in. Unfortunately
+there are 2 problems with this. (a) the argument is passed in as a string
+(even if the image editor is specified) and (b) the Set... call is still
+made after the control is created. DB needs to be cleverer and work out
+that it doesn't need to call the accessor if it's already passed it in
+via the constructor.
+See wbWindowProxy::GenerateCPPNewWindow and check if param is custom cmd
+and if uses image editor.
+DONE
+
+- Add C++ resource generation and integrate wxrc into DB. Make it
+  a choice between .zip file and C++ generation, with customisable
+  the cpp filename and XRC init function. Also allow option to add all
+  images in project to zip file/C++ file (will need modification of
+  wxrc presumably, unless XRC simply specifies wxBitmap/wxIcon resources:
+  handled by xh_bmp.cpp). Add C++ gen. support as new feature.
+
+  DONE (but not enabled)
+
+- Do wxGridBagSizer soon!!
+  DONE
+
+- Allow specification of real tabs and not spaces in editor
+  DONE
+
+- implement wrapping width for wxStaticText ("Wrap width" property). -1
+  means no wrapping.
+  DONE
+
+- headers need code as follows, not as done now:
+#if defined(__GNUG__) && !defined(NO_GCC_PRAGMA)
+#pragma interface "busyinfo.h"
+#endif
+  cpp files as follows:
+#if defined(__GNUG__) && !defined(NO_GCC_PRAGMA)
+    #pragma implementation "busyinfo.h"
+#endif
+
+  MAKE CONFIGURABLE!!
+  DONE
+
+- Consider a preferences dialog element (notebook/listbox/WinCE friendly)
+  DONE (wxPropertySheetDialog)
+
+- URGENT: in wxGTK, combobox in property editor doesn't respond
+  if in a dialog e.g. configs (but is OK in dialog editor).
+  This is with new wxPropertyGrid implementation (perhaps check if
+  is the same in old implementation).
+  DONE (workaround) using wxAdd/RemoveGrab. Needs refinement to
+  allow mouse events in other windows.
+
+- Make configuration selector a combobox since looks crap on wxGTK
+  DONE
+
+- Code gen problem: xgettext won't pick strings up from #defines
+  since they are stripped away. However this works:
+#if 0 // For recognition by xgettext
+_("Custom Control Definition")
+#endif
+  NOT RELEVANT - latest xgettext can pick these up.
+
+- Bug: in Unicode version, colour dialog has no title, e.g.
+  from Code editor settings dialog. Hm, also in ANSI build.
+  NOT BUG - convenience dialogs don't set title. Fixed in CVS HEAD.
+
+- Consider having an encoding setting for saving project files.
+  This won't change the actual encoding in ANSI mode, since
+  the encoding is ignore in e.g. wxFile::Write in ANSI. However
+  it would allow the file to be read back in the correct encoding
+  since the encoding would match what's actually written.
+
+  // Would this create a UTF8 string in ANSI mode?
+  wxString str = ... ; // In current encoding
+  wxString utfStr(str.wc_str(*wxConvCurrent), wxConvUTF8);
+
+  wxFile file(...);
+  file.Write(utfStr.mb_str(), utfStr.Length());
+
+  DONE
+
+- Dave Silvia: Make build command more user-configurable. Need global
+  config file with settings for each compiler, and a suitable UI.
+  Or, just for the moment, make these properties:
+
+  "Project build command"
+  "Project rebuild command"
+  "Project clean command"
+  DONE
+
+- Suggestions from Dave Silvia:
+  * Automatic pop-down of output window on successful compilation. 
+    Configurable, of course.  It would just be nice to not have to 
+    select close every time.
+  DONE
+  * Allow modification of the makefile along the same lines as you 
+can for sources generated by the Editor (designer).  Sometimes you 
+might like to add things, like preprocess dumps, etc.  Turnkey 
+makefiles are a real pain!  And being forced to go outside DB to 
+handle it, maybe (usually, since other IDE's have their own 
+pardigms) on the command line, is onerous.
+JACS suggestion: allow user changes above and below generated block
+  DONE
+
+- TODO: Application Data
+  Must store app data, such as Custom Control data etc. in Application Data directory, not
+  in My Documents or app install dir.
+  DONE
+
+- Ake Storck - I forgot to mention a problem I have with wxGenericDirCtrl. A
+simple project with a frame and a dirctrl will do. It works
+great as long as wxDIRCTRL_SHOW_FILTERS is not checked. If it is
+checked the dirctrl does not fill the entire sizer area. As soon
+as you change the size of the frame (at runtime that is) the
+frame just goes gray and the dirctrl is no longer visible. I am
+not sure if this has anything to do with dialogblocks or if it
+is a problem with wxWdigets 2.6.2.
+  FIXED
+
+- Checking Hidden in wxTextCtrl on toolbar causes crash on Windows. Trouble
+  is that the deletion is done without informing the parent toolbar
+  (OnRemoveChild is not called) and the toolbar structures get out of sync.
+  Even if OnRemoveChild was called after tool deleted, would not help because
+  crash occurs when element is deleted. Need to clear all and recreate.
+  DONE
+
+- BUG: in e.g. Acme demo, New Project Dialog, we need "Convert Images to XPM"
+  to be on for the XPMs to be included in the project. Without it, we get
+  a compile error. Hm. Now it's corrected itself. Related to whether XRC
+  is turned on (no XPM includes if so, but still reerenced in GetBitmapResource.
+  FIXED
+
+- MAKE SURE that if project file is read-only, event handling gets called
+  appropriately.
+  DONE
+
+- ebuild files have DOS line endings, must convert.
+  DONE
+
+- work with Bob Paddock to figure out event handler problem that suppresses
+  menu selections on his Gentoo distribution.
+  DONE (was a wxGrid/combobox interaction)
+
+- Put .po file on web site for people to translate.
+  Can automate the scanning and uploading of the file.
+  Need mechanism to recognise available .mo files
+  and add to Language combobox. Can have pre-existing list
+  of languages, with mapping of directory to language.
+  What about HTML files etc.? Can replace directory name
+  with correct one for language. E.g. en_GB/dialogblocks.bin
+  DONE
+
+- Suggestions from Peter Gordon:
+
+Suggestion 1:
+  There should be an easy way to copy configuration settings. In the
+case that I am working in the same project and I am compiling
+Debug/Release versions, it would be nice to be able to copy all the
+settings and just change the Build mode flag, for example.
+  DONE
+
+Suggestion 2:
+  I am working on Linux and Windows simultaneously. Windows adds ^M to
+the end of lines, whereas Linux doesn't. There should be a flag that
+allows the user to specify whether to add them or not.
+  DONE
+
+- BUG: even if images are XPMs, still need Convert to XPM for them to
+  appear as includes, otherwise loaded from files.
+  DONE
+
+- work on wxGridBagSizer again (requested by several people)
+  DONE
+
+- Jorgen Bodde having "could not save - retry?" error. Maybe have a
+  loop trying to save it several times before prompting.
+  DONE
+
+- request for brace matching
+  DONE
+
+- Add "help" to XRC in 2.6.0 on Linux and Mac
+  DONE
+
+- Yet another request from Terry Farnham for program invocation before trying to edit
+  file, so can check out file.
+  DONE
+
+- Bill Baxter: Also I have a few enhancement requests pertaining to the formatting of
+  generated code.  DB currently generates files with a hodgepodge of
+  unix-line endings and DOS line endings.  The boiler plate seems to be
+  using Unix line endings and the generated portions between the
+  ////@begin - ////@end          pairs have DOS line endings.
+  DONE
+  
+  Second it would be
+  nice for the indentation of the generated code to match the preference
+  in the Settings dialog for the "Code editor".   And finally it would
+  be nice for there to be an indentation setting for "use tabs" vs "use
+  spaces", in addition to "tab size" and "indent size".
+  DONE
+
+- Need to check source file dates for all views (may be tabbed or undocked).
+  DONE
+
+- Suppress unused param warning in GetBitmap/IconResource.
+  DONE
+
+- Terry Farnham: Add option to get files from
+  version control if they're read-only.
+  User supplies specification, e.g.
+  "mycvs.bat update %FILENAME%"
+  DONE
+
+- Improve writing speed: "It takes about 2 sec. per kB(!) if I am working on a mapped
+  network-drive (100MBit/s)." Solution: allow saving in binary mode,
+  but test for both ASCII and binary.
+  DONE
+
+- USABILITY PROBLEM: put browse buttons on editors since people can't
+  find way to adjust filename.
+  DONE (for element editor, not separate source editor)
+
+- add convenient method of using images in XRCs, e.g. writing out
+  a zip file containing images, or generating code to write
+  #included images to memory before XRC is loaded (should be
+  user configurable per project or top-level element).
+  CATERED FOR when using a zip
+
+- Terry Farnham: I was wondering if I could re-submit a request for a feature that I mentioned quite some time ago. I use a revision
+  control system call perforce where a file that is checked in is read only and not modifiable.  I have to tell perforce
+  to check out my file before I can edit it.  The feature I am requesting, is that before DialogBlocks opens a file for
+  writing, that it would run a given user supplied command.
+ 
+  I envision an attribute that could be set through the settings dialog where I could put a command that looks like the
+  following:
+ 
+  p4 edit %file%
+ 
+  where %file% is replaced by the full path and file name of the file that wants to be checked out.
+  DONE
+
+- Implement F1/? button to get help on the current window.
+  DONE
+
+- BUG: crashes on Linux when opening .ico. Possible solutions:
+  * ignore .ico on Linux (means changing a lot of GetBitmapType functions
+    to return -1
+  * fix the .ico handling code
+  * use exceptions?
+
+  FIXED by recogning .ico on Linux, and also adding wxICOHandler for wxImage
+
+- Allow base wizard page class to be changed, add "Window kind" so it can know
+  whether it's a wxWizardPageSimple or wxWizardPage.
+  DONE
+
+- Add ability to set member variables for menus
+  DONE
+
+- wizard pages in XRC mode don't size themselves properly (Hajo).
+  Also (JACS) can't preview wizard using XRC: "dynamic classes are expected".
+  Investigate how could fix this.
+  DONE (pages needed to be added to GetPageAreaSizer() in C++ and XRC modes)
+
+- Bug/misfeature: when generating for XRC, should prompt for XRC global filename.
+  JACS: Problem with this is that XRC generation is per dialog, and so
+  we may not want a global XRC file. 
+  REJECTED
+
+- BUG: say source file is in %PROJECTDIR%/src/source.cpp. If we specify
+  %PROJECTDIR%/images/image.xpm, it will try to include
+  images/image.xpm, whereas we need to include ../images/image.xpm.
+
+  DB should take the full path of the image, and then make it relative
+  to the SOURCE FILE path (not project path) when generating the #include.
+  FIXED
+
+- BUG: doesn't add -lwx..._gl option when specifying OpenGL. Must figure
+  out what the lib names should be.
+  REJECTED - should use wx-config, in which case these libs should be present.
+
+- FEATURE: add GCC configuration option for "Universal binary" (Mac).
+  DONE
+
+- PARENT WINDOWS: make it the default to pass 'this' when generating code
+  to create a dialog.
+  DONE
+
+- BUG: if not in XRC generation mode, doesn't generate "content initialisation"
+  comment block, and switching to XRC mode doesn't insert it, so can fail
+  to do foreign window initialisation.
+  FIXED
+
+- member variables for sizers are not initialized in the DB generated
+  code (or are they?)
+  JACS - initialised for C++ code, not XRC. Not easy to do for XRC.
+  REJECTED
+
+- bug. When the name of xrc file for a dialog is changed, the change
+  is not reflected in the name of the xrc file displayed in the xrc tab.
+  'Regenerate' uses new name (correctly) for the file that gets generated.
+  SEEMS OK
+
+- Adaptation needed for CVS 2.7 - wxNB_DEFAULT, wxNB_LEFT/RIGHT/TOP/BOTTOM
+  replaced by wxBK_ equivalents.
+  DONE
+
+- *** Need to have a way to specify templates globally (for all projects).
+  E.g. read the template from a file in a templates directory.
+  *** try to do soon.
+  DONE
+
+- Do wxChoicebook
+  DONE
+
+- Check building on Intel Mac: user reports that it doesn't work.
+  JACS: seems to hang at the end of the wxWidgets build.
+  Stop current task doesn't seem to work.
+  FIXED (task_for_pid doesn't work on Intel Macs so used polling instead)
+
+- Can't specify extra CPPFLAGS in GCC configuration. Workaround: use "Debug flags".
+Also, I had to change the "Library path" to %AUTO%" -L"/home/ddurant/Source/RakNet/Lib/linux
+Notice the funky way the quotes had to be, to finish off the previous -L command and start the new one,
+with no trailing quote.  It only had to be this way when "Use wx-config" was off.
+The same thing had to be done to the "Include path" field when "Use wx-config" was off.
+
+With "Use wx-config" set at true, the only way I could get another library included was to
+specify the entire path to the library file, which is kind of inconvienent as I will have other projects
+with a lot of libs to include.  I haven't been able to get the -L option working.
+Any hints as how to get -L working?  (This is the most important thing to me at the moment).
+
+JACS: I think the reason why I don't use comma-delimited paths in "Include path"
+if using wx-config is that wx-config will return -I etc. and we don't want to
+mix the syntax.
+
+DOCUMENTED in new topic. Still need to keep an eye on the quotes issue above
+since I don't understand why the strange syntax was needed.
+
+- From Alex Bligh: in Xara LX we have all our resources in .xrc files. I should
+think our two most common controls are wxCamArtControl and
+wxOwnerDrawnComboBox (that's a bitmap button and art class, and
+ODComboBox with some custom xrc handlers). When you load an .xrc
+file into DialogBlocks it doesn't recognize the control (fair
+enough). However, even if the control is entirely untouched apart
+from things like its dimensions, it strips all the flags etc.
+out. This means that DialogBlocks is almost impossible to use
+as a GUI editor of LX's XRC files because it takes so long to
+reconstruct all the junked information. Would it be possible
+to preserve unknown style flags in XRC, and preserve unknown
+other attributes in XRC across import/export of the XRC file?
+Clearly I can't expect you to edit them (well, I can with wxODComboBox
+when it's standardized, but...). Given these together are well
+over 75% of the controls in LX, it vastly reduces the
+usability of DialogBlocks.
+  DONE
+
+- Make notebook tabs work (i.e. select appropriate panel) by having OnTabSelect in proxy evt handler.
+  DONE (in mouse handler)
+
+- Implement "Window kind", editable "Base class" for wxWizardPage.
+  DONE but need to make sure that setting one changes the other.
+
+- It would be nice if you could implement a opportunity to sort the
+  childs of the "Sources" item in the project tree alphabetically.
+  JACS: could put this on right-click menu for Sources (and maybe all folders).
+  Also adding a file to Sources should auto-sort it.
+  PARTLY DONE by sorting files under Sources when added by the user.
+
+- Try to reproduce loss of files due to encoding problem, and if a zero-byte file is
+  read, warn and don't overwrite. Perhaps try reading in default conversions.
+  DONE
+
+- Code generation for wxPropertySheetDialog is wrong
+  DONE
+
+- Try to write only font attributes that are non-default.
+  DONE (also takes account of sysfont)
+
+- Switch off .prv files
+  DONE
+
+- show expanded variable in status line below config values
+  DONE
+
+- Expand help for config properties to say whether uses comma-delimited values.
+  DONE
+
+- check ebuild script - linefeeds
+  DONE
+
+- Have option for switching off .prv files.
+  DONE
+
+- Tabs replaced by spaces in makefiles!! (only when regenerated)
+  DONE
+
+- Add a Makefiles section and add a makefile to this section whenever
+  it's generated. Or just add it to the Sources group.
+  DONE
+
+- If I enter a "Wrapping Width" for a wxStaticText, and then edit the Label, DialogBlocks ignores
+  the wrapping width until you change the width to another value!
+  DONE
+- BUG: toolbar reinitialisation seems to trash controls
+  on toolbars. Check where they are deleted... should
+  use the toolbar API to delete them.
+  FIXED (didn't clear dangling pointers after ClearTools)
+
+- Need to add custom controls to selector dialog.
+  DONE
+
+- Toolbar items should have ids, not just Tool.
+  DONE
+
+- Bug: after first creating project, list of config choices is wrong,
+  at least on GTK. Somehow updates on MSW, not GTK.
+  DONE
+
+- I've noticed something odd.  Inside of DB'06, select one of the "Member variable name" entries.  
+Click on it once so it's highlighted.  Now, in DB'05, I was able to just start typing with no 
+problem.  Now, the first character I type is duplicated.  So, if I want to have something be 
+m_note, it enters as "mm_note".
+
+This is on a Mac.
+
+DONE (by updating wxMac)
+
+- Just installed DB 3.01 ANSI (Windows XP) and have noticed the saving PJD / exporting to XRC
+  is considerably slower (approximately 10-15 seconds for most of my files) than the last version
+  I had (2.13).  Just wondering if there is a known reason or if anyone else reports the same?
+
+  DONE (speeding up replacement of linefeeds)
+
+- wxGLCanvas: add attributes arg
+  DONE
+
+- need to deduce image size from images, in wxListbook,
+  and also in wxNotebook, wxPropertySheetDialog, etc.
+  DONE
+  Could make it configurable.
+
+- seg fault
+
+Here is a DB 3 error that I get on Fedora 5:
+
+1. Open the example "Elements"
+2. Double click on  "Settings" 
+3. Close the menu entry
+4. Press "Splitter"
+5. Segmentation fault. This is happens every time.
+
+  JACS: I'm getting a seg fault when switching away from
+  SettingsDialog, don't know if it's the same. Problem
+  is that when property sheet emulator is deleted,
+  first deletes all pages separately, then deletes
+  pages in notebook destructor. Hm. Should in fact
+  call DeletePages instead of just deleting the
+  panel.
+
+  Still segfaults because when moving between docs,
+  hasn't deleted prop sheet emulator, probably because
+  I've accidentally disassociated doc/proxy.
+
+  FIXED (overriding DestroyElements as well as DestroyElement)
+
+- Need a different way to refresh an element since if we're in
+  multi-doc mode, going to a different element and then back
+  won't cut it. Want to undisplay.
+  DONE
+
+- wxGLCanvas doesn't have default ctor
+  DONE
+
+- DB shouldn't take Fit to content into account for a panel
+  that's a child of a frame that doesn't itself have Fit to
+  content. What about child of sizer in a frame?
+  See wbWindowProxy::DoLayout.
+  DONE
+
+- Make sure all menu items etc. work with new tree item name code.
+  Also try reallocating names and ids.
+  DONE
+
+- Problem with directories (Jim Morris):
+
+Given the following file layout:
+
+test1\build\test1.pjd
+test1\Src\UI\myframe.h
+test1\Src\APP\test1.cpp // App class
+test1\Src\APP\test1.h    // App class
+
+After moving the files into the desired location using
+..\Src\UI\myframe.h for the implementation filename for the
+myframe class.  The include, (#include "..\Src\UI\myframe.h") is
+inserted into the App header , test1.h.  This fails to compile
+since it is the wrong path with respect to the App class
+implementation.  It should be (#include "..UI\myframe.h").
+
+Moving the App class files to the same directory , "test1\Src",
+still has the same error.
+
+DONE
+
+- changing :
+ 
+bool Seki_Display::ShowToolTips()
+to :
+bool                            Seki_Display::ShowToolTips()
+ 
+(with tabs after bool), will cause code duplication.
+JACS: need to have more flexibility with searching for
+function prototypes. Only look for A::B( instead of whole
+signature.
+
+DONE
+
+- Problem: Since using DialogBlocks version 3, the font size default is not specified as <size>-1</size>
+  within <font> in the xrc file.  Instead, the <size> tag is not present. This causes text associated with
+  a <font> tag in the xrc file to render huge on a Mac. The text renders fine on a Windows. We have not verified
+  how it renders on Unix or Linux. We started seeing this problem after upgrading from DialogBlocks 2.
+ 
+Workaround:
+We can manually add <size>-1</size> to each <font> tag to correct the problem. As you know we have to do this every time DialogBlocks creates a new xrc file.
+ 
+Additional Info:
+We currently use DialogBlocks 3.06 on Windows and use the xrc file generated from it for the other platforms we support.
+The specifications for the Mac we see the problem on: iMac G5 PowerMac12,1, PowerPC G5 (3.1), 2.1 GHz, 1.5GB RAM
+
+DONE
+
+- Long filenames with spaces in .dsp files!! use quotes
+  DONE
+
+- grid bag sizer bug
+
+Open an existing DB project,
+Create a top level wxPanel,
+Add some elements to the automatically created wxBoxSizer V
+including a wxGridBagSizer,
+Add and position a number wxStaticText elements within the
+grid bag,
+Mark all the elements of the last row of the grid bag as hidden,
+Save and quit,
+Open DB and reload,
+Add a wxScrolledWindow element to the top level wxBoxSizer V,
+Add a wxBoxSizer V to that,
+Move everything, sizers and all, from the original wxBoxSizer V
+to the new one.
+
+Some of these steps may well be unneccesary.
+Now in the generated code all of the hidden elements have been
+moved to grid bag position 0,0 leaving to run time errors.
+More worrying than that though is that DB has entered a somewhat
+screwed state. If you attempt to change the gird position of any
+hidden element you are informed: "Cannot move to this position",
+even if you very carefully check that the specified place is empty.
+Also, in some but not all cases, in the property panel where the
+position is specified blank lines have been added, and in others
+the span x, span y, lines appear above the grid x, grid y lines.
+Restarting DB got rid of the blank lines but not the misordered
+ones.
+
+Now supporting hidden elements in grid bags shouldn't be a huge
+priority, but it may be a symptom of some larger bug so I thought
+I'd bring it up.
+
+DONE
+
+- Must warn user before deleting a dialog/top-level element (since there's
+  no undo). Same user also wants undo list cleared after save.
+  DONE (both)
+
+- Need to have an option for whether to clean Undo history in text editor
+  and UI editor. See wbSourceEditorDocument::Save, call to DiscardEdits.
+  DONE
+
+- Add EVT_COMMAND_SCROLL events for wxSlider etc.
+  ALREADY THERE (2-arg event macros)
+
+- Elements sample: don't show modeless dialogs from modal dialogs.
+  DONE (changed dialogs to modal)
+
+- perhaps related to the previous one: Sometimes, if  
+you're editing an external source code and then recompile, the source  
+isn't saved before compiling. You need to press "save", and then  
+recompile. However, most of the times it's automatically saved before  
+compiling. I don't know the reason why it sometimes happens and other  
+times doesn't.
+FIXED
+
+- And yet another related issue: Sometimes, while editing an external  
+source code, the changes are lost if you didn't press "save" before  
+compiling. I was using the "Replace" tool from the Edit menu, IIRC.  
+There's no way to recover the changes, you need to repeat them all.
+JACS: check that buffer changes are saved before compiling,
+e.g. in Save() for the dialog or editor document.
+FIXED by using an idle event handler to check for modification
+
+-If I enable "Separate files" for a GLCanvas (so that it's  
+implemented as a derived class, in its own files),
+DialogBlocks creates the separate files, but they're not  
+compiled with the project, so there're unresolved symbols at linking.  
+I had to add the files as external sources, but I suppose that's not  
+correct, because DialogBlocks regenerates these files automatically.
+CAN'T REPRODUCE, probably just need to regenerate the makefile.
+Should make makefiles out of date at this point. - ALSO DONE
+
+  - If a wxGridBagSizer contains a single row, then "Insert | Insert Row/Column"
+  from the context menu does nothing.  This is related to the previous
+  point but is probably a bug.
+  FIXED
+
+- I just noted that sometimes if I type additional comma separated library directories and/or additional libraries
+  (e.g. “%AUTO%, mylibrary.lib”) in the Configuration panel (I use Visual Studio 8), the generated .sln VC solution
+  file receives those additional items separated with a space (ascii 32) character instead of a comma (or comma-space)
+  character.
+  JACS: seems OK as is, won't fix
+
+- Another point is that it seems that I cannot disable the optimizations “/Od” from the DB project. To do that I expanded the Optimizations %AUTO% field and changed /O2 to /Od, then I regenerated all and compiled the project.
+  Once I switched to Visual Studio 8 IDE, I saw that optimizations flag was “/O1” (smallest size) instead of “/Od”.
+  DONE
+
+- PS. Another small point: it seems that the source code added by DB always has text lines ending with LF instead
+  of following the DB project settings. So if I add some code from DB (e.g. if I add a control to a panel), then
+  the Visual Studio IDE complains about inconsistent line endings, and if then I save the source file from the IDE
+  as it is, when back in DB I see the prompt again asking to reload because of externally done editings
+  CAN'T REPRODUCE. Probably depends on Encoding/text file type settings.
+
+- Code to set splitter position must take into account separate
+  windows! (Martin Halle)
+  NOT BUG - JUST INCLUDE MORE HEADERS. REJECTED
+
+- Peter Gordon: I am using Linux to edit my files, and my umask is 022. So when I create
+a file I should get permissions -rw-r--r--. 
+
+When I use DB3 to change a file, I get permissions -rw------ which is
+incorrect. What should happen is that if a new file is created, it
+should use the umask to give default permissions, and if the file
+already exists, the permissions of the original file should be
+preserved.
+
+Why is this important? I am working on Windows in parallel, and the
+incorrect permissions mean that Windows does not have access to the
+files.
+
+DONE
+
+- User (Silvia) reports he loses static text when pasting, it reverts to "Static Text".
+  CAN'T REPRODUCE
+
+- Scott Abramowitz <scott@indiepix.net>, Mac OS X: I noticed that font smoothing is not applied in the text editor  
+  window.  Is this new?  If so, is there a way to enable it?
+  JACS: call wxStyledTextCtrl::SetUseAntiAliasing to true and see if
+  it works OK.
+  JACS: Causes wxSTC to be far too slow on a Mac Book Pro, and therefore will
+  be unusable on lesser systems.
+  REJECTED
+
+- Scott Abramowitz <scott@indiepix.net>: copying HTML in reference doesn't
+  work on Mac
+  JACS: works for me.
+  REJECTED
+
+- Must fix loop when compiled against latest 2.6.
+  DONE by reverting scrolwin.cpp to 2.6.3 version.
+
+- Include file in frame isn't generated correctly (relative to project not file)
+  when referring to e.g. a panel file inside.
+  Need to use ExtractRelativeFilenameForInclusion.
+
+  wbProxy::GenerateIncludesCPP
+  wbProxy::EnumerateIncludeFilesCPP is probably wrong too.
+
+  FIXED
+
+- Bug when cutting: crash in OnUdateOpenFile probably because document has
+  been nulled properly.
+  FIXED by nulling source windows' document pointers when switching to
+  null doc in SwitchSourceFiles.
+
+- Thomas Zehbe - maybe I missunderstand  something, mabe there is a tiny bug.
+What I like to do is to add new, empty source files (*.h, *.cpp)  to my 
+project. So I mark the sources folder, open the context menu and select "New 
+Document" so that the New document dialog appears. In the list I select 
+"Source file", enter a title (the basic filename) and press ok.
+Then the "Choose a new or existing filename" dialog opens, but there is now 
+textctrl for entering a new filename in this dialog, so I only can choose an 
+existing one.
+
+What I assume is that I could enter f.E. myclass.cpp or myclass.h an DB would 
+create an empty file and add the headers from the template settings section.
+Is my assumption wrong?
+
+  JACS: if enter a new filename, DB should do the right thing, creating a zero-length file.
+  But check if it's true that on wxGTK there is no text control for entering a new name.
+
+- This looks like a bug to me.
+I have created a small program using DB; however, the code generation seems a bit funky.  Here is a rundown of what I did.
+I used the New Project Wizard to create a new app.
+To that application I added a frame named MainFrame.  The program generated the files mainframe.cpp and mainframe.h.
+I added a menu bar to the frame with four menu catagories.  Six menu items were added to the second menu catagory.
+After that I added a wxScrolledWindow to the frame, and here's where it got wierd.
+I stated that the scrolled window should be contained in external files, swindow1.cpp and swindow1.h, and I named the class sWindow1.
+Then I added a vertical wxBoxSizer to the scrolled window.  In that sizer I put a horizontal wxStaticBoxSizer and within the Static Box Sizer I placed four instances of static text. 
+And here's the problem:
+DB initializes the Box Sizers and the Static Text in both mainframe.cpp and swindow1.cpp, thereby creating duplicates of each item.  And when displayed during a run of the program one instance of the items is offset from the other making the whole thing look terrible.
+Has anyone else had this problem?  If so what's the fix?
+
+I am using DB version 3.06(Unicode) with wxWidgets-2.6.3 on a WinXP System.
+
+  FIXED: scrolled window didn't adapt well to being independent.
+ 
+- UPDATE WEB SITE:
+These packages have been added to Gentoo portage tree under the category
+dev-util. The ebuilds can be viewed through
+http://sources.gentoo.org/viewcvs.py/gentoo-x86/dev-util/ .
+
+You might want to update the web pages with these instructions:
+ - install DialogBlocks: emerge dialogblocks
+ - install HelpBlocks: emerge helpblocks
+   DONE
+
+- When generating makefiles/projects, take account of makefile name. I.e. only
+  add configurations that match the selected makefile name.
+  DONE
+
+- If add an element to a separate panel, only top-level element gets
+  regenerated and not separate panel.
+  FIXED
+
+- Select top-level dialog by left-clicking on background.
+  DONE
+
+- Clicking on sizers doesn't work for notebooks (and other composite objects?)
+  In LeftUp code, GetAncestorContainerPanel() returns the notebook when clicking
+  on a panel page. So it thinks we're clicking on a control. Why doesn't
+  it return the panel itself? Have disabled test such that a non-independent
+  panel has to not be the immediate proxy passed in, but how will that affect
+  other code, espec. with nested panels?
+  DONE
+
+- User suggestion to add Insert before/after current item in menu popup
+  on actual editor.
+  DONE
+
+- For visual disabilities:
+
+  1. Have option to disable colouring in property editor.
+     Also make both property editor implementations take
+     current settings.
+  2. All HTML windows should set their background and foreground
+     colours from current settings. About box, Description, Support page,
+     etc.
+  3. Bug in wxCheckListBox: foreground colour is black, so is background.
+  4. In panels, static text looks awful - e.g. yellow on light grey.
+  5. Do the same for the font selector.
+  6. Is it possible to set the default colours in wxHTML help?
+  7. My project tree icons have a grey shadow when against a black background.
+  8. Directory control seems to be broken. Only the selection is visible.
+
+  DONE
+
+- wxWidgets clean problem on Mac: basically DB on Windows noticed if I
+changed the desired settings in the configuration to require OpenGL and
+would warn me to rebuild wx.  On my Mac though, it built wx once and using
+the menu items does nothing.  It simply says clean does nothing and build
+says everything is up to date.  I.e. DB built wx once on the Mac and it has
+been unable to do anything else to it since.
+  DONE
+
+- Optionally paint spacers? Dotted rectangle? Would have to be optional, because
+  it'll be intrusive to some people. Also should detect spacers (context menu)
+  in same way as other windows, espec. when left clicking.
+  DONE
+
+- Implement support for dynamic events with Connect, e.g. in separate code block.
+  DONE
+
+- One thing that's been confusing to me for some time is the popup dialog that's 
+presented when configuration/project wxWidgets versions conflict. For one, I'm 
+not sure how either of these are established. For the other, I always have to 
+read, then re-read the dialog to firmly establish in my muddled mind just 
+exactly what choosing "Yes" or "No" will actually do. I mean, it doesn't really 
+strike me as a yes or no proposition, it's more of an either/or. Wouldn't a 
+popup with, say, radio buttons giving one a choice between the two be less 
+confusing, or is that just me?
+
+Something to the effect of:
+
+"There is a configuration vs project conflict between which wxWidgets version to 
+use. Please select the version you wish to use for this build."
+
+Then have the radio button choices and an accept/cancel set of buttons to 
+determine the next step and dismiss the popup. Accept being to accept whichever 
+radio button is checked and cancel being to abort and let the user sort things 
+out in another fashion before effecting the build process again.
+
+DONE
+
+- The beta still has the bug of assuming that the object and output path will be 
+the same when generating makefiles. E.G., the makefile currently is:
+
+all:	$(OBJECTPATH)
+
+$(OBJECTPATH):
+	-if not exist $(OBJECTPATH) mkdir $(OBJECTPATH)
+
+And should be something like:
+
+all: $(BUILDPATHS)
+
+$(BUILDPATHS): $(OBJECTPATH) $(OUTPUTPATH)
+
+$(OBJECTPATH):
+	-if not exist $(OBJECTPATH) mkdir $(OBJECTPATH)
+
+$(OUTPUTPATH):
+	-if not exist $(OUTPUTPATH) mkdir $(OUTPUTPATH)
+
+The use of the intermediary $(BUILDPATHS) allows for easier additional coding by 
+the user as pre/post additions to the generated makefile as well as simplifying 
+additions that may come up in future DB's (e.g., $(RESOURCEPATH), $(IMAGEPATH), 
+, $(DISTROPATH), etc.)
+
+DONE
+
+JACS - also, all: appears to be defined twice, at least in makefile.vc.
+
+- Dave Silvia: It would appear that even though you are allowed to specify
+Output path and Objects path separately in Build|Configurations,
+you are not allowed to make them unequal (???!!!)
+ 
+The makefile seems to assume that $(OBJECTPATH) and
+$(OUTPUTPATH) will have the same value since the target only
+checks the first:
+ 
+all:    $(OBJECTPATH)
+ 
+$(OBJECTPATH):
+    -if not exist $(OBJECTPATH) mkdir $(OBJECTPATH)
+ 
+ 
+So, if you want to have your objects and intermediates in, say,
+a subdirectory called "build" and your executable in a
+subdirectory called "bin", the "build" directory gets built, but
+the "bin" does not.  So, the build errors out on the link.:-(
+ 
+For example, I have my project set up so that the files created
+by MinGW go to a directory named [Debug|Release]MinGW which has
+subdirectories of build and bin.  This works fine for the object
+files, but after I run the build, I must create the bin
+directory by hand and rerun to finish the build.:-(
+
+DONE
+
+- context menu on project name, Rename -> dialog with Projects as default,
+  and doesn't rename doc/project when you press OK.
+  DONE
+
+- Add default titles to imported XRC elements
+  DONE
+
+- Ability to see 2 sources at the same time. See if we can
+  reenable undocking...)
+  DONE (re-enabled docking)
+
+- When changing border style in newly added property sheet dialog page,
+  doesn't seem to delete the old panel - overlays all others.
+  DONE
+
+- Make sure can't drag top-level items under other top-level items.
+  Hm, can't seem to be able to reproduce this. Ah - probably when
+  creating a new item via menus.
+  DONE (at least for creating top-level elements under other top-level
+  elements)
+
+- Need to add option in XRC generation to add all images, not just those
+  used.
+  DONE but need to add Resources section for adding arbitrary files.
+
+- URGENT:
+
+I have found a bug. It happens with notebook, which panel is implemented 
+in a separate file. If icon is choosen for this pannel, it will not be
+loaded, since corresponding icon's GetIconResource() is in other file, but must
+be in the file, where Notebook is created.
+JACS: need to check when calling AddPage whether panel is independent.
+  DONE
+
+- Don't or extended style with old style since is impossible to override default.
+  DONE
+
+- Bug: for property sheet dialog, choose use enums, and all ids are put in each page.
+  DONE
+
+- Bug saving XPM with 2 characters per pixel (transparency wrong).
+  FIXED
+
+- After adding a button to an independent window, doesn't regenerate on F8
+  DONE
+
+- When using enums, should use scope when referring to id in e.g. top level
+  window creation, event handler code.
+  DONE
+
+- If an Id name has mixed case, don't convert to lower case, use actual string.
+  DONE
+
+- Frames don't support drawing outlines for sizers.
+  DONE
+
+- Bug: I have just noticed that on Linux the sizer outlines do not appear
+even though I have check the check box (Show Sizers). (Peter Gordon)
+  DONE (shows on frames now)
+
+- FEATURE: Support enum { ID_MINE = 2000, ID_SOMEOTHER = 23333 } style identifiers
+in the identifier files.
+  DONE
+
+- For all derived classes, should add wxEVT_SIZE, wxEVT_PAINT etc. events.
+  In fact if we have Connect implemented, DB can choose between event tables
+  and Connect, and therefore we can add _all_ events to all controls.
+  DONE
+
+- Add wxAui!!!!! Difficult since wxAui presumably requires real top-level windows.
+  Might be able to mock something up though, that doesn't do the actual dragging.
+  Actually, the managed window is not a frame, it's just a wxWindow, so should be
+  able to do this.
+  DONE
+
+- Allow all images to be added to zip, not just those mentioned in elements.
+  DONE
+
+- Add wxMediaCtrl!
+  DONE (Windows)
+
+- implement 2.7 controls: wxColourPickerCtrl, wxFontPickerCtrl, wxHyperLinkCtrl,
+  wxTreebook, wxToolbook, more variants of wxPropertySheetDialog
+  DONE
+
+- Add ability to add custom events to custom control.
+  DONE
+
+- Having digit at start of app name causes compile errors when variable
+  names are generated. Warn in wizard/property application.
+  DONE
+
+- Put configurations page into New Project wizard
+  DONE
+
+- Request from Mark Gollahon <mgollahon@exacq.com> to allow custom notebooks. Customisations
+  should be:
+
+1. the On*PageChanging() and On*PageChanged() event functions;
+2. the EVT_*_PAGE_CHANGING and EVT_*_PAGE_CHANGED event table macros; and
+3. the class attribute of the object tag of both the main notebook and the notebook pages in the XRC.
+
+The first two are because of the new toolbook event we needed to define and the third because of the name of
+the new notebook-type control and notebook-type pages. 
+
+  DONE
+
+- When creating a new project from template, the '.pjd' extension is not
+added to the project name. If a template is not used, the extension is
+added.
+  FIXED
+
+- Consider having standard designated project directory.
+  DONE
+
+- Implement auto-save!! Particularly in light of report of lock-ups when previewing
+  a dialog.
+  DONE
+
+- The nice to have for the 4.0 release would be if DB checked to see if there was 
+user input for a Member variable name and used it, preserving case, as the ID 
+name. Either prepending ID_ or appending _ID, or, if the user specified another 
+choice in settings, prepend or append whatever they specified.
+
+I do this, quite laboriously, routinely as I like to have my Member variable and 
+my ID name match to make identification of what goes with what easier. E.G., I 
+might give a button the Member variable name AcceptFileNameBtn, with the IDname 
+AcceptFileNameBtnId, and, of course, for the event handler, DB does generate the 
+name OnAcceptFileNameBtnIdClick. This makes searching and just plain reading 
+code much easier.
+
+DONE
+
+- XRC import of panel gives it a spurious title and changes class from wxPanel to wxDialog.
+  DONE
+
+- When switching back to a wxPanel with an XRC file specified, it doesn't show the XRC
+  until you regenerate.
+  DONE (need to set readonly to false temporarily)
+
+- toolbar line drawing problem still exists on 4.x. Probably where
+  we do an Update (e.g. loading layout), we also need to resize toolbar
+  afterwards.
+  DONE
+
+- I created a new project, added a frame, Horizontal Sizer and Colour
+Picker and then there is a seg fault. The problem is consistent.
+Peter Gordon. Same also for dir picker.
+  DONE
+
+- Use variable substitution properly when checking compiler directories, i.e. don't use GetPath directly.
+  DONE
+
+- When pasting a name Name1 into an event handler name and changing it to Name2, will
+  change existing Name1 to Name2 because it reacts to each keypress.
+
+  Consider only marking for a name change, and only adding the name change later.
+  Or, make it read-only and have a button for editing it.
+  Also try to intercept left-click for the read-only text control, and
+  show dialog, preferably in the right place. Or, replace this with a property sheet.
+
+  DONE but check on other platforms!!!
+
+- Check if auto-save resets focus on Linux.
+  See wbDialogModule::OnProjectSavePre: calls ClosePropertyEditorControls, which could well
+  change the focus. Not sure what to do about this.
+  DONE, but check on Linux.
+
+- What I am missing is an option to also
+  generate the *.vcproj/*.sln files AND the *.xrs/*.zip files. Alternatively (or even complementary) it
+  would also be helpful if one could trigger a complete build from the command-line.
+  See suggestions.txt for more details.
+  mdietschi@progtec.ch
+
+  JACS: See CreateZipResourceArchive, CreateCPPFileContainingXRC, GenerateAllMakefiles, in wbmodule.cpp - need to call
+  these from option.
+
+  See wbDialogModule::OnRegenerateAll.
+
+  DONE
+
+- When scrolling in the Variables panel, the selection becomes deselected.
+  DONE
+
+- Check for Updates doesn't work for 64-bit Linux.
+  Related to name change??
+  FIXED
+
+- add option for adding all resource images to XRC.
+  DONE
+
+- fix .h extraction code.
+  DONE
+
+- my DialogBlocks allow setting negative stretch factors
+for widgets (which possibly make no sense, but may
+happen in case of a typo).
+
+Way to reproduce:
+- New Project, C++ Generation, Generate Application Class, No compiler config, default encoding
+- Add Dialog (test)
+- Add 2 widgets (e.g. wxStaticText) to main sizer
+- Change stretch factor of widget one to a positive value
+- Change stretch factor of widget two to the same value x(-1) --> CRASH (floating point exception, maybe division through zero)
+
+  FIXED
+
+- Hajo - I found a tiny bug in DialogBlocks code generation.
+
++ Create a PropertySheetDialog
++ Add a panel    ID_PANEL1
++ change the class from wxPanel to my_panel
++ uncheck external implementation
++ check separate files
+
+IOW, let DialogBlocks generate code for the 'my_panel' and write it to
+separate files
+
+Now if you change the panel ID from ID_PANEL1 to anything else, the
+#define in the
+////@begin control identifiers
+#define ID_SOMETHING_ELSE_PANEL 10008
+
+is updated accordingly, but the constructor and 'Create' function still
+uses the old symbol
+
+    my_panel(wxWindow* parent, wxWindowID id = ID_PANEL1, const wxPoint&
+pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style
+= wxNO_BORDER|wxTAB_TRAVERSAL);
+
+FIXED
+
+- User wants ability to assign widgets to elements of an array. Could
+  simply suppress declaration of member if contains [], so that using m_array[0]
+  would work. Would be better if DB managed the index and size, possibly,
+  but this would be better than nothing.
+  DONE
+
+- Need a way to specify no translation, e.g. wxT("") or _T("").
+  DONE
+
+- User can't access all sizer tools without taking too much screen space.
+  Add all commands to sizer menu.
+  DONE
+
+- After compiling a program with errors I noticed the following:
+
+  Clicking on an error takes you to the line in question. Then when I
+  select another object from the tree (one that opens another source
+  file) clicking on the error message again takes you to a line number
+  in the (now open) source file, it doesn't take you to the file the
+  error belongs to.
+
+  Now when I click on the object tree to re-open the correct source
+  file, it doesn't happen, but will open when I click on another object
+  (say the menu bar) of that file to re-open the source file.
+  
+  vince@rocktown.com.au
+
+  JACS - problem is that DisplayDocument doesn't correctly show the child document
+  if the top-level document is already showing.
+
+  FIXED by calling ShowDocument instead of DisplayDocument.
+
+
+  kumaran - In the DialogBlocks property sheet, there is a property called "Id name" and a
+  property called "Name".  My proposal is to set the XML name="..." attribute to
+  the "Name" property if it exists, otherwise the "Id name" property.  The <XRCED>
+  tags will only be generated for those objects that have "Name" set in
+  DialogBlocks.  That way, the user is in control of which objects get generated as
+  members.
+
+  I also noticed that there is a "Member Name" property.  If this property is set,
+  the XML name="..." should be populated with that name instead. If not set, it
+  should use "Name" as above.
+
+  DONE
+
+- kumaran@totalphase.com: As a corollary to #1, it would be great if the XRC generation included the
+  following XML:
+
+  <XRCED>
+    <assign_var>1</assign_var>
+  </XRCED>
+
+  after the <object> tag for every object that has a 'Name' in the property sheet.
+  That way, the pywxrc.py tool can generate member variables automatically for each
+  object that has a 'Name' property.
+
+  It would be also good if you could support:
+  <XRCED>
+    <events>EVT_BUTTON|EVT_LEFT_DOWN</events>
+  </XRCED>
+
+  for automatic hook-up of callbacks by pywxrc.
+
+  DONE
+
+- In RC import, look for static bitmap icon/bitmap and copy to project or just use that bitmap, adding it to the images section.
+  DONE
+
+- When wxWidgets 2.9 is built with makefiles for 64bits, DB looks for vc_amd64_lib
+  when it should be vc_x64_lib. Compare config.vc files.
+
+  Google for how you're actually supposed to compile for 64 bits on the command line,
+  since can't do it with TARGET_CPU=AMD64.At link time we get 
+
+  vc_mswud_amd64\minimal_minimal.obj : fatal error LNK1112: module machine type 'X86' conflicts with target machine type 'x64'
+
+  Setting TARGET_CPU doesn't seem to change how C++ files are compiled.
+  Actually, we're probably supposed to set different includes and libs.
+  Need to take this into account in DB if we don't already.
+
+  OMG, it worked when we set the lib and PATH correctly.
+
+  set PATH=c:\bin;%PlatformSDK%\bin\x64;%MSDevDir%;%MSVCDir%\BIN\amd64;%MSIDEDIR%;%VSCommonDir%\TOOLS\%VcOsDir%;%VSCommonDir%\TOOLS;%PATH%
+  set LIB=%PlatformSDK%\lib\x64;%MSVCDir%\LIB\amd64
+
+  Hm. No lib\amd64 for VS 2010. Maybe this doesn't come with 64-bit compiler.
+  Couldn't get it compiled within VS 2010 despite earlier 'OMG' comment above.
+  But leaving for now.
+
+- Update says there's a new version when it's only the current version (4.43).
+  OBSOLETE?
+
+- When I select '64bit' from the processor type in build configurations, it sets the 'arch' flag to 'i686'.
+  When I select '64bit i686', it sets the flag to 'i686'.  
+
+  (On the same note, it uses the same 'i386' for both the '32 bit' and '32 bit i386' settings).  
+
+  This is on OS X 10.8.5 using DB 5.0.3
+
+  FIXED
+
+- TODO for 5.04:
+
+  * check projects work for VS 2010
+
+  * check MinGW compilation
+
+  * check 2.9 compilation
+
+  DONE
+
+- Raanan: While doing that, please extend the configuration version list above 3.0.0 
+  DONE
+
+- wxGLCanvas generated code doesn't compile or is deprecated in wxWidgets 3.0.
+  INVESTIGATE
+
+  DONE
+
+- 2013-02-05: something is going wrong with copying samples to Documents folder on Linux. Instead,
+  just creates "DialogBlocks " file. Then gives an error about not being to show the folder
+  "DialogBlocks Projects" in the file selector.
+  Need to look into this area because we have:
+
+            case wbID_WELCOME_SAMPLE:
+                {
+  #ifdef __WXMSW__
+                    wxString sampleFilename = wbGetDocumentDirectory() + wxT("\\DialogBlocks Samples\\Elements\\Elements.pjd");
+                    if (!wxFileExists(sampleFilename))
+                        sampleFilename = GetFullAppPath(wbSAMPLE_FILENAME);
+  #else
+                    wxString sampleFilename = GetFullAppPath(wbSAMPLE_FILENAME);
+  #endif
+
+  which is silly. We need to copy the samples to Documents, if not already there.
+
+  DONE
+
+- Help button for Add Top Level Class (shown using Elements -> Window) doesn't work.
+  DONE
+

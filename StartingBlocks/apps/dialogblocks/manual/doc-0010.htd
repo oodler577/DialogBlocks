@@ -1,0 +1,10 @@
+#include "pagestart.h"
+
+The DialogBlocks home page is at:<P>
+<TT>http://www.anthemion.co.uk/dialogblocks</TT><P>
+
+For help with DialogBlocks or to report bugs,
+please mail support@anthemion.co.uk.<P>
+
+PAGE_END
+

@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resource version="2.3.0.1" xmlns="http://www.wxwidgets.org/wxxrc">
+    <object class="wxWizard" name="ID_WIZARD" subclass="wbNewProjectWizard">
+        <style>wxDEFAULT_DIALOG_STYLE|wxCAPTION|wxRESIZE_BORDER|wxSYSTEM_MENU|wxCLOSE_BOX</style>
+        <exstyle>wxWS_EX_BLOCK_EVENTS|wxDIALOG_EX_CONTEXTHELP|wxWIZARD_EX_HELPBUTTON</exstyle>
+        <title>New Project Wizard</title>
+        <bitmap>../resources/newprojectwizard.png</bitmap>
+        <object class="wxWizardPageSimple" name="ID_NEWPROJECT_WIZARD_INITIAL_DETAILS" subclass="wbNewProjectInitialDetailsPage">
+            <style>wxTAB_TRAVERSAL</style>
+            <exstyle>wxWS_EX_VALIDATE_RECURSIVELY</exstyle>
+            <object class="wxBoxSizer">
+                <orient>wxVERTICAL</orient>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>Please enter some details for your new project.
+
+Select a name for the project. The extenson "pjd" will be added. You may wish to create a new folder for the project, since DialogBlocks will generate a number of files.</label>
+                        <wrap>350</wrap>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>&amp;Project name:</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW</flag>
+                    <border>5</border>
+                    <object class="wxBoxSizer">
+                        <orient>wxHORIZONTAL</orient>
+                        <object class="sizeritem">
+                            <flag>wxALIGN_CENTER_VERTICAL|wxALL|wxFIXED_MINSIZE</flag>
+                            <border>5</border>
+                            <option>1</option>
+                            <object class="wxTextCtrl" name="ID_NEWPROJECT_WIZARD_PROJECT_NAME">
+                                <size>250,-1</size>
+                                <help>Type the project name here.</help>
+                            </object>
+                        </object>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>Project &amp;folder:</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW</flag>
+                    <border>5</border>
+                    <object class="wxBoxSizer">
+                        <orient>wxHORIZONTAL</orient>
+                        <object class="sizeritem">
+                            <flag>wxALIGN_CENTER_VERTICAL|wxLEFT|wxTOP|wxBOTTOM|wxFIXED_MINSIZE</flag>
+                            <border>5</border>
+                            <option>1</option>
+                            <object class="wxComboBox" name="ID_NEWPROJECT_WIZARD_PROJECT_FILENAME">
+                                <size>250,-1</size>
+                                <help>Type the project filename here.</help>
+                                <style>wxCB_DROPDOWN</style>
+                            </object>
+                        </object>
+                        <object class="sizeritem">
+                            <flag>wxALIGN_CENTER_VERTICAL|wxALL</flag>
+                            <border>5</border>
+                            <object class="wxButton" name="ID_NEWPROJECT_WIZARD_PROJECT_BROWSE">
+                                <help>Click to browse for a project folder.</help>
+                                <label>&amp;Browse...</label>
+                            </object>
+                        </object>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxCheckBox" name="ID_NEWPROJECT_WIZARD_USE_TEMPLATE">
+                        <help>Check to base the new project on a template.</help>
+                        <label>&amp;Use template:</label>
+                        <checked>0</checked>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW</flag>
+                    <border>5</border>
+                    <object class="wxBoxSizer">
+                        <orient>wxHORIZONTAL</orient>
+                        <object class="sizeritem">
+                            <flag>wxALIGN_CENTER_VERTICAL|wxLEFT|wxTOP|wxBOTTOM|wxFIXED_MINSIZE</flag>
+                            <border>5</border>
+                            <option>1</option>
+                            <object class="wxComboBox" name="ID_NEWPROJECT_WIZARD_TEMPLATE_FILENAME">
+                                <size>250,-1</size>
+                                <help>Type the template filename here.</help>
+                                <style>wxCB_DROPDOWN</style>
+                            </object>
+                        </object>
+                        <object class="sizeritem">
+                            <flag>wxALIGN_CENTER_VERTICAL|wxALL</flag>
+                            <border>5</border>
+                            <object class="wxButton" name="ID_NEWPROJECT_WIZARD_TEMPLATE_BROWSE">
+                                <help>Click to browse for a new template.</help>
+                                <label>&amp;Browse...</label>
+                            </object>
+                        </object>
+                    </object>
+                </object>
+                <object class="spacer">
+                    <flag>wxALIGN_CENTER_HORIZONTAL</flag>
+                    <border>5</border>
+                    <option>1</option>
+                    <size>5,5</size>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>&amp;Your name. This is optional.</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxTextCtrl" name="ID_NEWPROJECT_WIZARD_AUTHOR">
+                        <help>Type your name here.</help>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>A copyright &amp;message for source files. This is optional.</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxTextCtrl" name="ID_NEWPROJECT_WIZARD_COPYRIGHT">
+                        <help>Type a copyright message here.</help>
+                    </object>
+                </object>
+            </object>
+        </object>
+        <object class="wxWizardPageSimple" name="ID_NEWPROJECT_WIZARD_XRC_PAGE" subclass="wbNewProjectWizardXRCPage">
+            <style>wxTAB_TRAVERSAL</style>
+            <exstyle>wxWS_EX_VALIDATE_RECURSIVELY</exstyle>
+            <object class="wxBoxSizer">
+                <orient>wxVERTICAL</orient>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>You can choose to generate pure C++ code, or C++ code that uses the XRC system, placing layouts in a dynamically loadable file. Some DialogBlocks features are not supported by XRC. Or, if you're not using C++ at all, you can choose to generate XRC only, and DialogBlocks will keep irrelevant information to a minimum.
+
+You can change this option later from Settings.</label>
+                        <wrap>350</wrap>
+                    </object>
+                </object>
+                <object class="spacer">
+                    <flag>wxALIGN_CENTER_HORIZONTAL|wxALL</flag>
+                    <border>5</border>
+                    <size>5,5</size>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW</flag>
+                    <border>5</border>
+                    <object class="wxBoxSizer">
+                        <orient>wxHORIZONTAL</orient>
+                        <object class="sizeritem">
+                            <flag>wxALIGN_CENTER_VERTICAL|wxALL</flag>
+                            <border>5</border>
+                            <object class="wxStaticText" name="wxID_STATIC">
+                                <label>&amp;Mode:</label>
+                            </object>
+                        </object>
+                        <object class="sizeritem">
+                            <flag>wxALIGN_CENTER_VERTICAL|wxALL</flag>
+                            <border>5</border>
+                            <option>1</option>
+                            <object class="wxChoice" name="ID_NEWPROJECT_WIZARD_WORKING_MODE">
+                                <help>Choose a generation mode.</help>
+                                <content>
+                                    <item>Generate for C++</item>
+                                    <item>Generate C++ for XRC</item>
+                                    <item>Generate XRC only</item>
+                                </content>
+                                <selection>0</selection>
+                            </object>
+                        </object>
+                    </object>
+                </object>
+                <object class="spacer">
+                    <flag>wxALIGN_CENTER_HORIZONTAL|wxALL</flag>
+                    <border>5</border>
+                    <size>5,5</size>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>Choose a filename to contain the XRC definitions for all windows in
+the project. Leave this blank if you're not using XRC.</label>
+                    </object>
+                </object>
+                <object class="spacer">
+                    <flag>wxALIGN_CENTER_HORIZONTAL|wxALL</flag>
+                    <border>5</border>
+                    <size>5,5</size>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>&amp;Global XRC filename:</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxTextCtrl" name="ID_NEWPROJECT_WIZARD_XRC_FILENAME">
+                        <help>Enter the relative or absolute global XRC filename here.</help>
+                    </object>
+                </object>
+            </object>
+        </object>
+        <object class="wxWizardPageSimple" name="ID_NEWPROJECT_WIZARD_APP_PAGE" subclass="wbNewProjectWizardAppPage">
+            <style>wxTAB_TRAVERSAL</style>
+            <exstyle>wxWS_EX_VALIDATE_RECURSIVELY</exstyle>
+            <object class="wxBoxSizer">
+                <orient>wxVERTICAL</orient>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>DialogBlocks can generate a skeleton application class, which you'll need for compilation of a wxWidgets application. Clear this option if you already have an application class or wish to write it separately.</label>
+                        <wrap>350</wrap>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>You can always add it later, using Elements | Add Application Class.</label>
+                        <wrap>350</wrap>
+                    </object>
+                </object>
+                <object class="spacer">
+                    <flag>wxALIGN_CENTER_HORIZONTAL</flag>
+                    <border>5</border>
+                    <size>5,5</size>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxCheckBox" name="ID_NEWPROJECT_WIZARD_GENERATE_APP">
+                        <help>Check to generate a wxApp class.</help>
+                        <style>wxCHK_2STATE</style>
+                        <label>&amp;Generate application class</label>
+                        <checked>1</checked>
+                    </object>
+                </object>
+                <object class="spacer">
+                    <flag>wxALIGN_CENTER_HORIZONTAL</flag>
+                    <border>5</border>
+                    <size>5,5</size>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>&amp;Application class name:</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxTextCtrl" name="ID_NEWPROJECT_WIZARD_APPCLASS_NAME">
+                        <help>Type the application class name here.</help>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>Application class &amp;header file:</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxTextCtrl" name="ID_NEWPROJECT_WIZARD_APPCLASS_HEADER">
+                        <help>Type the absolute or relative application class header filename here.</help>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>Application class &amp;implementation file:</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxTextCtrl" name="ID_NEWPROJECT_WIZARD_APPCLASS_IMPLEMENTATION">
+                        <help>Type the absolute or relative application class implementation filename here.</help>
+                    </object>
+                </object>
+            </object>
+        </object>
+        <object class="wxWizardPageSimple" name="ID_NEWPROJECT_WIZARD_CONFIGS_PAGE" subclass="wbNewProjectWizardConfigsPage">
+            <style>wxTAB_TRAVERSAL</style>
+            <exstyle>wxWS_EX_VALIDATE_RECURSIVELY</exstyle>
+            <object class="wxBoxSizer">
+                <orient>wxVERTICAL</orient>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>To generate makefiles/project files, create configurations. Click 'Standard' for quick configuration addition. You can edit these later from Settings.</label>
+                        <wrap>350</wrap>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW</flag>
+                    <border>5</border>
+                    <option>1</option>
+                    <object class="wxPanel" name="ID_NEWPROJECT_WIZARD_CONFIGS_PANEL" subclass="wbConfigurationSettingsPage">
+                        <size>200,100</size>
+                        <style>wxSUNKEN_BORDER|wxTAB_TRAVERSAL</style>
+                    </object>
+                </object>
+            </object>
+        </object>
+        <object platform="USE_PALETTE_MODULES" class="wxWizardPageSimple" name="ID_NEWPROJECT_WIZARD_APP_KINDS_PAGE" subclass="wbNewProjectWizardAppKindPage">
+            <style>wxTAB_TRAVERSAL</style>
+            <exstyle>wxWS_EX_VALIDATE_RECURSIVELY</exstyle>
+            <object class="wxBoxSizer">
+                <orient>wxVERTICAL</orient>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>Choose the kind of application you will be creating. This will influence the set of elements that you can create in this project.</label>
+                        <wrap>350</wrap>
+                    </object>
+                </object>
+                <object class="spacer">
+                    <flag>wxALIGN_CENTER_HORIZONTAL|wxALL</flag>
+                    <border>5</border>
+                    <size>5,5</size>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>&amp;Application kind:</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxGROW|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxComboBox" name="ID_NEWPROJECT_WIZARD_APP_KIND">
+                        <style>wxCB_READONLY</style>
+                    </object>
+                </object>
+                <object class="spacer">
+                    <flag>wxALIGN_CENTER_HORIZONTAL|wxALL</flag>
+                    <border>5</border>
+                    <size>5,5</size>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label></label>
+                    </object>
+                </object>
+            </object>
+        </object>
+        <object class="wxWizardPageSimple" name="ID_NEWPROJECT_WIZARD_DETAILS_PAGE" subclass="wbNewProjectWizardDetailsPage">
+            <style>wxTAB_TRAVERSAL</style>
+            <exstyle>wxWS_EX_VALIDATE_RECURSIVELY</exstyle>
+            <object class="wxBoxSizer">
+                <orient>wxVERTICAL</orient>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="ID_NEWPROJECT_WIZARD_DETAILS_PAGE_LABEL">
+                        <label>Choose a character encoding for your generated C++ source, XRC, and project files.
+
+If in doubt, just leave the values as they are. You can change them later from the Project page of the Settings dialog.</label>
+                        <wrap>300</wrap>
+                    </object>
+                </object>
+                <object class="spacer">
+                    <flag>wxALIGN_CENTER_HORIZONTAL|wxALL</flag>
+                    <border>5</border>
+                    <size>5,5</size>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>&amp;Source encoding:</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxComboBox" name="ID_NEWPROJECT_DETAILS_PAGE_ENCODING_COMBO">
+                        <size>200,-1</size>
+                        <help>Choose an encoding for your source files.</help>
+                        <style>wxCB_READONLY</style>
+                    </object>
+                </object>
+                <object class="spacer">
+                    <flag>wxALIGN_CENTER_HORIZONTAL</flag>
+                    <border>5</border>
+                    <size>5,5</size>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>&amp;XRC encoding:</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxComboBox" name="ID_NEWPROJECT_DETAILS_PAGE_XRC_ENCODING_COMBO">
+                        <size>200,-1</size>
+                        <help>Choose an encoding for your XRC files.</help>
+                        <style>wxCB_READONLY</style>
+                    </object>
+                </object>
+                <object class="spacer">
+                    <flag>wxALIGN_CENTER_HORIZONTAL</flag>
+                    <border>5</border>
+                    <size>5,5</size>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxLEFT|wxRIGHT|wxTOP</flag>
+                    <border>5</border>
+                    <object class="wxStaticText" name="wxID_STATIC">
+                        <label>&amp;Project encoding:</label>
+                    </object>
+                </object>
+                <object class="sizeritem">
+                    <flag>wxALIGN_LEFT|wxALL</flag>
+                    <border>5</border>
+                    <object class="wxComboBox" name="ID_NEWPROJECT_DETAILS_PAGE_PROJECT_ENCODING_COMBOBOX">
+                        <size>200,-1</size>
+                        <help>Choose an encoding for your source files.</help>
+                        <style>wxCB_READONLY</style>
+                    </object>
+                </object>
+            </object>
+        </object>
+    </object>
+</resource>

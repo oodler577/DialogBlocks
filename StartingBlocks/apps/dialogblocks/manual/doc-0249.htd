@@ -1,0 +1,13 @@
+#include "pagestart.h"
+
+This dialog allows you to specify formatting options for generated code. These are project-wide settings.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Indent Size, Sets the number of spaces used for indenting generated code.)
+MENUITEM(Use Tabs, Check to use tabs for indenting generated code\, clear to use spaces.)
+MENUITEM(Whitespace after function return type, This allows you to specify the whitespace that DialogBlocks inserts after a function return type and before the class name. Normally it is a single space. You can use \\t to represent tabs.)
+</TABLE>
+
+PAGE_END

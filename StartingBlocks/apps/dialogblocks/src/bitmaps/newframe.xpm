@@ -1,0 +1,22 @@
+/* XPM */
+static char *newframe_xpm[] = {
+"16 15 4 1",
+" 	c #000000",
+".	c #0000FF",
+"X	c #808080",
+"o	c #FFFFFF",
+"                ",
+" .............. ",
+" X XXXXXX XXXXX ",
+" X X XXXX X  XX ",
+" XXXXXXXXXXXXXX ",
+" ooooXooooooooo ",
+" ooooXooooooooo ",
+" ooooXooooooooo ",
+" ooooXooooooooo ",
+" ooooXooooooooo ",
+" ooooXooooooooo ",
+" ooooXooooooooo ",
+" ooooXooooooooo ",
+" XXXXXX XXXXXXX ",
+"                "};

@@ -1,0 +1,27 @@
+/* XPM */
+static char *drawing16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 5 1",
+"X c #FFFFFF",
+"o c #FF4242",
+"  c None",
+". c #848484",
+"O c #0000FF",
+/* pixels */
+"                ",
+" .............. ",
+" .XXXXXXXXXXXX. ",
+" .XoooooXXXXXX. ",
+" .XoooooXXXXXX. ",
+" .XoooooXXXXXX. ",
+" .XoooooXXXXOX. ",
+" .XoooooXXXOOX. ",
+" .XXXXXXXXOOOX. ",
+" .XXXXXXXOOOOX. ",
+" .XXXXXXOOOOOX. ",
+" .XXXXXOOOOOOX. ",
+" .XXXXOOOOOOOX. ",
+" .XXXXXXXXXXXX. ",
+" .............. ",
+"                "
+};

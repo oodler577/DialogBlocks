@@ -1,0 +1,13 @@
+/* XPM */
+static char *nonbreakingspace_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"8 5 2 1",
+". c Black",
+"  c None",
+/* pixels */
+" .    . ",
+" .    . ",
+" .    . ",
+" .    . ",
+" ...... "
+};

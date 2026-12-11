@@ -1,0 +1,635 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UITextField Class Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UITextField Class Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UITextField_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UITextField_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITextField_files/scriptaculous.js"></script><script type="text/javascript" src="UITextField_files/builder.js"></script><script type="text/javascript" src="UITextField_files/effects.js"></script><script type="text/javascript" src="UITextField_files/dragdrop.js"></script><script type="text/javascript" src="UITextField_files/controls.js"></script><script type="text/javascript" src="UITextField_files/slider.js"></script><script type="text/javascript" src="UITextField_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITextField_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITextField_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006888-CH3" title="UITextField"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Controls</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/index.html" target="_top">UITextField Class Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UITextField_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/cl/UITextField" title="UITextField"></a><a name="//apple_ref/doc/c_ref/UITextField" title="UITextField"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW12" title="UITextField"></a><h1>UITextField Class Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span style="white-space: nowrap;">Inherits from</span></strong></td><td><div style="margin-bottom: 1px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/occ/cl/UIControl" target="_top">UIControl</a> : <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/cl/UIView" target="_top">UIView</a> : <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/occ/cl/UIResponder" target="_top">UIResponder</a> : <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/Reference/Reference.html#//apple_ref/occ/cl/NSObject" target="_top">NSObject</a></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextInputTraits_Protocol/Reference/UITextInputTraits.html#//apple_ref/occ/intf/UITextInputTraits" target="_top">UITextInputTraits</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding (UIView)</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject (NSObject)</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UITextField.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BonjourWeb/index.html#//apple_ref/doc/uid/DTS40007415" target="_top">BonjourWeb</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/GenericKeychain/index.html#//apple_ref/doc/uid/DTS40007797" target="_top">GenericKeychain</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/HelloWorld/index.html#//apple_ref/doc/uid/DTS40007709" target="_top">HelloWorld</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">A <code>UITextField</code>
+object is a control that displays editable text and sends an action
+message to a target object when the user presses the return button. You
+typically use this class to gather small amounts of text from the user
+and perform some immediate action, such as a search operation, based on
+that text. </p><p>In addition to its basic text-editing behavior, the <code>UITextField</code>
+class supports the use of overlay views to display additional
+information (and provide additional command targets) inside the text
+field boundaries. You can use custom overlay views to display features
+such as a bookmarks button or search icon. The <code>UITextField</code> class also provides a built-in button for clearing the current text. </p><p>A
+text field object supports the use of a delegate object to handle
+editing-related notifications. You can use this delegate to customize
+the editing behavior of the control and provide guidance for when
+certain actions should occur. For more information on the methods
+supported by the delegate, see the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextFieldDelegate_Protocol/UITextFieldDelegate/UITextFieldDelegate.html#//apple_ref/occ/intf/UITextFieldDelegate" target="_top">UITextFieldDelegate</a></code> protocol. </p><a name="//apple_ref/doc/uid/TP40006888-CH3-SW50" title="Managing the Keyboard"></a><h3>Managing the Keyboard</h3><p>When
+the user taps in a text field, that text field becomes the first
+responder and automatically asks the system to display the associated
+keyboard. Because the appearance of the keyboard has the potential to
+obscure portions of your user interface, it is up to you to make sure
+that does not happen by repositioning any views that might be obscured.
+Some system views, like table views, help you by scrolling the first
+responder into view automatically. If the first responder is at the
+bottom of the scrolling region, however, you may still need to resize
+or reposition the scroll view itself to ensure the first responder is
+visible. </p><p>It is your application’s responsibility to dismiss the
+keyboard at the time of your choosing. You might dismiss the keyboard
+in response to a specific user action, such as the user tapping a
+particular button in your user interface. You might also configure your
+text field delegate to dismiss the keyboard when the user presses the
+“return” key on the keyboard itself. To dismiss the keyboard, send the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/occ/instm/UIResponder/resignFirstResponder" target="_top">resignFirstResponder</a></code>
+message to the text field that is currently the first responder. Doing
+so causes the text field object to end the current editing session
+(with the delegate object’s consent) and hide the keyboard.</p><p>The appearance of the keyboard itself can be customized using the properties provided by the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextInputTraits_Protocol/Reference/UITextInputTraits.html#//apple_ref/occ/intf/UITextInputTraits" target="_top">UITextInputTraits</a></code>
+protocol. Text field objects implement this protocol and support the
+properties it defines. You can use these properties to specify the type
+of keyboard (ASCII, Numbers, URL, Email, and others) to display. You
+can also configure the basic text entry behavior of the keyboard, such
+as whether it supports automatic capitalization and correction of the
+text.</p><a name="//apple_ref/doc/uid/TP40006888-CH3-SW51" title="Keyboard Notifications"></a><h3>Keyboard Notifications</h3><p>When
+the system shows or hides the keyboard, it posts several keyboard
+notifications. These notifications contain information about the
+keyboard, including its size, which you can use for calculations that
+involve moving views. Registering for these notifications is the only
+way to get some types of information about the keyboard. The system
+delivers the following notifications for keyboard-related events:</p><ul class="ul"><li class="li"><p><code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/c/data/UIKeyboardWillShowNotification" target="_top">UIKeyboardWillShowNotification</a></code></p></li><li class="li"><p><code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/c/data/UIKeyboardDidShowNotification" target="_top">UIKeyboardDidShowNotification</a></code></p></li><li class="li"><p><code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/c/data/UIKeyboardWillHideNotification" target="_top">UIKeyboardWillHideNotification</a></code></p></li><li class="li"><p><code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/UIWindowClassReference/UIWindowClassReference.html#//apple_ref/c/data/UIKeyboardDidHideNotification" target="_top">UIKeyboardDidHideNotification</a></code></p></li></ul><p>For more information about these notifications, see their descriptions in <em><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class/index.html#//apple_ref/doc/uid/TP40006817" target="_top">UIWindow Class Reference</a></em>. For information about how to show and hide the keyboard, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/TextandWeb/TextandWeb.html#//apple_ref/doc/uid/TP40007072-CH20" target="_top">Text and Web</a></span>.  </p><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_4" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006888-CH3-SW13" title="Accessing the Text Attributes"></a>
+		<h3 class="tasks">Accessing the Text Attributes</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/text">&nbsp;&nbsp;text</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The text displayed by the text field. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/placeholder">&nbsp;&nbsp;placeholder</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The string that is displayed when there is no other text in the text field." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/font">&nbsp;&nbsp;font</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The font of the text. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/textColor">&nbsp;&nbsp;textColor</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The color of the text." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/textAlignment">&nbsp;&nbsp;textAlignment</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The technique to use for aligning the text." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006888-CH3-SW17" title="Sizing the Text Fieldâ€™s Text"></a>
+		<h3 class="tasks">Sizing the Text Field’s Text</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/adjustsFontSizeToFitWidth">&nbsp;&nbsp;adjustsFontSizeToFitWidth</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value indicating whether the font size should be reduced in order to fit the text string into the text field’s bounding rectangle." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/minimumFontSize">&nbsp;&nbsp;minimumFontSize</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The size of the smallest permissible font with which to draw the text field’s text. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006888-CH3-SW18" title="Managing the Editing Behavior"></a>
+		<h3 class="tasks">Managing the Editing Behavior</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/editing">&nbsp;&nbsp;editing</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value indicating whether the text field is currently in edit mode. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/clearsOnBeginEditing">&nbsp;&nbsp;clearsOnBeginEditing</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value indicating whether the text field removes old text when editing begins." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006888-CH3-SW22" title="Setting the Viewâ€™s Background Appearance"></a>
+		<h3 class="tasks">Setting the View’s Background Appearance</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/borderStyle">&nbsp;&nbsp;borderStyle</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The border style used by the text field." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/background">&nbsp;&nbsp;background</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The image that represents the background appearance of the text field when it is enabled. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/disabledBackground">&nbsp;&nbsp;disabledBackground</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The image that represents the background appearance of the text field when it is disabled." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006888-CH3-SW23" title="Managing Overlay Views"></a>
+		<h3 class="tasks">Managing Overlay Views</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/clearButtonMode">&nbsp;&nbsp;clearButtonMode</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Controls when the standard clear button appears in the text field." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/leftView">&nbsp;&nbsp;leftView</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The overlay view displayed on the left side of the text field." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/leftViewMode">&nbsp;&nbsp;leftViewMode</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Controls when the left overlay view appears in the text field." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/rightView">&nbsp;&nbsp;rightView</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The overlay view displayed on the right side of the text field." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/rightViewMode">&nbsp;&nbsp;rightViewMode</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Controls when the left overlay view appears in the text field." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006888-CH3-SW29" title="Accessing the Delegate"></a>
+		<h3 class="tasks">Accessing the Delegate</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/delegate">&nbsp;&nbsp;delegate</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="The receiver’s delegate." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006888-CH3-SW31" title="Drawing and Positioning Overrides"></a>
+		<h3 class="tasks">Drawing and Positioning Overrides</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instm/UITextField/textRectForBounds:">–&nbsp;textRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Returns the drawing rectangle for the text field’s text." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instm/UITextField/drawTextInRect:">–&nbsp;drawTextInRect:</a></code>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Draws the receiver’s text in the specified rectangle." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instm/UITextField/placeholderRectForBounds:">–&nbsp;placeholderRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Returns the drawing rectangle for the text field’s placeholder text" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instm/UITextField/drawPlaceholderInRect:">–&nbsp;drawPlaceholderInRect:</a></code>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Draws the receiver’s placeholder text in the specified rectangle." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instm/UITextField/borderRectForBounds:">–&nbsp;borderRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Returns the receiver’s border rectangle. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instm/UITextField/editingRectForBounds:">–&nbsp;editingRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Returns the rectangle in which editable text can be displayed." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instm/UITextField/clearButtonRectForBounds:">–&nbsp;clearButtonRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Returns the drawing rectangle for the built-in clear button. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instm/UITextField/leftViewRectForBounds:">–&nbsp;leftViewRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Returns the drawing rectangle of the receiver’s left overlay view. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instm/UITextField/rightViewRectForBounds:">–&nbsp;rightViewRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UITextField_files/info_icon.jpg" class="tooltipicon" abstract="Returns the drawing location of the receiver’s right overlay view. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_5" title="Properties"></a><h2>Properties</h2><p>For more about Objective-C properties, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/Articles/ocProperties.html#//apple_ref/doc/uid/TP30001163-CH17" target="_top">“Properties”</a></span> in <em><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/index.html#//apple_ref/doc/uid/TP30001163" target="_top">The Objective-C 2.0 Programming Language</a></em>.</p><a name="//apple_ref/occ/instp/UITextField/adjustsFontSizeToFitWidth" title="adjustsFontSizeToFitWidth"></a><a name="//apple_ref/occ/instm/UITextField/setAdjustsFontSizeToFitWidth:" title="adjustsFontSizeToFitWidth"></a><a name="//apple_ref/occ/instm/UITextField/adjustsFontSizeToFitWidth" title="adjustsFontSizeToFitWidth"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW4" title="adjustsFontSizeToFitWidth"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_7"></a><h3 class="verytight">adjustsFontSizeToFitWidth</h3><p class="spaceabove">A
+Boolean value indicating whether the font size should be reduced in
+order to fit the text string into the text field’s bounding rectangle.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL adjustsFontSizeToFitWidth</code><br></pre><h5 class="tight">Discussion</h5><p>Normally, the text field’s content is drawn with the font you specify in the <code>font</code> property. If this property is set to <code>YES</code>, however, and the contents in the <code>text</code>
+property exceed the text field’s bounding rectangle, the receiver
+starts reducing the font size until the string fits or the minimum font
+size is reached. The text is shrunk along the baseline. </p><p>The default value for this property is <code>NO</code>. If you change it to <code>YES</code>, you should also set an appropriate minimum font size by modifying the <code>minimumFontSize</code> property.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/minimumFontSize">&nbsp;&nbsp;@property&nbsp;minimumFontSize</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/background" title="background"></a><a name="//apple_ref/occ/instm/UITextField/setBackground:" title="background"></a><a name="//apple_ref/occ/instm/UITextField/background" title="background"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW6" title="background"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_8"></a><h3 class="verytight">background</h3><p class="spaceabove">The image that represents the background appearance of the text field when it is enabled. </p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *background</code><br></pre><h5 class="tight">Discussion</h5><p>When set, the image referred to by this property replaces the standard appearance controlled by the <code>borderStyle</code>
+property. Background images are drawn in the border rectangle portion
+of the image. Images you use for the text field’s background should be
+able to stretch to fit. </p><p>This property is set to <code>nil</code> by default. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/borderStyle">&nbsp;&nbsp;@property&nbsp;borderStyle</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/disabledBackground">&nbsp;&nbsp;@property&nbsp;disabledBackground</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/borderStyle" title="borderStyle"></a><a name="//apple_ref/occ/instm/UITextField/setBorderStyle:" title="borderStyle"></a><a name="//apple_ref/occ/instm/UITextField/borderStyle" title="borderStyle"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW5" title="borderStyle"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_9"></a><h3 class="verytight">borderStyle</h3><p class="spaceabove">The border style used by the text field.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextBorderStyle">UITextBorderStyle</a> borderStyle</code><br></pre><h5 class="tight">Discussion</h5><p>The default value for this property is <code>UITextBorderStyleNone</code>. If a custom background image is set, this property is ignored.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/clearButtonMode" title="clearButtonMode"></a><a name="//apple_ref/occ/instm/UITextField/setClearButtonMode:" title="clearButtonMode"></a><a name="//apple_ref/occ/instm/UITextField/clearButtonMode" title="clearButtonMode"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW24" title="clearButtonMode"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_10"></a><h3 class="verytight">clearButtonMode</h3><p class="spaceabove">Controls when the standard clear button appears in the text field.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextFieldViewMode">UITextFieldViewMode</a> clearButtonMode</code><br></pre><h5 class="tight">Discussion</h5><p>The
+standard clear button is displayed at the right side of the text field
+as a way for the user to remove text quickly. This button appears
+automatically based on the value set for this property. </p><p>The default value for this property is <code>UITextFieldViewModeNever</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/HelloWorld/index.html#//apple_ref/doc/uid/DTS40007709" target="_top">HelloWorld</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/clearsOnBeginEditing" title="clearsOnBeginEditing"></a><a name="//apple_ref/occ/instm/UITextField/setClearsOnBeginEditing:" title="clearsOnBeginEditing"></a><a name="//apple_ref/occ/instm/UITextField/clearsOnBeginEditing" title="clearsOnBeginEditing"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW20" title="clearsOnBeginEditing"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_11"></a><h3 class="verytight">clearsOnBeginEditing</h3><p class="spaceabove">A Boolean value indicating whether the text field removes old text when editing begins.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL clearsOnBeginEditing</code><br></pre><h5 class="tight">Discussion</h5><p>If this property is set to <code>YES</code>, the text field’s previous text is cleared when the user selects the text field to begin editing. If <code>NO</code>, the text field places an insertion point at the place where the user tapped the field. </p><div class="notebox"><a name="//apple_ref/doc/uid/TP40006888-CH3-SW21" title="Note"></a><p><strong>Note:</strong>&nbsp;Even if this property is set to <code>YES</code>, the text field delegate can override this behavior by returning <code>NO</code> from its <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextFieldDelegate_Protocol/UITextFieldDelegate/UITextFieldDelegate.html#//apple_ref/occ/intfm/UITextFieldDelegate/textFieldShouldClear:" target="_top">textFieldShouldClear:</a></code> method.  </p></div><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/delegate" title="delegate"></a><a name="//apple_ref/occ/instm/UITextField/setDelegate:" title="delegate"></a><a name="//apple_ref/occ/instm/UITextField/delegate" title="delegate"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW30" title="delegate"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_12"></a><h3 class="verytight">delegate</h3><p class="spaceabove">The receiver’s delegate.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, assign) <!--a  -->id&lt;UITextFieldDelegate&gt;<!--/a--> delegate</code><br></pre><h5 class="tight">Discussion</h5><p>A
+text field delegate responds to editing-related messages from the text
+field. You can use the delegate to respond to the text entered by the
+user and to some special commands, such as when the return button is
+pressed. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/disabledBackground" title="disabledBackground"></a><a name="//apple_ref/occ/instm/UITextField/setDisabledBackground:" title="disabledBackground"></a><a name="//apple_ref/occ/instm/UITextField/disabledBackground" title="disabledBackground"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW7" title="disabledBackground"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_13"></a><h3 class="verytight">disabledBackground</h3><p class="spaceabove">The image that represents the background appearance of the text field when it is disabled.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *disabledBackground</code><br></pre><h5 class="tight">Discussion</h5><p>Background
+images are drawn in the border rectangle portion of the image. Images
+you use for the text field’s background should be able to stretch to
+fit. This property is ignored if the <code>background</code> property is not also set.  </p><p>This property is set to <code>nil</code> by default. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/background">&nbsp;&nbsp;@property&nbsp;background</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/editing" title="editing"></a><a name="//apple_ref/occ/instm/UITextField/isEditing" title="editing"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW19" title="editing"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_14"></a><h3 class="verytight">editing</h3><p class="spaceabove">A Boolean value indicating whether the text field is currently in edit mode. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, getter=isEditing) BOOL editing</code><br></pre><h5 class="tight">Discussion</h5><p>This property is set to <code>YES</code> when the user begins editing text in this text field, and it is set to <code>NO</code> again when editing ends. Notifications about when editing begins and ends are sent to the text field delegate.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/font" title="font"></a><a name="//apple_ref/occ/instm/UITextField/setFont:" title="font"></a><a name="//apple_ref/occ/instm/UITextField/font" title="font"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW1" title="font"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_15"></a><h3 class="verytight">font</h3><p class="spaceabove">The font of the text. </p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIFont_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIFont" target="_top">UIFont</a> *font</code><br></pre><h5 class="tight">Discussion</h5><p>This
+property applies to the entire text of the text field. It also applies
+to the placeholder text. The default font is a 12-point Helvetica plain
+font. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/GenericKeychain/index.html#//apple_ref/doc/uid/DTS40007797" target="_top">GenericKeychain</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SQLiteBooks/index.html#//apple_ref/doc/uid/DTS40007464" target="_top">SQLite Book List</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/leftView" title="leftView"></a><a name="//apple_ref/occ/instm/UITextField/setLeftView:" title="leftView"></a><a name="//apple_ref/occ/instm/UITextField/leftView" title="leftView"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW25" title="leftView"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_16"></a><h3 class="verytight">leftView</h3><p class="spaceabove">The overlay view displayed on the left side of the text field.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *leftView</code><br></pre><h5 class="tight">Discussion</h5><p>You
+can use the left overlay view to indicate the intended behavior of the
+text field. For example, you might display a magnifying glass in this
+location to indicate that the text field is a search field. </p><p>The left overlay view is placed in the rectangle returned by the <code>leftViewRectForBounds:</code>
+method of the receiver. The image associated with this property should
+fit the given rectangle. If it does not fit, it is scaled to fit. </p><p>If
+your overlay view does not overlap any other sibling views, it receives
+touch events like any other view. If you specify a control for your
+view, the control tracks and sends actions as usual. If an overlay view
+overlaps the clear button, however, the clear button always takes
+precedence in receiving events. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instm/UITextField/leftViewRectForBounds:">–&nbsp;leftViewRectForBounds:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/leftViewMode" title="leftViewMode"></a><a name="//apple_ref/occ/instm/UITextField/setLeftViewMode:" title="leftViewMode"></a><a name="//apple_ref/occ/instm/UITextField/leftViewMode" title="leftViewMode"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW26" title="leftViewMode"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_17"></a><h3 class="verytight">leftViewMode</h3><p class="spaceabove">Controls when the left overlay view appears in the text field.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextFieldViewMode">UITextFieldViewMode</a> leftViewMode</code><br></pre><h5 class="tight">Discussion</h5><p>The default value for this property is <code>UITextFieldViewModeNever</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/minimumFontSize" title="minimumFontSize"></a><a name="//apple_ref/occ/instm/UITextField/setMinimumFontSize:" title="minimumFontSize"></a><a name="//apple_ref/occ/instm/UITextField/minimumFontSize" title="minimumFontSize"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW3" title="minimumFontSize"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_18"></a><h3 class="verytight">minimumFontSize</h3><p class="spaceabove">The size of the smallest permissible font with which to draw the text field’s text. </p><p class="spaceabove"></p><pre><code>@property(nonatomic) <!--a  -->CGFloat<!--/a--> minimumFontSize</code><br></pre><h5 class="tight">Discussion</h5><p>When
+drawing text that might not fit within the bounding rectangle of the
+text field, you can use this property to prevent the receiver from
+reducing the font size to the point where it is no longer legible. </p><p>The
+default value for this property is 0.0. If you enable font adjustment
+for the text field, you should always increase this value. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instp/UITextField/adjustsFontSizeToFitWidth">&nbsp;&nbsp;@property&nbsp;adjustsFontSizeToFitWidth</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/placeholder" title="placeholder"></a><a name="//apple_ref/occ/instm/UITextField/setPlaceholder:" title="placeholder"></a><a name="//apple_ref/occ/instm/UITextField/placeholder" title="placeholder"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW14" title="placeholder"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_19"></a><h3 class="verytight">placeholder</h3><p class="spaceabove">The string that is displayed when there is no other text in the text field.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, copy) <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *placeholder</code><br></pre><h5 class="tight">Discussion</h5><p>This value is <code>nil</code> by default. The placeholder string is drawn using a 70% grey color.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/HelloWorld/index.html#//apple_ref/doc/uid/DTS40007709" target="_top">HelloWorld</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SQLiteBooks/index.html#//apple_ref/doc/uid/DTS40007464" target="_top">SQLite Book List</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/rightView" title="rightView"></a><a name="//apple_ref/occ/instm/UITextField/setRightView:" title="rightView"></a><a name="//apple_ref/occ/instm/UITextField/rightView" title="rightView"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW27" title="rightView"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_20"></a><h3 class="verytight">rightView</h3><p class="spaceabove">The overlay view displayed on the right side of the text field.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *rightView</code><br></pre><h5 class="tight">Discussion</h5><p>You
+can use the right overlay view to provide indicate additional features
+available for the text field. For example, you might display a
+bookmarks button in this location to allow the user to select from a
+set of predefined items.</p><p>The right overlay view is placed in the rectangle returned by the <code>rightViewRectForBounds:</code>
+method of the receiver. The image associated with this property should
+fit the given rectangle. If it does not fit, it is scaled to fit.</p><p>If
+your overlay view does not overlap any other sibling views, it receives
+touch events like any other view. If you specify a control for your
+view, that control tracks and sends actions as usual. If an overlay
+view overlaps the clear button, however, the clear button always takes
+precedence in receiving events. By default, the right overlay view does
+overlap the clear button. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/occ/instm/UITextField/rightViewRectForBounds:">–&nbsp;rightViewRectForBounds:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/rightViewMode" title="rightViewMode"></a><a name="//apple_ref/occ/instm/UITextField/setRightViewMode:" title="rightViewMode"></a><a name="//apple_ref/occ/instm/UITextField/rightViewMode" title="rightViewMode"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW28" title="rightViewMode"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_21"></a><h3 class="verytight">rightViewMode</h3><p class="spaceabove">Controls when the left overlay view appears in the text field.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextFieldViewMode">UITextFieldViewMode</a> rightViewMode</code><br></pre><h5 class="tight">Discussion</h5><p>The default value for this property is <code>UITextFieldViewModeNever</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/text" title="text"></a><a name="//apple_ref/occ/instm/UITextField/setText:" title="text"></a><a name="//apple_ref/occ/instm/UITextField/text" title="text"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW2" title="text"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_22"></a><h3 class="verytight">text</h3><p class="spaceabove">The text displayed by the text field. </p><p class="spaceabove"></p><pre><code>@property(nonatomic, copy) <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *text</code><br></pre><h5 class="tight">Discussion</h5><p>This string is <code>nil</code> by default.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/GenericKeychain/index.html#//apple_ref/doc/uid/DTS40007797" target="_top">GenericKeychain</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/HelloWorld/index.html#//apple_ref/doc/uid/DTS40007709" target="_top">HelloWorld</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SQLiteBooks/index.html#//apple_ref/doc/uid/DTS40007464" target="_top">SQLite Book List</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/textAlignment" title="textAlignment"></a><a name="//apple_ref/occ/instm/UITextField/setTextAlignment:" title="textAlignment"></a><a name="//apple_ref/occ/instm/UITextField/textAlignment" title="textAlignment"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW16" title="textAlignment"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_23"></a><h3 class="verytight">textAlignment</h3><p class="spaceabove">The technique to use for aligning the text.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/Reference/Reference.html#//apple_ref/doc/c_ref/UITextAlignment" target="_top">UITextAlignment</a> textAlignment</code><br></pre><h5 class="tight">Discussion</h5><p>This property applies to the both the main text string and the placeholder string. The default value of this property is <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSString_UIKit_Additions/Reference/Reference.html#//apple_ref/c/econst/UITextAlignmentLeft" target="_top">UITextAlignmentLeft</a></code>. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instp/UITextField/textColor" title="textColor"></a><a name="//apple_ref/occ/instm/UITextField/setTextColor:" title="textColor"></a><a name="//apple_ref/occ/instm/UITextField/textColor" title="textColor"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW15" title="textColor"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_24"></a><h3 class="verytight">textColor</h3><p class="spaceabove">The color of the text.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIColor_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIColor" target="_top">UIColor</a> *textColor</code><br></pre><h5 class="tight">Discussion</h5><p>This property applies to the entire text string. The default value for this property is <code>nil</code>, which results in opaque black text. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_6" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/instm/UITextField/borderRectForBounds:" title="borderRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW36" title="borderRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_25"></a><h3 class="verytight">borderRectForBounds:</h3><p class="spaceabove">Returns the receiver’s border rectangle. </p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)borderRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver. </p></dd></dl><h5 class="tight">Return Value</h5><p>The border rectangle for the receiver.</p><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to provide a
+different border rectangle for drawing, you can override this method
+and return that rectangle. </p><p>The default implementation of this method returns the original <em>bounds</em> rectangle. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instm/UITextField/clearButtonRectForBounds:" title="clearButtonRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW38" title="clearButtonRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_26"></a><h3 class="verytight">clearButtonRectForBounds:</h3><p class="spaceabove">Returns the drawing rectangle for the built-in clear button. </p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)clearButtonRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver. </p></dd></dl><h5 class="tight">Return Value</h5><p>The rectangle in which to draw the clear button.</p><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to place the clear
+button in a different location, you can override this method and return
+the new rectangle. Your method should call the <code>super</code>
+implementation and modify the returned rectangle’s origin only.
+Changing the size of the clear button may cause unnecessary distortion
+of the button image. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instm/UITextField/drawPlaceholderInRect:" title="drawPlaceholderInRect:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW35" title="drawPlaceholderInRect:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_27"></a><h3 class="verytight">drawPlaceholderInRect:</h3><p class="spaceabove">Draws the receiver’s placeholder text in the specified rectangle.</p><p class="spaceabovemethod">- (void)drawPlaceholderInRect:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>rect</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>rect</em></dt><dd><p>The rectangle in which to draw the placeholder text.</p></dd></dl><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to customize the
+drawing behavior for the placeholder text, you can override this method
+to do your drawing. </p><p>By the time this method is called, the
+current graphics context is already configured with the default
+environment and text color for drawing. In your overridden method, you
+can configure the current context further and then invoke <code>super</code> to do the actual drawing or do the drawing yourself. If you do render the text yourself, you should not invoke <code>super</code>. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instm/UITextField/drawTextInRect:" title="drawTextInRect:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW33" title="drawTextInRect:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_28"></a><h3 class="verytight">drawTextInRect:</h3><p class="spaceabove">Draws the receiver’s text in the specified rectangle.</p><p class="spaceabovemethod">- (void)drawTextInRect:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>rect</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>rect</em></dt><dd><p>The rectangle in which to draw the text.</p></dd></dl><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to customize the
+drawing behavior for the text, you can override this method to do your
+drawing. </p><p>By the time this method is called, the current
+graphics context is already configured with the default environment and
+text color for drawing. In your overridden method, you can configure
+the current context further and then invoke <code>super</code> to do the actual drawing or you can do the drawing yourself. If you do render the text yourself, you should not invoke <code>super</code>. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instm/UITextField/editingRectForBounds:" title="editingRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW37" title="editingRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_29"></a><h3 class="verytight">editingRectForBounds:</h3><p class="spaceabove">Returns the rectangle in which editable text can be displayed.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)editingRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver. </p></dd></dl><h5 class="tight">Return Value</h5><p>The computed editing rectangle for the text.</p><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to provide a
+different editing rectangle for the text, you can override this method
+and return that rectangle. By default, this method returns a region in
+the text field that is not occupied by any overlay views. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instm/UITextField/leftViewRectForBounds:" title="leftViewRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW8" title="leftViewRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_30"></a><h3 class="verytight">leftViewRectForBounds:</h3><p class="spaceabove">Returns the drawing rectangle of the receiver’s left overlay view. </p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)leftViewRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver. </p></dd></dl><h5 class="tight">Return Value</h5><p>The rectangle in which to draw the left overlay view.</p><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to place the left
+overlay view in a different location, you can override this method and
+return the new rectangle. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instm/UITextField/placeholderRectForBounds:" title="placeholderRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW34" title="placeholderRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_31"></a><h3 class="verytight">placeholderRectForBounds:</h3><p class="spaceabove">Returns the drawing rectangle for the text field’s placeholder text</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)placeholderRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver. </p></dd></dl><h5 class="tight">Return Value</h5><p>The computed drawing rectangle for the placeholder text.</p><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to customize the
+drawing rectangle for the placeholder text, you can override this
+method and return a different rectangle. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instm/UITextField/rightViewRectForBounds:" title="rightViewRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW9" title="rightViewRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_32"></a><h3 class="verytight">rightViewRectForBounds:</h3><p class="spaceabove">Returns the drawing location of the receiver’s right overlay view. </p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)rightViewRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver. </p></dd></dl><h5 class="tight">Return Value</h5><p>The rectangle in which to draw the right overlay view.</p><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to place the right
+overlay view in a different location, you can override this method and
+return the new rectangle. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/occ/instm/UITextField/textRectForBounds:" title="textRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW32" title="textRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_33"></a><h3 class="verytight">textRectForBounds:</h3><p class="spaceabove">Returns the drawing rectangle for the text field’s text.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)textRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver. </p></dd></dl><h5 class="tight">Return Value</h5><p>The computed drawing rectangle for the label’s text.</p><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to customize the
+drawing rectangle for the text, you can override this method and return
+a different rectangle. </p><p>The default implementation of this
+method returns a rectangle that is derived from the control’s original
+bounds, but which does not include the area occupied by the receiver’s
+border or overlay views. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_2" title="Constants"></a><h2>Constants</h2><a name="//apple_ref/c/tdef/UITextBorderStyle" title="UITextFieldBorderStyle" role="Enum"></a><a name="//apple_ref/doc/c_ref/UITextBorderStyle" title="UITextFieldBorderStyle" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW39" title="UITextFieldBorderStyle" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_34"></a><h3 class="tight">UITextFieldBorderStyle</h3><p class="spaceabove">The type of border drawn around the text field.</p><p class="spaceabove"></p><pre>typedef enum {
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextBorderStyleNone">UITextBorderStyleNone</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextBorderStyleLine">UITextBorderStyleLine</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextBorderStyleBezel">UITextBorderStyleBezel</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextBorderStyleRoundedRect">UITextBorderStyleRoundedRect</a>
+} UITextBorderStyle;
+</pre><h5 class="tight">Constants</h5><dl class="termdef"><a name="//apple_ref/c/econst/UITextBorderStyleNone" title="UITextBorderStyleNone"></a><a name="//apple_ref/doc/c_ref/UITextBorderStyleNone" title="UITextBorderStyleNone"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW11" title="UITextBorderStyleNone"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_35"></a><dt><code>UITextBorderStyleNone</code></dt><dd><p>The text field does not display a border.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITextField.h</code>.</p></dd><a name="//apple_ref/c/econst/UITextBorderStyleLine" title="UITextBorderStyleLine"></a><a name="//apple_ref/doc/c_ref/UITextBorderStyleLine" title="UITextBorderStyleLine"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW40" title="UITextBorderStyleLine"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_36"></a><dt><code>UITextBorderStyleLine</code></dt><dd><p>Displays a thin rectangle around the text field. </p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITextField.h</code>.</p></dd><a name="//apple_ref/c/econst/UITextBorderStyleBezel" title="UITextBorderStyleBezel"></a><a name="//apple_ref/doc/c_ref/UITextBorderStyleBezel" title="UITextBorderStyleBezel"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW41" title="UITextBorderStyleBezel"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_37"></a><dt><code>UITextBorderStyleBezel</code></dt><dd><p>Displays a bezel-style border for the text field. This style is typically used for standard data-entry fields.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITextField.h</code>.</p></dd><a name="//apple_ref/c/econst/UITextBorderStyleRoundedRect" title="UITextBorderStyleRoundedRect"></a><a name="//apple_ref/doc/c_ref/UITextBorderStyleRoundedRect" title="UITextBorderStyleRoundedRect"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW42" title="UITextBorderStyleRoundedRect"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_38"></a><dt><code>UITextBorderStyleRoundedRect</code></dt><dd><p>Displays a rounded-style border for the text field. This style is typically used for search buttons.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITextField.h</code>.</p></dd></dl><a name="//apple_ref/c/tdef/UITextFieldViewMode" title="UITextFieldViewMode" role="Enum"></a><a name="//apple_ref/doc/c_ref/UITextFieldViewMode" title="UITextFieldViewMode" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW43" title="UITextFieldViewMode" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_39"></a><h3 class="tight">UITextFieldViewMode</h3><p class="spaceabove">Defines the times at which overlay views appear in a text field.</p><p class="spaceabove"></p><pre>typedef enum {
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextFieldViewModeNever">UITextFieldViewModeNever</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextFieldViewModeWhileEditing">UITextFieldViewModeWhileEditing</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextFieldViewModeUnlessEditing">UITextFieldViewModeUnlessEditing</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/Reference/UITextField.html#//apple_ref/doc/c_ref/UITextFieldViewModeAlways">UITextFieldViewModeAlways</a>
+} UITextFieldViewMode;
+</pre><h5 class="tight">Constants</h5><dl class="termdef"><a name="//apple_ref/c/econst/UITextFieldViewModeNever" title="UITextFieldViewModeNever"></a><a name="//apple_ref/doc/c_ref/UITextFieldViewModeNever" title="UITextFieldViewModeNever"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW10" title="UITextFieldViewModeNever"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_40"></a><dt><code>UITextFieldViewModeNever</code></dt><dd><p>The overlay view never appears. </p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITextField.h</code>.</p></dd><a name="//apple_ref/c/econst/UITextFieldViewModeWhileEditing" title="UITextFieldViewModeWhileEditing"></a><a name="//apple_ref/doc/c_ref/UITextFieldViewModeWhileEditing" title="UITextFieldViewModeWhileEditing"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW44" title="UITextFieldViewModeWhileEditing"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_41"></a><dt><code>UITextFieldViewModeWhileEditing</code></dt><dd><p>The overlay view is displayed only while text is being edited in the text field. </p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITextField.h</code>.</p></dd><a name="//apple_ref/c/econst/UITextFieldViewModeUnlessEditing" title="UITextFieldViewModeUnlessEditing"></a><a name="//apple_ref/doc/c_ref/UITextFieldViewModeUnlessEditing" title="UITextFieldViewModeUnlessEditing"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW45" title="UITextFieldViewModeUnlessEditing"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_42"></a><dt><code>UITextFieldViewModeUnlessEditing</code></dt><dd><p>The overlay view is displayed only when text is not being edited. </p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITextField.h</code>.</p></dd><a name="//apple_ref/c/econst/UITextFieldViewModeAlways" title="UITextFieldViewModeAlways"></a><a name="//apple_ref/doc/c_ref/UITextFieldViewModeAlways" title="UITextFieldViewModeAlways"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW46" title="UITextFieldViewModeAlways"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_43"></a><dt><code>UITextFieldViewModeAlways</code></dt><dd><p>The overlay view is always displayed.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UITextField.h</code>.</p></dd></dl><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_3" title="Notifications"></a><h2>Notifications</h2><a name="//apple_ref/c/data/UITextFieldTextDidBeginEditingNotification" title="UITextFieldTextDidBeginEditingNotification"></a><a name="//apple_ref/doc/c_ref/UITextFieldTextDidBeginEditingNotification" title="UITextFieldTextDidBeginEditingNotification"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW47" title="UITextFieldTextDidBeginEditingNotification"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_44"></a><h3 class="tight">UITextFieldTextDidBeginEditingNotification</h3><p class="spaceabove"><span class="content_text">Notifies observers that an editing session began in a text field. The affected text field is stored in the <code>object</code> parameter of the notification. The <code>userInfo</code> dictionary is not used.</span></p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/c/data/UITextFieldTextDidChangeNotification" title="UITextFieldTextDidChangeNotification"></a><a name="//apple_ref/doc/c_ref/UITextFieldTextDidChangeNotification" title="UITextFieldTextDidChangeNotification"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW48" title="UITextFieldTextDidChangeNotification"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_45"></a><h3 class="tight">UITextFieldTextDidChangeNotification</h3><p class="spaceabove"><span class="content_text">Notifies observers that the text in a text field changed. The affected text field is stored in the <code>object</code> parameter of the notification. </span></p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code><a name="//apple_ref/c/data/UITextFieldTextDidEndEditingNotification" title="UITextFieldTextDidEndEditingNotification"></a><a name="//apple_ref/doc/c_ref/UITextFieldTextDidEndEditingNotification" title="UITextFieldTextDidEndEditingNotification"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-SW49" title="UITextFieldTextDidEndEditingNotification"></a><a name="//apple_ref/doc/uid/TP40006888-CH3-DontLinkElementID_46"></a><h3 class="tight">UITextFieldTextDidEndEditingNotification</h3><p class="spaceabove"><span class="content_text">Notifies observers that the editing session ended for a text field. The affected text field is stored in the <code>object</code> parameter of the notification. The <code>userInfo</code> dictionary is not used.</span></p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITextField.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UITextField_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2009-01-06</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UITextField_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UITextField_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UITextField_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UITextField_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UITextField_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UITextField_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UITextField_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

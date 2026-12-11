@@ -1,0 +1,34 @@
+/* XPM */
+static char *propertysheetdialog24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 4 1",
+". c #4242FF",
+"  c None",
+"X c #848484",
+"o c #DEDEDE",
+/* pixels */
+"                        ",
+" ...................... ",
+" ...................... ",
+" ...................... ",
+" XooooooooooooooooooooX ",
+" XXXXXXXoXXXXoXXXoooooX ",
+" XooooooXooooXoooXooooX ",
+" XooooooXooooXoooXooooX ",
+" XooooooXXXXXXXXXXXXXXX ",
+" XooooooooooooooooooooX ",
+" XooooooooooooooooooooX ",
+" XooooooooooooooooooooX ",
+" XooooooooooooooooooooX ",
+" XooooooooooooooooooooX ",
+" XooooooooooooooooooooX ",
+" XooooooooooooooooooooX ",
+" XXXXXXXXXXXXXXXXXXXXXX ",
+" XooooooooooooooooooooX ",
+" XoooooooXXXXoooXXXXooX ",
+" XooooooXXXXXXoXXXXXXoX ",
+" XoooooooXXXXoooXXXXooX ",
+" XooooooooooooooooooooX ",
+" XXXXXXXXXXXXXXXXXXXXXX ",
+"                        "
+};

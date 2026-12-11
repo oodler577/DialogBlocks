@@ -1,0 +1,15 @@
+#include "pagestart.h"
+
+This wizard presents you with some initial
+details to be filled in for your new DialogBlocks
+project.<P>
+
+<a href="doc-0180.htm">Project basics page</a><br>
+<a href="doc-0181.htm">XRC page</a><br>
+<a href="doc-0182.htm">Application page</a><br>
+<a href="doc-0201.htm">Configuration page</a><br>
+<a href="doc-0240.htm">Encodings page</a><p>
+
+
+
+PAGE_END

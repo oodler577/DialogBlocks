@@ -1,0 +1,40 @@
+aaaa                    ICON    "bitmaps/dialogblocks.ico"
+dialogblocks            ICON    "bitmaps/dialogblocks.ico"
+
+#include "wx/msw/wx.rc"
+#include "wx/version.h"
+
+#include "symbols.h"
+
+ 1 VERSIONINFO
+        FILEVERSION dbVERSION_NUMBER_MAJOR,dbVERSION_NUMBER_MINOR,dbVERSION_NUMBER_BUILD,0
+        PRODUCTVERSION dbVERSION_NUMBER_MAJOR,dbVERSION_NUMBER_MINOR,dbVERSION_NUMBER_BUILD,0
+        FILEOS VOS__WINDOWS32
+        FILETYPE VFT_APP
+        BEGIN
+            BLOCK "StringFileInfo"
+            BEGIN
+                BLOCK "040904E4"
+                BEGIN
+                    VALUE "CompanyName", "Anthemion Software Ltd.\000"
+                    VALUE "FileDescription", "DialogBlocks\000"
+                    VALUE "FileVersion", dbVERSION_NUMBER_RC_STRING
+                    VALUE "InternalName", "DialogBlocks\000"
+                    VALUE "LegalCopyright", "(c) Anthemion Software Ltd.\000"
+                    VALUE "LegalTrademarks", "\000"
+                    VALUE "OriginalFilename", "dialogblocks.exe\000"
+                    VALUE "ProductName", "DialogBlocks\000"
+                    VALUE "ProductVersion", dbVERSION_NUMBER_RC_STRING
+                    VALUE "Comments", "\000"
+
+                    ; These values below can be removed at will
+                    ; VALUE "PrivateBuild", "Your Private Build\000"
+                    ; VALUE "SpecialBuild", "Your Special Build\000"
+                END
+            END
+
+            BLOCK "VarFileInfo"
+            BEGIN
+                VALUE "Translation", 0x0409 0x04E4
+            END
+        END

@@ -1,0 +1,23 @@
+/* XPM */
+static const char *menubar_xpm[] = {
+"16 16 4 1",
+" 	c None",
+".	c #808080",
+"X	c #000000",
+"o	c #FFFFFF",
+"                ",
+".XX...X.........",
+".XX.X.X.XX......",
+".X..X.X.X.......",
+"................",
+".ooooooooo......",
+".ooooooooo.     ",
+".oXXoXoXXo.     ",
+".ooooooooo.     ",
+".ooooooooo.     ",
+".o.......o.     ",
+".ooooooooo.     ",
+".ooooooooo.     ",
+".oXoXXoXoo.     ",
+".ooooooooo.     ",
+"...........     "};

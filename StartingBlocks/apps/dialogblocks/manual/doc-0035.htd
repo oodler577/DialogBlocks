@@ -1,0 +1,10 @@
+#include "pagestart.h"
+
+<img src="image0045.jpg"></A>
+<P>
+
+The sizer toolbar lets you change sizer-related properties. Most of these are available in the property editor in the Sizer page, but the toolbar gives you quick access to frequently-used properties. If you hold your mouse pointer over the toolbar buttons, a tooltip pops up with a short description
+of the button's function.<P>
+You can find out more in the <A HREF="doc-0024.htm">sizer toolbar commands</A> topic.<P>
+
+PAGE_END

@@ -1,0 +1,8 @@
+#include "pagestart.h"
+
+This page lets you choose global defaults for various settings. When a project or top-level element
+is created, the values specified here (if present) will be used to initialise settings.
+This helps reduce the frustration of changing the same settings to your preferred values
+every time you create a project or top-level element.
+
+PAGE_END

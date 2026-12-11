@@ -1,0 +1,122 @@
+#include "pagestart.h"
+
+<H3>Main toolbar commands</H3>
+
+<TABLE>
+
+MENUITEM(<IMG SRC="new_large.png"> &nbsp;New Project, Creates a new DialogBlocks Project.)
+MENUITEM(<IMG SRC="open_large.png"> &nbsp;Open Project, Opens an existing DialogBlocks Project.)
+MENUITEM(<IMG SRC="save_large.png"> &nbsp;Save Project, Saves the active DialogBlocks Project.)
+MENURULE
+MENUITEM(<IMG SRC="undo_large.png"> &nbsp;Undo, Undoes the last text edit command.)
+MENUITEM(<IMG SRC="redo_large.png"> &nbsp;Redo, Redoes the most recently undone text edit command.)
+MENURULE
+MENUITEM(<IMG SRC="copy_large.png"> &nbsp;Copy, Copies selected text (or the image in the active image resource) to the clipboard.)
+MENUITEM(<IMG SRC="cut_large.png"> &nbsp;Cut, Cuts selected text and copies it to the clipboard.)
+MENUITEM(<IMG SRC="paste_large.png"> &nbsp;Paste, Pastes text into a text editor, or an image into an image resource.)
+MENURULE
+MENUITEM(<IMG SRC="delete_large.png"> &nbsp;Delete document, Deletes the currently active document.)
+MENURULE
+MENUITEM(<IMG SRC="up_large.png"> &nbsp;Previous Document (Alt-Up), Moves to the previous document in the project hierarchy.)
+MENUITEM(<IMG SRC="down_large.png"> &nbsp;Next Document (Alt-Down), Moves to the next document in the project hierarchy.)
+<!--
+MENUITEM(<IMG SRC="find.png"> &nbsp;Find... (Ctrl+F), Shows the Find dialog for finding text matches throughout the selected project.)
+-->
+<!--
+MENURULE
+MENUITEM(<IMG SRC="newdialog.png"> &nbsp;New dialog, Creates a new dialog or panel.)
+MENUITEM(<IMG SRC="newwizard.png"> &nbsp;New wizard, Creates a new wizard dialog.)
+MENUITEM(<IMG SRC="newframe.png"> &nbsp;New frame, Creates a new frame.)
+MENUITEM(<IMG SRC="newmenu.png"> &nbsp;New menu, Creates a new standalone menu.)
+MENUITEM(<IMG SRC="newmenubar.png"> &nbsp;New menubar, Creates a new standalone menubar.)
+MENUITEM(<IMG SRC="apptool.png"> &nbsp;New application class, Creates a new application class.)
+MENURULE
+
+MENUITEM(<IMG SRC="easel_tool.png"> &nbsp;New image resource, Creates a new image document in the <B>Images</B> section of the project.)
+MENUITEM(<IMG SRC="generatexrc.png"> &nbsp;Regenerate XRC, Regenerates the global XRC file without prompting after the first time. You can specify the file each time by using the <B>File|Export XRC...</B> menu item.
+XRC files can also be generated on a per-dialog basis.)
+-->
+<!--
+MENUITEM(<IMG SRC="hyperlink_tool.png"> &nbsp;New URL Resource, Creates a new URL (web link) document in the Resources section of the project.)
+-->
+MENURULE
+MENUITEM(<IMG SRC="newelement_large.png"> &nbsp;New Element,Shows a menu of top-level elements to add to the project.)
+MENURULE
+MENUITEM(<IMG SRC="play_large.png"> &nbsp;Build and Run,Builds and runs the project using the selected configuration.)
+MENURULE
+MENUITEM(<IMG SRC="spanner_large.png"> &nbsp;Settings...,Displays the Settings dialog\, which allows you to edit a variety of preferences.)
+MENURULE
+MENUITEM(<IMG SRC="version_combo.png"> &nbsp; Version,Allows you to select the current wxWidgets version used for code generation.)
+MENUITEM(<IMG SRC="config_combo.png"> &nbsp; Config,Allows you to select the current configuration (compiler settings) used for building the project.)
+MENURULE
+MENUITEM(<IMG SRC="cshelp_large.png"> &nbsp;What's This?, After selecting this command\, click on a DialogBlocks window to view a short
+tip describing its function.)
+<!--
+MENURULE
+MENUITEM(<IMG SRC="closebutton_large.png"> &nbsp;Close document, If DialogBlocks
+is in multi-document mode\, this closes the active document (removing
+its tab).)
+-->
+
+</TABLE>
+<P>
+
+<H3>Sizer toolbar commands</H3>
+
+<TABLE>
+
+<!--
+MENUITEM(<IMG SRC="controls.png"> &nbsp;Insert a control, Shows a menu of
+control classes to insert at the current position in the dialog.)
+MENUITEM(<IMG SRC="static.png"> &nbsp;Insert a static control, Shows
+a menu of static control classes to insert at the current position in the dialog.)
+MENUITEM(<IMG SRC="picker16x16.png"> &nbsp;Insert a picker control, Shows
+a menu of picker controls to insert at the current position in the dialog.)
+MENUITEM(<IMG SRC="book16x16.png"> &nbsp;Insert a book control, Shows
+a menu of book controls to insert at the current position in the dialog.)
+MENUITEM(<IMG SRC="insertwindow.png"> &nbsp;Insert a container window, Shows
+a menu of container window classes to insert at the current position in the dialog.)
+MENUITEM(<IMG SRC="insertadvanced.png"> &nbsp;Insert an advanced control, Shows
+a menu of advanced controls to insert at the current position in the dialog.)
+MENUITEM(<IMG SRC="insertsizer.png"> &nbsp;Insert a sizer, Shows
+a menu of sizer classes to insert at the current position in the dialog.)
+MENUITEM(<IMG SRC="insertmenu.png"> &nbsp;Insert a menu element, Shows
+a menu of menubar-related elements to insert at the current position.)
+MENUITEM(<IMG SRC="inserttool.png"> &nbsp;Insert a tool element, Shows
+a menu of toolbar-related classes to insert at the current position.)
+MENUITEM(<IMG SRC="insertcustomcontrol.png"> &nbsp;Insert a custom control, Shows
+a menu of custom control classes to insert at the current position. See <a href="doc-0193.htm">Working with custom controls</a> for more information.)
+-->
+MENUITEM(<IMG SRC="insertsizer.png"> &nbsp;Insert a sizer, Shows
+a menu of sizer classes to insert at the current position in the dialog.)
+MENURULE
+MENUITEM(<IMG SRC="alignl.png"> &nbsp;Left-align, Left-aligns the selected
+element. This is equivalent to setting the <B>AlignH</B> property to <B>Left</B>.)
+MENUITEM(<IMG SRC="alignr.png"> &nbsp;Right-align, Right-aligns the selected
+element. This is equivalent to setting the <B>AlignH</B> property to <B>Right</B>.)
+MENUITEM(<IMG SRC="horiz.png"> &nbsp;Centre horizontally, Horizontally centres the selected element. This is equivalent to setting the <B>AlignH</B> property to MENUITEM(<IMG SRC="stretchhoriz.png"> &nbsp;Expand horizontally, Horizontally expands the selected element. This is equivalent to setting the <B>AlignH</B> property to <B>Expand</B>.)
+MENURULE
+MENUITEM(<IMG SRC="alignt.png"> &nbsp;Top-align, Top-aligns the selected
+element. This is equivalent to setting the <B>AlignV</B> property to <B>Top</B>.)
+MENUITEM(<IMG SRC="alignb.png"> &nbsp;Bottom-align, Bottom-aligns the selected
+element. This is equivalent to setting the <B>AlignV</B> property to <B>Bottom</B>.)
+MENUITEM(<IMG SRC="vert.png"> &nbsp;Centre vertically, Vertically centres the selected
+element. This is equivalent to setting the <B>AlignV</B> property to <B>Centre</B>.)
+MENUITEM(<IMG SRC="stretchvert.png"> &nbsp;Expand vertically, Vertically expands the selected element. This is equivalent to setting the <B>AlignV</B> property to <B>Expand</B>.)
+MENURULE
+MENUITEM(<IMG SRC="borderl.png"> &nbsp;Left border, Toggles the left border on and off for the selected element. This is equivalent to toggling the <B>wxLEFT</B> property.)
+MENUITEM(<IMG SRC="bordert.png"> &nbsp;Top border, Toggles the top border on and off for the selected element. This is equivalent to toggling the <B>wxTOP</B> property.)
+MENUITEM(<IMG SRC="borderr.png"> &nbsp;Right border, Toggles the right border on and off for the selected element. This is equivalent to toggling the <B>wxRIGHT</B> property.)
+MENUITEM(<IMG SRC="borderb.png"> &nbsp;Bottom border, Toggles the bottom border on and off for the selected element. This is equivalent to toggling the <B>wxBOTTOM</B> property.)
+MENURULE
+MENUITEM(<IMG SRC="stretch.png"> &nbsp;Stretch, Toggles the stretch factor between 0 and 1. This is equivalent to setting <B>Stretch</B> property to 0 or 1.)
+MENURULE
+MENUITEM(<IMG SRC="sizerhelp.png"> &nbsp;Describe element, Toggles the element description mode on and off. When toggled on\, DialogBlocks
+will give an English description of the selected element. When toggled off\,
+the description window will show help on the selected property.)
+MENUITEM(<IMG SRC="helpclass.png"> &nbsp;Help on class, Shows wxWidgets reference help on the currently edited class or selected class in a code editor.)
+</TABLE>
+
+
+
+PAGE_END

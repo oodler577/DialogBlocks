@@ -1,0 +1,23 @@
+/* XPM */
+static char *scrolledwindow_xpm[] = {
+"16 16 4 1",
+" 	c None",
+".	c #000000",
+"X	c #FFFFFF",
+"o	c #C0C0C0",
+"                ",
+" .............. ",
+" .XXXXXXXXXo.o. ",
+" .XXXXXXXXX.... ",
+" .XXXXXXXXXooo. ",
+" .XXXXXXXXXooo. ",
+" .XXXXXXXXXooo. ",
+" .XXXXXXXXXooo. ",
+" .XXXXXXXXXooo. ",
+" .XXXXXXXXX.... ",
+" .XXXXXXXXXo.o. ",
+" .o.ooooo.oooo. ",
+" ...ooooo..ooo. ",
+" .o.ooooo.oooo. ",
+" .............. ",
+"                "};

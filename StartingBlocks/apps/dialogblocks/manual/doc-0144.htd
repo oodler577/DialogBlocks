@@ -1,0 +1,26 @@
+#include "pagestart.h"
+
+You can add a wxNotebook control to a dialog
+or panel, and then you can add windows
+(usually wxPanels) as children of it. Each window
+that is a child of a notebook gains a <B>Tab label</B>
+property. You can specify whether the wxNotebook will have
+a wxNotebookSizer by checking the <B>Notebook sizer</B> property. If you do this, then all your pages <B>must</B> use sizer-based layout in turn, so that the wxNotebook can adjust its overall size accordingly. If you specify a notebook sizer without supplying sizers for child
+pages, the layout will not work (the notebook will
+probably shrink to a small size). To clarify this,
+normally any wxPanel you have as a wxNotebook page should
+have its own top-level sizer (created as a child of the
+wxPanel) which manages further sizers and controls.<P>
+
+In the generated C++ code, if the pages are
+panels with their own sizers and controls,
+and you have provided a custom class name, then a new class is generated for the page panel.<P>
+
+<H3>Separating out the notebook page code</H3>
+
+If you wish, you can tell DialogBlocks to put notebook page code into separate files from the main notebook files, so long as you use wxPanel, wxScrolledWindow or wxSplitterWindow for each page, and provide a new <B>Class</B> name for the page. The best time to do this is just after you have added the page, before saving or clicking on a C++ or H tab, and before DialogBlocks has had a chance to add the notebook page code to the main wizard header and implementation files. Otherwise, you will need to explicitly delete the notebook page code from these files once they have been generated in independent files.<P>
+
+To specify that the page should be in separate files, type file names into the <B>Implementation filename</B> and <B>Header filename</B> properties for the panel, and also check the <B>Separate files</B> property.
+
+
+PAGE_END

@@ -1,0 +1,254 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UIAlertViewDelegate Protocol Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UIAlertViewDelegate Protocol Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UIAlertViewDelegate_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UIAlertViewDelegate_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIAlertViewDelegate_files/scriptaculous.js"></script><script type="text/javascript" src="UIAlertViewDelegate_files/builder.js"></script><script type="text/javascript" src="UIAlertViewDelegate_files/effects.js"></script><script type="text/javascript" src="UIAlertViewDelegate_files/dragdrop.js"></script><script type="text/javascript" src="UIAlertViewDelegate_files/controls.js"></script><script type="text/javascript" src="UIAlertViewDelegate_files/slider.js"></script><script type="text/javascript" src="UIAlertViewDelegate_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIAlertViewDelegate_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIAlertViewDelegate_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40007548-CH3" title="UIAlertViewDelegate"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Windows &amp; Views</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/index.html" target="_top">UIAlertViewDelegate Protocol Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIAlertViewDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/intf/UIAlertViewDelegate" title="UIAlertViewDelegate"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-SW3" title="UIAlertViewDelegate"></a><h1>UIAlertViewDelegate Protocol Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Framework/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UIAlert.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/LaunchMe/index.html#//apple_ref/doc/uid/DTS40007417" target="_top">LaunchMe</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/URLCache/index.html#//apple_ref/doc/uid/DTS40008061" target="_top">URLCache</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40007548-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">The <code>UIAlertViewDelegate</code> protocol defines the methods a delegate of a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertView_Class/UIAlertView/UIAlertView.html#//apple_ref/occ/cl/UIAlertView" target="_top">UIAlertView</a></code>
+object should implement. The delegate implements the button actions and
+any other custom behavior. Some of the methods defined in this protocol
+are optional.</p><p>If you add your own buttons or customize the
+behavior of an alert view, implement a delegate conforming to this
+protocol to handle the corresponding delegate messages. Use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertView_Class/UIAlertView/UIAlertView.html#//apple_ref/occ/instp/UIAlertView/delegate" target="_top">delegate</a></code> property of an alert view to specify one of your application objects as the delegate.</p><p>If you add your own buttons to an alert view, the delegate must implement the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:clickedButtonAtIndex:">alertView:clickedButtonAtIndex:</a></code>
+message to respond when those buttons are clicked; otherwise, your
+custom buttons do nothing. The alert view is automatically dismissed
+after the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:clickedButtonAtIndex:">alertView:clickedButtonAtIndex:</a></code> delegate method is invoked.</p><p>Optionally, you can implement the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/alertViewCancel:">alertViewCancel:</a></code>
+method to take the appropriate action when the system cancels your
+alert view. If the delegate does not implement this method, the default
+behavior is to simulate the user clicking the cancel button and closing
+the view.</p><p>You can also optionally augment the behavior of presenting and dismissing alert views using the methods in <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/doc/uid/TP40007548-CH3-SW15">“Customizing Behavior.”</a></span></p><a name="//apple_ref/doc/uid/TP40007548-CH3-DontLinkElementID_2" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40007548-CH3-SW4" title="Responding to Actions"></a>
+		<h3 class="tasks">Responding to Actions</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:clickedButtonAtIndex:">–&nbsp;alertView:clickedButtonAtIndex:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIAlertViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate when the user clicks a button on an alert view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40007548-CH3-SW15" title="Customizing Behavior"></a>
+		<h3 class="tasks">Customizing Behavior</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/willPresentAlertView:">–&nbsp;willPresentAlertView:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIAlertViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate before a model view is presented to the user. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/didPresentAlertView:">–&nbsp;didPresentAlertView:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIAlertViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate after an alert view is presented to the user. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:willDismissWithButtonIndex:">–&nbsp;alertView:willDismissWithButtonIndex:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIAlertViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate before an alert view is dismissed. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:didDismissWithButtonIndex:">–&nbsp;alertView:didDismissWithButtonIndex:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIAlertViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate after an alert view is dismissed from the screen. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40007548-CH3-SW5" title="Canceling"></a>
+		<h3 class="tasks">Canceling</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/alertViewCancel:">–&nbsp;alertViewCancel:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UIAlertViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the delegate before an alert view is canceled. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40007548-CH3-DontLinkElementID_3" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:clickedButtonAtIndex:" title="alertView:clickedButtonAtIndex:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-SW16" title="alertView:clickedButtonAtIndex:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-DontLinkElementID_4"></a><h3 class="verytight">alertView:clickedButtonAtIndex:</h3><p class="spaceabove">Sent to the delegate when the user clicks a button on an alert view. This method is optional.</p><p class="spaceabovemethod">- (void)alertView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertView_Class/UIAlertView/UIAlertView.html#//apple_ref/doc/c_ref/UIAlertView" target="_top">UIAlertView</a> *)<em>alertView</em> clickedButtonAtIndex:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>buttonIndex</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>alertView</em></dt><dd><p>The alert view containing the button.</p></dd><dt><em>buttonIndex</em></dt><dd><p>The position of the clicked button. The button indices start at <code>0</code>.</p></dd></dl><h5 class="tight">Discussion</h5><p>The receiver is automatically dismissed after this method is invoked.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIAlert.h</code><a name="//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:didDismissWithButtonIndex:" title="alertView:didDismissWithButtonIndex:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-SW1" title="alertView:didDismissWithButtonIndex:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-DontLinkElementID_5"></a><h3 class="verytight">alertView:didDismissWithButtonIndex:</h3><p class="spaceabove">Sent to the delegate after an alert view is dismissed from the screen. This method is optional.</p><p class="spaceabovemethod">- (void)alertView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertView_Class/UIAlertView/UIAlertView.html#//apple_ref/doc/c_ref/UIAlertView" target="_top">UIAlertView</a> *)<em>alertView</em> didDismissWithButtonIndex:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>buttonIndex</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>alertView</em></dt><dd><p>The alert view that was dismissed.</p></dd><dt><em>buttonIndex</em></dt><dd><p>The index of the button that was clicked. The button indices start at <code>0</code>. If this is the cancel button index, the alert view is canceling. If <code>-1</code>, the cancel button index is not set.</p></dd></dl><h5 class="tight">Discussion</h5><p>This method is invoked after the animation ends and the view is hidden.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:willDismissWithButtonIndex:">–&nbsp;alertView:willDismissWithButtonIndex:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIAlert.h</code><a name="//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:willDismissWithButtonIndex:" title="alertView:willDismissWithButtonIndex:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-SW2" title="alertView:willDismissWithButtonIndex:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-DontLinkElementID_6"></a><h3 class="verytight">alertView:willDismissWithButtonIndex:</h3><p class="spaceabove">Sent to the delegate before an alert view is dismissed. This method is optional.</p><p class="spaceabovemethod">- (void)alertView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertView_Class/UIAlertView/UIAlertView.html#//apple_ref/doc/c_ref/UIAlertView" target="_top">UIAlertView</a> *)<em>alertView</em> willDismissWithButtonIndex:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>buttonIndex</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>alertView</em></dt><dd><p>The alert view that is about to be dismissed.</p></dd><dt><em>buttonIndex</em></dt><dd><p>The index of the button that was clicked. The button indices start at <code>0</code>. If this is the cancel button index, the alert view is canceling. If <code>-1</code>, the cancel button index is not set.</p></dd></dl><h5 class="tight">Discussion</h5><p>This method is invoked before the animation begins and the view is hidden.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:didDismissWithButtonIndex:">–&nbsp;alertView:didDismissWithButtonIndex:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIAlert.h</code><a name="//apple_ref/occ/intfm/UIAlertViewDelegate/alertViewCancel:" title="alertViewCancel:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-SW17" title="alertViewCancel:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-DontLinkElementID_7"></a><h3 class="verytight">alertViewCancel:</h3><p class="spaceabove">Sent to the delegate before an alert view is canceled. This method is optional.</p><p class="spaceabovemethod">- (void)alertViewCancel:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertView_Class/UIAlertView/UIAlertView.html#//apple_ref/doc/c_ref/UIAlertView" target="_top">UIAlertView</a> *)<em>alertView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>alertView</em></dt><dd><p>The alert view that will be canceled.</p></dd></dl><h5 class="tight">Discussion</h5><p>If
+the alert view’s delegate does not implement this method, clicking the
+cancel button is simulated and the alert view is dismissed. Implement
+this method if you need to perform some actions before an alert view is
+canceled. An alert view can be canceled at any time by the system—for
+example, when the user taps the Home button. The <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:willDismissWithButtonIndex:">alertView:willDismissWithButtonIndex:</a></code> and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/alertView:didDismissWithButtonIndex:">alertView:didDismissWithButtonIndex:</a></code> methods are invoked after this method.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIAlert.h</code><a name="//apple_ref/occ/intfm/UIAlertViewDelegate/didPresentAlertView:" title="didPresentAlertView:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-SW11" title="didPresentAlertView:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-DontLinkElementID_8"></a><h3 class="verytight">didPresentAlertView:</h3><p class="spaceabove">Sent to the delegate after an alert view is presented to the user. This method is optional.</p><p class="spaceabovemethod">- (void)didPresentAlertView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertView_Class/UIAlertView/UIAlertView.html#//apple_ref/doc/c_ref/UIAlertView" target="_top">UIAlertView</a> *)<em>alertView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>alertView</em></dt><dd><p>The alert view that was displayed.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/willPresentAlertView:">–&nbsp;willPresentAlertView:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIAlert.h</code><a name="//apple_ref/occ/intfm/UIAlertViewDelegate/willPresentAlertView:" title="willPresentAlertView:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-SW12" title="willPresentAlertView:"></a><a name="//apple_ref/doc/uid/TP40007548-CH3-DontLinkElementID_9"></a><h3 class="verytight">willPresentAlertView:</h3><p class="spaceabove">Sent to the delegate before a model view is presented to the user. This method is optional.</p><p class="spaceabovemethod">- (void)willPresentAlertView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertView_Class/UIAlertView/UIAlertView.html#//apple_ref/doc/c_ref/UIAlertView" target="_top">UIAlertView</a> *)<em>alertView</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>alertView</em></dt><dd><p>The alert view that is about to be displayed.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/UIAlertViewDelegate/UIAlertViewDelegate.html#//apple_ref/occ/intfm/UIAlertViewDelegate/didPresentAlertView:">–&nbsp;didPresentAlertView:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIAlert.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertViewDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIAlertViewDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-05-16</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UIAlertViewDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UIAlertViewDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UIAlertViewDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UIAlertViewDelegate_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UIAlertViewDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UIAlertViewDelegate_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UIAlertViewDelegate_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

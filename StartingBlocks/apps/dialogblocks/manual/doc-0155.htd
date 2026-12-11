@@ -1,0 +1,51 @@
+#include "pagestart.h"
+
+<IMG SRC="image0154.png" BORDER="0"><P>
+
+The event handlers editor window allows you to decide
+which events you would like to handle for this window.<P>
+
+<H5>Event handlers</H5>
+
+Click on an event to see the current
+function name and its description; check the box next to the event to
+generate a stub and event handler entry for this event.<P>
+
+You can double-click on a checked event handler and
+you will be shown the code, assuming that the code
+has been regenerated and includes the function.<P>
+
+<H5>Class</H5>
+
+If there are several elements in this hierarchy with their own separate classes, and not just the top-level element, you can specify the class that the event handler function should be added to. For example if you are editing MyDialog and the current element is of class MyTextCtrl, you can choose if the event handler will be added to MyTextCtrl or to MyDialog. In a simple dialog, individual controls do not have their classes created and managed by DialogBlocks, and therefore you don't usually have to worry about selecting a class.
+
+<H5>Function name</H5>
+
+This field is read-only. You can edit the function name by double-clicking on the text field or clicking on the <B>Edit</B> button. If you do not edit it manually, DialogBlocks will regenerate the name whenever you change
+the <B>Id name</B> property.<P>
+
+<H5>Action</H5>
+
+If you wish, you can use the action field to specify
+very simple prototyping. Choose one of the following
+values for a selected event:<P>
+
+<ul>
+<li><B>&lt;None&gt;</B>: no action.
+<li><B>Show window</B>: create the window whose identifier name is given by the parameter field. Any number of
+this kind of window can be created.
+<li><B>Show unique window</B>: create the window whose identifier is given by the parameter field. If a
+window with this identifier name already exists, it will be shown instead of creating a new window.
+<li><B>Destroy window</B>: destroy the window whose identifier is given by the parameter field.
+<li><B>Message</B>: show the message specified in the parameter field.
+<li><B>Show Help</B>: shows the topic specified in the parameter field. For this to work, you need to
+implement ShowHelp() in your wxApp class (you can specify a value in the application object's "Help filename" property to do this).
+ShowHelp() should take a string topic and optional window (used for determining whether the help should be shown in a modal dialog).
+</ul>
+
+<P>
+
+DialogBlocks will generate appropriate code for new event handlers. You can also simulate the functionality with F5 preview on windows and the wxApp resource.
+
+
+PAGE_END

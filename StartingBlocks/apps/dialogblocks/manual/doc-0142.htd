@@ -1,0 +1,83 @@
+#include "pagestart.h"
+
+<H3>Importing images into DialogBlocks</H3>
+
+To associate an image with a
+wxStaticBitmap or wxBitmapButton
+control, first insert an image
+into the <B>Images</B> section of the
+project.<P>
+
+You can use <B>File | Import Images...</B>
+to insert a batch of images; or
+you can paste a new image from the
+clipboard by using <B>Edit | Paste New Image</B>.
+You can also paste a new image into an existing
+image document with <B>Ctrl-V</B>.<P>
+
+DialogBlocks can do some limited image
+conversion for you. Use <B>File | Document Properties...</B>
+with an image selected, and you can change the
+file type. Note that no image colour reduction
+will be done, except when converting to XPM.
+So if you need to reduce the colour you need
+to do that with an external image manipulation
+package such as GIMP or Paint Shop Pro. Also,
+pasted images do not preserve transparency, so
+again you may need to use an image editor to add this. Or,
+import an image that already has transparency information.<P>
+
+Having inserted an image into the project,
+you can edit a control's <B>Bitmap</B> property,
+either by typing in the filename or double-clicking
+to invoke the image selector, and choosing the
+image you just imported or pasted.<P>
+
+<H3>Specifying how images will be loaded</H3>
+
+DialogBlocks allows you some flexibility in
+specifying how the code will load the images used for
+wxStaticBitmap and wxBitmapButton controls.<P>
+
+The default behaviour is to convert the images
+to XPM and include the image in the C++ code.
+The conversion might fail if the image has more than 256 colours.
+Alternatively, you can remove the checkbox from
+<B>Convert images to XPM</B> in the Code Generation
+settings dialog, and the images will be loaded at
+run time instead. If you have your images converted
+to XPM (or simply use XPMs in the first place), you
+can choose whether to include the XPMs inline in the
+code, which can make for rather messy source code, or
+include them from files.<P>
+
+If you are generating XRC files, you have to load
+the images at run-time. Since you probably don't
+want to have a lot of XPMs or other images installed with
+your application, DialogBlocks allows you to
+specify a prefix for all images, so you can have
+the XRC system extract the images from a virtual filesystem.
+For example you can specify the prefix "memory:"
+and provided your code loads the images into a
+memory filesystem before the XRC dialog is shown, the images will be
+loaded from memory.<P>
+
+If this still doesn't meet your needs, talk to us
+and we can arrange for further flexibility. For example,
+for C++ code generation we could arrange for a member function
+to be called to load the image.<P>
+
+<H3>Using ImageBlocks</H3>
+
+If you have registered DialogBlocks, you can
+use ImageBlocks to do quick image conversions, for
+example (on Windows) from .ico to .xpm, or (on
+Windows and Linux) from .png to .jpg. ImageBlocks
+allows you edit the text for the selected XPM
+file, so for example you can change the transparency
+or remove a rogue pixel.<P>
+
+Note that ImageBlocks can't reduce colour when converting
+to formats other than XPM.<P>
+
+PAGE_END

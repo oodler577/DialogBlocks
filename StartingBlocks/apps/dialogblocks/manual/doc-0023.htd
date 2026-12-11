@@ -1,0 +1,93 @@
+#include "pagestart.h"
+
+Context menus are menus that appear when you right-click over an object.
+
+<H3>Project outline window context menu</H3>
+
+This menu is invoked by right-clicking on the project outline window. Most
+of the commands in this menu allow you to move documents within the
+project hierarchy by cutting and pasting.<P>
+
+<TABLE>
+MENUITEM(Add element, Shows the <A HREF="doc-0247.htm">Element selector dialog</A> to add a window or sizer.)
+MENUITEM(Replace element, Shows the <A HREF="doc-0247.htm">Element selector dialog</A> to replace this item with a window or sizer\, preserving property values where possible. Note: this feature is experimental and no error checking is currently done to determine whether the replaced element is appropriate in this context.)
+MENUITEM(New document, Shows the <A HREF="doc-0059.htm">New document dialog</A>
+to allow you to create a new dialog\, image resource\, text note\, or folder.)
+MENURULE
+MENUITEM(Cut, Removes the selected document and keeps a copy on the internal
+clipboard. If this is a top-level element such as a dialog\, this command cannot be undone.)
+MENUITEM(Copy, Places a copy of the selected document onto the internal
+clipboard.)
+MENURULE
+MENUITEM(Paste before this document, Pastes the previously-cut document into the project before the
+selected document.)
+MENUITEM(Paste after this document, Pastes the previously-cut document into the project
+after the selected document.)
+MENUITEM(Paste as child of this document, Pastes the previously-cut document into the project
+as a child of the selected document.)
+MENURULE
+MENUITEM(Delete, Removes the selected document. If this is a top-level element such as a dialog\, this command cannot be undone.)
+MENURULE
+MENUITEM(Rename document..., Prompts for a new name for the document.)
+MENUITEM(Sort Children, Sorts the child documents by name.)
+MENURULE
+MENUITEM(Properties, Shows the properties dialog for the selected document.)
+</TABLE>
+<P>
+
+When invoked over the <B>Bitmaps</B> folder, the menu also shows an <B>Add image files...</B> menu item to invoke the image import dialog.
+<P>
+
+When invoked over the <B>Sources</B> folder, the menu also shows an <B>Add source files...</B> menu item.
+<P>
+
+When invoked over the <B>Projects</B> folder, the menu also shows <B>New Project...</B> and <B>Open Project...</B> menu items.
+
+<H3>Dialog editor window context menu</H3>
+
+This menu is invoked by right-clicking on an element in the dialog editor.<P>
+
+<TABLE>
+MENUITEM(Add element, Shows the <A HREF="doc-0247.htm">Element selector dialog</A> to add a window or sizer.)
+MENURULE
+MENUITEM(Cut, Removes the selected document and keeps a copy on the internal
+clipboard. If this is a top-level element such as a dialog\, this command cannot be undone.)
+MENUITEM(Copy, Places a copy of the selected document onto the internal clipboard.)
+MENURULE
+MENUITEM(Paste, Pastes an element on the clipboard to the current position if an empty wxGridBagSizer cell is selected.)
+MENUITEM(Paste before this document, Pastes the previously-cut document into the project before the
+selected document.)
+MENUITEM(Paste after this document, Pastes the previously-cut document into the project
+after the selected document.)
+MENUITEM(Paste as child of this document, Pastes the previously-cut document into the project
+as a child of the selected document.)
+MENURULE
+MENUITEM(Delete, Removes the selected element. If this is a top-level element such as a dialog\, this command cannot be undone.)
+MENURULE
+MENUITEM(Increase Span Width, If editing elements within a wxGridBagSizer\, this increments the span width of the selected element.)
+MENUITEM(Decrease Span Width, If editing elements within a wxGridBagSizer\, this decrements the span width of the selected element.)
+MENUITEM(Increase Span Height, If editing elements within a wxGridBagSizer\, this increments the span height of the selected element.)
+MENUITEM(Decrease Span Height, If editing elements within a wxGridBagSizer\, this decrements the span height of the selected element.)
+MENURULE
+MENUITEM(Insert, If editing elements within a wxGridBagSizer\, this offers a further menu. Insert Column inserts a column before the current horizontal position. Insert Row inserts a row before the current vertical position. Insert Cell in Column only affects the cells in the current column\, and Insert Cell in Row only affects the cells in the current row.)
+MENUITEM(Delete, If editing elements within a wxGridBagSizer\, this offers a further menu. Delete Column deletes a column at the current horizontal position. Delete Row deletes a row at the current vertical position. Delete Cell in Column only affects the cells in the current column\, and Delete Cell in Row only affects the cells in the current row.)
+</TABLE>
+<P>
+
+<H3>Element tool palette context menu</H3>
+
+This menu is invoked by right-clicking on a tool in the palette, within the dialog editor.<P>
+
+<TABLE>
+MENUITEM(Add, Adds the element as a child or sibling of the currently selected element\, as appropriate.)
+MENURULE
+MENUITEM(Insert Before, Inserts the element before the currently selected element (if valid).)
+MENUITEM(Add After, Adds the element after the currently selected element (if valid).)
+MENUITEM(Add As Child, Adds the element as a child of the currently selected element (if valid).)
+MENURULE
+MENUITEM(Describe..., Briefly describes the element\, with an opportunity to view the wxWidgets class reference.)
+</TABLE>
+<P>
+
+
+PAGE_END

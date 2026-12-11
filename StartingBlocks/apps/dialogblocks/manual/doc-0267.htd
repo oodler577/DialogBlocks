@@ -1,0 +1,9 @@
+#include "pagestart.h"
+
+This wizard helps you to set up data transfer for the selected window,
+creating a new data class if required.<p>
+
+For details, please see <a href="doc-0153.htm">How to implement data transfer</a>.<p>
+
+
+PAGE_END

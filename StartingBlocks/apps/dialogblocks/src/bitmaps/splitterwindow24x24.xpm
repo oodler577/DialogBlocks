@@ -1,0 +1,35 @@
+/* XPM */
+static char *splitterwindow24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 5 1",
+". c Black",
+"X c #FFFFFF",
+"  c None",
+"o c #848484",
+"O c #E7DEDE",
+/* pixels */
+"                        ",
+"                        ",
+" ...................... ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" .XXXXXXXXXooOOOOOOOOO. ",
+" ...................... ",
+"                        ",
+"                        "
+};

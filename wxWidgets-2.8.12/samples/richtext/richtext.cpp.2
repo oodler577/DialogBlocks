@@ -1,0 +1,147 @@
+#include "wx/wxprec.h"
+#ifndef WX_PRECOMP
+#include "wx/wx.h"
+#endif
+
+#include <wx/richtext/richtextctrl.h>
+
+//#include "Debug.h"
+
+
+// ----------------------------------------------------------------------------
+// Pane
+// ----------------------------------------------------------------------------
+
+
+// ----------------------------------------------------------------------------
+class Pane : public wxScrolledWindow // wxPanel
+{
+  public:
+    // ----------------------------------------------------------------------------
+    Pane (wxWindow* frame) :
+        wxScrolledWindow (frame, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxVSCROLL)
+        // wxPanel(frame, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0)
+    {
+      SetScrollRate (0, 20);
+      SetBackgroundColour (wxT("WHITE"));
+
+      wxBoxSizer* topSizer = new wxBoxSizer (wxVERTICAL);
+      SetSizer (topSizer);
+
+      wxBoxSizer* sizer = new wxBoxSizer (wxVERTICAL);
+      topSizer->Add(sizer, 1, wxGROW);
+//      SetAutoLayout (true);
+
+      // show several RTC with different amounts of text.
+      wxString s;
+
+      // 1
+      s = wxString (wxT("Insurgents Kill Dozens in Southern Afghanistan\n")
+                    wxT("By TAIMOOR SHAH and ROD NORDLAND\n")
+                    wxT("Seventeen people were killed in two bombings in southern Helmand Province, and a suicide bomber killed six civilians at a NATO base’s entrance in Kandahar."));
+      addRow (sizer, s);
+
+      // 2
+      s = wxString (wxT("Pakistan’s Prime Minister Appears Before Supreme Court\n")
+                    wxT("By DECLAN WALSH and SALMAN MASOOD\n")
+                    wxT("Prime Minister Yousaf Raza Gilani received a brief respite Thursday as he appeared before Pakistan’s Supreme Court to defend himself from contempt charges."));
+      addRow (sizer, s);
+
+      // 3
+      s = wxString (wxT("Murdoch Company Settles With 36 Hacking Victims\n")
+                    wxT("By SARAH LYALL, ALAN COWELL and RAVI SOMAIYA\n")
+                    wxT("Lawyers for the victims said that News Group Newspapers settled on the basis 'that senior employees and directors' of the company 'knew about the wrongdoing and sought to conceal it by deliberately deceiving investigators and destroying evidence.'"));
+      addRow (sizer, s);
+
+      // 4
+      s = wxString (wxT("Israel: Group Offers Apology on Hamas"));
+      addRow (sizer, s);
+
+      // 5
+      s = wxString (wxT("Five Tourists Killed and 4 Kidnapped in Ethiopia"));
+      addRow (sizer, s);
+
+      // 6
+      s = wxString (wxT("Britain: Weighing New London Airport"));
+      addRow (sizer, s);
+
+      // 7
+      s = wxString (wxT("Report Finds Slow Response to Famine"));
+      addRow (sizer, s);
+
+      // layout
+      sizer->Layout();
+//      wxSize size = GetBestVirtualSize();
+//      SetVirtualSize (size);
+//      Refresh();
+    }
+
+    // ----------------------------------------------------------------------------
+    void addRow (wxSizer* sizer, wxString text)
+    {
+      // NOTE: must specify initial size or control will shrink to 0 height and not
+      // be visible.
+      wxRichTextCtrl* node = new wxRichTextCtrl (this, wxID_ANY, text,
+                                                 wxDefaultPosition, wxSize(200,100));
+      sizer->Add (node, 1, wxGROW);
+    }
+}; // Pane
+
+
+// ----------------------------------------------------------------------------
+// MainFrame
+// ----------------------------------------------------------------------------
+
+
+// ----------------------------------------------------------------------------
+class MainFrame : public wxFrame
+{
+  DECLARE_EVENT_TABLE();
+
+  private:
+    Pane* pane;
+
+  public:
+    // ----------------------------------------------------------------------------
+    MainFrame(const wxString& title) :
+        wxFrame(NULL, wxID_ANY, title, wxPoint (300,100), wxSize (500,500))
+    {
+      SetBackgroundColour (wxT("GREEN"));
+      pane = new Pane (this);
+    }
+
+    // ----------------------------------------------------------------------------
+    void onClose(wxCloseEvent& WXUNUSED(event))
+    {
+      Destroy();
+    }
+};
+
+BEGIN_EVENT_TABLE(MainFrame, wxFrame)
+  EVT_CLOSE (MainFrame::onClose)
+END_EVENT_TABLE();
+
+
+// ----------------------------------------------------------------------------
+// Application
+// ----------------------------------------------------------------------------
+
+
+class Test : public wxApp
+{
+  public:
+    virtual bool OnInit()
+    {
+      // debug settings - for detecting memory leaks
+      // _CrtSetDbgFlag (_CrtSetDbgFlag (_CRTDBG_REPORT_FLAG) | _CRTDBG_LEAK_CHECK_DF);
+
+      if ( !wxApp::OnInit() )
+        return false;
+
+      MainFrame *frame = new MainFrame(_T("Test"));
+      frame->Show(true);
+      return true;
+    }
+};
+
+IMPLEMENT_APP(Test)

@@ -1,0 +1,51 @@
+#include "pagestart.h"
+
+Sometimes you will wish to add include or library paths to your configurations, or change other properties to customise the makefiles and project files that DialogBlocks generates. This topic offers some tips, especially where it's not altogether obvious how DialogBlocks converts properties to makefile text.<P>
+
+As we saw in <a href="doc-0202.htm">How to compile and run your project</a>, DialogBlocks uses the %AUTO% keyword in many configuration properties to let it deduce the appropriate value, sometimes based on the values higher-level properties such as "Build mode". If you want to simply add to the value, you can type text following the %AUTO% keyword. Or, if you want to replace the value, click on <B>Expand</B> which shows how DialogBlocks will replace %AUTO%. You can now type new text to replace this value, perhaps using the previous expanded value as a guide.<P>
+
+When there is a list of paths, DialogBlocks usually accepts a comma or semi-colon delimited list, such as <tt>path1,path2</tt> and this will be expanded appropriately in the makefile, for example to <tt>-I"path1" -I"path2"</tt> for "Include path". However, there are exceptions to this rule. For a GCC configuration, when the wx-config method is chosen, "Include path" is the result of a wx-config invocation and therefore expansion in the usual way cannot be done (or the makefile would end up with gibberish such as <tt>-I`wx-config ...`</tt>). So in this particular case, you must explicitly pass extra include paths prefixed with -I, and not comma-delimited.<P>
+
+Currently, only path properties are subject to comma-delimited expansion; so for example the "Libraries" property is always written to the makefile verbatim.<p>
+
+If you need to add arbitrary preprocessor flags to a GCC configuration, you can use the "Debug flags" property.<P>
+
+A common mistake is to forget to customise all configurations for the same makefile: so if you make a change, remember to make a similar change to the other configurations if necessary.<P>
+
+For GCC configurations, if you need to customise the way wxWidgets is configured and there are insufficient properties available to do this, you can expand "wxWidgets build command" and add your own configure commands. Note that if you do this, DialogBlocks will not be able to change configure parameters if you subsequently change any high-level settings, unless you change this property back to %AUTO%.<P>
+
+<H3>Windows makefile configurations</H3>
+
+You can set the CFG configuration property for Windows compiler configurations, to allow libraries to be compiled with different
+versions of a compiler, for example. The value of CFG is passed to the makefile and library directories have the name appended to them.
+For example if CFG is set to VS7.1, <tt>vc_lib</tt> might become <tt>vc_libVS7.1</tt>.
+
+<H3>VC++ Project configurations</H3>
+
+By default, VC++ Project configurations have their <B>Compiler version</B> property set to %AUTO%, so that they use the current value of <B>VC++ version</B> as set it in Settings/Global Defaults. This value in turn is set by the Setup Wizard if you run it; the wizard find the latest version of Visual Studio on your system and sets the global version to that value.<P>
+
+You can override <B>Compiler version</B> in individual configurations if you wish by setting it to a specific version number.<P>
+
+These are some further notes for using configurations with Visual Studio. We are grateful to Dave Silvia for providing them.<p>
+
+You can use Visual Studio IDE macros, like $(ProjectDir) and $(TargetDir).
+See the project properties in the Visual Studio IDE for any property that has free form
+input, like Build Events, for a complete list of macros.<p>
+
+You must use xml entities for special characters (i.e., '&lt;', '&gt;', '&quot;', '&amp;'
+which are '&amp;lt;', '&amp;gt;', '&amp;quot;', '&amp;amp;' respectively.<p>
+
+For multiple line commands use &amp;#x0D;&amp;#x0a; entities to indicate newlines.<p>
+
+For complex commands, it is a good idea to prototype in Visual Studio IDE
+beforehand as you can use normal characters instead of XML entities in the IDE
+Command Line Dialog Box and the IDE will translate for you. Then, once the
+command works properly, just find it in the .vcproj file, copy it (minus leading
+and trailing double quotes), and paste it into the DialogBlocks configurations'
+Pre/Post build command(s) for the project (use check boxes next to individual
+compiler configurations to have more than one configuration use the same
+command).<p>
+
+Note that you can use "Post-build command" and "Pre-link command" properties with all VC++ versions, and also "Pre-build command" with versions above 6. These properties do not work with VC++ makefiles.<p>
+
+PAGE_END

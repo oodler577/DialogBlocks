@@ -1,0 +1,88 @@
+
+
+
+<HTML>
+<head><title>Installation</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+
+<A HREF="doc-0010.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0015.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Installation</H2>
+This topic describes how to install DialogBlocks. For how to
+configure DialogBlocks to use your favourite compiler, please see <a href="doc-0202.htm">How to compile and run your project</a>.<p>
+
+<B>On Windows:</B><P>
+
+Please run the installation program. This will create a program
+group called Anthemion DialogBlocks x.y (or other name if you have chosen a different name). This
+folder can be accessed via the Start menu under Programs. The
+folder contains shortcuts to the program, help file, and Uninstall program.<P>
+You can uninstall DialogBlocks either by double-clicking the Uninstall DialogBlocks icon
+in the DialogBlocks group, or by invoking the Windows Control Panel,
+double-clicking on Add/Remove Programs, and then choosing the Anthemion DialogBlocks item.<P>
+
+<B>On Linux:</B><P>
+
+Unarchive DialogBlocks-x.yz.tar.gz to a suitable location
+in your filesystem. This will produce two files -
+DialogBlocksData.tar.gz and installdb. Run installdb,
+following the instructions, and DialogBlocks and its
+run script 'dialogblocks' will be installed in your
+preferred directories.<p>
+
+Now you can type 'dialogblocks' to run the application.<p>
+
+If you wish to maintain several DialogBlocks installations
+simultaneously, rename the original dialogblocks script
+before installing the updated version.<p>
+
+If you wish to associate the DialogBlocks file extension
+(pjd) with DialogBlocks, you will need to edit your
+~/.mailcap file (or create one if it doesn't exist)
+and add an entry similar to this:
+
+<pre>
+    application/dialogblocks; dialogblocks %s
+</pre>
+    
+and add this ~/.mime.types:
+    
+<pre>
+    type=application/dialogblocks 
+    desc="DialogBlocks Document" 
+    exts="pjd"
+</pre>
+<p>
+
+To uninstall DialogBlocks, simply remove the DialogBlocks folder.
+<p>
+
+<B>On Mac OS X:</B><P>
+Opening DialogBlocks-x.xx.dmg will show a disk image on the desktop. Navigate into this disk and copy the folder inside it to a suitable location on your disk, such as the Applications folder. You may then unmount the the disk image by dragging it to the trash can icon.<p>
+To uninstall DialogBlocks, simply drag the folder to the trash can.
+
+
+
+</FONT></BODY></HTML>

@@ -1,0 +1,41 @@
+#include "pagestart.h"
+
+Sometimes it's convenient to put all the resources that
+an application needs into a single zip file. You can include XRC files
+in this archive, and the images it needs; but you can also include other
+arbitrary text and binary files.<P>
+
+DialogBlocks can create an archive containing your XRC and image files, and
+in a future release you will be able to specify arbitrary files to be added
+to the file.<P>
+
+You can switch this facility on by going to the <a href="doc-0175.htm">Resource settings dialog</a>,
+and selecting <B>Create a zip archive</B>. Also specify an archive name (an absolute path or path relative to the project file). For example,
+<B>myapp.zip</B> is a valid archive name, but you can use an extension other than zip if you wish.<P>
+
+If you are in XRC generation mode (accessed again from the <a href="doc-0147.htm">XRC settings dialog</a>), DialogBlocks will generate the following code in your application object:
+
+<pre>
+    wxXmlResource::Get()->InitAllHandlers();
+    wxFileSystem::AddHandler(new wxZipFSHandler);
+    wxString archive = _T("myapp.zip");
+    wxString url = wxFileSystem::FileNameToURL(archive);
+    wxXmlResource::Get()->Load(url);
+</pre>
+
+We pass a URL specifying the location of the zip file to wxXmlResource::Load,
+which will look inside the zip file and load all the XRC files it finds.<P>
+
+A very useful side-effect of using a zip file is that the images specified
+in the XRC file will be loaded from that zip file if they are not found on
+local disk.<P>
+
+The archive is regenerated when the project file is saved, and
+when the project is about to be built or run.<P>
+
+DialogBlocks tests the last-modified date of the content files against
+the last-modified date of the zip in choosing whether to regenerate the
+archive. If you want to force DialogBlocks to regenerate the archive,
+delete it from the disk and save or build the project.<P>
+
+PAGE_END

@@ -1,0 +1,91 @@
+
+
+
+<HTML>
+<head><title>How to work with wxFrame windows</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0188.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0144.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to work with wxFrame windows</H2>
+As well as dialogs, panels and wizards,
+you can create frames. Here's a picture
+of a frame editing session in progress,
+with a menubar, toolbar and two child windows in the client area.<P>
+
+<IMG SRC="image0163.jpg" BORDER="0"><P>
+<br clear=all>
+
+A frame has an implicit client
+window area (by default, taking up the whole
+frame space) on which further windows can be placed.
+The client window is not part of the project
+hierarchy, but it's useful to bear it in mind the
+underlying window hierarchy.<P>
+
+You can create a wxMenuBar as a child of
+the frame, and it will appear above the client
+area. You can use the event table editor for
+each menu item that you create.<P>
+
+Similarly, you can create a wxToolBar as a child of
+the frame, and it will appear above the client
+area and below the menubar if there is one.
+You can use the event table editor for
+each tool that you create.<P>
+
+You can also create a wxStatusBar as a child of
+the frame, and it will appear below the client
+area at the bottom of the frame. Please note
+that XRC does not currently support status bars.<P>
+
+If you create a single window as a child of
+the frame (within the client window), it will be sized to take up the whole client
+area, as frames normally do. If you want to add more
+than one child, then you can either create
+a sizer as a child of the frame to manage these
+windows, or you can create a panel as the single
+child of the frame, and then use sizers and
+windows under the panel.<P>
+
+If you don't want the frame to resize to the
+minimum size of the contents, uncheck the <B>Fit to content</B>
+property. For fit to contents to work, the frame must have a sizer at the top of the hierarchy.<P>
+
+You may need to set the wxADJUST_MINSIZE flag for windows that have child sizers and are themselves part of a sizer hierarchy.<P>
+
+<table border=1><tr><td>
+<B>Please note:</B> if your toolbar doesn't
+have any tools, XRC preview (using F6) won't work properly. This is because XRC checks for the number
+of buttons and if there is none, it doesn't set the
+toolbar to be the frame's main toolbar. This causes the frame's default
+OnSize handler to not be able to distinguish which is the main window of the frame, and so the child does not get sized properly.
+</td></tr></table>
+
+
+
+</FONT></BODY></HTML>

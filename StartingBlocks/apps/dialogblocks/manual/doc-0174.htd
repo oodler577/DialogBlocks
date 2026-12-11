@@ -1,0 +1,18 @@
+#include "pagestart.h"
+
+This dialog allows you to specify boiler-plates for
+certain elements of generated files. These are project-wide settings.<P>
+There are templates for the C++ header file comment, C++ implementation file comment, and symbols file comment.
+<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Template, Choose a template to edit.)
+MENUITEM(Template text, Edit the template text here.)
+MENUITEM(Keywords, Choose a keyword to insert.)
+MENUITEM(Insert, Insert the currently-selected keyword at the insertion point in the current template.)
+</TABLE>
+
+
+PAGE_END

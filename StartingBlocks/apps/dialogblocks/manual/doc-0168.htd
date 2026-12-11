@@ -1,0 +1,54 @@
+#include "pagestart.h"
+
+DialogBlocks can be controlled in a basic way using
+DDE (Windows) or other applications supporting
+the wxWidgets IPC protocol (Linux).<P>
+
+<H3>Connection information</H3>
+
+<B>Service name:</B> DialogBlocks (Windows), /tmp/dialogblocks_service (Linux)<BR>
+<B>Topic name:</B> DialogBlocks<P>
+
+Create a connection with the above information,
+and then call Execute with a string consisting of the
+command name, and optionally a space followed by the
+rest of the command. Then delete the connection on
+the client side.<P>
+
+If a modal dialog is currently showing in DialogBlocks, the
+connection will fail.
+
+<H3>Commands</H3>
+
+<dl>
+<dt><B>export-xrc</B>
+<dd>For all open projects, exports the global XRC file, prompting
+if there is no current XRC filename. Note that you may wish to use <B>save</B> instead since it saves <I>and</I> exports XRC.
+<P>
+
+<dt><B>open &lt;filename&gt;</B>
+<dd>Opens the given project name
+<P>
+
+<dt><B>reload-source</B>
+<dd>Reloads source for the currently active element, if necessary
+<P>
+
+<dt><B>save</B>
+<dd>Saves any unsaved projects. If a global XRC filename is present (entered in the Settings dialog), the global XRC file is also generated.
+<P>
+
+<dt><B>show</B>
+<dd>Raises the DialogBlocks main window
+<P>
+
+<dt><B>show-element &lt;class-name&gt;[/&lt;identifier&gt;]</B>
+<dd>Shows the given element in DialogBlocks. Pass a class name, and optionally an identifier name. For example:<p>
+
+<code>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show-element MyDialog/wxID_OK
+</code>
+
+</dl>
+
+PAGE_END

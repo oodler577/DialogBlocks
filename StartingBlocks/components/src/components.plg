@@ -1,0 +1,25 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: components - Win32 Debug 28 Unicode--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSPE1.tmp" with contents
+[
+/nologo /MDd /W3 /GR /GX /Z7 /Od /I "c:\wxWidgets-2.8.12/lib/vc_lib/mswud" /I "../.." /I "c:\wxWidgets-2.8.12/include" /I "c:\wxWidgets-2.8.12/contrib/include" /I "../include" /I "../contrib/include" /D pmUSE_AUI=1 /D "_UNICODE" /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "__WINDOWS__" /D "__WXMSW__" /D DEBUG=1 /D "__WXDEBUG__" /D "__WIN95__" /D "__WIN32__" /D WINVER=0x0400 /D "STRICT" /Fp"Debug28Unicode/components.pch" /Yu"pch/pch.h" /Fo"Debug28Unicode/" /Fd"Debug28Unicode/" /FD /c 
+"C:\projects\StartingBlocks\components\src\codeeditor\codeeditorstylespanel.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSPE1.tmp" 
+<h3>Output Window</h3>
+Compiling...
+codeeditorstylespanel.cpp
+
+
+
+<h3>Results</h3>
+codeeditorstylespanel.obj - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

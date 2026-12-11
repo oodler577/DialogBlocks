@@ -1,0 +1,12 @@
+/////////////////////////////////////////////////////////////////////////////
+// Name:        bkp_pch.h
+// Purpose:     Book player framework - PCH file
+// Author:      Julian Smart
+// Modified by:
+// Created:     2009-02-27
+// RCS-ID:
+// Copyright:   (c) Julian Smart
+// Licence:     wxWindows Licence
+/////////////////////////////////////////////////////////////////////////////
+
+#include "wx/wx.h"

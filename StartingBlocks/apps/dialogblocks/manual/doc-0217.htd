@@ -1,0 +1,9 @@
+#include "pagestart.h"
+
+To change the font size and face for editor windows and the output and debugger windows,
+click on the <B>Code Editor</B> page in the <B>Settings</B> dialog. Now
+click on the language or window whose font you wish to change: for example
+<B>C++</B>, or <B>Output</B>. Click on the font preview and choose a new
+point size and face name.
+
+PAGE_END

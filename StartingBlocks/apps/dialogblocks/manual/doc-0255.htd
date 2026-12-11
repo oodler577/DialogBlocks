@@ -1,0 +1,16 @@
+#include "pagestart.h"
+
+This wizard takes you through basic settings, such as wxWidgets location and compiler locations.<P>
+
+<H3>Pages</H3>
+
+<ul>
+<li> <a href="doc-0256.htm">Setup wizard initial details page</a>
+<li> <a href="doc-0257.htm">Setup wizard location details page</a>
+<li> <a href="doc-0258.htm">Setup wizard wxWidgets version page</a>
+<li> <a href="doc-0259.htm">Setup wizard compiler locations page</a>
+<li> <a href="doc-0260.htm">Setup wizard final page</a>
+</ul>
+
+
+PAGE_END

@@ -1,0 +1,151 @@
+
+
+
+<HTML>
+<head><title>How to use custom window and base classes</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0193.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0183.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to use custom window and base classes</H2>
+<H3>Using custom window classes</H3>
+
+If you wish to lay out your dialog with elements
+that are custom window classes, or classes not
+supported by DialogBlocks, there are several options.<P>
+
+If your custom class is similar to an existing
+class, say wxTextCtrl, then simply change the
+<B>Class</B> property to your class name.
+The generated code will use this class name,
+and you can insert the necessary include directives
+at the top of your implementation file. Note
+that with this method, your custom class
+constructor must have the same signature as
+the base class. The advantage of using this
+method is that the dialog preview will
+look right, since it uses the appropriate base class;
+plus you will be able to set properties for
+the base class.
+<P>
+wxPanel is a special case: normally if you
+give a wxPanel a custom class name, DialogBlocks will
+generate the class declaration and implementation,
+to make it easier to use as a container for further
+controls.
+To override this, check the <B>External implementation</B> property.<P>
+
+If the class will <B>not</B> be derived from
+any of the classes supported by DialogBlocks,
+or it will have a different constructor signature,
+insert a <B>foreign window</B> into your dialog. Or,
+use the <I>custom control</I> facility provided by
+DialogBlocks to allow a bit more customisation: see
+<a href="doc-0193.htm">How to work with custom controls</a>.
+This facility is similar to the foreign control feature,
+but allows customisation of appearance, properties and events.<P>
+
+DialogBlocks can generate code for foreign windows
+in two ways. If the <B>Create in situ</B> property
+is unchecked (the default), the generated C++ code will
+assume that you have created the window, perhaps at the
+start of CreateControls(), and will look for the window
+by identifier. Unfortunately this can cause tab ordering and
+mouse sensitivity problems on some platforms, so if
+your constructor signature is the same as wxPanel's,
+check <B>Create in situ</B> and the control will be
+created at the appropriate point in CreateControls() using the class you have specified.<P>
+
+In XRC, foreign windows have class "unknown",
+and the programmer must call AttachUnknownControl()
+to associate the window with the XRC dialog
+or panel, just after LoadDialog() or LoadPanel() has
+been called. However, classes that are not explicitly foreign
+windows but have a non-standard class name will be
+marked with "subclass" in the XRC file.<P>
+
+When generating for XRC usage, DialogBlocks will
+emit code that assumes that the programmer will
+create the foreign window. For example:
+
+<PRE>
+void AcmeNewProject::CreateControls()
+{    
+////@begin AcmeNewProject content construction
+
+    wxXmlResource::Get()->LoadDialog(this, GetParent(), _T("ID_DIALOG"));
+
+////@end AcmeNewProject content construction
+
+    // Create custom controls not generated automatically here.
+
+////@begin AcmeNewProject content initialisation
+
+    wxWindow* item1 = this;
+    // We assume that the programmer has already declared and initialised the variable item24.
+    wxASSERT ( item24 != NULL );
+    wxXmlResource::Get()->AttachUnknownControl(wxT("ID_FOREIGN"), item24);
+
+////@end AcmeNewProject content initialisation
+}
+</PRE>
+
+<P>
+
+Between the 'content construction' and 'content initialisation'
+blocks you should insert a line such as:
+
+<PRE>
+    MyControl* item24 = new MyControl(this, XRCID("ID_FOREIGN"));
+</PRE>
+
+so that the code that follows it will compile. Note that
+in this example, DialogBlocks has automatically generated the code to
+create the subclassed text control.<P>
+
+<H3>Using custom base classes</H3>
+
+Sometimes you may wish your DialogBlocks-generated
+classes to be derived from a custom class. You can
+do this by specifying the <B>Base class</B> property
+for dialogs and panels. For top-level dialog resources, DialogBlocks will know whether it's a dialog or a panel by
+paying attention to the current <B>Window kind</B> setting.<P>
+
+Please note that specifying custom base classes will not work for XRC generation, only C++ generation.
+
+<H3>Using a foreign window with a specific class</H3>
+
+You may wish to write your own handler to cope
+with specific custom window classes. To this end,
+if you change the <B>Class</B> property for
+a foreign window, it will be reflected in
+the XRC output. If you leave it as wxWindow, it will remain "unknown".
+
+
+
+
+</FONT></BODY></HTML>

@@ -1,0 +1,21 @@
+/* XPM */
+static char *nonbreakinghyphen_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"11 13 2 1",
+". c Black",
+"  c None",
+/* pixels */
+"           ",
+"           ",
+"           ",
+" .       . ",
+" ......... ",
+" .       . ",
+"           ",
+"           ",
+"           ",
+"           ",
+"           ",
+"           ",
+"           "
+};

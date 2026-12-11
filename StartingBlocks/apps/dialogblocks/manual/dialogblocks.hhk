@@ -1,0 +1,580 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta name="GENERATOR" content="Anthemion HelpBlocks">
+<!-- Sitemap 1.0 -->
+</HEAD><BODY>
+<OBJECT type="text/site properties">
+    <param name="Font" value="MS Sans Serif,8,0">
+</OBJECT>
+<UL>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Contents">
+             <PARAM NAME="Local" VALUE="doc-0005.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Welcome to DialogBlocks">
+             <PARAM NAME="Local" VALUE="doc-0003.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Credits">
+             <PARAM NAME="Local" VALUE="doc-0106.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Contacts">
+             <PARAM NAME="Local" VALUE="doc-0010.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Installation">
+             <PARAM NAME="Local" VALUE="doc-0165.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Registration">
+             <PARAM NAME="Local" VALUE="doc-0015.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Release notes">
+             <PARAM NAME="Local" VALUE="doc-0016.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="What's new?">
+             <PARAM NAME="Local" VALUE="doc-0030.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Platform differences">
+             <PARAM NAME="Local" VALUE="doc-0032.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="DialogBlocks user interface">
+             <PARAM NAME="Local" VALUE="doc-0017.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Menubar">
+             <PARAM NAME="Local" VALUE="doc-0033.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Main toolbar">
+             <PARAM NAME="Local" VALUE="doc-0034.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Project outline view">
+             <PARAM NAME="Local" VALUE="doc-0036.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Element catalogue">
+             <PARAM NAME="Local" VALUE="doc-0251.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Output window">
+             <PARAM NAME="Local" VALUE="doc-0210.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Errors window">
+             <PARAM NAME="Local" VALUE="doc-0211.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Debugger window">
+             <PARAM NAME="Local" VALUE="doc-0212.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Analysis window">
+             <PARAM NAME="Local" VALUE="doc-0262.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Property editor">
+             <PARAM NAME="Local" VALUE="doc-0038.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Sizer toolbar">
+             <PARAM NAME="Local" VALUE="doc-0035.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Dialog editor window">
+             <PARAM NAME="Local" VALUE="doc-0037.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Element palette">
+             <PARAM NAME="Local" VALUE="doc-0264.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Code editor window">
+             <PARAM NAME="Local" VALUE="doc-0041.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Variables editor window">
+             <PARAM NAME="Local" VALUE="doc-0152.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Event handlers editor window">
+             <PARAM NAME="Local" VALUE="doc-0155.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Reference window">
+             <PARAM NAME="Local" VALUE="doc-0185.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Support window">
+             <PARAM NAME="Local" VALUE="doc-0206.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Getting started">
+             <PARAM NAME="Local" VALUE="doc-0018.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="What is DialogBlocks?">
+             <PARAM NAME="Local" VALUE="doc-0091.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="A look at the DialogBlocks sample project">
+             <PARAM NAME="Local" VALUE="doc-0092.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Creating a DialogBlocks project">
+             <PARAM NAME="Local" VALUE="doc-0093.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Creating a dialog">
+             <PARAM NAME="Local" VALUE="doc-0094.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Editing element properties">
+             <PARAM NAME="Local" VALUE="doc-0139.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Generating code">
+             <PARAM NAME="Local" VALUE="doc-0141.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Dealing with images">
+             <PARAM NAME="Local" VALUE="doc-0142.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Compiling your project">
+             <PARAM NAME="Local" VALUE="doc-0200.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Where next?">
+             <PARAM NAME="Local" VALUE="doc-0164.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Using menubar commands">
+             <PARAM NAME="Local" VALUE="doc-0022.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Using context menu commands">
+             <PARAM NAME="Local" VALUE="doc-0023.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Using toolbar commands">
+             <PARAM NAME="Local" VALUE="doc-0024.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Using dialogs">
+             <PARAM NAME="Local" VALUE="doc-0025.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Settings dialog">
+             <PARAM NAME="Local" VALUE="doc-0058.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="General settings">
+             <PARAM NAME="Local" VALUE="doc-0076.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Help settings">
+             <PARAM NAME="Local" VALUE="doc-0186.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Project settings">
+             <PARAM NAME="Local" VALUE="doc-0077.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="C++ generation settings">
+             <PARAM NAME="Local" VALUE="doc-0079.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="XRC generation settings">
+             <PARAM NAME="Local" VALUE="doc-0147.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Resources settings">
+             <PARAM NAME="Local" VALUE="doc-0175.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Custom controls settings">
+             <PARAM NAME="Local" VALUE="doc-0191.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Custom control definition dialog">
+             <PARAM NAME="Local" VALUE="doc-0192.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Custom commands settings">
+             <PARAM NAME="Local" VALUE="doc-0235.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Custom command definition dialog">
+             <PARAM NAME="Local" VALUE="doc-0236.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Templates settings">
+             <PARAM NAME="Local" VALUE="doc-0174.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Formatting settings">
+             <PARAM NAME="Local" VALUE="doc-0249.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Code editor settings">
+             <PARAM NAME="Local" VALUE="doc-0189.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Styles settings">
+             <PARAM NAME="Local" VALUE="doc-0190.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Configurations settings">
+             <PARAM NAME="Local" VALUE="doc-0194.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Add configuration dialog">
+             <PARAM NAME="Local" VALUE="doc-0195.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Standard configurations dialog">
+             <PARAM NAME="Local" VALUE="doc-0196.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Expand variables dialog">
+             <PARAM NAME="Local" VALUE="doc-0197.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Import configurations dialog">
+             <PARAM NAME="Local" VALUE="doc-0245.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Paths settings">
+             <PARAM NAME="Local" VALUE="doc-0198.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Global defaults settings">
+             <PARAM NAME="Local" VALUE="doc-0273.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="New project dialog">
+             <PARAM NAME="Local" VALUE="doc-0073.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Project basics page">
+             <PARAM NAME="Local" VALUE="doc-0180.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="XRC page">
+             <PARAM NAME="Local" VALUE="doc-0181.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Application page">
+             <PARAM NAME="Local" VALUE="doc-0182.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Configuration page">
+             <PARAM NAME="Local" VALUE="doc-0201.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Encodings page">
+             <PARAM NAME="Local" VALUE="doc-0240.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="New dialog dialog">
+             <PARAM NAME="Local" VALUE="doc-0116.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="New wizard dialog">
+             <PARAM NAME="Local" VALUE="doc-0159.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="New frame dialog">
+             <PARAM NAME="Local" VALUE="doc-0160.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="New document dialog">
+             <PARAM NAME="Local" VALUE="doc-0059.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Import images dialog">
+             <PARAM NAME="Local" VALUE="doc-0060.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Registration dialog">
+             <PARAM NAME="Local" VALUE="doc-0063.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Image document properties dialog">
+             <PARAM NAME="Local" VALUE="doc-0065.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Regenerate source dialog">
+             <PARAM NAME="Local" VALUE="doc-0151.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="New application class dialog">
+             <PARAM NAME="Local" VALUE="doc-0178.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Reassign identifiers dialog">
+             <PARAM NAME="Local" VALUE="doc-0187.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Element selector dialog">
+             <PARAM NAME="Local" VALUE="doc-0247.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Element derivation dialog">
+             <PARAM NAME="Local" VALUE="doc-0254.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Project analysis options dialog">
+             <PARAM NAME="Local" VALUE="doc-0266.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Add function dialog">
+             <PARAM NAME="Local" VALUE="doc-0274.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Setup wizard">
+             <PARAM NAME="Local" VALUE="doc-0255.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Setup wizard initial details page">
+             <PARAM NAME="Local" VALUE="doc-0256.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Setup wizard location details page">
+             <PARAM NAME="Local" VALUE="doc-0257.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Setup wizard wxWidgets version page">
+             <PARAM NAME="Local" VALUE="doc-0258.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Setup wizard compiler locations page">
+             <PARAM NAME="Local" VALUE="doc-0259.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Setup wizard final page">
+             <PARAM NAME="Local" VALUE="doc-0260.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Data transfer wizard">
+             <PARAM NAME="Local" VALUE="doc-0267.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Data transfer wizard data class page">
+             <PARAM NAME="Local" VALUE="doc-0268.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Data transfer wizard data location page">
+             <PARAM NAME="Local" VALUE="doc-0269.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Data transfer wizard data source page">
+             <PARAM NAME="Local" VALUE="doc-0270.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Data transfer wizard files page">
+             <PARAM NAME="Local" VALUE="doc-0271.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Data transfer wizard finish page">
+             <PARAM NAME="Local" VALUE="doc-0272.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Using keyboard shortcuts">
+             <PARAM NAME="Local" VALUE="doc-0026.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Command-line options">
+             <PARAM NAME="Local" VALUE="doc-0088.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to...">
+             <PARAM NAME="Local" VALUE="doc-0027.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with XRC resources">
+             <PARAM NAME="Local" VALUE="doc-0234.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to put your resources into a zip file">
+             <PARAM NAME="Local" VALUE="doc-0241.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to resolve sizer problems">
+             <PARAM NAME="Local" VALUE="doc-0188.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with wxFrame windows">
+             <PARAM NAME="Local" VALUE="doc-0158.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with wxNotebook controls">
+             <PARAM NAME="Local" VALUE="doc-0144.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with wxWizard dialogs">
+             <PARAM NAME="Local" VALUE="doc-0145.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with wxPropertySheetDialog">
+             <PARAM NAME="Local" VALUE="doc-0244.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to add window elements at the top level">
+             <PARAM NAME="Local" VALUE="doc-0278.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with image resources">
+             <PARAM NAME="Local" VALUE="doc-0166.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with menu and menubar resources">
+             <PARAM NAME="Local" VALUE="doc-0176.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with static boxes">
+             <PARAM NAME="Local" VALUE="doc-0169.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with custom controls">
+             <PARAM NAME="Local" VALUE="doc-0193.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to use custom window and base classes">
+             <PARAM NAME="Local" VALUE="doc-0143.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with the wxApp class">
+             <PARAM NAME="Local" VALUE="doc-0183.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with wxAUI">
+             <PARAM NAME="Local" VALUE="doc-0250.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to import dialog resources">
+             <PARAM NAME="Local" VALUE="doc-0167.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to eliminate redundant files from the project folder">
+             <PARAM NAME="Local" VALUE="doc-0108.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to edit the global settings file">
+             <PARAM NAME="Local" VALUE="doc-0117.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to stop DialogBlocks from inserting C++ sections">
+             <PARAM NAME="Local" VALUE="doc-0118.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to create a context help button">
+             <PARAM NAME="Local" VALUE="doc-0132.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to access windows in a dialog">
+             <PARAM NAME="Local" VALUE="doc-0148.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with member variable names">
+             <PARAM NAME="Local" VALUE="doc-0276.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with label strings">
+             <PARAM NAME="Local" VALUE="doc-0277.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to use identifiers defined in other files">
+             <PARAM NAME="Local" VALUE="doc-0177.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to use identifiers for string literals">
+             <PARAM NAME="Local" VALUE="doc-0149.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to make generated code translation-friendly">
+             <PARAM NAME="Local" VALUE="doc-0171.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to implement data transfer">
+             <PARAM NAME="Local" VALUE="doc-0153.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to rename a dialog">
+             <PARAM NAME="Local" VALUE="doc-0157.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to manage documents in DialogBlocks">
+             <PARAM NAME="Local" VALUE="doc-0107.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to use DialogBlocks with wxPython">
+             <PARAM NAME="Local" VALUE="doc-0170.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to create platform-sensitive interfaces">
+             <PARAM NAME="Local" VALUE="doc-0172.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to target different versions of wxWidgets">
+             <PARAM NAME="Local" VALUE="doc-0173.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to do simple prototyping with DialogBlocks">
+             <PARAM NAME="Local" VALUE="doc-0184.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to compile and run your project">
+             <PARAM NAME="Local" VALUE="doc-0202.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to customise your configurations">
+             <PARAM NAME="Local" VALUE="doc-0246.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to change fonts">
+             <PARAM NAME="Local" VALUE="doc-0217.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to find tools to use with DialogBlocks">
+             <PARAM NAME="Local" VALUE="doc-0203.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with custom commands">
+             <PARAM NAME="Local" VALUE="doc-0238.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to work with character encodings">
+             <PARAM NAME="Local" VALUE="doc-0239.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="How to add online help to your application">
+             <PARAM NAME="Local" VALUE="doc-0275.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Reference">
+             <PARAM NAME="Local" VALUE="doc-0028.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="A brief guide to sizers">
+             <PARAM NAME="Local" VALUE="doc-0103.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="Code block types">
+             <PARAM NAME="Local" VALUE="doc-0150.htm">
+         </OBJECT>
+    <LI> <OBJECT TYPE="text/sitemap">
+             <PARAM NAME="Name" VALUE="DDE commands">
+             <PARAM NAME="Local" VALUE="doc-0168.htm">
+         </OBJECT>
+</UL>
+</BODY></HTML>

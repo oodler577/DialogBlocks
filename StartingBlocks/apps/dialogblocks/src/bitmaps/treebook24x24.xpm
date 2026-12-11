@@ -1,0 +1,35 @@
+/* XPM */
+static char *treebook24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 5 1",
+". c Black",
+"X c #FFFFFF",
+"  c None",
+"O c #848484",
+"o c #E7E7E7",
+/* pixels */
+"                        ",
+"                        ",
+" ...................... ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XOOOOX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XOOOOX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXOOX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXOOX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XOOOOX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" ...................... ",
+"                        ",
+"                        "
+};

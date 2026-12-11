@@ -1,0 +1,701 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UIViewController Class Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UIViewController Class Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UIViewController_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UIViewController_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIViewController_files/scriptaculous.js"></script><script type="text/javascript" src="UIViewController_files/builder.js"></script><script type="text/javascript" src="UIViewController_files/effects.js"></script><script type="text/javascript" src="UIViewController_files/dragdrop.js"></script><script type="text/javascript" src="UIViewController_files/controls.js"></script><script type="text/javascript" src="UIViewController_files/slider.js"></script><script type="text/javascript" src="UIViewController_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIViewController_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIViewController_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+<script charset="utf-8" id="injection_graph_func" src="UIViewController_files/injection_graph_func.js"></script></head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006926-CH3" title="UIViewController"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" border="0" cellpadding="0" cellspacing="0" width="100%" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" align="left" valign="top">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" align="left" valign="top">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" align="left" valign="top">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Windows &amp; Views</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/index.html" target="_top">UIViewController Class Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIViewController_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" border="0" width="15" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/cl/UIViewController" title="UIViewController"></a><a name="//apple_ref/doc/c_ref/UIViewController" title="UIViewController"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW32" title="UIViewController"></a><h1>UIViewController Class Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span style="white-space: nowrap;">Inherits from</span></strong></td><td><div style="margin-bottom: 1px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/occ/cl/UIResponder" target="_top">UIResponder</a> : <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/Reference/Reference.html#//apple_ref/occ/cl/NSObject" target="_top">NSObject</a></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject (NSObject)</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Companion guide</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/featuredarticles/ViewControllerPGforiPhoneOS/index.html#//apple_ref/doc/uid/TP40007457" target="_top">View Controller Programming Guide for iPhone OS</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UINavigationController.h</span><br><span class="content_text">UITabBarController.h</span><br><span class="content_text">UIViewController.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/MoveMe/index.html#//apple_ref/doc/uid/DTS40007315" target="_top">MoveMe</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/NavBar/index.html#//apple_ref/doc/uid/DTS40007418" target="_top">NavBar</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/QuartzDemo/index.html#//apple_ref/doc/uid/DTS40007531" target="_top">QuartzDemo</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableSearch/index.html#//apple_ref/doc/uid/DTS40007848" target="_top">TableSearch</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">The <code>UIViewController</code> class provides the fundamental view-management model for iPhone. You use instances of <code>UIViewController</code>,
+and its subclasses, to manage tab bars, navigation bars, and the
+application views you want displayed when items are selected. The <code>UIViewController</code> class also supports modal views and rotating views when the orientation changes.</p><p>The <code>UIViewController</code>
+class is a superclass for all controllers that manage a full-screen
+view. For example, a tab bar controller manages a tab bar and the view
+above it used to implement radio interfaces—clicking on tab bar buttons
+toggles the view above the tab bar. A navigation controller manages a
+navigation bar and the view below it used to navigate hierarchically.
+These specialized view controllers hide the complexity of using the <code>UITabBar</code> and <code>UINavigationBar</code> classes directly.</p><p>You primarily subclass the <code>UIViewController</code>
+class to create your own custom view controllers that manage your
+full-screen views. You can create a single view controller and add its
+view to a window just for the benefit of autorotation. Or add the view
+controller to a tab bar controller or navigation controller and let
+those objects manage your full-screen views. What methods you use to
+configure your view controller depends on how you plan to use it.</p><p>All subclasses of <code>UIViewController</code> should implement the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/loadView">loadView</a></code> method to set the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/view">view</a></code>
+property unless you load your view from a nib file. The view you create
+should be a normal view that can be added to any view hierarchy and
+resized by the controller. When a view controller is added to a tab bar
+or navigation controller, its view is resized to fit the available
+space between the tab bar and navigation bar if they are present. Use
+the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/instp/UIView/autoresizesSubviews" target="_top">autoresizesSubviews</a></code> and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/instp/UIView/autoresizingMask" target="_top">autoresizingMask</a></code>
+properties so that your view and its subviews autoresize gracefully.
+You’ll need these properties set to autoresize when the orientation
+changes too.</p><p>A view controller pushed onto the stack of a navigation controller should also set some of the properties in <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/doc/uid/TP40006926-CH3-SW6">“Configuring Navigation Items”</a></span> to configure a navigation bar when the view controller is the top view controller. Specifically, use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/navigationItem">navigationItem</a></code> property to configure the navigation bar. Read <em><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UINavigationController_Class/index.html#//apple_ref/doc/uid/TP40006934" target="_top">UINavigationController Class Reference</a></em> for details.</p><p>Similarly, a view controller that is added to a tab bar controller should set the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/tabBarItem">tabBarItem</a></code> property used to update the tab bar when the view controller is selected. Read <em><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarController_Class/index.html#//apple_ref/doc/uid/TP40006931" target="_top">UITabBarController Class Reference</a></em> before using the <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/doc/uid/TP40006926-CH3-SW7">“Configuring Tab Bar Items”</a></span> methods.</p><p>View
+controllers also support autorotation—they slide the tab bar and
+navigation bar out before the interface rotates, and slide them in
+after the interface rotates. You can optionally augment the animation
+and even replace the view for different orientations—for example, use a
+different view for portrait than for landscape orientation. If your
+view controller supports orientations other than portrait, override the
+<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/shouldAutorotateToInterfaceOrientation:">shouldAutorotateToInterfaceOrientation:</a></code> method to return <code>YES</code> for the orientations it supports.</p><p>View
+controllers are inserted after their views in the responder chain. That
+is, a view controller can optionally handle an event that its view does
+not handle. A view controller’s next responder is its view’s superview.</p><p>Read <em><a href="http://developer.apple.com/iphone/library/featuredarticles/ViewControllerPGforiPhoneOS/index.html#//apple_ref/doc/uid/TP40007457" target="_top">View Controller Programming Guide for iPhone OS</a></em> to learn how to use this class.</p><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_2" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006926-CH3-SW19" title="Creating a View Controller Using Nib Files"></a>
+		<h3 class="tasks">Creating a View Controller Using Nib Files</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/initWithNibName:bundle:">–&nbsp;initWithNibName:bundle:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Returns a newly initialized view controller with the nib file in the specified bundle." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/nibName">&nbsp;&nbsp;nibName</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Return the name of the receiver’s nib file if it exists. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/nibBundle">&nbsp;&nbsp;nibBundle</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Return the name of the receiver’s nib bundle if it exists. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006926-CH3-SW45" title="Configuring Views"></a>
+		<h3 class="tasks">Configuring Views</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/view">&nbsp;&nbsp;view</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="The view that this controller manages." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/loadView">–&nbsp;loadView</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Creates the view that the controller manages." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidLoad">–&nbsp;viewDidLoad</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Invoked when the view is finished loading." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/title">&nbsp;&nbsp;title</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="A localized string that represents the view that this controller manages." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006926-CH3-SW46" title="Observing Views"></a>
+		<h3 class="tasks">Observing Views</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewWillAppear:">–&nbsp;viewWillAppear:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the controller before the view appears and any animations begin." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidAppear:">–&nbsp;viewDidAppear:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the controller after the view fully appears and animations end." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewWillDisappear:">–&nbsp;viewWillDisappear:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the controller before the view is dismissed, covered, or otherwise hidden from view." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidDisappear:">–&nbsp;viewDidDisappear:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the controller after the view is dismissed, covered, or otherwise hidden from view." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006926-CH3-SW47" title="Handling Rotations"></a>
+		<h3 class="tasks">Handling Rotations</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/interfaceOrientation">&nbsp;&nbsp;interfaceOrientation</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="The current orientation of the interface. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/shouldAutorotateToInterfaceOrientation:">–&nbsp;shouldAutorotateToInterfaceOrientation:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Returns a Boolean value indicating whether the view controller autorotates its view." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/rotatingFooterView">–&nbsp;rotatingFooterView</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Returns the footer view that slides in and out before and after the user interface rotates." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/rotatingHeaderView">–&nbsp;rotatingHeaderView</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Returns the header view that slides in and out before and after the user interface rotates." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willRotateToInterfaceOrientation:duration:">–&nbsp;willRotateToInterfaceOrientation:duration:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the view controller when rotating the user interface begins." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:">–&nbsp;willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the view controller before the first half of the user interface rotates." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:">–&nbsp;willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the view controller before the second half of the user interface rotates." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/didRotateFromInterfaceOrientation:">–&nbsp;didRotateFromInterfaceOrientation:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the view controller after the user interface rotates." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006926-CH3-SW48" title="Handling Memory Warnings"></a>
+		<h3 class="tasks">Handling Memory Warnings</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/didReceiveMemoryWarning">–&nbsp;didReceiveMemoryWarning</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Sent to the view controller when the application receives a memory warning." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006926-CH3-SW49" title="Presenting Modal Views"></a>
+		<h3 class="tasks">Presenting Modal Views</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/modalViewController">&nbsp;&nbsp;modalViewController</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="The controller for a modal view—a view that is temporarily displayed on top of the view managed by the receiver. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/parentViewController">&nbsp;&nbsp;parentViewController</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="The underlying view controller if this view controller is a modal view controller; otherwise, the enclosing navigation or tab bar controller. &lt;code&gt;nil&lt;/code&gt; if none of these are present. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/presentModalViewController:animated:">–&nbsp;presentModalViewController:animated:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Presents a modal view managed by the given view controller to the user." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/dismissModalViewControllerAnimated:">–&nbsp;dismissModalViewControllerAnimated:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Dismisses the receiver’s modal view controller." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006926-CH3-SW6" title="Configuring Navigation Items"></a>
+		<h3 class="tasks">Configuring Navigation Items</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/navigationController">&nbsp;&nbsp;navigationController</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="A parent or ancestor that is a navigation controller. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/navigationItem">&nbsp;&nbsp;navigationItem</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="The navigation item used to represent the view controller. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/editing">&nbsp;&nbsp;editing</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value indicating whether the view controller currently allows the user to edit the view contents." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/setEditing:animated:">–&nbsp;setEditing:animated:</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Sets whether the view controller shows an editable view." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/editButtonItem">–&nbsp;editButtonItem</a></code>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="Returns a bar button item that toggles its title and associated state between Edit and Done." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/hidesBottomBarWhenPushed">&nbsp;&nbsp;hidesBottomBarWhenPushed</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value indicating whether the bar at the bottom of the screen is hidden when the view controller is pushed on to a navigation controller." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006926-CH3-SW7" title="Configuring Tab Bar Items"></a>
+		<h3 class="tasks">Configuring Tab Bar Items</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/tabBarController">&nbsp;&nbsp;tabBarController</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="A parent or ancestor that is a tab bar controller. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/tabBarItem">&nbsp;&nbsp;tabBarItem</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIViewController_files/info_icon.jpg" class="tooltipicon" abstract="The tab bar item that represents the view controller when added to a tab bar controller." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_3" title="Properties"></a><h2>Properties</h2><p>For more about Objective-C properties, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/Articles/ocProperties.html#//apple_ref/doc/uid/TP30001163-CH17" target="_top">“Properties”</a></span> in <em><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/index.html#//apple_ref/doc/uid/TP30001163" target="_top">The Objective-C 2.0 Programming Language</a></em>.</p><a name="//apple_ref/occ/instp/UIViewController/editing" title="editing"></a><a name="//apple_ref/occ/instm/UIViewController/setEditing:" title="editing"></a><a name="//apple_ref/occ/instm/UIViewController/isEditing" title="editing"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW8" title="editing"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_9"></a><h3 class="verytight">editing</h3><p class="spaceabove">A Boolean value indicating whether the view controller currently allows the user to edit the view contents.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, getter=isEditing) BOOL editing</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>, the view controller currently allows editing; otherwise, <code>NO</code>. </p><p>If
+the view is editable and the associated navigation controller contains
+an edit-done button, then a Done button is displayed; otherwise, an
+Edit button is displayed. Clicking either button toggles the state of
+this property. Add an edit-done button by setting the custom left or
+right view of the navigation item to the value returned by the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/editButtonItem">editButtonItem</a></code> method. Set the <code>editing</code> property to the initial state of your view. Use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/setEditing:animated:">setEditing:animated:</a></code> method as an action method to animate the transition of this state if the view is already displayed.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/setEditing:animated:">–&nbsp;setEditing:animated:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/editButtonItem">–&nbsp;editButtonItem</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BonjourWeb/index.html#//apple_ref/doc/uid/DTS40007415" target="_top">BonjourWeb</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/GenericKeychain/index.html#//apple_ref/doc/uid/DTS40007797" target="_top">GenericKeychain</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SQLiteBooks/index.html#//apple_ref/doc/uid/DTS40007464" target="_top">SQLite Book List</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instp/UIViewController/hidesBottomBarWhenPushed" title="hidesBottomBarWhenPushed"></a><a name="//apple_ref/occ/instm/UIViewController/setHidesBottomBarWhenPushed:" title="hidesBottomBarWhenPushed"></a><a name="//apple_ref/occ/instm/UIViewController/hidesBottomBarWhenPushed" title="hidesBottomBarWhenPushed"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW11" title="hidesBottomBarWhenPushed"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_10"></a><h3 class="verytight">hidesBottomBarWhenPushed</h3><p class="spaceabove">A
+Boolean value indicating whether the bar at the bottom of the screen is
+hidden when the view controller is pushed on to a navigation controller.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL hidesBottomBarWhenPushed</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>, the bar at the bottom of the screen is hidden; otherwise, <code>NO</code>. If <code>YES</code>, the bottom bar remains hidden until the view controller is popped from the stack.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UINavigationController.h</code><a name="//apple_ref/occ/instp/UIViewController/interfaceOrientation" title="interfaceOrientation"></a><a name="//apple_ref/occ/instm/UIViewController/interfaceOrientation" title="interfaceOrientation"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW12" title="interfaceOrientation"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_11"></a><h3 class="verytight">interfaceOrientation</h3><p class="spaceabove">The current orientation of the interface. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIInterfaceOrientation" target="_top">UIInterfaceOrientation</a> interfaceOrientation</code><br></pre><h5 class="tight">Discussion</h5><p>The possible values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/c/tdef/UIInterfaceOrientation" target="_top">Interface Orientation Constants</a></code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willRotateToInterfaceOrientation:duration:">–&nbsp;willRotateToInterfaceOrientation:duration:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:">–&nbsp;willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:">–&nbsp;willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/didRotateFromInterfaceOrientation:">–&nbsp;didRotateFromInterfaceOrientation:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/CryptoExercise/index.html#//apple_ref/doc/uid/DTS40008019" target="_top">CryptoExercise</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/LocateMe/index.html#//apple_ref/doc/uid/DTS40007801" target="_top">LocateMe</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Metronome/index.html#//apple_ref/doc/uid/DTS40007434" target="_top">Metronome</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/QuartzDemo/index.html#//apple_ref/doc/uid/DTS40007531" target="_top">QuartzDemo</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instp/UIViewController/modalViewController" title="modalViewController"></a><a name="//apple_ref/occ/instm/UIViewController/modalViewController" title="modalViewController"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW9" title="modalViewController"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_12"></a><h3 class="verytight">modalViewController</h3><p class="spaceabove">The controller for a modal view—a view that is temporarily displayed on top of the view managed by the receiver. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly) UIViewController *modalViewController</code><br></pre><h5 class="tight">Discussion</h5><p>Typically,
+a modal view is used to present an edit page or additional details of a
+model object. The modal view is optionally displayed using a vertical
+sheet transition.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/parentViewController">&nbsp;&nbsp;@property&nbsp;parentViewController</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instp/UIViewController/navigationController" title="navigationController"></a><a name="//apple_ref/occ/instm/UIViewController/navigationController" title="navigationController"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW44" title="navigationController"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_13"></a><h3 class="verytight">navigationController</h3><p class="spaceabove">A parent or ancestor that is a navigation controller. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UINavigationController_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UINavigationController" target="_top">UINavigationController</a> *navigationController</code><br></pre><h5 class="tight">Discussion</h5><p>Only returns a navigation controller if the view controller is in its stack. This property is <code>nil</code> if a navigation controller cannot be found.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/tabBarController">&nbsp;&nbsp;@property&nbsp;tabBarController</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/DrillDownSave/index.html#//apple_ref/doc/uid/DTS40007800" target="_top">DrillDownSave</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/NavBar/index.html#//apple_ref/doc/uid/DTS40007418" target="_top">NavBar</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableViewSuite/index.html#//apple_ref/doc/uid/DTS40007318" target="_top">TableViewSuite</a></span></li></ul><h5 class="tight">Declared In</h5><code>UINavigationController.h</code><a name="//apple_ref/occ/instp/UIViewController/navigationItem" title="navigationItem"></a><a name="//apple_ref/occ/instm/UIViewController/navigationItem" title="navigationItem"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW5" title="navigationItem"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_14"></a><h3 class="verytight">navigationItem</h3><p class="spaceabove">The navigation item used to represent the view controller. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UINavigationItem_Class/Reference/UINavigationItem.html#//apple_ref/doc/c_ref/UINavigationItem" target="_top">UINavigationItem</a> *navigationItem</code><br></pre><h5 class="tight">Discussion</h5><p>This is a unique instance of <code>UINavigationItem</code> created to represent the view controller when it is pushed onto a navigation bar. The first time you access this property, the <code>UINavigationItem</code> is created. Therefore, you shouldn’t access this property if you are not using a navigation controller.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BonjourWeb/index.html#//apple_ref/doc/uid/DTS40007415" target="_top">BonjourWeb</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/NavBar/index.html#//apple_ref/doc/uid/DTS40007418" target="_top">NavBar</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/XMLPerformance/index.html#//apple_ref/doc/uid/DTS40008094" target="_top">XMLPerformance</a></span></li></ul><h5 class="tight">Declared In</h5><code>UINavigationController.h</code><a name="//apple_ref/occ/instp/UIViewController/nibBundle" title="nibBundle"></a><a name="//apple_ref/occ/instm/UIViewController/nibBundle" title="nibBundle"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW14" title="nibBundle"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_15"></a><h3 class="verytight">nibBundle</h3><p class="spaceabove">Return the name of the receiver’s nib bundle if it exists. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic,readonly, retain) <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSBundle_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSBundle" target="_top">NSBundle</a> *nibBundle</code><br></pre><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/initWithNibName:bundle:">–&nbsp;initWithNibName:bundle:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/nibName">&nbsp;&nbsp;@property&nbsp;nibName</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instp/UIViewController/nibName" title="nibName"></a><a name="//apple_ref/occ/instm/UIViewController/nibName" title="nibName"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW13" title="nibName"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_16"></a><h3 class="verytight">nibName</h3><p class="spaceabove">Return the name of the receiver’s nib file if it exists. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic,readonly, copy) <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *nibName</code><br></pre><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/initWithNibName:bundle:">–&nbsp;initWithNibName:bundle:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/nibBundle">&nbsp;&nbsp;@property&nbsp;nibBundle</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instp/UIViewController/parentViewController" title="parentViewController"></a><a name="//apple_ref/occ/instm/UIViewController/parentViewController" title="parentViewController"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW3" title="parentViewController"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_17"></a><h3 class="verytight">parentViewController</h3><p class="spaceabove">The
+underlying view controller if this view controller is a modal view
+controller; otherwise, the enclosing navigation or tab bar controller. <code>nil</code> if none of these are present. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly) UIViewController *parentViewController</code><br></pre><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/modalViewController">&nbsp;&nbsp;@property&nbsp;modalViewController</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instp/UIViewController/tabBarController" title="tabBarController"></a><a name="//apple_ref/occ/instm/UIViewController/tabBarController" title="tabBarController"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW31" title="tabBarController"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_18"></a><h3 class="verytight">tabBarController</h3><p class="spaceabove">A parent or ancestor that is a tab bar controller. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarController_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITabBarController" target="_top">UITabBarController</a> *tabBarController</code><br></pre><h5 class="tight">Discussion</h5><p>If
+the receiver is added to a tab bar controller, this property is the tab
+bar controller. If the receiver’s navigation controller is added to a
+tab bar controller, this property is the navigation controller’s tab
+bar controller. If no tab bar is present or the receiver is a modal
+view, this property is <code>nil</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITabBarController.h</code><a name="//apple_ref/occ/instp/UIViewController/tabBarItem" title="tabBarItem"></a><a name="//apple_ref/occ/instm/UIViewController/setTabBarItem:" title="tabBarItem"></a><a name="//apple_ref/occ/instm/UIViewController/tabBarItem" title="tabBarItem"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW43" title="tabBarItem"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_19"></a><h3 class="verytight">tabBarItem</h3><p class="spaceabove">The tab bar item that represents the view controller when added to a tab bar controller.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITabBarItem_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITabBarItem" target="_top">UITabBarItem</a> *tabBarItem</code><br></pre><h5 class="tight">Discussion</h5><p>The default value is a tab bar item that displays the view controller’s title. The first time you access this property, the <code>UITabBarItem</code> is created. Therefore, you shouldn’t access this property if you are not using a tab bar controller.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITabBarController.h</code><a name="//apple_ref/occ/instp/UIViewController/title" title="title"></a><a name="//apple_ref/occ/instm/UIViewController/setTitle:" title="title"></a><a name="//apple_ref/occ/instm/UIViewController/title" title="title"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW33" title="title"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_20"></a><h3 class="verytight">title</h3><p class="spaceabove">A localized string that represents the view that this controller manages.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, copy) <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *title</code><br></pre><h5 class="tight">Discussion</h5><p>Subclasses
+should set the title to a human-readable string that represents the
+view to the user. If the receiver is a navigation controller, the
+default value is the top view controller’s title.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/BonjourWeb/index.html#//apple_ref/doc/uid/DTS40007415" target="_top">BonjourWeb</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/DrillDownSave/index.html#//apple_ref/doc/uid/DTS40007800" target="_top">DrillDownSave</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/QuartzDemo/index.html#//apple_ref/doc/uid/DTS40007531" target="_top">QuartzDemo</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/WiTap/index.html#//apple_ref/doc/uid/DTS40007321" target="_top">WiTap</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instp/UIViewController/view" title="view"></a><a name="//apple_ref/occ/instm/UIViewController/setView:" title="view"></a><a name="//apple_ref/occ/instm/UIViewController/view" title="view"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW2" title="view"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_21"></a><h3 class="verytight">view</h3><p class="spaceabove">The view that this controller manages.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *view</code><br></pre><h5 class="tight">Discussion</h5><p>If this property is <code>nil</code>, the controller sends <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/loadView">loadView</a></code> to itself to create the view that it manages. Subclasses should override the <code>loadView</code> method to create any custom views. The default value is <code>nil</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/loadView">–&nbsp;loadView</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidLoad">–&nbsp;viewDidLoad</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/LocateMe/index.html#//apple_ref/doc/uid/DTS40007801" target="_top">LocateMe</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Metronome/index.html#//apple_ref/doc/uid/DTS40007434" target="_top">Metronome</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PageControl/index.html#//apple_ref/doc/uid/DTS40007795" target="_top">PageControl</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/QuartzDemo/index.html#//apple_ref/doc/uid/DTS40007531" target="_top">QuartzDemo</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_4" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/instm/UIViewController/didReceiveMemoryWarning" title="didReceiveMemoryWarning"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW4" title="didReceiveMemoryWarning"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_22"></a><h3 class="verytight">didReceiveMemoryWarning</h3><p class="spaceabove">Sent to the view controller when the application receives a memory warning.</p><p class="spaceabovemethod">- (void)didReceiveMemoryWarning</p><h5 class="tight">Discussion</h5><p>The default implementation of this method determines whether the view controller implements <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/loadView">loadView</a></code>.
+If the view controller implements this method and its view is not
+displayed, its view is released. The next time the view is needed, the <code>loadView</code> method is invoked to recreate the view. Subclasses should override the <code>loadView</code> method to create the view.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/loadView">–&nbsp;loadView</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/LocateMe/index.html#//apple_ref/doc/uid/DTS40007801" target="_top">LocateMe</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Metronome/index.html#//apple_ref/doc/uid/DTS40007434" target="_top">Metronome</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PVRTextureLoader/index.html#//apple_ref/doc/uid/DTS40008121" target="_top">PVRTextureLoader</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableViewSuite/index.html#//apple_ref/doc/uid/DTS40007318" target="_top">TableViewSuite</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/didRotateFromInterfaceOrientation:" title="didRotateFromInterfaceOrientation:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW27" title="didRotateFromInterfaceOrientation:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_23"></a><h3 class="verytight">didRotateFromInterfaceOrientation:</h3><p class="spaceabove">Sent to the view controller after the user interface rotates.</p><p class="spaceabovemethod">- (void)didRotateFromInterfaceOrientation:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIInterfaceOrientation" target="_top">UIInterfaceOrientation</a>)<em>fromInterfaceOrientation</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>fromInterfaceOrientation</em></dt><dd><p>The state of the application’s user interface orientation before the rotation. The possible values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/c/tdef/UIInterfaceOrientation" target="_top">Interface Orientation Constants</a></code>.</p></dd></dl><h5 class="tight">Discussion</h5><p>Subclasses optionally override this method to perform additional animations. When this method is invoked the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/interfaceOrientation">interfaceOrientation</a></code>
+property is set to the new orientation. For example, you might
+implement this method to resume any activities you turned off in the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willRotateToInterfaceOrientation:duration:">willRotateToInterfaceOrientation:duration:</a></code> method.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willRotateToInterfaceOrientation:duration:">–&nbsp;willRotateToInterfaceOrientation:duration:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:">–&nbsp;willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:">–&nbsp;willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/dismissModalViewControllerAnimated:" title="dismissModalViewControllerAnimated:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW30" title="dismissModalViewControllerAnimated:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_24"></a><h3 class="verytight">dismissModalViewControllerAnimated:</h3><p class="spaceabove">Dismisses the receiver’s modal view controller.</p><p class="spaceabovemethod">- (void)dismissModalViewControllerAnimated:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>animated</em></dt><dd><p>If <code>YES</code>, animates the view as it’s dismissed; otherwise, does not.</p></dd></dl><h5 class="tight">Discussion</h5><p>If
+you dismiss a modal view controller in the middle or bottom of the
+stack, all the modal view controllers on top of that view controller
+are also dismissed. Use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/modalViewController">modalViewController</a></code> property before invoking this method if you need to retain the modal view controller.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/presentModalViewController:animated:">–&nbsp;presentModalViewController:animated:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/CryptoExercise/index.html#//apple_ref/doc/uid/DTS40008019" target="_top">CryptoExercise</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/NavBar/index.html#//apple_ref/doc/uid/DTS40007418" target="_top">NavBar</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/editButtonItem" title="editButtonItem"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW10" title="editButtonItem"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_25"></a><h3 class="verytight">editButtonItem</h3><p class="spaceabove">Returns a bar button item that toggles its title and associated state between Edit and Done.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIBarButtonItem_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIBarButtonItem" target="_top">UIBarButtonItem</a> *)editButtonItem</p><h5 class="tight">Discussion</h5><p>If one of the custom views of the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/navigationItem">navigationItem</a></code> property is set to the returned object, the associated navigation bar displays an Edit button if <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/editing">editing</a></code> is <code>NO</code> and a Done button if <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/editing">editing</a></code> is <code>YES</code>. The default button action invokes the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/setEditing:animated:">setEditing:animated:</a></code> method.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/editing">&nbsp;&nbsp;@property&nbsp;editing</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/setEditing:animated:">–&nbsp;setEditing:animated:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/initWithNibName:bundle:" title="initWithNibName:bundle:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW15" title="initWithNibName:bundle:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_26"></a><h3 class="verytight">initWithNibName:bundle:</h3><p class="spaceabove">Returns a newly initialized view controller with the nib file in the specified bundle.</p><p class="spaceabovemethod">- (id)initWithNibName:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)<em>nibName</em> bundle:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSBundle_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSBundle" target="_top">NSBundle</a> *)<em>nibBundle</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>nibName</em></dt><dd><p>The
+name of the nib file, without any leading path information. If you
+specify a nib name and need to set values after the nib file is loaded,
+then you should override the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidLoad">viewDidLoad</a></code> method to do so. If this argument is <code>nil</code>, the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/nibName">nibName</a></code> property is set to <code>nil</code>. In this case, you should override the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/loadView">loadView</a></code> method to set the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/view">view</a></code> property. </p></dd><dt><em>nibBundle</em></dt><dd><p>The
+bundle in which to search for the nib file. This method looks for the
+nib file in the bundle's language-specific project directories first,
+followed by the <code>Resources</code> directory. If <code>nil</code>, this method looks for the nib file in the main bundle.</p></dd></dl><h5 class="tight">Return Value</h5><p>A newly initialized <code>UIViewController</code> object.</p><h5 class="tight">Discussion</h5><p>This is the designated initializer for this class.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/nibName">&nbsp;&nbsp;@property&nbsp;nibName</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/nibBundle">&nbsp;&nbsp;@property&nbsp;nibBundle</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/CryptoExercise/index.html#//apple_ref/doc/uid/DTS40008019" target="_top">CryptoExercise</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/LocateMe/index.html#//apple_ref/doc/uid/DTS40007801" target="_top">LocateMe</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/NavBar/index.html#//apple_ref/doc/uid/DTS40007418" target="_top">NavBar</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SQLiteBooks/index.html#//apple_ref/doc/uid/DTS40007464" target="_top">SQLite Book List</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/loadView" title="loadView"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW1" title="loadView"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_27"></a><h3 class="verytight">loadView</h3><p class="spaceabove">Creates the view that the controller manages.</p><p class="spaceabovemethod">- (void)loadView</p><h5 class="tight">Discussion</h5><p>This method is only invoked when the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/view">view</a></code> property is <code>nil</code> and it is needed for display. You should not invoke this method directly.</p><p>If
+you create the view that this view controller manages programmatically,
+then you should override this method to create your view. The default
+implementation creates a UIView object with no subviews.</p><p>However, if you initialize the view using a nib file—that is, you set the<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/nibName">nibName</a></code> and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/nibBundle">nibBundle</a></code>
+properties—then you should not override this method because the default
+implementation already reloads the nib file. Instead override the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidLoad">viewDidLoad</a></code> method to set any properties after the nib file is loaded.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/view">&nbsp;&nbsp;@property&nbsp;view</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidLoad">–&nbsp;viewDidLoad</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/QuartzDemo/index.html#//apple_ref/doc/uid/DTS40007531" target="_top">QuartzDemo</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SeismicXML/index.html#//apple_ref/doc/uid/DTS40007323" target="_top">SeismicXML</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TheElements/index.html#//apple_ref/doc/uid/DTS40007419" target="_top">TheElements</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TouchCells/index.html#//apple_ref/doc/uid/DTS40008062" target="_top">TouchCells</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/presentModalViewController:animated:" title="presentModalViewController:animated:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW29" title="presentModalViewController:animated:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_28"></a><h3 class="verytight">presentModalViewController:animated:</h3><p class="spaceabove">Presents a modal view managed by the given view controller to the user.</p><p class="spaceabovemethod">- (void)presentModalViewController:(UIViewController *)<em>modalViewController</em> animated:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>modalViewController</em></dt><dd><p>The view controller that manages the modal view.</p></dd><dt><em>animated</em></dt><dd><p>If <code>YES</code>, animates the view as it’s presented; otherwise, does not.</p></dd></dl><h5 class="tight">Discussion</h5><p>Sets the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/modalViewController">modalViewController</a></code>
+property to the specified view controller. Resizes its view and
+attaches it to the view hierarchy. The view is animated from below and
+placed on top of any tab bars or navigation bars.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/dismissModalViewControllerAnimated:">–&nbsp;dismissModalViewControllerAnimated:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/CryptoExercise/index.html#//apple_ref/doc/uid/DTS40008019" target="_top">CryptoExercise</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SQLiteBooks/index.html#//apple_ref/doc/uid/DTS40007464" target="_top">SQLite Book List</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/rotatingFooterView" title="rotatingFooterView"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW21" title="rotatingFooterView"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_29"></a><h3 class="verytight">rotatingFooterView</h3><p class="spaceabove">Returns the footer view that slides in and out before and after the user interface rotates.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *)rotatingFooterView</p><h5 class="tight">Return Value</h5><p>The footer view.</p><p>If
+the view controller is a tab bar controller, returns a view containing
+the tab bar. If the view controller is a navigation controller, returns
+the top view controller’s footer view. If the keyboard is active,
+returns the keyboard; otherwise, it returns <code>nil</code>. </p><h5 class="tight">Discussion</h5><p>In
+most cases, the header view is the navigation bar and the footer view
+is the tab bar. If the default behavior is not desired, subclasses
+should override this method to return an alternate view (that is a
+already in the receiver’s view hierarchy) that is used as the footer
+view.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/shouldAutorotateToInterfaceOrientation:">–&nbsp;shouldAutorotateToInterfaceOrientation:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/rotatingHeaderView">–&nbsp;rotatingHeaderView</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/rotatingHeaderView" title="rotatingHeaderView"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW22" title="rotatingHeaderView"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_30"></a><h3 class="verytight">rotatingHeaderView</h3><p class="spaceabove">Returns the header view that slides in and out before and after the user interface rotates.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *)rotatingHeaderView</p><h5 class="tight">Return Value</h5><p>The header view.</p><p>If
+the view controller is a tab bar controller, returns the selected view
+controller’s header view. If the view controller is a navigation
+controller, returns the view containing the navigation bar. Otherwise,
+returns <code>nil</code>. In most cases, the header view is the tab bar and the footer view is the navigation bar.</p><h5 class="tight">Discussion</h5><p>In
+most cases, the header view is the navigation bar and the footer view
+is the tab bar. If the default behavior is not desired, subclasses
+should override this method to return an alternate view (that is a
+already in the receiver’s view hierarchy) that is used as the header
+view.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/shouldAutorotateToInterfaceOrientation:">–&nbsp;shouldAutorotateToInterfaceOrientation:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/rotatingFooterView">–&nbsp;rotatingFooterView</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/setEditing:animated:" title="setEditing:animated:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW50" title="setEditing:animated:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_31"></a><h3 class="verytight">setEditing:animated:</h3><p class="spaceabove">Sets whether the view controller shows an editable view.</p><p class="spaceabovemethod">- (void)setEditing:(BOOL)<em>editing</em> animated:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>editing</em></dt><dd><p>If <code>YES</code>, the view controller should display an editable view; otherwise, <code>NO</code>.</p><p>If <code>YES</code> and one of the custom views of the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/navigationItem">navigationItem</a></code> property is set to the value returned by the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/editButtonItem">editButtonItem</a></code> method, the associated navigation controller displays a Done button; otherwise, an Edit button.</p></dd><dt><em>animated</em></dt><dd><p>If <code>YES</code>, animates the transition; otherwise, does not.</p></dd></dl><h5 class="tight">Discussion</h5><p>Subclasses that use an edit-done button must override this method to change their view to an editable state if <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/editing">editing</a></code> is <code>YES</code> and a non-editable state if it is <code>NO</code>. This method should invoke super’s implementation before updating its view.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/editing">&nbsp;&nbsp;@property&nbsp;editing</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/editButtonItem">–&nbsp;editButtonItem</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SQLiteBooks/index.html#//apple_ref/doc/uid/DTS40007464" target="_top">SQLite Book List</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/shouldAutorotateToInterfaceOrientation:" title="shouldAutorotateToInterfaceOrientation:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW23" title="shouldAutorotateToInterfaceOrientation:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_32"></a><h3 class="verytight">shouldAutorotateToInterfaceOrientation:</h3><p class="spaceabove">Returns a Boolean value indicating whether the view controller autorotates its view.</p><p class="spaceabovemethod">- (BOOL)shouldAutorotateToInterfaceOrientation:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIInterfaceOrientation" target="_top">UIInterfaceOrientation</a>)<em>interfaceOrientation</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>interfaceOrientation</em></dt><dd><p>The orientation of the application’s user interface after the rotation. The possible values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/c/tdef/UIInterfaceOrientation" target="_top">Interface Orientation Constants</a></code>.</p></dd></dl><h5 class="tight">Return Value</h5><p><code>YES</code> if the view controller autorotates its view to the specified orientation; otherwise, <code>NO</code> .</p><h5 class="tight">Discussion</h5><p>By default views display in portrait orientation only. Override this method to change the default behavior.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/rotatingFooterView">–&nbsp;rotatingFooterView</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/rotatingHeaderView">–&nbsp;rotatingHeaderView</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/viewDidAppear:" title="viewDidAppear:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW16" title="viewDidAppear:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_33"></a><h3 class="verytight">viewDidAppear:</h3><p class="spaceabove">Sent to the controller after the view fully appears and animations end.</p><p class="spaceabovemethod">- (void)viewDidAppear:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>animated</em></dt><dd><p>If <code>YES</code>, the appearance of the view is animated; otherwise, it is not.</p></dd></dl><h5 class="tight">Discussion</h5><p>The
+default implementation of this method does nothing. Subclasses may
+override this method to take an appropriate action. When doing so, they
+must invoke <code>super</code>.</p><div class="warningbox"><img src="UIViewController_files/icon_warning.gif" alt="!" class="warningicon" border="0" width="20" height="20"><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_5" title="Warning:"></a><p><strong>Warning:</strong>&nbsp;If
+the view belonging to a view controller is added to a view hierarchy
+directly, the view controller will not receive this message. If you
+insert or add a view to the view hierarchy, and it has a view
+controller, you should send the associated view controller this message
+directly. Failing to send the view controller this message will prevent
+any associated animation from being displayed.</p><p></p><div class="clear"></div></div><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewWillAppear:">–&nbsp;viewWillAppear:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewWillDisappear:">–&nbsp;viewWillDisappear:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidDisappear:">–&nbsp;viewDidDisappear:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Metronome/index.html#//apple_ref/doc/uid/DTS40007434" target="_top">Metronome</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/viewDidDisappear:" title="viewDidDisappear:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW18" title="viewDidDisappear:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_34"></a><h3 class="verytight">viewDidDisappear:</h3><p class="spaceabove">Sent to the controller after the view is dismissed, covered, or otherwise hidden from view.</p><p class="spaceabovemethod">- (void)viewDidDisappear:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>animated</em></dt><dd><p>If <code>YES</code>, the disappearance of the view is animated; otherwise, it is not.</p></dd></dl><h5 class="tight">Discussion</h5><p>Subclasses
+may override this method to take an appropriate action. The default
+implementation of this method does nothing. When overriding this
+method, subclasses must invoke <code>super</code>. </p><div class="warningbox"><img src="UIViewController_files/icon_warning.gif" alt="!" class="warningicon" border="0" width="20" height="20"><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_6" title="Warning:"></a><p><strong>Warning:</strong>&nbsp;If
+the view belonging to a view controller is added to a view hierarchy
+directly, the view controller will not receive this message. If you
+insert or add a view to the view hierarchy, and it has a view
+controller, you should send the associated view controller this message
+directly. Failing to send the view controller this message will prevent
+any associated animation from being displayed.</p><p></p><div class="clear"></div></div><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewWillAppear:">–&nbsp;viewWillAppear:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidAppear:">–&nbsp;viewDidAppear:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewWillDisappear:">–&nbsp;viewWillDisappear:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Metronome/index.html#//apple_ref/doc/uid/DTS40007434" target="_top">Metronome</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/viewDidLoad" title="viewDidLoad"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW25" title="viewDidLoad"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_35"></a><h3 class="verytight">viewDidLoad</h3><p class="spaceabove">Invoked when the view is finished loading.</p><p class="spaceabovemethod">- (void)viewDidLoad</p><h5 class="tight">Discussion</h5><p>If
+a view controller is unarchived from a nib file, this method is invoked
+after its view is set. Therefore, subclasses should override this
+method, not the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/loadView">loadView</a></code> method, to initialize objects loaded from a nib.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/view">&nbsp;&nbsp;@property&nbsp;view</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/loadView">–&nbsp;loadView</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/CryptoExercise/index.html#//apple_ref/doc/uid/DTS40008019" target="_top">CryptoExercise</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/NavBar/index.html#//apple_ref/doc/uid/DTS40007418" target="_top">NavBar</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/SQLiteBooks/index.html#//apple_ref/doc/uid/DTS40007464" target="_top">SQLite Book List</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableViewSuite/index.html#//apple_ref/doc/uid/DTS40007318" target="_top">TableViewSuite</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/XMLPerformance/index.html#//apple_ref/doc/uid/DTS40008094" target="_top">XMLPerformance</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/viewWillAppear:" title="viewWillAppear:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW20" title="viewWillAppear:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_36"></a><h3 class="verytight">viewWillAppear:</h3><p class="spaceabove">Sent to the controller before the view appears and any animations begin.</p><p class="spaceabovemethod">- (void)viewWillAppear:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>animated</em></dt><dd><p>If <code>YES</code>, the appearance of the view is animated; otherwise, it is not.</p></dd></dl><h5 class="tight">Discussion</h5><p>This
+method is invoked before any animations begin. The default
+implementation of this method does nothing. Subclasses may override
+this method to take an appropriate action. When doing so, they must
+invoke <code>super</code>.</p><div class="warningbox"><img src="UIViewController_files/icon_warning.gif" alt="!" class="warningicon" border="0" width="20" height="20"><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_7" title="Warning:"></a><p><strong>Warning:</strong>&nbsp;If
+the view belonging to a view controller is added to a view hierarchy
+directly, the view controller will not receive this message. If you
+insert or add a view to the view hierarchy, and it has a view
+controller, you should send the associated view controller this message
+directly. Failing to send the view controller this message will prevent
+any associated animation from being displayed.</p><p></p><div class="clear"></div></div><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidAppear:">–&nbsp;viewDidAppear:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewWillDisappear:">–&nbsp;viewWillDisappear:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidDisappear:">–&nbsp;viewDidDisappear:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Metronome/index.html#//apple_ref/doc/uid/DTS40007434" target="_top">Metronome</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/viewWillDisappear:" title="viewWillDisappear:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW17" title="viewWillDisappear:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_37"></a><h3 class="verytight">viewWillDisappear:</h3><p class="spaceabove">Sent to the controller before the view is dismissed, covered, or otherwise hidden from view.</p><p class="spaceabovemethod">- (void)viewWillDisappear:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>animated</em></dt><dd><p>If <code>YES</code>, the disappearance of the view is animated; otherwise, it is not.</p></dd></dl><h5 class="tight">Discussion</h5><p>Subclasses
+may override this method to take an appropriate action, for example,
+commit editing or resign the view as the first responder. When
+overriding this method, subclasses must invoke <code>super</code>.</p><div class="warningbox"><img src="UIViewController_files/icon_warning.gif" alt="!" class="warningicon" border="0" width="20" height="20"><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_8" title="Warning:"></a><p><strong>Warning:</strong>&nbsp;If
+the view belonging to a view controller is added to a view hierarchy
+directly, the view controller will not receive this message. If you
+insert or add a view to the view hierarchy, and it has a view
+controller, you should send the associated view controller this message
+directly. Failing to send the view controller this message will prevent
+any associated animation from being displayed.</p><p></p><div class="clear"></div></div><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewWillAppear:">–&nbsp;viewWillAppear:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidAppear:">–&nbsp;viewDidAppear:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/viewDidDisappear:">–&nbsp;viewDidDisappear:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Metronome/index.html#//apple_ref/doc/uid/DTS40007434" target="_top">Metronome</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:" title="willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW24" title="willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_38"></a><h3 class="verytight">willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:</h3><p class="spaceabove">Sent to the view controller before the first half of the user interface rotates.</p><p class="spaceabovemethod">- (void)willAnimateFirstHalfOfRotationToInterfaceOrientation:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIInterfaceOrientation" target="_top">UIInterfaceOrientation</a>)<em>toInterfaceOrientation</em> duration:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSTimeInterval" target="_top">NSTimeInterval</a>)<em>duration</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>toInterfaceOrientation</em></dt><dd><p>The state of the application’s user interface orientation after the rotation. The possible values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/c/tdef/UIInterfaceOrientation" target="_top">Interface Orientation Constants</a></code>.</p></dd><dt><em>duration</em></dt><dd><p>The duration of the first half of the rotation.</p></dd></dl><h5 class="tight">Discussion</h5><p>Subclasses
+optionally override this method to perform additional animations—that
+is, animations that appear during the first half of the rotation. When
+this method is invoked the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/interfaceOrientation">interfaceOrientation</a></code>
+property is still set to the old orientation. This method is invoked
+within an animation block that begins sliding the header and footer
+views out. For example, you might implement this method to adjust the
+zoom level, scroller position, or other attribute of your view.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willRotateToInterfaceOrientation:duration:">–&nbsp;willRotateToInterfaceOrientation:duration:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:">–&nbsp;willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/didRotateFromInterfaceOrientation:">–&nbsp;didRotateFromInterfaceOrientation:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:" title="willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW26" title="willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_39"></a><h3 class="verytight">willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:</h3><p class="spaceabove">Sent to the view controller before the second half of the user interface rotates.</p><p class="spaceabovemethod">- (void)willAnimateSecondHalfOfRotationFromInterfaceOrientation:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIInterfaceOrientation" target="_top">UIInterfaceOrientation</a>)<em>fromInterfaceOrientation</em> duration:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSTimeInterval" target="_top">NSTimeInterval</a>)<em>duration</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>fromInterfaceOrientation</em></dt><dd><p>The state of the application’s user interface orientation before the rotation. The possible values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/c/tdef/UIInterfaceOrientation" target="_top">Interface Orientation Constants</a></code>.</p></dd><dt><em>duration</em></dt><dd><p>The duration of the second half of the rotation.</p></dd></dl><h5 class="tight">Discussion</h5><p>Subclasses optionally override this method to perform additional animations. When this method is invoked the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instp/UIViewController/interfaceOrientation">interfaceOrientation</a></code>
+property is set to the new orientation. This method is invoked within
+an animation block that begins sliding the header and footer views in.
+For example, you might implement this method to adjust the zoom level,
+scroller position, or other attribute of your view.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willRotateToInterfaceOrientation:duration:">–&nbsp;willRotateToInterfaceOrientation:duration:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:">–&nbsp;willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/didRotateFromInterfaceOrientation:">–&nbsp;didRotateFromInterfaceOrientation:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code><a name="//apple_ref/occ/instm/UIViewController/willRotateToInterfaceOrientation:duration:" title="willRotateToInterfaceOrientation:duration:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-SW28" title="willRotateToInterfaceOrientation:duration:"></a><a name="//apple_ref/doc/uid/TP40006926-CH3-DontLinkElementID_40"></a><h3 class="verytight">willRotateToInterfaceOrientation:duration:</h3><p class="spaceabove">Sent to the view controller when rotating the user interface begins.</p><p class="spaceabovemethod">- (void)willRotateToInterfaceOrientation:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIInterfaceOrientation" target="_top">UIInterfaceOrientation</a>)<em>toInterfaceOrientation</em> duration:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSTimeInterval" target="_top">NSTimeInterval</a>)<em>duration</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>toInterfaceOrientation</em></dt><dd><p>The state of the application’s user interface orientation after the rotation. The possible values are described in <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html#//apple_ref/c/tdef/UIInterfaceOrientation" target="_top">Interface Orientation Constants</a></code>.</p></dd><dt><em>duration</em></dt><dd><p>The duration of the rotation.</p></dd></dl><h5 class="tight">Discussion</h5><p>Subclasses
+optionally override this method to perform additional
+animations—animations that appear at the beginning of the rotation. For
+example, you might implement this method to disable views, stop media
+playback, or temporarily turn off expensive drawing or live updates.
+You may also implement this method to swap the view if it should be
+different for landscape as compared with portrait orientation. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:">–&nbsp;willAnimateFirstHalfOfRotationToInterfaceOrientation:duration:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:">–&nbsp;willAnimateSecondHalfOfRotationFromInterfaceOrientation:duration:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/Reference/Reference.html#//apple_ref/occ/instm/UIViewController/didRotateFromInterfaceOrientation:">–&nbsp;didRotateFromInterfaceOrientation:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIViewController.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIViewController_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" border="0" width="15" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-11-13</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UIViewController_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UIViewController_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td rowspan="4" width="25"><img src="UIViewController_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UIViewController_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UIViewController_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UIViewController_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UIViewController_files/toc.htm" align="left" width="210" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

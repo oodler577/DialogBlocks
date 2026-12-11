@@ -1,0 +1,11 @@
+#include "pagestart.h"
+
+You can add an application class element from the toolbar or <B>Element</B> menu. You will be prompted for class name, implementation filename and header filename. This generates the code necessary to initialise an application.<P>
+
+You may specify the main window of the application by setting the <B>Main window</B> property to the appropriate identifier. Code to create this window will be generated as part of the <tt>OnInit</tt> function.<P>
+
+DialogBlocks will also write initialisation for wxImage handlers, and if XRC mode is set for the project, will initialise the XRC resource system and load the global XRC file.<P>
+
+If you wish to extend <tt>OnInit</tt>, you may need to remove the comment block markers around the initialisation code if writing code before or after the markers isn't appropriate.<P>
+
+PAGE_END

@@ -1,0 +1,45 @@
+#include "pagestart.h"
+ 
+<!--
+The main DialogBlocks window looks like this:<P>
+-->
+
+Please click on a topic to learn about
+the individual DialogBlocks windows.<P>
+
+
+<table>
+<tr>
+<td valign=top>
+<IMG SRC="screen01.jpg" ALT="DialogBlocks Screenshot" VSPACE=""  BORDER="0"> <br clear=all>
+</td>
+
+<td width=200 valign=top>
+<OL>
+<LI> <A HREF="doc-0033.htm">Menubar</A>
+<LI> <A HREF="doc-0034.htm">Main toolbar</A>
+<LI> <A HREF="doc-0264.htm">Element palette</A>
+<LI> <A HREF="doc-0036.htm">Project outline view</A>
+<LI> <A HREF="doc-0251.htm">Element catalogue</A>
+<LI> <A HREF="doc-0037.htm">Dialog editor window</A>
+<LI> <A HREF="doc-0038.htm">Property editor</A>
+<LI> <A HREF="doc-0041.htm">Code editor windows</A>
+<LI> <A HREF="doc-0152.htm">Variables editor windows</A>
+<LI> <A HREF="doc-0155.htm">Event handlers editor window</A>
+<LI> <A HREF="doc-0210.htm">Output window</A>
+<LI> <A HREF="doc-0211.htm">Errors window</A>
+<LI> <A HREF="doc-0212.htm">Debugger window</A>
+<LI> <A HREF="doc-0262.htm">Analysis window</A>
+<LI> <A HREF="doc-0185.htm">Reference window</A>
+<LI> <A HREF="doc-0035.htm">Sizer toolbar</A>
+#if 0
+<LI> <A HREF="doc-0206.htm">Support window</A>
+#endif
+</OL>
+</td>
+</tr>
+</table>
+
+<p>
+
+PAGE_END

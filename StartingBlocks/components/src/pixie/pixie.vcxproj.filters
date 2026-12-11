@@ -1,0 +1,365 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Header files">
+      <UniqueIdentifier>{5105b545-392e-4a8b-88e3-01899275c56c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files">
+      <UniqueIdentifier>{7bd7970a-431e-4c3c-8cc8-7a12c7205275}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{8287790b-8275-440c-9570-39ed0c4d69a9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\include\pixie\pxautosave.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxcontain.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxdialogs.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxdoctemplate.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxdocumentbehaviourdialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxdocview.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxfiledoc.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxfolder.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxframe.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxhtmldoc.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxhtmlfolder.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxhtmlparser.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pximage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pximagefile.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxmediaobject.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxmodule.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxmultipledocselectiondialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxnavigator.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxnavigator_tree.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxnodeselectordialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxobjectstore.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxpch.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxprint.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxprintprojectselectionsdialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxproject.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxprojectmaintenancedialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxprojecttemplate.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxprojman.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxreportctrl.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxroot.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxsavedocumentdialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxsavedocumentsdialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxsearch.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxsettings.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxshortcut.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxsplitwin.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxsqlstream.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxstorage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxstorage_file.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxstorage_singlefile.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxstorage_sql.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxsymbols.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxtabctrl.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxtextfolder.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxtextnote.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxthumbnail.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxthumbnailfolder.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxtreectrl.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxtxtstrmex.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxurl.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxutils.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxvalconfig.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxwelcome.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxworkspace.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\pixie\pxxpmwriter.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\wxsqlite3\wxsqlite3.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\wxsqlite3\wxsqlite3def.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\wxsqlite3\wxsqlite3dyn.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\wxsqlite3\wxsqlite3opt.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pxautosave.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxcontain.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxdialogs.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxdoctemplate.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxdocumentbehaviourdialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxdocview.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxfiledoc.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxfolder.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxframe.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxhtmldoc.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxhtmlfolder.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxhtmlparser.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pximage.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pximagefile.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxmediaobject.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxmodule.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxmultipledocselectiondialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxnavigator.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxnavigator_tree.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxnodeselectordialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxobjectstore.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxprint.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxprintprojectselectionsdialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxproject.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxprojectmaintenancedialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxprojecttemplate.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxprojman.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxreportctrl.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxroot.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxsavedocumentdialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxsavedocumentsdialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxsearch.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxsettings.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxshortcut.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxsplitwin.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxsqlstream.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxstorage.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxstorage_file.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxstorage_singlefile.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxstorage_sql.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtabctrl.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtextfolder.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtextnote.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxthumbnail.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxthumbnailfolder.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtreectrl.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtxtstrmex.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxurl.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxutils.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxvalconfig.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxwelcome.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxworkspace.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxxpmwriter.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\wxsqlite3\sqlite3.c">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\wxsqlite3\wxsqlite3.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\docs\pixie\notes.txt">
+      <Filter>Docs</Filter>
+    </None>
+  </ItemGroup>
+</Project>

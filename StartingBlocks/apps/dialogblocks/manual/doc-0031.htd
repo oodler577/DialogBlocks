@@ -1,0 +1,13 @@
+#include "pagestart.h"
+
+<ul>
+<li> Sometimes the dialog
+doesn't layout its elements properly,
+until you switch to another dialog
+or close and reopen the project.
+Dialog preview is unaffected. This
+issue is being investigated.
+</ul>
+
+
+PAGE_END

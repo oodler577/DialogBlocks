@@ -1,0 +1,242 @@
+iPhone control notes
+=======================
+
+Although we should have an iPhone-specific wxNotebook based
+on UITabBar, we also should have it as a seperate control,
+for a radio-button style bar.
+
+Should UISegmentedControl have similar api to tab bar?
+
+How does seg control differ from UIToolbar?
+
+Toolbar buttons cannot be toggles, but then neither can
+seg control buttons.
+
+The difference may be that toolbars form a bar across the
+bottom, whereas a seg control can be placed anywhere.
+Also they look very different from buttons.
+
+Suggested classes:
+
+wxNotebook
+
+  Uses UITabBar, and also UIToolbar for a toolbar-based
+  notebook (specify a style).
+  
+  But do we change the API to remove the annoying wxImageList?
+  As wxAuiNotebook has. Or just bite the bullet and make it compatible.
+  
+wxTabCtrl
+
+  Uses UITabBar. Again, do we want to change API to eliminate
+  wxImageList?
+  
+wxSegmentedCtrl
+
+  Uses UISegmentedControl.
+  
+wxToolBar
+
+  Uses UIToolbar.
+  
+wxNavigationBar
+
+  Uses UINavigationBar.
+  
+wxSwitchCtrl
+
+  Uses UISwitch.
+  
+wxTableCtrl
+
+  Uses UITableView.
+  
+wxStaticBitmap
+
+  Uses UIImage.
+  
+wxWebCtrl
+
+  Uses UIWebView.
+  
+wxAlertDialog
+
+  Uses UIAlertView.
+  
+wxScrolledWindow
+
+  Uses UIScrollView. Doesn't cover all conventional wxScrolledWindow functionality,
+  and adds some methods.
+
+wxGauge
+
+  Uses UIActivityIndicatorView.
+  
+wxSlider
+
+  Uses wxSlider.
+  
+wxTextCtrl
+
+  Uses UITextView and UITextField, depending on single or multiple selection.
+  
+wxWheelCtrl
+
+  Uses UIPickerView.
+  
+wxPageCtrl
+
+  Uses UIPageControl.
+  
+wxButton
+
+  Uses UIButton; allows both text and bitmap labels.
+  
+wxActionDialog
+
+  Uses UIActionSheet.
+  
+wxMessageDialog
+  Uses UIActionSheet, but with a limited range of options. Could be implemented
+  in terms of wxActionDialog.
+  
+wxDatePickerCtrl
+  Uses UIDatePicker.
+  
+wxSearchCtrl
+
+  Uses UISearchBar.
+  
+wxStaticText
+
+  Uses UILabel.
+
+
+Questions for Stefan:
+
+- UITabBar doesn't have an API for adding or deleting individual items. If we keep the wxTabCtrl
+  API, do we need to add Realize() in order for the implementation to add all items at once?
+  
+- Is it OK to assume that the wxNotebook's controller (i.e. UITabBar) will take up
+  the same width as the pages? (Given that space is tight, we might want additional controls
+  next to the tab bar, but perhaps we can assume we won't be allowing that, as a simplification.)
+  
+- UIButton has a button type which can indicate a detail disclosure or contact add button.
+  Should these be implemented as separate classes, e.g. wxDisclosureButton deriving from
+  wxBitmapButton? Or perhaps by defining wxID_DISCLOSURE and deducing the appropriate image.
+  However, that wouldn't easily allow for  multiple disclosure buttons in the same window.
+  
+- UIToolbar buttons can have system buttons, e.g. Done, Cancel etc. Should we define new
+  wID_... identifiers for these, and map to item constants?
+  
+- UITabBar items can also have system buttons, but since we don't use wxWindowIDs for tabs
+  we have to use something else. How about we use negative numbers for these constants,
+  and pass constants in to the image id? If positive we use image list, if negative we use
+  system constant.
+  
+- UITabBar items can also have a badge item. Presumably we can set this by index, e.g.
+  void SetBadgeText(int idx, const wxString& badge).
+ 
+Notes:
+
+UIToolbar uses UIBarButtonItem.
+The button styles can be plain, bordered, or done (Done button).
+Why is Done simply not a system id I wonder?
+
+UITabBar uses UITabBarItem, images 30x30, though the books
+says 24x24. 32x32 is also mentioned, so it seems there is
+some leeway. Must have a transparent background.
+
+UISegmentedControl displays either text or UIImage.
+Can set width, momentary (show selected state), tint color,
+enabled/disabled. Note that segments can be added and
+removed dynamically.
+
+We need a wxNavigationCtrl class (equivalent to a book control,
+but with a different API) which manages the wxNavigationBar plus wxNavigationView objects,
+each of which can have an associated window.
+
+Each wxNavigationView contains a wxNavigationItem object to tell the
+nav control how to display each view.
+
+Question: how does memory management work? Currently, in wxNavigationBar,
+an item is deleted after it's popped off the stack when called from
+the OnBack button handler. But we may in fact store the views and items
+permanently and push and pop them without deletion. So we need some
+flexibility here. Since we don't use reference counting routinely, we
+need to either use it in this instance or use a different method
+of managing the memory.
+
+We can override OnBack or push an event handler onto the nav bar, and
+instead of deleting the item, we can send a 'popped' event to the
+view and it can determine what to do.
+(We will need to make sure that these events are not just sent to the
+navbar - or possibly the default navbar pop/push handler implementations can
+forward the message to the relevant item, which forwards it to the view
+if there is one.)
+
+Although it's not as elegant as separating the implementations, we could
+for convenience add nav view processing to the nav bar - so if there are
+nav views, we do the appropriate thing. We could also have a view controller
+base class so navbar can forward events to these without knowing that they're
+nav view objects.
+
+API for view management - could have wxNavigationView::SetAutoDelete
+which tells the view to be deleted when popped.
+Similarly for nav items.
+
+Naming wxNavigationViewController rather than wxNavigationView, to avoid
+confusing Mac types (a view on Mac is the actual window).
+
+====
+
+wxIPBarButton - add function to retrieve button from toolbar
+so can change properties.
+Bar buttons should have their fonts/colours set from the toolbar
+properties. Need to override toolbar/tab functions to set these properties
+when the parent control's properties are set.
+
+More ToDos:
+---------------------
+
+- Have a dialog showing when first running iPTk to describe gestures.
+- Use ShowWithEffect in various contexts, under 2.9.
+- Implement wxIPButton styles e.g. wxBU_DISCLOSURE, wxBU_INFO_LIGHT, wxBU_INFO_DARK, wxBU_CONTACT_ADD.
+- Alignment modes and indentation for table cells.
+- Allow controls to be inserted into accessory area.
+- Editing for tables.
+- Table headers and footers.
+- on-screen keyboard
+- bundles
+- first responder functions
+- keyboard shows when click on text
+- wheel/selector control needs to be showable at bottom - how is this normally done?
+- multitouch events and simulation
+- application low memory and close events
+- startup protocol e.g. showing blank screen image as per guidelines
+- circular progress control
+- support zooming in scrolled window
+- emulate web control with wxIE on Windows, wxWebCtrl on Mac, wxHTML on other platforms
+- simulator can have warnings about guideline infringements - or put this into DB
+- consider emulating all major wxWidgets controls e.g. wxComboCtrl by using
+  composite controls, the way it's done in Safari - pop up a detailed editor.
+
+Notes on integration with wxWidgets
+--------------------------------------------
+
+If we open-source this and add to wxWidgets, how should it be integrated?
+
+- Probably src/iptk, include/wx/iptk etc. Documentation separate? Probably,
+  but the actual iPhone controls should probably be documented within the main
+  wxWidgets manual.
+- Should we try to make some of the controls generic? Especially the table control.
+  The trouble with this is that we need to adapt scrolling behaviour to
+  desktop use, i.e. be able to switch normal scrollbars on and off.
+  Alternatively, perhaps wrap wxDataViewCtrl with the table API.
+- Put multitouch mouse event stuff into wxWidgets, but #ifdef so that
+  iPTk can be used with wxWidgets < 2.9. I.e. use different mouse event
+  class for multitouch events.
+
+Could we achieve higher level mobile UI? Best bet may be to use generic components
+that achieve same as iPhone UI, on other devices. But need to review UI of Mobile 6.5/7.
+Will menus still be used?

@@ -1,0 +1,45 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: tts - Win32 Debug 29 Unicode--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP4B6D.tmp" with contents
+[
+/nologo /MDd /W3 /GR /GX /Z7 /Od /I "c:\wx2dev\wxWidgets/lib/vc_lib/mswud" /I "c:\wx2dev\wxWidgets/include" /I "../../include" /I "../.." /D pmUSE_AUI=1 /D "_UNICODE" /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "__WINDOWS__" /D "__WXMSW__" /D DEBUG=1 /D "__WXDEBUG__" /D "__WIN95__" /D "__WIN32__" /D WINVER=0x0400 /D "STRICT" /Fp"Debug29Unicode/tts.pch" /Yu"tts/tts_pch.h" /Fo"Debug29Unicode/" /Fd"Debug29Unicode/" /FD /c 
+"C:\projects\StartingBlocks\components\src\tts\tts_property.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP4B6D.tmp" 
+Creating temporary file "C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP4B6E.tmp" with contents
+[
+/nologo /out:"..\..\lib\tts_wx29ud.lib" 
+.\Debug29Unicode\mp3encoder.obj
+.\Debug29Unicode\tts.obj
+.\Debug29Unicode\tts_batchencoder.obj
+.\Debug29Unicode\tts_cepstral.obj
+.\Debug29Unicode\tts_custompronunciationdialog.obj
+.\Debug29Unicode\tts_espeak.obj
+.\Debug29Unicode\tts_htmlparser.obj
+.\Debug29Unicode\tts_mp3settingsdialog.obj
+.\Debug29Unicode\tts_mp3settingspanel.obj
+.\Debug29Unicode\tts_process.obj
+.\Debug29Unicode\tts_property.obj
+.\Debug29Unicode\tts_sapi.obj
+.\Debug29Unicode\tts_speechsettingsdialog.obj
+.\Debug29Unicode\tts_speechsettingspanel.obj
+]
+Creating command line "link.exe -lib @C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP4B6E.tmp"
+<h3>Output Window</h3>
+Compiling...
+tts_property.cpp
+Creating library...
+
+
+
+<h3>Results</h3>
+tts_wx29ud.lib - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

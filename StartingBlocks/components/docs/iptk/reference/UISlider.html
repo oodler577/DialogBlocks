@@ -1,0 +1,489 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UISlider Class Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UISlider Class Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UISlider_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UISlider_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UISlider_files/scriptaculous.js"></script><script type="text/javascript" src="UISlider_files/builder.js"></script><script type="text/javascript" src="UISlider_files/effects.js"></script><script type="text/javascript" src="UISlider_files/dragdrop.js"></script><script type="text/javascript" src="UISlider_files/controls.js"></script><script type="text/javascript" src="UISlider_files/slider.js"></script><script type="text/javascript" src="UISlider_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UISlider_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UISlider_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006798-CH3" title="UISlider"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Controls</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/index.html" target="_top">UISlider Class Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UISlider_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/cl/UISlider" title="UISlider"></a><a name="//apple_ref/doc/c_ref/UISlider" title="UISlider"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW13" title="UISlider"></a><h1>UISlider Class Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span style="white-space: nowrap;">Inherits from</span></strong></td><td><div style="margin-bottom: 1px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/occ/cl/UIControl" target="_top">UIControl</a> : <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/cl/UIView" target="_top">UIView</a> : <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/occ/cl/UIResponder" target="_top">UIResponder</a> : <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/Reference/Reference.html#//apple_ref/occ/cl/NSObject" target="_top">NSObject</a></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding (UIView)</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject (NSObject)</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UISlider.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/avTouch/index.html#//apple_ref/doc/uid/DTS40008636" target="_top">avTouch</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/LocateMe/index.html#//apple_ref/doc/uid/DTS40007801" target="_top">LocateMe</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Reflection/index.html#//apple_ref/doc/uid/DTS40008063" target="_top">Reflection</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">A <code>UISlider</code>
+object is a visual control used to select a single value from a
+continuous range of values. Sliders are always displayed as horizontal
+bars. An indicator, or <strong>thumb</strong>, notes the current value of the slider and can be moved by the user to change the setting.</p><a name="//apple_ref/doc/uid/TP40006798-CH3-SW4" title="Customizing the Sliderâ€™s Appearance"></a><h3>Customizing the Slider’s Appearance</h3><p>The
+most common way to customize the slider’s appearance is to provide
+custom minimum and maximum value images. These images sit at either end
+of the slider control and indicate which value that end of the slider
+represents. For example, a slider used to control volume might display
+a small speaker with no sound waves emanating from it for the minimum
+value and display a large speaker with many sound waves emanating from
+it for the maximum value.</p><p>The bar on which the thumb rides is referred to as the slider’s <strong>track</strong>.
+Slider controls draw the track using two distinct images, which are
+customizable. The region between the thumb and the end of the track
+associated with the slider’s minimum value is drawn using the <strong>minimum track image</strong>. The region between the thumb and the end of the track associated with the slider’s maximum value is drawn using the <strong>maximum track image</strong>.
+Different track images are used in order to provide context as to which
+end contains the minimum value. For example, the minimum track image
+typically contains a blue highlight while the maximum track image
+contains a white highlight. You can assign different pairs of track
+images to each of control states of the slder. Assigning different
+images to each state lets you customize the appearance of the slider
+when it is enabled, disabled, highlighted, and so on. </p><p>In
+addition to customizing the track images, you can also customize the
+appearance of the thumb itself. Like the track images, you can assign
+different thumb images to each control state of the slider.</p><div class="notebox"><a name="//apple_ref/doc/uid/TP40006798-CH3-SW14" title="Note"></a><p><strong>Note:</strong>&nbsp;The
+slider control provides a set of default images for both the track and
+thumb. If you do not specify any custom images, those images are used
+automatically.</p></div><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_2" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006798-CH3-SW15" title="Accessing the Sliderâ€™s Value"></a>
+		<h3 class="tasks">Accessing the Slider’s Value</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instp/UISlider/value">&nbsp;&nbsp;value</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Contains the receiver’s current value. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/setValue:animated:">–&nbsp;setValue:animated:</a></code>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Sets the receiver’s current value, allowing you to animate the change visually. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006798-CH3-SW16" title="Accessing the Sliderâ€™s Value Limits"></a>
+		<h3 class="tasks">Accessing the Slider’s Value Limits</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instp/UISlider/minimumValue">&nbsp;&nbsp;minimumValue</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Contains the minimum value of the receiver. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instp/UISlider/maximumValue">&nbsp;&nbsp;maximumValue</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Contains the maximum value of the receiver." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006798-CH3-SW19" title="Modifying the Sliderâ€™s Behavior"></a>
+		<h3 class="tasks">Modifying the Slider’s Behavior</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instp/UISlider/continuous">&nbsp;&nbsp;continuous</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Contains a Boolean value indicating whether changes in the sliders value generate continuous update events." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006798-CH3-SW21" title="Changing the Sliderâ€™s Appearance"></a>
+		<h3 class="tasks">Changing the Slider’s Appearance</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instp/UISlider/minimumValueImage">&nbsp;&nbsp;minimumValueImage</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Contains the image that is drawn on the side of the slider representing the minimum value. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instp/UISlider/maximumValueImage">&nbsp;&nbsp;maximumValueImage</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Contains the image that is drawn on the side of the slider representing the maximum value. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instp/UISlider/currentMinimumTrackImage">&nbsp;&nbsp;currentMinimumTrackImage</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Contains the minimum track image currently being used to render the receiver. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/minimumTrackImageForState:">–&nbsp;minimumTrackImageForState:</a></code>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Returns the minimum track image associated with the specified control state. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/setMinimumTrackImage:forState:">–&nbsp;setMinimumTrackImage:forState:</a></code>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Assigns a minimum track image to the specified control states. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instp/UISlider/currentMaximumTrackImage">&nbsp;&nbsp;currentMaximumTrackImage</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Contains the maximum track image currently being used to render the receiver. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/maximumTrackImageForState:">–&nbsp;maximumTrackImageForState:</a></code>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Returns the maximum track image associated with the specified control state. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/setMaximumTrackImage:forState:">–&nbsp;setMaximumTrackImage:forState:</a></code>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Assigns a maximum track image to the specified control states. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instp/UISlider/currentThumbImage">&nbsp;&nbsp;currentThumbImage</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Contains the thumb image currently being used to render the receiver. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/thumbImageForState:">–&nbsp;thumbImageForState:</a></code>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Returns the thumb image associated with the specified control state. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/setThumbImage:forState:">–&nbsp;setThumbImage:forState:</a></code>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Assigns a thumb image to the specified control states. " width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006798-CH3-SW27" title="Overrides for Subclasses"></a>
+		<h3 class="tasks">Overrides for Subclasses</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/maximumValueImageRectForBounds:">–&nbsp;maximumValueImageRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Returns the drawing rectangle for the maximum value image." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/minimumValueImageRectForBounds:">–&nbsp;minimumValueImageRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Returns the drawing rectangle for the minimum value image." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/trackRectForBounds:">–&nbsp;trackRectForBounds:</a></code>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Returns the drawing rectangle for the slider’s track." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/thumbRectForBounds:trackRect:value:">–&nbsp;thumbRectForBounds:trackRect:value:</a></code>
+                    
+                    			
+                        <img src="UISlider_files/info_icon.jpg" class="tooltipicon" abstract="Returns the drawing rectangle for the slider’s thumb image." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_3" title="Properties"></a><h2>Properties</h2><p>For more about Objective-C properties, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/Articles/ocProperties.html#//apple_ref/doc/uid/TP30001163-CH17" target="_top">“Properties”</a></span> in <em><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/index.html#//apple_ref/doc/uid/TP30001163" target="_top">The Objective-C 2.0 Programming Language</a></em>.</p><a name="//apple_ref/occ/instp/UISlider/continuous" title="continuous"></a><a name="//apple_ref/occ/instm/UISlider/setContinuous:" title="continuous"></a><a name="//apple_ref/occ/instm/UISlider/isContinuous" title="continuous"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW20" title="continuous"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_5"></a><h3 class="verytight">continuous</h3><p class="spaceabove">Contains a Boolean value indicating whether changes in the sliders value generate continuous update events.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, getter=isContinuous) BOOL continuous</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>, the slider sends update events continuously to the associated target’s action method. If <code>NO</code>, the slider only sends an action event when the user releases the slider’s thumb control to set the final value.</p><p>The default value of this property is <code>YES</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instp/UISlider/currentMaximumTrackImage" title="currentMaximumTrackImage"></a><a name="//apple_ref/occ/instm/UISlider/currentMaximumTrackImage" title="currentMaximumTrackImage"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW25" title="currentMaximumTrackImage"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_6"></a><h3 class="verytight">currentMaximumTrackImage</h3><p class="spaceabove">Contains the maximum track image currently being used to render the receiver. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *currentMaximumTrackImage</code><br></pre><h5 class="tight">Discussion</h5><p>Sliders
+can have different track images for different control states. The image
+associated with this property reflects the maximum track image
+associated with the currently active control state. To get the maximum
+track image for a different control state, use the <code>maximumTrackImageForState:</code> method.</p><p>If no custom track images have been set using the <code>setMaximumTrackImage:forState:</code> method, this property contains the value <code>nil</code>. In that situation, the receiver uses the default maximum track image for drawing. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/maximumTrackImageForState:">–&nbsp;maximumTrackImageForState:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/setMaximumTrackImage:forState:">–&nbsp;setMaximumTrackImage:forState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instp/UISlider/currentMinimumTrackImage" title="currentMinimumTrackImage"></a><a name="//apple_ref/occ/instm/UISlider/currentMinimumTrackImage" title="currentMinimumTrackImage"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW24" title="currentMinimumTrackImage"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_7"></a><h3 class="verytight">currentMinimumTrackImage</h3><p class="spaceabove">Contains the minimum track image currently being used to render the receiver. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *currentMinimumTrackImage</code><br></pre><h5 class="tight">Discussion</h5><p>Sliders
+can have different track images for different control states. The image
+associated with this property reflects the minimum track image
+associated with the currently active control state. To get the minimum
+track image for a different control state, use the <code>minimumTrackImageForState:</code> method.</p><p>If no custom track images have been set using the <code>setMinimumTrackImage:forState:</code> method, this property contains the value <code>nil</code>. In that situation, the receiver uses the default minimum track image for drawing.  </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/minimumTrackImageForState:">–&nbsp;minimumTrackImageForState:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/setMinimumTrackImage:forState:">–&nbsp;setMinimumTrackImage:forState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instp/UISlider/currentThumbImage" title="currentThumbImage"></a><a name="//apple_ref/occ/instm/UISlider/currentThumbImage" title="currentThumbImage"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW26" title="currentThumbImage"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_8"></a><h3 class="verytight">currentThumbImage</h3><p class="spaceabove">Contains the thumb image currently being used to render the receiver. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *currentThumbImage</code><br></pre><h5 class="tight">Discussion</h5><p>Sliders
+can have different thumb images for different control states. The image
+associated with this property reflects the thumb image associated with
+the currently active control state. To get the thumb image for a
+different control state, use the <code>thumbImageForState:</code> method.</p><p>If no custom thumb images have been set using the <code>setThumbImage:forState:</code> method, this property contains the value <code>nil</code>. In that situation, the receiver uses the default thumb image for drawing. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/thumbImageForState:">–&nbsp;thumbImageForState:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/setThumbImage:forState:">–&nbsp;setThumbImage:forState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instp/UISlider/maximumValue" title="maximumValue"></a><a name="//apple_ref/occ/instm/UISlider/setMaximumValue:" title="maximumValue"></a><a name="//apple_ref/occ/instm/UISlider/maximumValue" title="maximumValue"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW18" title="maximumValue"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_9"></a><h3 class="verytight">maximumValue</h3><p class="spaceabove">Contains the maximum value of the receiver.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) float maximumValue</code><br></pre><h5 class="tight">Discussion</h5><p>If
+you change the value of this property, and the current value of the
+receiver is above the new maximum, the current value is adjusted to
+match the new maximum value automatically.</p><p>The default value of this property is 1.0. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instp/UISlider/maximumValueImage" title="maximumValueImage"></a><a name="//apple_ref/occ/instm/UISlider/setMaximumValueImage:" title="maximumValueImage"></a><a name="//apple_ref/occ/instm/UISlider/maximumValueImage" title="maximumValueImage"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW23" title="maximumValueImage"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_10"></a><h3 class="verytight">maximumValueImage</h3><p class="spaceabove">Contains the image that is drawn on the side of the slider representing the maximum value. </p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *maximumValueImage</code><br></pre><h5 class="tight">Discussion</h5><p>The image you specify should fit within the bounding rectangle returned by the <code>maximumValueImageRectForBounds:</code>
+method. If it does not, the image is scaled to fit. In addition, the
+receiver’s track is lengthened or shortened as needed to accommodate
+the image in its bounding rectangle. </p><p>This default value of this property is <code>nil</code>. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instp/UISlider/minimumValue" title="minimumValue"></a><a name="//apple_ref/occ/instm/UISlider/setMinimumValue:" title="minimumValue"></a><a name="//apple_ref/occ/instm/UISlider/minimumValue" title="minimumValue"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW17" title="minimumValue"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_11"></a><h3 class="verytight">minimumValue</h3><p class="spaceabove">Contains the minimum value of the receiver. </p><p class="spaceabove"></p><pre><code>@property(nonatomic) float minimumValue</code><br></pre><h5 class="tight">Discussion</h5><p>If
+you change the value of this property, and the current value of the
+receiver is below the new minimum, the current value is adjusted to
+match the new minimum value automatically.</p><p>The default value of this property is 0.0.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instp/UISlider/minimumValueImage" title="minimumValueImage"></a><a name="//apple_ref/occ/instm/UISlider/setMinimumValueImage:" title="minimumValueImage"></a><a name="//apple_ref/occ/instm/UISlider/minimumValueImage" title="minimumValueImage"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW22" title="minimumValueImage"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_12"></a><h3 class="verytight">minimumValueImage</h3><p class="spaceabove">Contains the image that is drawn on the side of the slider representing the minimum value. </p><p class="spaceabove"></p><pre><code>@property(nonatomic, retain) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *minimumValueImage</code><br></pre><h5 class="tight">Discussion</h5><p>The image you specify should fit within the bounding rectangle returned by the <code>minimumValueImageRectForBounds:</code>
+method. If it does not, the image is scaled to fit. In addition, the
+receiver’s track is lengthened or shortened as needed to accommodate
+the image in its bounding rectangle. </p><p>This default value of this property is <code>nil</code>. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instp/UISlider/value" title="value"></a><a name="//apple_ref/occ/instm/UISlider/setValue:" title="value"></a><a name="//apple_ref/occ/instm/UISlider/value" title="value"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW2" title="value"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_13"></a><h3 class="verytight">value</h3><p class="spaceabove">Contains the receiver’s current value. </p><p class="spaceabove"></p><pre><code>@property(nonatomic) float value</code><br></pre><h5 class="tight">Discussion</h5><p>Setting
+this property causes the receiver to redraw itself using the new value.
+To render an animated transition from the current value to the new
+value, you should use the <code>setValue:animated:</code> method instead.</p><p>If
+you try to set a value that is below the minimum or above the maximum
+value, the minimum or maximum value is set instead. The default value
+of this property is 0.0. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/setValue:animated:">–&nbsp;setValue:animated:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/avTouch/index.html#//apple_ref/doc/uid/DTS40008636" target="_top">avTouch</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/LocateMe/index.html#//apple_ref/doc/uid/DTS40007801" target="_top">LocateMe</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Reflection/index.html#//apple_ref/doc/uid/DTS40008063" target="_top">Reflection</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_4" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/instm/UISlider/maximumTrackImageForState:" title="maximumTrackImageForState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW5" title="maximumTrackImageForState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_14"></a><h3 class="verytight">maximumTrackImageForState:</h3><p class="spaceabove">Returns the maximum track image associated with the specified control state. </p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *)maximumTrackImageForState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>state</em></dt><dd><p>The control state whose maximum track image you want. You should specify only one control state value for this parameter. </p></dd></dl><h5 class="tight">Return Value</h5><p>The maximum track image associated with the specified state, or <code>nil</code> if an appropriate image could not be retrieved. This method might return <code>nil</code> if you specify multiple control states in the <em>state</em> parameter. For a description of track images, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/doc/uid/TP40006798-CH3-SW4">“Customizing the Slider’s Appearance.”</a></span> </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/setMaximumTrackImage:forState:">–&nbsp;setMaximumTrackImage:forState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instm/UISlider/maximumValueImageRectForBounds:" title="maximumValueImageRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW12" title="maximumValueImageRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_15"></a><h3 class="verytight">maximumValueImageRectForBounds:</h3><p class="spaceabove">Returns the drawing rectangle for the maximum value image.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)maximumValueImageRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver. </p></dd></dl><h5 class="tight">Return Value</h5><p>The computed drawing rectangle for the image.</p><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to customize the
+rectangle in which the maximum value image is drawn, you can override
+this method and return a different rectangle. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instm/UISlider/minimumTrackImageForState:" title="minimumTrackImageForState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW3" title="minimumTrackImageForState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_16"></a><h3 class="verytight">minimumTrackImageForState:</h3><p class="spaceabove">Returns the minimum track image associated with the specified control state. </p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *)minimumTrackImageForState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>state</em></dt><dd><p>The control state whose minimum track image you want. You should specify only one control state value for this parameter. </p></dd></dl><h5 class="tight">Return Value</h5><p>The minimum track image associated with the specified state, or <code>nil</code> if no image has been set. This method might also return <code>nil</code> if you specify multiple control states in the <em>state</em> parameter. For a description of track images, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/doc/uid/TP40006798-CH3-SW4">“Customizing the Slider’s Appearance.”</a></span> </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/setMinimumTrackImage:forState:">–&nbsp;setMinimumTrackImage:forState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instm/UISlider/minimumValueImageRectForBounds:" title="minimumValueImageRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW11" title="minimumValueImageRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_17"></a><h3 class="verytight">minimumValueImageRectForBounds:</h3><p class="spaceabove">Returns the drawing rectangle for the minimum value image.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)minimumValueImageRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver. </p></dd></dl><h5 class="tight">Return Value</h5><p>The computed drawing rectangle for the image.</p><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to customize the
+rectangle in which the minimum value image is drawn, you can override
+this method and return a different rectangle. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instm/UISlider/setMaximumTrackImage:forState:" title="setMaximumTrackImage:forState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW8" title="setMaximumTrackImage:forState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_18"></a><h3 class="verytight">setMaximumTrackImage:forState:</h3><p class="spaceabove">Assigns a maximum track image to the specified control states. </p><p class="spaceabovemethod">- (void)setMaximumTrackImage:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *)<em>image</em> forState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>image</em></dt><dd><p>The maximum track image to associate with the specified states. </p></dd><dt><em>state</em></dt><dd><p>The control state with which to associate the image.</p></dd></dl><h5 class="tight">Discussion</h5><p>The
+orientation of the track image must match the orientation of the slider
+control. To facilitate the stretching of the image to fill the space
+between the thumb and end point, track images are usually defined in
+three regions. A stretchable region sits between two end cap regions.
+The end caps define the portions of the image that remain as is and are
+not stretched. The stretchable region is a 1-point wide area between
+the end caps that can be replicated to make the image appear longer. </p><p>To define the end cap sizes for a horizontally-oriented slider, assign an appropriate value to the image’s <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/occ/instp/UIImage/leftCapWidth" target="_top">leftCapWidth</a></code> property.  For more information about how this value defines the regions of the slider, see the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/occ/cl/UIImage" target="_top">UIImage</a></code> class. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/maximumTrackImageForState:">–&nbsp;maximumTrackImageForState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instm/UISlider/setMinimumTrackImage:forState:" title="setMinimumTrackImage:forState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW6" title="setMinimumTrackImage:forState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_19"></a><h3 class="verytight">setMinimumTrackImage:forState:</h3><p class="spaceabove">Assigns a minimum track image to the specified control states. </p><p class="spaceabovemethod">- (void)setMinimumTrackImage:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *)<em>image</em> forState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>image</em></dt><dd><p>The minimum track image to associate with the specified states. </p></dd><dt><em>state</em></dt><dd><p>The control state with which to associate the image.</p></dd></dl><h5 class="tight">Discussion</h5><p>The
+orientation of the track image must match the orientation of the slider
+control. To facilitate the stretching of the image to fill the space
+between the thumb and end point, track images are usually defined in
+three regions. A stretchable region sits between two end cap regions.
+The end caps define the portions of the image that remain as is and are
+not stretched. The stretchable region is a 1-point wide area between
+the end caps that can be replicated to make the image appear longer. </p><p>To define the end cap sizes for a horizontally-oriented slider, assign an appropriate value to the image’s <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/occ/instp/UIImage/leftCapWidth" target="_top">leftCapWidth</a></code> property.  For more information about how this value defines the regions of the slider, see the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/occ/cl/UIImage" target="_top">UIImage</a></code> class.  </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instm/UISlider/setThumbImage:forState:" title="setThumbImage:forState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW10" title="setThumbImage:forState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_20"></a><h3 class="verytight">setThumbImage:forState:</h3><p class="spaceabove">Assigns a thumb image to the specified control states. </p><p class="spaceabovemethod">- (void)setThumbImage:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *)<em>image</em> forState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>image</em></dt><dd><p>The thumb image to associate with the specified states. </p></dd><dt><em>state</em></dt><dd><p>The control state with which to associate the image.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/thumbImageForState:">–&nbsp;thumbImageForState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instm/UISlider/setValue:animated:" title="setValue:animated:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW1" title="setValue:animated:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_21"></a><h3 class="verytight">setValue:animated:</h3><p class="spaceabove">Sets the receiver’s current value, allowing you to animate the change visually. </p><p class="spaceabovemethod">- (void)setValue:(float)<em>value</em> animated:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>value</em></dt><dd><p>The new value to assign to the <code>value</code> property</p></dd><dt><em>animated</em></dt><dd><p>Specify <code>YES</code> to animate the change in value when the receiver is redrawn; otherwise, specify <code>NO</code> to draw the receiver with the new value only. Animations are performed asynchronously and do not block the calling thread. </p></dd></dl><h5 class="tight">Discussion</h5><p>If
+you try to set a value that is below the minimum or above the maximum
+value, the minimum or maximum value is set instead. The default value
+of this property is 0.0. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instp/UISlider/value">&nbsp;&nbsp;@property&nbsp;value</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/LocateMe/index.html#//apple_ref/doc/uid/DTS40007801" target="_top">LocateMe</a></span></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instm/UISlider/thumbImageForState:" title="thumbImageForState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW7" title="thumbImageForState:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_22"></a><h3 class="verytight">thumbImageForState:</h3><p class="spaceabove">Returns the thumb image associated with the specified control state. </p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImage_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIImage" target="_top">UIImage</a> *)thumbImageForState:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIControlState" target="_top">UIControlState</a>)<em>state</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>state</em></dt><dd><p>The control state whose thumb image you want. You should specify only one control state value for this parameter. </p></dd></dl><h5 class="tight">Return Value</h5><p>The thumb image associated with the specified state, or <code>nil</code> if an appropriate image could not be retrieved. This method might return <code>nil</code> if you specify multiple control states in the <em>state</em> parameter. For a description of track and thumb images, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/doc/uid/TP40006798-CH3-SW4">“Customizing the Slider’s Appearance.”</a></span> </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/setThumbImage:forState:">–&nbsp;setThumbImage:forState:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instm/UISlider/thumbRectForBounds:trackRect:value:" title="thumbRectForBounds:trackRect:value:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW28" title="thumbRectForBounds:trackRect:value:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_23"></a><h3 class="verytight">thumbRectForBounds:trackRect:value:</h3><p class="spaceabove">Returns the drawing rectangle for the slider’s thumb image.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)thumbRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em> trackRect:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>rect</em> value:(float)<em>value</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver. </p></dd><dt><em>rect</em></dt><dd><p>The drawing rectangle for the receiver’s track, as returned by the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/Reference/Reference.html#//apple_ref/occ/instm/UISlider/trackRectForBounds:">trackRectForBounds:</a></code> method. </p></dd><dt><em>value</em></dt><dd><p>The current value of the slider. </p></dd></dl><h5 class="tight">Return Value</h5><p>The computed drawing rectangle for the thumb image.</p><h5 class="tight">Discussion</h5><p>You
+should not call this method directly. If you want to customize the
+thumb image’s drawing rectangle, you can override this method and
+return a different rectangle. The rectangle you return should reflect
+the size of your thumb image and its current position on the slider’s
+track. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code><a name="//apple_ref/occ/instm/UISlider/trackRectForBounds:" title="trackRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-SW9" title="trackRectForBounds:"></a><a name="//apple_ref/doc/uid/TP40006798-CH3-DontLinkElementID_24"></a><h3 class="verytight">trackRectForBounds:</h3><p class="spaceabove">Returns the drawing rectangle for the slider’s track.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)trackRectForBounds:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>bounds</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>bounds</em></dt><dd><p>The bounding rectangle of the receiver. </p></dd></dl><h5 class="tight">Return Value</h5><p>The
+computed drawing rectangle for the track. This rectangle corresponds to
+the entire length of the track between the minimum and maximum value
+images.</p><h5 class="tight">Discussion</h5><p>You should not call this
+method directly. If you want to customize the track rectangle, you can
+override this method and return a different rectangle. The returned
+rectangle is used to scale the track and thumb images during drawing. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UISlider.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISlider_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UISlider_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-06-16</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UISlider_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UISlider_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UISlider_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UISlider_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UISlider_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UISlider_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UISlider_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

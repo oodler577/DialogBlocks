@@ -1,0 +1,183 @@
+How to compile DialogBlocks
+===========================
+
+Please see StartingBlocks/docs/CompilingDialogBlocks.doc.
+
+OpenUSE 10.3
+PLATFORM=linux-suse for makedb, PLATFORM=linux-debian in makewc.
+Not sure if that makes any difference.
+May need to pass acpi=off when booting to get OpenSUSE 10.3
+to behave. Also had to reconfigure network via GNOME menu
+to get internet to work. Not sure why it's gone unstable.
+
+--
+
+Compiling wxwidgets 2.8.12 with VS2012:
+
+- assuming no other SDK installed, need to set
+
+set WINDOWSKIT=c:\Program Files (x86)\Windows Kits\8.0
+and
+set INCLUDE=%WINDOWSKIT%\include\um;%WINDOWSKIT%\include\shared;%SPEECHSDK%\include;%MSVCDir%\ATL\INCLUDE;%MSVCDir%\INCLUDE
+
+set LIB=%WINDOWSKIT%\lib\win8\um\x86;%MSVCDir%\LIB
+
+Then in windows.cpp, change:
+
+#if !defined __WXWINCE__ && !defined NEED_PBT_H
+
+to
+
+#if !defined __WXWINCE__ && defined NEED_PBT_H
+
+to avoid pbt.h error.
+
+--
+
+Setting ToolsVersion="14.0" in 2nd vcxproj line gets past VCTargetsPath error.
+
+Now we get:
+
+----------------------- Configuration: VC++ Project Debug -----------------------
+In directory: C:\Users\Julian Smart\Documents\DialogBlocks Samples\Elements
+MSBuild.exe "C:\Users\Julian Smart\Documents\DialogBlocks Samples\Elements\Elements.vcxproj"  /t:Build /p:Configuration="Debug";Platform="Win32";VisualStudioVersion=14.0
+Microsoft (R) Build Engine version 4.6.57.0
+[Microsoft .NET Framework, version 4.0.30319.0]
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Build started 13/06/2015 10:48:47.
+Project "C:\Users\Julian Smart\Documents\DialogBlocks Samples\Elements\Elements.vcxproj" on node 1 (Build target(s)).
+C:\Program Files (x86)\MSBuild\Microsoft\VisualStudio\v14.0\CodeAnalysis\Microsoft.CodeAnalysis.targets(214,5): error MSB4175:  "C:\Program Files (x86)\MSBuild\14.0\bin\Microsoft.Build.Tasks.v12.0.dll". Could not load file or assembly 'file:///C:\Program Files (x86)\MSBuild\14.0\bin\Microsoft.Build.Tasks.v12.0.dll' or one of its dependencies. The system cannot find the file specified. [C:\Users\Julian Smart\Documents\DialogBlocks Samples\Elements\Elements.vcxproj]
+Done Building Project "C:\Users\Julian Smart\Documents\DialogBlocks Samples\Elements\Elements.vcxproj" (Build target(s)) -- FAILED.
+
+Build FAILED.
+
+"C:\Users\Julian Smart\Documents\DialogBlocks Samples\Elements\Elements.vcxproj" (Build target) (1) ->
+(SetCABuildNativeEnvironmentVariables target) -> 
+  C:\Program Files (x86)\MSBuild\Microsoft\VisualStudio\v14.0\CodeAnalysis\Microsoft.CodeAnalysis.targets(214,5): error MSB4175: The task factory "CodeTaskFactory" could not be loaded from the assembly "C:\Program Files (x86)\MSBuild\14.0\bin\Microsoft.Build.Tasks.v12.0.dll". Could not load file or assembly 'file:///C:\Program Files (x86)\MSBuild\14.0\bin\Microsoft.Build.Tasks.v12.0.dll' or one of its dependencies. The system cannot find the file specified. [C:\Users\Julian Smart\Documents\DialogBlocks Samples\Elements\Elements.vcxproj]
+
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:01.11
+Done.
+
+2 errors, 0 warnings
+
+--
+
+According to vcvars32.bat in VS\VC\bin, MSBuild dir is %ProgramFiles%\MSBuild\14.0\bin.
+Or for 64-bit, C:\Program Files (x86)\MSBuild\14.0\bin\amd64\
+
+So replace this: C:\Windows\Microsoft.NET\Framework\v4.0.30319
+in DB settings.
+
+In wbconfig.cpp, we now have to test for MSBuildToolsPath32 and MSBuildToolsPath.
+
+MSBuildToolsPath is:
+C:\Program Files (x86)\MSBuild\14.0\bin\amd64\
+
+MSBuildToolsPath32 is:
+
+$(Registry:HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\MSBuild\ToolsVersions\14.0@MSBuildToolsPath)
+Which expands to
+C:\Program Files (x86)\MSBuild\14.0\bin\
+
+Actually, a 32-bit executable will get the 32-bit paths automatically, and 64-bit will get 64-bit paths.
+
+This now succeeds, building and running the file.
+We didn't have to change any includes. Doesn't seem to care about wrong ToolsVersion number if we have the MSBuild
+dir set correctly.
+
+Note that DB thinks that the correct SDK is:
+C:\Program Files (x86)\Microsoft SDKs\Windows\v8.1A
+
+whereas we built wxWidgets manually using:
+
+set PlatformSDK=c:\Program Files (x86)\Windows Kits\8.1
+
+See how we check for this and maybe do it differently.
+(Confirmed that DB builds apps OK if using c:\Program Files (x86)\Windows Kits\8.1)
+
+We have:
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Kits\Installed Roots\
+  KitsRoot=C:\Program Files (x86)\Windows Kits\8.0\
+  KitsRoot10=C:\Program Files (x86)\Windows Kits\10\
+  KitsRoot81=C:\Program Files (x86)\Windows Kits\8.1\
+  
+ After running vcvars32.bat we get:
+ 
+ VCINSTALLDIR=C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\
+VisualStudioVersion=14.0
+VS110COMNTOOLS=C:\Program Files (x86)\Microsoft Visual Studio 11.0\Common7\Tools\
+VS120COMNTOOLS=C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools\
+VS140COMNTOOLS=C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\Tools\
+VSINSTALLDIR=C:\Program Files (x86)\Microsoft Visual Studio 14.0\
+windir=C:\WINDOWS
+WindowsSdkDir=C:\Program Files (x86)\Windows Kits\8.1\
+WindowsSDK_ExecutablePath_x64=C:\Program Files (x86)\Microsoft SDKs\Windows\v8.1A\bin\NETFX 4.5.1 Tools\x64\
+WindowsSDK_ExecutablePath_x86=C:\Program Files (x86)\Microsoft SDKs\Windows\v8.1A\bin\NETFX 4.5.1 Tools\
+
+--
+
+VS 2013:
+
+Use 3.1 Kit, and MSBuild/12.0.
+
+--
+
+VS 2015
+
+nmake.exe is in:
+
+c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Tools\MSVC\14.10.24629\bin\HostX64\x64
+
+NOT in
+c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Tools\MSVC\14.10.24629\bin\HostX64\x86
+(but should probably be added to path)
+
+nmake is in:
+c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Tools\MSVC\14.10.24629\bin\HostX86\x86
+
+NOT in 
+c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Tools\MSVC\14.10.24629\bin\HostX86\x64
+(but should probably be added to path)
+
+Headers:
+c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Tools\MSVC\14.10.24629\include
+
+Libs:
+
+c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Tools\MSVC\14.10.24629\lib\arm,onecore,x64,x86
+
+msbuild.exe is in:
+c:\Program Files (x86)\Microsoft Visual Studio\2017\Community\MSBuild\15.0\Bin
+
+Windows 10 SDK:
+c:\Program Files (x86)\Windows Kits\10\Include\10.0.14393.0\um,ucrt
+c:\Program Files (x86)\Windows Kits\10\Lib\10.0.14393.0\um\arm,arm64,x64,x86
+c:\Program Files (x86)\Windows Kits\10\Lib\10.0.14393.0\ucrt\arm,arm64,x64,x86
+c:\Program Files (x86)\Windows Kits\10\bin\arm,arm64,x64,x86
+
+TODO:
+
+- check wbToolDetector::FindMSBuildToolsDirectory(). What's the registry entry for this in VS 2017?
+
+  In fact msbuild.exe is in:
+
+  C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\MSBuild\15.0\Bin
+  C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\MSBuild\15.0\Bin\amd64
+
+  So find it in there before looking in Microsoft.NET.
+
+- Also wbToolDetector::FindPlatformSDKInstallationDirectory()
+
+- Have system variables for MSVC version folder e.g. 14.10.24629 and
+  toolkit version 10.0.14393.0. Auto-detect these, e.g. by enumerating folders.
+
+  Call them "Full VC++ version", "Full Windows SDK version"?
+
+  DONE
+
+- BUG: must test for platform sdk full version being a number; finds winrt.

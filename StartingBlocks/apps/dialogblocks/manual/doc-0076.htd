@@ -1,0 +1,69 @@
+#include "pagestart.h"
+
+The general settings dialog allows you to change various
+global preferences.<P>
+
+<H3>Project management</H3>
+
+<TABLE>
+MENUITEM(Load last projects on startup, Check to load the projects that were open when DialogBlocks was last closed.)
+MENUITEM(View multiple projects, Check to allow multiple projects to be loaded simultaneously.)
+MENUITEM(Leave project backups, Check to have DialogBlocks leave a .bak file every time a project is saved.)
+MENUITEM(Create image previews, Check to have DialogBlocks create .prv files and show thumbnails in image folders.)
+MENUITEM(Reload modified sources, If this is checked\, DialogBlocks will reload source files that have been modified by an external application.)
+MENUITEM(Suppress file recovery, Check to stop DialogBlocks trying to recover files if another copy of DialogBlocks is already running\, to ignore false alerts.)
+MENUITEM(Use local temporary directory, Check to speed up file save operations when saving across a network. The file is first saved locally\, and then copied to the network location.)
+MENUITEM(Auto-save, Auto-save projects for later recovery if there is a problem with DialogBlocks or the operating system. Enter the number of minutes between saves.)
+MENUITEM(Restore file associations, Click this to restore the .pjd file association to use the current DialogBlocks exexutable (Windows only).)
+</TABLE>
+<P>
+
+<H3>User interface customisation</H3>
+
+<TABLE>
+MENUITEM(Clear undo history on save, Check to have DialogBlocks clear the undo history whenever the project or individual source file is saved.)
+MENUITEM(Expand elements when selected, When a dialog\, frame or other top-level element is selected\, all its descendants will be shown if this option is checked (the default).)
+MENUITEM(Show output window during build, Check to show the out window during a build\, or clear it to not show it. Either way\, if there is an error during the build\, the window will be shown on task termination.)
+MENUITEM(Hide output window after build, Check to hide the output window after task termination\, unless there was a build error.)
+MENUITEM(Use classic element toolbars, Check to use the old-style toolbars instead of the tabbed palette. You will need to restart DialogBlocks for this setting to take effect.)
+MENUITEM(Use compact palette, Check to use a more compact tool palette with a drop-down palette choice instead tabs. You will need to restart DialogBlocks for this setting to take effect. On small screens\, this option will be chosen automatically when DialogBlocks first runs.)
+MENUITEM(Tools per custom palette, Set the maximum number of tools per custom palette.)
+MENUITEM(Use tabbed property editor, Check to use tabbed property editor\, clear to use a single page organised into categories. You will need to restart DialogBlocks for this setting to take effect.)
+MENUITEM(Use property colouring, Check to have DialogBlocks show properties coloured by category.)
+MENUITEM(Show property editor on right, Choose whether the property
+editor will be shown on the left or the right of the window editing area.
+You will need to restart DialogBlocks for a change in this setting to
+take effect.)
+MENUITEM(Display scale, Set to a large value\, such as 1.1\, for larger text on Windows. Restart DialogBlocks after changing this value. The default is 1.0.)
+</TABLE>
+<P>
+
+<H3>Prompts</H3>
+
+<TABLE>
+MENUITEM(Show welcome dialog on startup, Check to show the Welcome dialog on startup\, with buttons for common tasks.)
+MENUITEM(Prompt to build framework, If this is checked\, wxWidgets will check to see if wxWidgets is built before trying to build your project. You can suppress the prompt by clearing this setting.)
+MENUITEM(Prompt to reload modified sources, If this is checked\, DialogBlocks will ask each time it notices that a source file has been changed with another editor and needs to be reloaded. If this is cleared\, DialogBlocks will reload files quietly.)
+MENUITEM(Warn about project problems, If this is checked\, DialogBlocks will check the project for common
+problems before building or running\, such as a missing main window selection.)
+</TABLE>
+<P>
+
+<H3>Code generation</H3>
+
+<TABLE>
+MENUITEM(Use dialog units, Check to create or import dialogs with all positions and sizes using dialog units
+(calculated on the basis of the dialog font).)
+MENUITEM(Preserve generated filename case, Check to prevent DialogBlocks from converting generated filenames to lower case.)
+</TABLE>
+<P>
+
+<H3>Language</H3>
+
+<TABLE>
+MENUITEM(Language, Sets the display language for DialogBlocks.)
+</TABLE>
+<P>
+
+
+PAGE_END

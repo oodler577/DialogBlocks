@@ -1,0 +1,22 @@
+/* XPM */
+static const char *debugger_stepout_xpm[] = {
+"16 15 4 1",
+" 	c None",
+".	c #ADAD9C",
+"X	c #000084",
+"o	c #000000",
+"      .XXXXX.   ",
+"     .X     X.  ",
+"     X       X  ",
+"  oo X oo    X  ",
+" oo  X  oo   X  ",
+" oo  X  oo   X  ",
+" oo     oo XXXXX",
+" oo     oo  XXX ",
+"oo       oo  X  ",
+" oo     oo      ",
+" oo     oo      ",
+" oo     oo      ",
+" oo     oo      ",
+"  oo   oo       ",
+"                "};

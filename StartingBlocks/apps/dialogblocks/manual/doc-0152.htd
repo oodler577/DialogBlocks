@@ -1,0 +1,19 @@
+#include "pagestart.h"
+
+<IMG SRC="variableseditor.png" BORDER="0"><P>
+
+The variables editor window allows you to add
+arbitrary member variables to the current dialog
+class. In fact you can add variables to any
+class that is deemed to be 'independent' (the
+top-level dialog or any panel that has
+a sizer).<P>
+
+You can enter a name, type, default value, root
+accessor name, access (public/protected/private), and a comment.
+Accessors (setters and getters) will be generated
+automatically if the root accessor name is non-empty.<P>
+
+You can copy variables from a different element - copy the original element to the clipboard using <B>Copy</B> on the project outline context menu, then go to the destination element and select the variable editor. Choose <B>Paste</B> to copy the variables from the source element.<P>
+
+PAGE_END

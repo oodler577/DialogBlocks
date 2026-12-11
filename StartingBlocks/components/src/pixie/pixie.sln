@@ -1,0 +1,32 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual C++ Express 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "pixie", "pixie.vcxproj", "{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug 28 Enh Unicode|Win32 = Debug 28 Enh Unicode|Win32
+		Debug 28 Unicode|Win32 = Debug 28 Unicode|Win32
+		Debug 29 Unicode|Win32 = Debug 29 Unicode|Win32
+		Release 28 Enh Unicode|Win32 = Release 28 Enh Unicode|Win32
+		Release 28 Unicode|Win32 = Release 28 Unicode|Win32
+		Release 29 Unicode|Win32 = Release 29 Unicode|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Debug 28 Enh Unicode|Win32.ActiveCfg = Debug 28 Enh Unicode|Win32
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Debug 28 Enh Unicode|Win32.Build.0 = Debug 28 Enh Unicode|Win32
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Debug 28 Unicode|Win32.ActiveCfg = Debug 28 Unicode|Win32
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Debug 28 Unicode|Win32.Build.0 = Debug 28 Unicode|Win32
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Debug 29 Unicode|Win32.ActiveCfg = Debug 29 Unicode|Win32
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Debug 29 Unicode|Win32.Build.0 = Debug 29 Unicode|Win32
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Release 28 Enh Unicode|Win32.ActiveCfg = Release 28 Enh Unicode|Win32
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Release 28 Enh Unicode|Win32.Build.0 = Release 28 Enh Unicode|Win32
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Release 28 Unicode|Win32.ActiveCfg = Release 28 Unicode|Win32
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Release 28 Unicode|Win32.Build.0 = Release 28 Unicode|Win32
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Release 29 Unicode|Win32.ActiveCfg = Release 29 Unicode|Win32
+		{6B55EBA2-522F-4C94-B134-CDDB3194E7AA}.Release 29 Unicode|Win32.Build.0 = Release 29 Unicode|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

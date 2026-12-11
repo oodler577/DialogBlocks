@@ -1,0 +1,59 @@
+bmpbuttn.cpp:    EVT_SYS_COLOUR_CHANGED(wxBitmapButton::OnSysColourChanged)
+button.cpp:#ifndef WM_THEMECHANGED
+button.cpp:    #define WM_THEMECHANGED     0x031A
+button.cpp:    else if ( nMsg == WM_THEMECHANGED )
+combobox.cpp:        case WM_STYLECHANGED:
+datectrl.cpp:                wxDateEvent event(this, dt, wxEVT_DATE_CHANGED);
+dialup.cpp:#define wxWM_RAS_STATUS_CHANGED (WM_USER + 10010)
+dialup.cpp:                SendMessage(data->hWnd, wxWM_RAS_STATUS_CHANGED,
+dialup.cpp:        case wxWM_RAS_STATUS_CHANGED:
+dirdlg.cpp:        case BFFM_SELCHANGED:
+dlmsw.cpp:        // flags are GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT |
+filedlg.cpp:    // OFN_NOCHANGEDIR or not, see below)
+filedlg.cpp:        msw_flags |= OFN_NOCHANGEDIR;
+filedlg.cpp:        // OFN_NOCHANGEDIR has no effect.  If the user did not specify
+filedlg.cpp:        if ( msw_flags & OFN_NOCHANGEDIR )
+frame.cpp:    EVT_SYS_COLOUR_CHANGED(wxFrame::OnSysColourChanged)
+glcanvas.cpp:    EVT_PALETTE_CHANGED(wxGLCanvas::OnPaletteChanged)
+listctrl.cpp:             ( (nmLV->hdr.code == LVN_ITEMCHANGED) ||
+listctrl.cpp:            case LVN_ITEMCHANGED:
+mdi.cpp:    EVT_SYS_COLOUR_CHANGED(wxMDIParentFrame::OnSysColourChanged)
+mdi.cpp:                           SWP_FRAMECHANGED | SWP_NOACTIVATE |
+notebook.cpp:DEFINE_EVENT_TYPE(wxEVT_COMMAND_NOTEBOOK_PAGE_CHANGED)
+notebook.cpp:    EVT_NOTEBOOK_PAGE_CHANGED(wxID_ANY, wxNotebook::OnSelChange)
+notebook.cpp:    wxEVENT_PROPERTY( PageChanged , wxEVT_COMMAND_NOTEBOOK_PAGE_CHANGED , wxNotebookEvent )
+notebook.cpp:      event.SetEventType(wxEVT_COMMAND_NOTEBOOK_PAGE_CHANGED);
+scrolbar.cpp:    wxEVENT_RANGE_PROPERTY( Scroll , wxEVT_SCROLL_TOP , wxEVT_SCROLL_CHANGED , wxScrollEvent )
+scrolbar.cpp:            scrollEvent = wxEVT_SCROLL_CHANGED;
+scrolbar.cpp:                scrollEvent != wxEVT_SCROLL_CHANGED )
+slider95.cpp:    wxEVENT_RANGE_PROPERTY( Scroll , wxEVT_SCROLL_TOP , wxEVT_SCROLL_CHANGED , wxScrollEvent )
+slider95.cpp:                // but generate CHANGED event because the control itself does
+slider95.cpp:                scrollEvent = wxEVT_SCROLL_CHANGED;
+slider95.cpp:            scrollEvent = wxEVT_SCROLL_CHANGED;
+spinbutt.cpp:    wxEVENT_RANGE_PROPERTY( Spin , wxEVT_SCROLL_TOP , wxEVT_SCROLL_CHANGED , wxSpinEvent )
+spinctrl.cpp:    wxEVENT_RANGE_PROPERTY( Spin , wxEVT_SCROLL_TOP , wxEVT_SCROLL_CHANGED , wxSpinEvent )
+statbox.cpp:                               SWP_FRAMECHANGED);
+tabctrl.cpp:DEFINE_EVENT_TYPE(wxEVT_COMMAND_TAB_SEL_CHANGED)
+tabctrl.cpp:    EVT_SYS_COLOUR_CHANGED(wxTabCtrl::OnSysColourChanged)
+tabctrl.cpp:            eventType = wxEVT_COMMAND_TAB_SEL_CHANGED;
+tbar95.cpp:    EVT_SYS_COLOUR_CHANGED(wxToolBar::OnSysColourChanged)
+textctrl.cpp:                SWP_FRAMECHANGED);
+toplevel.cpp:        long flags = SWP_FRAMECHANGED;
+toplevel.cpp:            m_fsOldSize.width, m_fsOldSize.height, SWP_FRAMECHANGED);
+treectrl.cpp:                event.SetEventType(wxEVT_COMMAND_TREE_SEL_CHANGED);
+treectrl.cpp:        // NB: MSLU is broken and sends TVN_SELCHANGEDA instead of
+treectrl.cpp:        //     TVN_SELCHANGEDW in Unicode mode under Win98. Therefore
+treectrl.cpp:        case TVN_SELCHANGEDA:
+treectrl.cpp:        case TVN_SELCHANGEDW:
+treectrl.cpp:            eventType = wxEVT_COMMAND_TREE_SEL_CHANGED;
+treectrl.cpp:                    hdr->code == TVN_SELCHANGEDW)
+window.cpp:    EVT_SYS_COLOUR_CHANGED(wxWindowMSW::OnSysColourChanged)
+window.cpp:                             SWP_NOMOVE | SWP_NOSIZE | SWP_FRAMECHANGED) )
+window.cpp:        case WM_PALETTECHANGED:
+window.cpp:        case WM_CAPTURECHANGED:
+window.cpp:            // EVT_SYS_COLOUR_CHANGED call because the latter wouldn't work for
+window.cpp:        case 0x0047: return wxT("WM_WINDOWPOSCHANGED");
+window.cpp:        case 0x0054: return wxT("WM_USERCHANGED");
+window.cpp:        case 0x007D: return wxT("WM_STYLECHANGED");
+window.cpp:        case 0x0215: return wxT("WM_CAPTURECHANGED");
+window.cpp:        case 0x0311: return wxT("WM_PALETTECHANGED");

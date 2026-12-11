@@ -1,0 +1,28 @@
+/* XPM */
+static char *iphonebattery_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 12 10 1",
+"O c #FFFFFF",
+"$ c #219421",
+"+ c #6BC66B",
+"# c #42AD42",
+"@ c #D6CECE",
+"  c None",
+". c #848484",
+"o c #8CDE8C",
+"X c #ADF7AD",
+"% c #008400",
+/* pixels */
+"                        ",
+".....................   ",
+".XXXXXXXXXXXXXXXXXX..   ",
+".XXXXXXXXXXXXXXXXXX.....",
+".oooooooooooooooooo..OO.",
+".++++++++++++++++++..@@.",
+".##################..@@.",
+".$$$$$$$$$$$$$$$$$$.....",
+".%%%%%%%%%%%%%%%%%%.....",
+".%%%%%%%%%%%%%%%%%%..   ",
+".....................   ",
+"                        "
+};

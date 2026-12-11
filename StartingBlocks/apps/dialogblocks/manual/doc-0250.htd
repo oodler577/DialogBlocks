@@ -1,0 +1,32 @@
+#include "pagestart.h"
+
+From version 4.0, DialogBlocks supports wxAUI (Advanced User Interface), providing flexible window placement and docking behaviour.<P>
+
+Every container window that has its own class can be made into an AUI manager - do this by checking <B>AUI manager</B> on the AUI page in the property editor. The class will be provided with its own wxAuiManager member and accessor, and all child windows will get further AUI properties corresponding to the wxAuiPane properties.<P>
+
+So, typically you would check <B>AUI manager</B> for a frame, add some panels, and then set AUI properties for
+the panels to lay them out as you wish.<P>
+
+If you want to exclude certain windows from being managed by AUI, clear the <B>AUI managed</B> property. For example, you may wish
+to specify that a toolbar in a wxFrame should be managed by the frame, and not by AUI.<P>
+
+If you add a wxStatusBar to a wxFrame, it will always be managed by the frame, and not by AUI.<P>
+
+<b>Note:</b> beware of a top-level window having only one child window. Currently, the default OnSize behaviour is to size a single child window to the client area of the parent, which conflicts with AUI. So, either ensure that there is more than one child window, or provide an OnSize handler that does nothing.
+<p>
+
+See the topic <I>wxAUI overview</I> in the wxWidgets manual for further information on wxAUI.
+
+<H3>Working with wxAuiToolBar</H3>
+
+DialogBlocks supports wxAuiToolBar, which was introduced into wxWidgets in version 2.8.9. Usage is similar to wxToolBar, but here are some points to note:<P>
+
+<ul>
+<li> The standard wxAUI pane gripper flag is ignored, and wxAuiToolBar's gripper style should be used instead.
+<li> To add a spacer, use the standard sizer spacer command.
+<li> To add a control label, specify the control's "Help text" property. Note that labels won't be shown unless you use the wxAUI_TB_TEXT style. Also, label changes may not refresh correctly until you press F7 or select Refresh Window from the Element menu.
+<li> Unfortunately, you can't drag or copy buttons from a regular wxToolBar since the buttons have enhanced event handling functionality and therefore use a new implementation. You will need to recreate the buttons if switching from a wxToolBar to a wxAuiToolBar.
+<li> The following functionality is not supported from DialogBlocks: setting drop-down status, setting tool sticky status, and setting custom overflow items. This functionality can of course be used programmatically, for example inside CreateControls() after the comment block.
+</ul>
+
+PAGE_END

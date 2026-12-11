@@ -1,0 +1,22 @@
+/* XPM */
+static const char *debugger_backtrace_xpm[] = {
+"16 15 4 1",
+" 	c None",
+".	c #ADAD9C",
+"X	c #FFFFFF",
+"o	c #000000",
+"  ...........   ",
+"  .XXXXXXXXX.   ",
+"  .XXXXXXXXX.   ",
+"  .XoooXXXXX.   ",
+"  .XXXXXXXXX.   ",
+"  .XXooooooX.   ",
+"  .XXXXXXXXX.   ",
+"  .XXooooooX.   ",
+"  .XXXXXXXXX.   ",
+"  .XXXooooXX.   ",
+"  .XXXXXXXXX.   ",
+"  .XXooooooX.   ",
+"  .XXXXXXXXX.   ",
+"  .XXXXXXXXX.   ",
+"  ...........   "};

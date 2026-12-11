@@ -1,0 +1,7 @@
+#include "pagestart.h"
+
+You can use <B>File | Save As...</B> to save the project
+in a different folder, and this will only copy
+the files relevant to the current state of the project.<P>
+
+PAGE_END

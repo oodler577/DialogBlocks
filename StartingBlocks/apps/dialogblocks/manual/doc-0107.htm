@@ -1,0 +1,148 @@
+
+
+
+<HTML>
+<head><title>How to manage documents in DialogBlocks</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0157.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0170.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to manage documents in DialogBlocks</H2>
+This section describes how to manage documents
+in a DialogBlocks project.<P>
+
+<H3>The DialogBlocks project file</H3>
+
+A DialogBlocks project is a hierarchy
+of documents, each of which normally corresponds
+to a separate file. When you create a new project,
+three special sections are created: <B>Windows</B>, <B>Sources</B> and <B>Images</B>.
+Your top-level elements (such as dialogs, wizards and frames) will be created under <B>Windows</B>,
+extra sources and generated makefiles will be stored under <B>Sources</B>, and
+images will be stored under <B>Images</B>.<P>
+
+Each document is displayed by left-clicking on its
+title in the project view. Only one document at a time
+is displayed in the main window.<P>
+
+By default, DialogBlocks is in 'single-document mode',
+which means that only one document has an active
+view in a frame. You can check <B>View | Multi-document Mode</B>
+on in order to have each view appear with its own
+tab. This is convenient for switching quickly between
+several dialogs or images that are of interest, but
+if you have many documents open, it can become confusing.<P>
+
+<H3>Creating documents</H3>
+
+When you create a document, where it goes depends
+on what document is currently selected. If you
+have selected a folder, it will be added as a child
+of the folder. Otherwise it will be created as a sibling
+of the selected folder.<P>
+
+Use one of the following methods for creating a new document.<P>
+
+<OL>
+<LI>Selecting the <B>Edit | New Document</B> menu command, which shows the <A HREF="doc-0059.htm">New Document Dialog</A>.
+<LI>Selecting items on the <B>Element</B> menu.
+<LI>Selecting an item from the menu displayed when clicking on the <B>New top-level element</B> button on the main toolbar (use the tooltips to find
+out what the icons mean).
+<LI> Selecting an item from one of menus shown by clicking on an editor toolbar button.
+<LI> Using the Element Catalogue on the left side of the main window, double-clicking
+on the tree or clicking one of the three insertion buttons underneath.
+<LI> Right-clicking on an element and selecting <B>Add Element</B>.
+<LI> Selecting <B>Edit | Page New Image</B> having copied an image onto the clipboard.
+</OL>
+<P>
+
+Unlike in many applications, documents are named and saved automatically.
+When you save the project, all documents are saved to disk, and also a document is saved when it is deactivated in order to display a different one.
+So remember that when you press Ctrl-S to save your project, you
+will also save the document you're currently editing.<P>
+
+<H3>Document types</H3>
+
+The following document types may be created in DialogBlocks.
+Note that while folder documents are particularly suited
+to containing child documents, in fact any document may contain
+children.<P>
+
+<dl>
+<dt> Dialog
+<dd> The top-level dialog or panel.
+<P>
+
+<dt> Dialog element.
+<dd> Any sizer or window element that is a descendant
+of a dialog.
+
+<P>
+<dt> Text document
+<dd> A text document lets the user type a text note.<P>
+
+<dt> Folder
+<dd> This is simply a text note that behaves as a folder.
+Use this to divide the <B>Images</B> section into logical
+units. For example you may wish to create folders for
+splash screens, buttons, and so on.<P>
+
+<dt> Image document
+<dd> Use these in the <B>Images</B> section to store visual
+elements for your bitmap buttons or static bitmaps.
+Once you have imported
+or pasted an image into an image document, you
+can change the image type or resize it. Note that
+DialogBlocks normally saves images in full color, so it is
+best to use the compressed JPEG format for large images.
+JPEG images are saved at 90% quality, but try not to
+load and save JPEG images repeatedly or the image
+will degrade. See the <A HREF="doc-0060.htm">Image document properties dialog</A>.
+<P>
+
+</dl>
+
+<H3>Moving documents</H3>
+
+You can move a document in the project view by dragging
+it to a new position using the left mouse button.
+If you drop the document onto a folder, the document
+will be placed inside the folder. Otherwise, the
+document will be inserted in front of the
+drop target. You can veto insertion into a folder by
+holding down the control key as you drag.<P>
+
+If you need finer control of where you move documents,
+you can use the cut and paste method. Right click
+over the document you wish to move, and select
+<B>Cut</B> from the popup menu. Now go to where
+you wish to move the document, right-click again,
+and select <B>Paste before</B>, <B>Paste after</B> and <B>Paste as child</B>.<P>
+
+
+
+</FONT></BODY></HTML>

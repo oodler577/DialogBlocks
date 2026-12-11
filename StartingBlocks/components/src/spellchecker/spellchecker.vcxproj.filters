@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Header files">
+      <UniqueIdentifier>{ff8fe19b-5fb1-457b-b2f8-a43d84ecef73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files">
+      <UniqueIdentifier>{9045a5d9-9821-4a12-9561-230180716d9f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{d29c9c4c-db90-4545-848e-a4b8539d80e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header files\hunspell">
+      <UniqueIdentifier>{3a513fd0-c2f0-4e52-812d-252941e3391b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files\hunspell">
+      <UniqueIdentifier>{39e5108d-538f-4514-8676-8d3320738560}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\include\spellchecker\HunspellInterface.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\PersonalDictionary.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\SpellCheckCmdLineInterface.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\SpellCheckDialogInterface.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\SpellCheckEngineInterface.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\SpellCheckEngineOption.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\SpellCheckerOptionsDialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\SpellCheckUserInterface.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\affentry.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\affixmgr.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\atypes.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\baseaffix.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\csutil.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\dictmgr.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\filemgr.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\hashmgr.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\htypes.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\hunspell.h">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\hunspell.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\hunvisapi.h">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\hunzip.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\langnum.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\phonet.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\replist.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\suggestmgr.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\w_char.hxx">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\spellchecker\hunspell\config.h">
+      <Filter>Header files\hunspell</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="HunspellInterface.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="PersonalDictionary.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="SpellCheckCmdLineInterface.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="SpellCheckDialogInterface.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="SpellCheckEngineInterface.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="SpellCheckEngineOption.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="SpellCheckerOptionsDialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="SpellCheckUserInterface.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="hunspell\affentry.cxx">
+      <Filter>Source files\hunspell</Filter>
+    </ClCompile>
+    <ClCompile Include="hunspell\affixmgr.cxx">
+      <Filter>Source files\hunspell</Filter>
+    </ClCompile>
+    <ClCompile Include="hunspell\csutil.cxx">
+      <Filter>Source files\hunspell</Filter>
+    </ClCompile>
+    <ClCompile Include="hunspell\dictmgr.cxx">
+      <Filter>Source files\hunspell</Filter>
+    </ClCompile>
+    <ClCompile Include="hunspell\filemgr.cxx">
+      <Filter>Source files\hunspell</Filter>
+    </ClCompile>
+    <ClCompile Include="hunspell\hashmgr.cxx">
+      <Filter>Source files\hunspell</Filter>
+    </ClCompile>
+    <ClCompile Include="hunspell\hunspell.cxx">
+      <Filter>Source files\hunspell</Filter>
+    </ClCompile>
+    <ClCompile Include="hunspell\hunzip.cxx">
+      <Filter>Source files\hunspell</Filter>
+    </ClCompile>
+    <ClCompile Include="hunspell\phonet.cxx">
+      <Filter>Source files\hunspell</Filter>
+    </ClCompile>
+    <ClCompile Include="hunspell\replist.cxx">
+      <Filter>Source files\hunspell</Filter>
+    </ClCompile>
+    <ClCompile Include="hunspell\suggestmgr.cxx">
+      <Filter>Source files\hunspell</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

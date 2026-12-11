@@ -1,0 +1,13 @@
+#include "pagestart.h"
+
+This dialog gives you the opportunity to select a character encoding for reading and writing C++ source, XRC files, and project files. For more information, please see <a href="doc-0239.htm">How to work with character encodings</a>.
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Source encoding, Click to choose a character encoding for source and XRC files.)
+MENUITEM(XRC encoding, Click to choose a character encoding for XRC files.)
+MENUITEM(Project encoding, Click to choose a character encoding for project files.)
+</TABLE>
+
+PAGE_END

@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Header files">
+      <UniqueIdentifier>{eb206a3d-7db6-4bc4-bdc6-099c94440f73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files">
+      <UniqueIdentifier>{36a2301e-7756-4316-849b-e69e2d8a575d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{91174fe3-a79f-4350-985d-73155a766396}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\include\wx\propgrid\advprops.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\wx\propgrid\editors.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\wx\propgrid\extras.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\wx\propgrid\manager.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\wx\propgrid\odcombo.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\wx\propgrid\propdev.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\wx\propgrid\propgrid.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\wx\propgrid\props.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="advprops.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="editors.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="extras.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="manager.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="odcombo.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="propgrid.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="props.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

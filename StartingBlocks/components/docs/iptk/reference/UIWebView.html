@@ -1,0 +1,381 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UIWebView Class Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UIWebView Class Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UIWebView_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UIWebView_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIWebView_files/scriptaculous.js"></script><script type="text/javascript" src="UIWebView_files/builder.js"></script><script type="text/javascript" src="UIWebView_files/effects.js"></script><script type="text/javascript" src="UIWebView_files/dragdrop.js"></script><script type="text/javascript" src="UIWebView_files/controls.js"></script><script type="text/javascript" src="UIWebView_files/slider.js"></script><script type="text/javascript" src="UIWebView_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIWebView_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIWebView_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006950-CH3" title="UIWebView"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Windows &amp; Views</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/index.html" target="_top">UIWebView Class Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIWebView_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/cl/UIWebView" title="UIWebView"></a><a name="//apple_ref/doc/c_ref/UIWebView" title="UIWebView"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW14" title="UIWebView"></a><h1>UIWebView Class Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span style="white-space: nowrap;">Inherits from</span></strong></td><td><div style="margin-bottom: 1px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/cl/UIView" target="_top">UIView</a> : <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/occ/cl/UIResponder" target="_top">UIResponder</a> : <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/Reference/Reference.html#//apple_ref/occ/cl/NSObject" target="_top">NSObject</a></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding (UIView)</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject (NSObject)</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UIWebView.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/AQOffilineRenderTest/index.html#//apple_ref/doc/uid/DTS40008413" target="_top">AQOffilineRenderTest</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TransWeb/index.html#//apple_ref/doc/uid/DTS40008614" target="_top">TransWeb</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">You use the <code>UIWebView</code> class to embed web content in your application. To do so, you simply create a <code>UIWebView</code>
+object, attach it to a window, and send it a request to load web
+content. You can also use this class to move back and forward in the
+history of webpages, and you can even set some web content properties
+programmatically.</p><p>Use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/loadRequest:">loadRequest:</a></code> method to begin loading web content, the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/stopLoading">stopLoading</a></code> method to stop loading, and the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/loading">loading</a></code> property to find out if a web view is in the process of loading.</p><p>If you allow the user to move back and forward through the webpage history, then you can use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/goBack">goBack</a></code> and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/goForward">goForward</a></code> methods as actions for buttons. Use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/canGoBack">canGoBack</a></code> and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/canGoForward">canGoForward</a></code> properties to disable the buttons when the user can’t move in a direction.</p><p>By
+default, a web view automatically converts telephone numbers that
+appear in web content to Phone links. When a Phone link is tapped, the
+Phone application launches and dials the number. Set the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/detectsPhoneNumbers">detectsPhoneNumbers</a></code> property to <code>NO</code> to turn off this default behavior.</p><p>You can also use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/request">request</a></code>
+property to programmatically set the scale of web content the first
+time it is displayed in a web view. Thereafter, the user can change the
+scale using gestures.</p><p>Set the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/delegate">delegate</a></code> property to an object conforming to the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intf/UIWebViewDelegate" target="_top">UIWebViewDelegate</a></code> protocol if you want to track the loading of web content.</p><p>Read <em><!--a target="_top" -->Safari Web Content Guide for iPhone OS<!--/a--></em> for how to create web content that is compatible with and optimized for displaying in Safari on iPhone and your web views.</p><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_3" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006950-CH3-SW15" title="Setting the Delegate"></a>
+		<h3 class="tasks">Setting the Delegate</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/delegate">&nbsp;&nbsp;delegate</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="The receiver’s delegate." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006950-CH3-SW16" title="Loading Content"></a>
+		<h3 class="tasks">Loading Content</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/loadData:MIMEType:textEncodingName:baseURL:">–&nbsp;loadData:MIMEType:textEncodingName:baseURL:</a></code>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="Sets the main page contents, MIME type, content encoding, and base URL." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/loadHTMLString:baseURL:">–&nbsp;loadHTMLString:baseURL:</a></code>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="Sets the main page content and base URL." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/loadRequest:">–&nbsp;loadRequest:</a></code>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="Connects to a given URL by initiating an asynchronous client request." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/request">&nbsp;&nbsp;request</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="The URL request identifying the location of the content to load. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/loading">&nbsp;&nbsp;loading</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value indicating whether the receiver is done loading content. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/stopLoading">–&nbsp;stopLoading</a></code>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="Stops the loading of any web content managed by the receiver." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/reload">–&nbsp;reload</a></code>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="Reloads the current page." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006950-CH3-SW17" title="Moving Back and Forward"></a>
+		<h3 class="tasks">Moving Back and Forward</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/canGoBack">&nbsp;&nbsp;canGoBack</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value indicating whether the receiver can move backward. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/canGoForward">&nbsp;&nbsp;canGoForward</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value indicating whether the receiver can move forward. (read-only)" width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/goBack">–&nbsp;goBack</a></code>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="Loads the previous location in the back-forward list." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/goForward">–&nbsp;goForward</a></code>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="Loads the next location in the back-forward list." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006950-CH3-SW18" title="Setting Web Content Properties"></a>
+		<h3 class="tasks">Setting Web Content Properties</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/detectsPhoneNumbers">&nbsp;&nbsp;detectsPhoneNumbers</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value indicating whether telephone number detection is on." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/scalesPageToFit">&nbsp;&nbsp;scalesPageToFit</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value determining whether the webpage scales to fit the view and the user can change the scale." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006950-CH3-SW20" title="Running JavaScript"></a>
+		<h3 class="tasks">Running JavaScript</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/stringByEvaluatingJavaScriptFromString:">–&nbsp;stringByEvaluatingJavaScriptFromString:</a></code>
+                    
+                    			
+                        <img src="UIWebView_files/info_icon.jpg" class="tooltipicon" abstract="Returns the result of running a script." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_4" title="Properties"></a><h2>Properties</h2><p>For more about Objective-C properties, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/Articles/ocProperties.html#//apple_ref/doc/uid/TP30001163-CH17" target="_top">“Properties”</a></span> in <em><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/index.html#//apple_ref/doc/uid/TP30001163" target="_top">The Objective-C 2.0 Programming Language</a></em>.</p><a name="//apple_ref/occ/instp/UIWebView/canGoBack" title="canGoBack"></a><a name="//apple_ref/occ/instm/UIWebView/canGoBack" title="canGoBack"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW1" title="canGoBack"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_7"></a><h3 class="verytight">canGoBack</h3><p class="spaceabove">A Boolean value indicating whether the receiver can move backward. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, getter=canGoBack) BOOL canGoBack</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>, able to move backward; otherwise, <code>NO</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/canGoForward">&nbsp;&nbsp;@property&nbsp;canGoForward</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instp/UIWebView/canGoForward" title="canGoForward"></a><a name="//apple_ref/occ/instm/UIWebView/canGoForward" title="canGoForward"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW2" title="canGoForward"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_8"></a><h3 class="verytight">canGoForward</h3><p class="spaceabove">A Boolean value indicating whether the receiver can move forward. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, getter=canGoForward) BOOL canGoForward</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>, able to move forward; otherwise, <code>NO</code> .</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/canGoBack">&nbsp;&nbsp;@property&nbsp;canGoBack</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instp/UIWebView/delegate" title="delegate"></a><a name="//apple_ref/occ/instm/UIWebView/setDelegate:" title="delegate"></a><a name="//apple_ref/occ/instm/UIWebView/delegate" title="delegate"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW13" title="delegate"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_9"></a><h3 class="verytight">delegate</h3><p class="spaceabove">The receiver’s delegate.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, assign) <!--a  -->id&lt;UIWebViewDelegate&gt;<!--/a--> delegate</code><br></pre><h5 class="tight">Discussion</h5><p>The delegate is sent messages when content is loading. See <em><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebViewDelegate_Protocol/index.html#//apple_ref/doc/uid/TP40006951" target="_top">UIWebViewDelegate Protocol Reference</a></em> for the optional methods this delegate may implement.</p><div class="importantbox"><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_6" title="Important:"></a><p><strong>Important:</strong>&nbsp;Before releasing an instance of UIWebView for which you have set a delegate, you must first set its delegate property to <code>nil</code>. This can be done, for example, in your dealloc method.</p><p></p></div><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instp/UIWebView/detectsPhoneNumbers" title="detectsPhoneNumbers"></a><a name="//apple_ref/occ/instm/UIWebView/setDetectsPhoneNumbers:" title="detectsPhoneNumbers"></a><a name="//apple_ref/occ/instm/UIWebView/detectsPhoneNumbers" title="detectsPhoneNumbers"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW12" title="detectsPhoneNumbers"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_10"></a><h3 class="verytight">detectsPhoneNumbers</h3><p class="spaceabove">A Boolean value indicating whether telephone number detection is on.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL detectsPhoneNumbers</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>, telephone number detection is on; otherwise, <code>NO</code>.
+If a webpage contains numbers that can be interpreted as phone numbers,
+but are not phone numbers, you can turn off telephone number detection
+by setting this property to <code>NO</code>. The default value is <code>YES</code> on devices that have phone capabilities.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instp/UIWebView/loading" title="loading"></a><a name="//apple_ref/occ/instm/UIWebView/isLoading" title="loading"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW7" title="loading"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_11"></a><h3 class="verytight">loading</h3><p class="spaceabove">A Boolean value indicating whether the receiver is done loading content. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, getter=isLoading) BOOL loading</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>, the receiver is still loading content; otherwise, <code>NO</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/request">&nbsp;&nbsp;@property&nbsp;request</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/stopLoading">–&nbsp;stopLoading</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/loadRequest:">–&nbsp;loadRequest:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/reload">–&nbsp;reload</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instp/UIWebView/request" title="request"></a><a name="//apple_ref/occ/instm/UIWebView/request" title="request"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW11" title="request"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_12"></a><h3 class="verytight">request</h3><p class="spaceabove">The URL request identifying the location of the content to load. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, retain) <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSURLRequest_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSURLRequest" target="_top">NSURLRequest</a> *request</code><br></pre><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/loadRequest:">–&nbsp;loadRequest:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/stopLoading">–&nbsp;stopLoading</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/loading">&nbsp;&nbsp;@property&nbsp;loading</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/reload">–&nbsp;reload</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instp/UIWebView/scalesPageToFit" title="scalesPageToFit"></a><a name="//apple_ref/occ/instm/UIWebView/setScalesPageToFit:" title="scalesPageToFit"></a><a name="//apple_ref/occ/instm/UIWebView/scalesPageToFit" title="scalesPageToFit"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW19" title="scalesPageToFit"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_13"></a><h3 class="verytight">scalesPageToFit</h3><p class="spaceabove">A Boolean value determining whether the webpage scales to fit the view and the user can change the scale.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL scalesPageToFit</code><br></pre><h5 class="tight">Discussion</h5><p>If <code>YES</code>, the webpage is scaled to fit and the user can zoom in and zoom out. If <code>NO</code>, user zooming is disabled. The default value is <code>NO</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_5" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/instm/UIWebView/goBack" title="goBack"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW4" title="goBack"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_14"></a><h3 class="verytight">goBack</h3><p class="spaceabove">Loads the previous location in the back-forward list.</p><p class="spaceabovemethod">- (void)goBack</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/goBack">–&nbsp;goBack</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instm/UIWebView/goForward" title="goForward"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW3" title="goForward"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_15"></a><h3 class="verytight">goForward</h3><p class="spaceabove">Loads the next location in the back-forward list.</p><p class="spaceabovemethod">- (void)goForward</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/goBack">–&nbsp;goBack</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instm/UIWebView/loadData:MIMEType:textEncodingName:baseURL:" title="loadData:MIMEType:textEncodingName:baseURL:"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW9" title="loadData:MIMEType:textEncodingName:baseURL:"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_16"></a><h3 class="verytight">loadData:MIMEType:textEncodingName:baseURL:</h3><p class="spaceabove">Sets the main page contents, MIME type, content encoding, and base URL.</p><p class="spaceabovemethod">- (void)loadData:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSData_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSData" target="_top">NSData</a> *)<em>data</em> MIMEType:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)<em>MIMEType</em> textEncodingName:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)<em>encodingName</em> baseURL:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSURL_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSURL" target="_top">NSURL</a> *)<em>baseURL</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>data</em></dt><dd><p>The content for the main page.</p></dd><dt><em>MIMEType</em></dt><dd><p>The MIME type of the content.</p></dd><dt><em>encodingName</em></dt><dd><p>The IANA encoding name as in <code>utf-8</code> or <code>utf-16</code>.</p></dd><dt><em>baseURL</em></dt><dd><p>The base URL for the content.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/loadHTMLString:baseURL:">–&nbsp;loadHTMLString:baseURL:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instm/UIWebView/loadHTMLString:baseURL:" title="loadHTMLString:baseURL:"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW10" title="loadHTMLString:baseURL:"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_17"></a><h3 class="verytight">loadHTMLString:baseURL:</h3><p class="spaceabove">Sets the main page content and base URL.</p><p class="spaceabovemethod">- (void)loadHTMLString:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)<em>string</em> baseURL:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSURL_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSURL" target="_top">NSURL</a> *)<em>baseURL</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>string</em></dt><dd><p>The content for the main page.</p></dd><dt><em>baseURL</em></dt><dd><p>The base URL for the content.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/loadData:MIMEType:textEncodingName:baseURL:">–&nbsp;loadData:MIMEType:textEncodingName:baseURL:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instm/UIWebView/loadRequest:" title="loadRequest:"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW8" title="loadRequest:"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_18"></a><h3 class="verytight">loadRequest:</h3><p class="spaceabove">Connects to a given URL by initiating an asynchronous client request.</p><p class="spaceabovemethod">- (void)loadRequest:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSURLRequest_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSURLRequest" target="_top">NSURLRequest</a> *)<em>request</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>request</em></dt><dd><p>A URL request identifying the location of the content to load.</p></dd></dl><h5 class="tight">Discussion</h5><p>To stop this load, use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/stopLoading">stopLoading</a></code> method. To see whether the receiver is done loading the content, use the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/loading">loading</a></code> property.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/request">&nbsp;&nbsp;@property&nbsp;request</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/stopLoading">–&nbsp;stopLoading</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/loading">&nbsp;&nbsp;@property&nbsp;loading</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/reload">–&nbsp;reload</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instm/UIWebView/reload" title="reload"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW6" title="reload"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_19"></a><h3 class="verytight">reload</h3><p class="spaceabove">Reloads the current page.</p><p class="spaceabovemethod">- (void)reload</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/request">&nbsp;&nbsp;@property&nbsp;request</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/loading">&nbsp;&nbsp;@property&nbsp;loading</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/loadRequest:">–&nbsp;loadRequest:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/stopLoading">–&nbsp;stopLoading</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instm/UIWebView/stopLoading" title="stopLoading"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW5" title="stopLoading"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_20"></a><h3 class="verytight">stopLoading</h3><p class="spaceabove">Stops the loading of any web content managed by the receiver.</p><p class="spaceabovemethod">- (void)stopLoading</p><h5 class="tight">Discussion</h5><p>Stops
+any content in the process of being loaded by the main frame or any of
+its children frames. Does nothing if no content is being loaded.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/request">&nbsp;&nbsp;@property&nbsp;request</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instp/UIWebView/loading">&nbsp;&nbsp;@property&nbsp;loading</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/loadRequest:">–&nbsp;loadRequest:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/occ/instm/UIWebView/reload">–&nbsp;reload</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/occ/instm/UIWebView/stringByEvaluatingJavaScriptFromString:" title="stringByEvaluatingJavaScriptFromString:"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW21" title="stringByEvaluatingJavaScriptFromString:"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_21"></a><h3 class="verytight">stringByEvaluatingJavaScriptFromString:</h3><p class="spaceabove">Returns the result of running a script.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)stringByEvaluatingJavaScriptFromString:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html#//apple_ref/doc/c_ref/NSString" target="_top">NSString</a> *)<em>script</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>script</em></dt><dd><p>The script to run.</p></dd></dl><h5 class="tight">Return Value</h5><p>The result of running <em>script</em> or <code>nil</code> if it fails.</p><h5 class="tight">Discussion</h5><p>JavaScript
+execution time is limited to 5 seconds for each top-level entry point.
+If your script executes for more than 5 seconds, Safari stops executing
+the script. This is likely to occur at a random place in your code, so
+unintended consequences may result. This limit is imposed because
+JavaScript execution may cause the main thread to block, so when
+scripts are running, the user is not able to interact with the webpage.</p><p>JavaScript
+allocations are also limited to 10 MB. Safari raises an exception if
+you exceed this limit on the total memory allocation for JavaScript.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_2" title="Constants"></a><h2>Constants</h2><a name="//apple_ref/c/tdef/UIWebViewNavigationType" title="UIWebViewNavigationType"></a><a name="//apple_ref/doc/c_ref/UIWebViewNavigationType" title="UIWebViewNavigationType"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW22" title="UIWebViewNavigationType"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_22"></a><h3 class="tight">UIWebViewNavigationType</h3><p class="spaceabove">Constant indicating the user’s action.</p><p class="spaceabove"></p><pre>enum {
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIWebViewNavigationTypeLinkClicked">UIWebViewNavigationTypeLinkClicked</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIWebViewNavigationTypeFormSubmitted">UIWebViewNavigationTypeFormSubmitted</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIWebViewNavigationTypeBackForward">UIWebViewNavigationTypeBackForward</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIWebViewNavigationTypeReload">UIWebViewNavigationTypeReload</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIWebViewNavigationTypeFormResubmitted">UIWebViewNavigationTypeFormResubmitted</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIWebViewNavigationTypeOther">UIWebViewNavigationTypeOther</a>
+};
+typedef <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSUInteger" target="_top">NSUInteger</a> UIWebViewNavigationType;
+</pre><h5 class="tight">Constants</h5><dl class="termdef"><a name="//apple_ref/c/econst/UIWebViewNavigationTypeLinkClicked" title="UIWebViewNavigationTypeLinkClicked"></a><a name="//apple_ref/doc/c_ref/UIWebViewNavigationTypeLinkClicked" title="UIWebViewNavigationTypeLinkClicked"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW23" title="UIWebViewNavigationTypeLinkClicked"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_23"></a><dt><code>UIWebViewNavigationTypeLinkClicked</code></dt><dd><p>User tapped a link.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWebView.h</code>.</p></dd><a name="//apple_ref/c/econst/UIWebViewNavigationTypeFormSubmitted" title="UIWebViewNavigationTypeFormSubmitted"></a><a name="//apple_ref/doc/c_ref/UIWebViewNavigationTypeFormSubmitted" title="UIWebViewNavigationTypeFormSubmitted"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW24" title="UIWebViewNavigationTypeFormSubmitted"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_24"></a><dt><code>UIWebViewNavigationTypeFormSubmitted</code></dt><dd><p>User submitted a form.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWebView.h</code>.</p></dd><a name="//apple_ref/c/econst/UIWebViewNavigationTypeBackForward" title="UIWebViewNavigationTypeBackForward"></a><a name="//apple_ref/doc/c_ref/UIWebViewNavigationTypeBackForward" title="UIWebViewNavigationTypeBackForward"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW25" title="UIWebViewNavigationTypeBackForward"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_25"></a><dt><code>UIWebViewNavigationTypeBackForward</code></dt><dd><p>User tapped the back or forward button.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWebView.h</code>.</p></dd><a name="//apple_ref/c/econst/UIWebViewNavigationTypeReload" title="UIWebViewNavigationTypeReload"></a><a name="//apple_ref/doc/c_ref/UIWebViewNavigationTypeReload" title="UIWebViewNavigationTypeReload"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW26" title="UIWebViewNavigationTypeReload"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_26"></a><dt><code>UIWebViewNavigationTypeReload</code></dt><dd><p>User tapped the reload button.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWebView.h</code>.</p></dd><a name="//apple_ref/c/econst/UIWebViewNavigationTypeFormResubmitted" title="UIWebViewNavigationTypeFormResubmitted"></a><a name="//apple_ref/doc/c_ref/UIWebViewNavigationTypeFormResubmitted" title="UIWebViewNavigationTypeFormResubmitted"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW27" title="UIWebViewNavigationTypeFormResubmitted"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_27"></a><dt><code>UIWebViewNavigationTypeFormResubmitted</code></dt><dd><p>User resubmitted a form.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWebView.h</code>.</p></dd><a name="//apple_ref/c/econst/UIWebViewNavigationTypeOther" title="UIWebViewNavigationTypeOther"></a><a name="//apple_ref/doc/c_ref/UIWebViewNavigationTypeOther" title="UIWebViewNavigationTypeOther"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-SW28" title="UIWebViewNavigationTypeOther"></a><a name="//apple_ref/doc/uid/TP40006950-CH3-DontLinkElementID_28"></a><dt><code>UIWebViewNavigationTypeOther</code></dt><dd><p>Some other action occurred.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIWebView.h</code>.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIWebView.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWebView_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIWebView_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-10-15</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UIWebView_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UIWebView_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UIWebView_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UIWebView_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UIWebView_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UIWebView_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UIWebView_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

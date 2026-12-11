@@ -1,0 +1,424 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UITableViewDelegate Protocol Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UITableViewDelegate Protocol Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UITableViewDelegate_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UITableViewDelegate_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITableViewDelegate_files/scriptaculous.js"></script><script type="text/javascript" src="UITableViewDelegate_files/builder.js"></script><script type="text/javascript" src="UITableViewDelegate_files/effects.js"></script><script type="text/javascript" src="UITableViewDelegate_files/dragdrop.js"></script><script type="text/javascript" src="UITableViewDelegate_files/controls.js"></script><script type="text/javascript" src="UITableViewDelegate_files/slider.js"></script><script type="text/javascript" src="UITableViewDelegate_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITableViewDelegate_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UITableViewDelegate_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+</head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006942-CH3" title="UITableViewDelegate"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" width="100%" border="0" cellpadding="0" cellspacing="0" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" valign="top" align="left">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Tables</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html" target="_top">UITableViewDelegate Protocol Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UITableViewDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/intf/UITableViewDelegate" title="UITableViewDelegate"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW17" title="UITableViewDelegate"></a><h1>UITableViewDelegate Protocol Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intf/UIScrollViewDelegate" target="_top">UIScrollViewDelegate</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Companion guide</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UserExperience/Conceptual/TableView_iPhone/index.html#//apple_ref/doc/uid/TP40007451" target="_top">Table View Programming Guide for iPhone OS</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UITableView.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/DrillDownSave/index.html#//apple_ref/doc/uid/DTS40007800" target="_top">DrillDownSave</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/EditableDetailView/index.html#//apple_ref/doc/uid/DTS40007847" target="_top">EditableDetailView</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TableSearch/index.html#//apple_ref/doc/uid/DTS40007848" target="_top">TableSearch</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/TheElements/index.html#//apple_ref/doc/uid/DTS40007419" target="_top">TheElements</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove">The delegate of a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableView" target="_top">UITableView</a></code> object must adopt the <code>UITableViewDelegate</code>
+protocol. Optional methods of the protocol allow the delegate to manage
+selections, configure section headings and footers, help to delete and
+reorder cells, and perform other actions.</p><p>Many methods of <code>UITableViewDelegate</code> take <code><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/occ/cl/NSIndexPath" target="_top">NSIndexPath</a></code> objects as parameters and return values. <code>UITableView</code> declares a category on <code>NSIndexPath</code> that enables you to get the represented row index (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSIndexPath_UIKitAdditions/Reference/Reference.html#//apple_ref/occ/instp/NSIndexPath/row" target="_top">row</a></code> property) and section index (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSIndexPath_UIKitAdditions/Reference/Reference.html#//apple_ref/occ/instp/NSIndexPath/section" target="_top">section</a></code> property), and to construct an index path from a given row index and section index (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/NSIndexPath_UIKitAdditions/Reference/Reference.html#//apple_ref/occ/clm/NSIndexPath/indexPathForRow:inSection:" target="_top">indexPathForRow:inSection:</a></code>
+method). Because rows are located within their sections, you usually
+must evaluate the section index number before you can identify the row
+by its index number.</p><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_2" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006942-CH3-SW18" title="Providing Table Cells for the Table View"></a>
+		<h3 class="tasks">Providing Table Cells for the Table View</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:heightForRowAtIndexPath:">–&nbsp;tableView:heightForRowAtIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate for the height to use for a row in a specified location. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:indentationLevelForRowAtIndexPath:">–&nbsp;tableView:indentationLevelForRowAtIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate to return the level of indentation for a row in a given section. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:willDisplayCell:forRowAtIndexPath:">–&nbsp;tableView:willDisplayCell:forRowAtIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate the table view is about to draw a cell for a particular row. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006942-CH3-SW20" title="Managing Accessory Views"></a>
+		<h3 class="tasks">Managing Accessory Views</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:accessoryTypeForRowWithIndexPath:">–&nbsp;tableView:accessoryTypeForRowWithIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate for the type of standard accessory view to use as a disclosure control for the specified row. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:accessoryButtonTappedForRowWithIndexPath:">–&nbsp;tableView:accessoryButtonTappedForRowWithIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate that the user tapped the accessory (disclosure) view associated with a given row. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006942-CH3-SW21" title="Managing Selections"></a>
+		<h3 class="tasks">Managing Selections</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:willSelectRowAtIndexPath:">–&nbsp;tableView:willSelectRowAtIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate that a specified row is about to be selected. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:didSelectRowAtIndexPath:">–&nbsp;tableView:didSelectRowAtIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate that the specified row is now selected. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006942-CH3-SW22" title="Modifying the Header and Footer of Sections"></a>
+		<h3 class="tasks">Modifying the Header and Footer of Sections</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:viewForHeaderInSection:">–&nbsp;tableView:viewForHeaderInSection:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate for a view object to display in the header of the specified section of the table view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:viewForFooterInSection:">–&nbsp;tableView:viewForFooterInSection:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate for a view object to display in the footer of the specified section of the table view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:heightForHeaderInSection:">–&nbsp;tableView:heightForHeaderInSection:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate for the height to use for the header of a particular section. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:heightForFooterInSection:">–&nbsp;tableView:heightForFooterInSection:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate for the height to use for the footer of a particular section. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006942-CH3-SW24" title="Editing Table Rows"></a>
+		<h3 class="tasks">Editing Table Rows</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:willBeginEditingRowAtIndexPath:">–&nbsp;tableView:willBeginEditingRowAtIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate that the table view is about to go into editing mode. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:didEndEditingRowAtIndexPath:">–&nbsp;tableView:didEndEditingRowAtIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Tells the delegate that the table view has left editing mode. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:editingStyleForRowAtIndexPath:">–&nbsp;tableView:editingStyleForRowAtIndexPath:</a></code><span class="task_api_suffix">&nbsp;&nbsp;optional method</span>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate for the editing style of a row at a particular location in a table view. This method is optional." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:shouldIndentWhileEditingRowAtIndexPath:">–&nbsp;tableView:shouldIndentWhileEditingRowAtIndexPath:</a></code>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate whether the background of the specified row should be indented while the table view is in editing mode." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006942-CH3-SW29" title="Reordering Table Rows"></a>
+		<h3 class="tasks">Reordering Table Rows</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:targetIndexPathForMoveFromRowAtIndexPath:toProposedIndexPath:">–&nbsp;tableView:targetIndexPathForMoveFromRowAtIndexPath:toProposedIndexPath:</a></code>
+                    
+                    			
+                        <img src="UITableViewDelegate_files/info_icon.jpg" class="tooltipicon" abstract="Asks the delegate to return a new index path to retarget a proposed move of a row." width="10" border="0" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_3" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:accessoryButtonTappedForRowWithIndexPath:" title="tableView:accessoryButtonTappedForRowWithIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW1" title="tableView:accessoryButtonTappedForRowWithIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_5"></a><h3 class="verytight">tableView:accessoryButtonTappedForRowWithIndexPath:</h3><p class="spaceabove">Tells the delegate that the user tapped the accessory (disclosure) view associated with a given row. This method is optional.</p><p class="spaceabovemethod">- (void)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> accessoryButtonTappedForRowWithIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object informing the delegate of this event.</p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating the row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Discussion</h5><p>The
+delegate usually responds to the the tap on the disclosure button (the
+accessory view) by displaying a new view related to the selected row. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:accessoryTypeForRowWithIndexPath:" title="tableView:accessoryTypeForRowWithIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW12" title="tableView:accessoryTypeForRowWithIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_6"></a><h3 class="verytight">tableView:accessoryTypeForRowWithIndexPath:</h3><p class="spaceabove">Asks
+the delegate for the type of standard accessory view to use as a
+disclosure control for the specified row. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellAccessoryType" target="_top">UITableViewCellAccessoryType</a>)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> accessoryTypeForRowWithIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting the accessory-view type.</p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating the row in <code>tableView</code>.</p></dd></dl><h5 class="tight">Return Value</h5><p>A
+constant identifying a type of standard accessory view. For details,
+see the “Constants” section in the class reference for the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableViewCell" target="_top">UITableViewCell</a></code> class. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:accessoryButtonTappedForRowWithIndexPath:">–&nbsp;tableView:accessoryButtonTappedForRowWithIndexPath:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:didEndEditingRowAtIndexPath:" title="tableView:didEndEditingRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW15" title="tableView:didEndEditingRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_7"></a><h3 class="verytight">tableView:didEndEditingRowAtIndexPath:</h3><p class="spaceabove">Tells the delegate that the table view has left editing mode. This method is optional.</p><p class="spaceabovemethod">- (void)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> didEndEditingRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object providing this information.</p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating the row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Discussion</h5><p>This
+method is called when the table view exits editing mode after having
+been put into the mode by the user swiping across the row identified by
+<code>indexPath</code>. As a result, a Delete button appears in the
+row; however, in this “swipe to delete” mode the table view does not
+display any insertion, deletion, and reordering controls. When entering
+this “swipe to delete” editing mode, the table view sends a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:willBeginEditingRowAtIndexPath:">tableView:willBeginEditingRowAtIndexPath:</a></code> message to the delegate to allow it to adjust its user interface. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:didSelectRowAtIndexPath:" title="tableView:didSelectRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW14" title="tableView:didSelectRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_8"></a><h3 class="verytight">tableView:didSelectRowAtIndexPath:</h3><p class="spaceabove">Tells the delegate that the specified row is now selected. This method is optional.</p><p class="spaceabovemethod">- (void)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> didSelectRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>A table-view object informing the delegate about the new row selection. </p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating the new selected row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Discussion</h5><p>The delegate handles selections in this method. One of the things it can do is exclusively assign the check-mark image (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewCellAccessoryCheckmark" target="_top">UITableViewCellAccessoryCheckmark</a></code>) to one row in a section (radio-list style). See “<span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UserExperience/Conceptual/TableView_iPhone/ManageSelections/ManageSelections.html#//apple_ref/doc/uid/TP40007451-CH9" target="_top">Managing Selections</a></span>” in <em><a href="http://developer.apple.com/iphone/library/documentation/UserExperience/Conceptual/TableView_iPhone/index.html#//apple_ref/doc/uid/TP40007451" target="_top">Table View Programming Guide for iPhone OS</a></em> for further information (and code examples) related to this method.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:willSelectRowAtIndexPath:">–&nbsp;tableView:willSelectRowAtIndexPath:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:editingStyleForRowAtIndexPath:" title="tableView:editingStyleForRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW23" title="tableView:editingStyleForRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_9"></a><h3 class="verytight">tableView:editingStyleForRowAtIndexPath:</h3><p class="spaceabove">Asks the delegate for the editing style of a row at a particular location in a table view. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellEditingStyle" target="_top">UITableViewCellEditingStyle</a>)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> editingStyleForRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this information.</p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating a row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Return Value</h5><p>The editing style of the cell for the row identified by <em>indexPath</em>.</p><h5 class="tight">Discussion</h5><p>This method allows the delegate to customize the editing style of the cell located at<em>indexPath</em>. If the delegate does not implement this method and the <code>UITableViewCell</code> object is editable (that is, it has its <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableViewCell/editing" target="_top">editing</a></code> property set to <code>YES</code>), the cell has the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewCellEditingStyleDelete" target="_top">UITableViewCellEditingStyleDelete</a></code> style set for it.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:heightForFooterInSection:" title="tableView:heightForFooterInSection:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW7" title="tableView:heightForFooterInSection:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_10"></a><h3 class="verytight">tableView:heightForFooterInSection:</h3><p class="spaceabove">Asks the delegate for the height to use for the footer of a particular section. This method is optional.</p><p class="spaceabovemethod">- (<!--a  -->CGFloat<!--/a-->)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> heightForFooterInSection:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>section</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this information. </p></dd><dt><em>section</em></dt><dd><p>An index number identifying a section of <em>tableView</em> .</p></dd></dl><h5 class="tight">Return Value</h5><p>A floating-point value that specifies the height (in points) of the footer for <em>section</em>.</p><h5 class="tight">Discussion</h5><p>This
+method allows the delegate to specify section footers with varying
+heights. The table view does not call this method if it was created in
+a plain style (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewStylePlain" target="_top">UITableViewStylePlain</a></code>).</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:targetIndexPathForMoveFromRowAtIndexPath:toProposedIndexPath:">–&nbsp;tableView:targetIndexPathForMoveFromRowAtIndexPath:toProposedIndexPath:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:viewForFooterInSection:">–&nbsp;tableView:viewForFooterInSection:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:heightForHeaderInSection:" title="tableView:heightForHeaderInSection:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW6" title="tableView:heightForHeaderInSection:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_11"></a><h3 class="verytight">tableView:heightForHeaderInSection:</h3><p class="spaceabove">Asks the delegate for the height to use for the header of a particular section. This method is optional.</p><p class="spaceabovemethod">- (<!--a  -->CGFloat<!--/a-->)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> heightForHeaderInSection:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>section</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this information. </p></dd><dt><em>section</em></dt><dd><p>An index number identifying a section of <em>tableView</em> .</p></dd></dl><h5 class="tight">Return Value</h5><p>A floating-point value that specifies the height (in points) of the header for <em>section</em>.</p><h5 class="tight">Discussion</h5><p>This
+method allows the delegate to specify section headers with varying
+heights. The table view does not call this method if it was created in
+a plain style (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewStylePlain" target="_top">UITableViewStylePlain</a></code>).</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:willDisplayCell:forRowAtIndexPath:">–&nbsp;tableView:willDisplayCell:forRowAtIndexPath:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:viewForHeaderInSection:">–&nbsp;tableView:viewForHeaderInSection:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:heightForRowAtIndexPath:" title="tableView:heightForRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW25" title="tableView:heightForRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_12"></a><h3 class="verytight">tableView:heightForRowAtIndexPath:</h3><p class="spaceabove">Asks the delegate for the height to use for a row in a specified location. This method is optional.</p><p class="spaceabovemethod">- (<!--a  -->CGFloat<!--/a-->)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> heightForRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this information. </p></dd><dt><em>indexPath</em></dt><dd><p>An index path that locates a row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Return Value</h5><p>A floating-point value that specifies the height (in points) that <em>row</em> should be.</p><h5 class="tight">Discussion</h5><p>The method allows the delegate to specify rows with varying heights.</p><div class="importantbox"><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_4" title="Important:"></a><p><strong>Important:</strong>&nbsp;Due to an underlying implementation detail, you should not return values greater than 2009.</p><p></p></div><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:indentationLevelForRowAtIndexPath:" title="tableView:indentationLevelForRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW2" title="tableView:indentationLevelForRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_13"></a><h3 class="verytight">tableView:indentationLevelForRowAtIndexPath:</h3><p class="spaceabove">Asks the delegate to return the level of indentation for a row in a given section. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> indentationLevelForRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this information.</p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating the row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Return Value</h5><p>Returns the depth of the specified row to show its hierarchical position in the section.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:shouldIndentWhileEditingRowAtIndexPath:" title="tableView:shouldIndentWhileEditingRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW11" title="tableView:shouldIndentWhileEditingRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_14"></a><h3 class="verytight">tableView:shouldIndentWhileEditingRowAtIndexPath:</h3><p class="spaceabove">Asks the delegate whether the background of the specified row should be indented while the table view is in editing mode.</p><p class="spaceabovemethod">- (BOOL)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> shouldIndentWhileEditingRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object requesting this information.</p></dd><dt><em>indexPath</em></dt><dd><p>An index-path object locating the row in its section.</p></dd></dl><h5 class="tight">Return Value</h5><p><code>YES</code> if the background of the row should be indented, otherwise <code>NO</code>.</p><h5 class="tight">Discussion</h5><p>If the delegate does not implement this method, the default is <code>YES</code>. This method is unrelated to <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:indentationLevelForRowAtIndexPath:">tableView:indentationLevelForRowAtIndexPath:</a></code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:targetIndexPathForMoveFromRowAtIndexPath:toProposedIndexPath:" title="tableView:targetIndexPathForMoveFromRowAtIndexPath:toProposedIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW9" title="tableView:targetIndexPathForMoveFromRowAtIndexPath:toProposedIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_15"></a><h3 class="verytight">tableView:targetIndexPathForMoveFromRowAtIndexPath:toProposedIndexPath:</h3><p class="spaceabove">Asks the delegate to return a new index path to retarget a proposed move of a row.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> targetIndexPathForMoveFromRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>sourceIndexPath</em> toProposedIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>proposedDestinationIndexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object that is requesting this information.</p></dd><dt><em>sourceIndexPath</em></dt><dd><p>An index-path object identifying the original location of a row (in its section) that is being dragged.</p></dd><dt><em>proposedDestinationIndexPath</em></dt><dd><p>An index-path object identifying the currently proposed destination of the row being dragged.</p></dd></dl><h5 class="tight">Return Value</h5><p>An index-path object locating the desired row destination for the move operation. Return <em>proposedDestinationIndexPath</em> if that location is suitable.</p><h5 class="tight">Discussion</h5><p>This
+method allows customization of the target row for a particular row as
+it is being moved up and down a table view. As the dragged row hovers
+over a another row, the destination row slides downward to visually
+make room for the relocation; this is the location identified by <em>proposedDestinationIndexPath</em>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:viewForFooterInSection:" title="tableView:viewForFooterInSection:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW4" title="tableView:viewForFooterInSection:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_16"></a><h3 class="verytight">tableView:viewForFooterInSection:</h3><p class="spaceabove">Asks
+the delegate for a view object to display in the footer of the
+specified section of the table view. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> viewForFooterInSection:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>section</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object asking for the view object. </p></dd><dt><em>section</em></dt><dd><p>An index number identifying a section of <em>tableView</em> .</p></dd></dl><h5 class="tight">Return Value</h5><p>A view object to be displayed in the footer of <em>section</em> . </p><h5 class="tight">Discussion</h5><p>The returned object, for example, can be a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UILabel_Class/Reference/UILabel.html#//apple_ref/occ/cl/UILabel" target="_top">UILabel</a></code> or <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImageView_Class/Reference/Reference.html#//apple_ref/occ/cl/UIImageView" target="_top">UIImageView</a></code>
+object. The table view automatically adjusts the height of the section
+footer to accommodate the returned view object. The table view does not
+call this method if it was created in a plain style (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewStylePlain" target="_top">UITableViewStylePlain</a></code>).</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:targetIndexPathForMoveFromRowAtIndexPath:toProposedIndexPath:">–&nbsp;tableView:targetIndexPathForMoveFromRowAtIndexPath:toProposedIndexPath:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:heightForFooterInSection:">–&nbsp;tableView:heightForFooterInSection:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:viewForHeaderInSection:" title="tableView:viewForHeaderInSection:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW3" title="tableView:viewForHeaderInSection:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_17"></a><h3 class="verytight">tableView:viewForHeaderInSection:</h3><p class="spaceabove">Asks
+the delegate for a view object to display in the header of the
+specified section of the table view. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> viewForHeaderInSection:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_DataTypes/Reference/reference.html#//apple_ref/doc/c_ref/NSInteger" target="_top">NSInteger</a>)<em>section</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object asking for the view object. </p></dd><dt><em>section</em></dt><dd><p>An index number identifying a section of <em>tableView</em> .</p></dd></dl><h5 class="tight">Return Value</h5><p>A view object to be displayed in the header of <em>section</em> . </p><h5 class="tight">Discussion</h5><p>The returned object, for example, can be a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UILabel_Class/Reference/UILabel.html#//apple_ref/occ/cl/UILabel" target="_top">UILabel</a></code> or <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIImageView_Class/Reference/Reference.html#//apple_ref/occ/cl/UIImageView" target="_top">UIImageView</a></code>
+object. The table view automatically adjusts the height of the section
+header to accommodate the returned view object. The table view does not
+call this method if it was created in a plain style (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/c/econst/UITableViewStylePlain" target="_top">UITableViewStylePlain</a></code>).</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:willDisplayCell:forRowAtIndexPath:">–&nbsp;tableView:willDisplayCell:forRowAtIndexPath:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:heightForHeaderInSection:">–&nbsp;tableView:heightForHeaderInSection:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:willBeginEditingRowAtIndexPath:" title="tableView:willBeginEditingRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW16" title="tableView:willBeginEditingRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_18"></a><h3 class="verytight">tableView:willBeginEditingRowAtIndexPath:</h3><p class="spaceabove">Tells the delegate that the table view is about to go into editing mode. This method is optional.</p><p class="spaceabovemethod">- (void)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> willBeginEditingRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object providing this information.</p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating the row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Discussion</h5><p>This method is called when the user swipes horizontally across a row; as a consequence, the table view sets its <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/instp/UITableView/editing" target="_top">editing</a></code> property to <code>YES</code> (thereby entering editing mode) and displays a Delete button in the row identified by <code>indexPath</code>.
+In this “swipe to delete” mode the table view does not display any
+insertion, deletion, and reordering controls. This method gives the
+delegate an opportunity to adjust the application’s user interface to
+editing mode. When the table exits editing mode (for example, the user
+taps the Delete button), the table view calls <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:didEndEditingRowAtIndexPath:">tableView:didEndEditingRowAtIndexPath:</a></code>.</p><div class="notebox"><a name="//apple_ref/doc/uid/TP40006942-CH3-SW5" title="Note"></a><p><strong>Note:</strong>&nbsp;A
+swipe motion across a cell does not cause the display of a Delete
+button unless the table view’s data source implements the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:commitEditingStyle:forRowAtIndexPath:" target="_top">tableView:commitEditingStyle:forRowAtIndexPath:</a></code> method.</p></div><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:willDisplayCell:forRowAtIndexPath:" title="tableView:willDisplayCell:forRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW8" title="tableView:willDisplayCell:forRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_19"></a><h3 class="verytight">tableView:willDisplayCell:forRowAtIndexPath:</h3><p class="spaceabove">Tells the delegate the table view is about to draw a cell for a particular row. This method is optional.</p><p class="spaceabovemethod">- (void)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> willDisplayCell:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCell" target="_top">UITableViewCell</a> *)<em>cell</em> forRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>The table-view object informing the delegate of this impending event.</p></dd><dt><em>cell</em></dt><dd><p>A table-view cell object that <em>tableView</em> is going to use when drawing the row.</p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating the row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Discussion</h5><p>A table view sends this message to its delegate just before it uses <em>cell</em>
+to draw a row, thereby permitting the delegate to customize the cell
+object before it is displayed. This method gives the delegate a chance
+to override state-based properties set earlier by the table view, such
+as selection and background color. After the delegate returns, the
+table view sets only the alpha and frame properties, and then only when
+animating rows as they slide in or out. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDataSource_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDataSource/tableView:cellForRowAtIndexPath:" target="_top">–&nbsp;tableView:cellForRowAtIndexPath:</a></code> (<code>UITableViewDataSource</code>)</li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/occ/instm/UITableViewCell/prepareForReuse" target="_top">–&nbsp;prepareForReuse</a></code> (<code>UITableViewCell</code>)</li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code><a name="//apple_ref/occ/intfm/UITableViewDelegate/tableView:willSelectRowAtIndexPath:" title="tableView:willSelectRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-SW13" title="tableView:willSelectRowAtIndexPath:"></a><a name="//apple_ref/doc/uid/TP40006942-CH3-DontLinkElementID_20"></a><h3 class="verytight">tableView:willSelectRowAtIndexPath:</h3><p class="spaceabove">Tells the delegate that a specified row is about to be selected. This method is optional.</p><p class="spaceabovemethod">- (<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)tableView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableView" target="_top">UITableView</a> *)<em>tableView</em> willSelectRowAtIndexPath:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSIndexPath_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSIndexPath" target="_top">NSIndexPath</a> *)<em>indexPath</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>tableView</em></dt><dd><p>A table-view object informing the delegate about the impending selection.</p></dd><dt><em>indexPath</em></dt><dd><p>An index path locating the row in <em>tableView</em>.</p></dd></dl><h5 class="tight">Return Value</h5><p>An index-path object that confirms or alters the selected row. Return an <code>NSIndexPath</code> object other than <em>indexPath</em> if you want another cell to be selected. Return <code>nil</code> if you don’t want the row selected.</p><h5 class="tight">Discussion</h5><p>This
+method is not called until users touch a row and then lift their
+finger; the row isn’t selected until then, although it is highlighted
+on touch-down. You can use <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UITableViewCellSelectionStyleNone" target="_top">UITableViewCellSelectionStyleNone</a></code> to disable the appearance of the cell highlight on touch-down.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:didSelectRowAtIndexPath:">–&nbsp;tableView:didSelectRowAtIndexPath:</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:shouldIndentWhileEditingRowAtIndexPath:">–&nbsp;tableView:shouldIndentWhileEditingRowAtIndexPath:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UITableView.h</code>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewDelegate_Protocol/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UITableViewDelegate_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" width="15" border="0" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2009-01-06</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UITableViewDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UITableViewDelegate_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr><td rowspan="4" width="25"><img src="UITableViewDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UITableViewDelegate_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UITableViewDelegate_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UITableViewDelegate_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UITableViewDelegate_files/toc.htm" width="210" align="left" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

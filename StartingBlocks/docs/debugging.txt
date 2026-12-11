@@ -1,0 +1,91 @@
+Using minidumps/wxDebugReport with VC++ 6
+
+First, install February 2003 Platform SDK and add paths in msvc6_psdk.bat and Visual Studio
+under Tools/Options (make sure paths are the first in the list). This will allow minidump
+generation to work.
+
+Must use /Zi option to generate pdb file.
+Must use /Oy- (along with /O1 or /O2) to guarantee stack frame creation
+In IDE, this is:
+
+C++/Debug info: Program Database
+Link: Check Generate debug info, Generate mapfile (actually we don't seem to need the mapfile)
+
+See: http://www.codeproject.com/tools/minidump.asp
+
+Can use MiniDump in VC++ 7 by opening minidump (from Open Solution) and pressing F5. This works better than trying to use windbg.
+
+Adapting wxWidgets/apps; we need to:
+
+- add /Zi to __DEBUGINFO in makefile.vc, for "$(DEBUG_INFO)" == "default" and "$(DEBUG_INFO)" == "0" tests.
+  Search for "__DEBUGINFO =".
+- add /Oy- to makefile.vc, after /O2. Search for "__OPTIMIZEFLAG =".
+
+Then do similar changes to app VC++ project files.
+
+*** To do this, run dialogblocks\scripts\fixwxmakefile.sh in the build\msw in the wxWidgets distribution.
+
+Also add wxmsw28[u]_qa.lib to project files.
+
+This should allow us to do source-code debugging on wxWidgets files as well as app source codes when using minidump.
+
+Don't distribute the app .pdb file; but we should archive the application
+and its pdb (and maybe the app source also) so we can synchronize the minidump
+to the application.
+
+===
+
+To change in wxWidgets 2.8 before using on Windows:
+
+0. In a MSYS shell, do:
+
+ cd {YOUR WX TREE}/build/msw
+ c:/projects/StartingBlocks/apps/dialogblocks/scripts/fixwxmakefile.sh
+
+1. In src\common\prntbase.cpp. set this to 1:
+
+#define wxUSE_HIGH_QUALITY_PREVIEW_IN_WXMSW 1
+
+2. In include\wx\msw\enhmeta.h, set this to 1:
+
+#define wxUSE_ENH_METAFILE_FROM_DC 1
+
+3. Do this to generate .mo files:
+
+cd c:\wxWidgets-2.8.12
+cd locale
+ming2
+make allmo
+
+4. Set WXWIN28 to the new wxWidgets folder in Control Panel/System, and restart all VC++ IDE instances.
+
+5. Change WXWINDIR in setup.var in each project.
+
+6. Rebuild wxWidgets and all projects.
+
+
+===
+
+On Unix and Mac:
+
+1. make allmo in locale, or copy .mo/.po files from
+another distribution (no gettext on Mac).
+
+2. Change WXWIN variable in ~/bin/make.vars on each platform.
+
+===
+
+Also (before 2.8.12 is officially released):
+
+- Copy richtextbuffer.cpp from 2.8 SVN to fix clipboard paste bug.
+- Copy log.cpp from 2.8 SVN.
+- On Mac, copy:
+
+  src/mac/carbon/toolbar.cpp
+  src/mac/carbon/toplevel.cpp
+
+  from 2.8 SVN.
+
+===
+
+

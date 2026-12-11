@@ -1,0 +1,221 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Header files">
+      <UniqueIdentifier>{c39c9132-7255-4f44-8263-0c75cc037e4f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files">
+      <UniqueIdentifier>{dbdb12de-a1e4-4415-87c1-8d55c0a6b984}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{a4550fa5-4feb-4f3e-9bbe-92048d6c057c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\include\guide\pmcontain.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmdialogs.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmdoctemplate.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmdocview.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmfolder.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmframe.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmhtmldoc.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmhtmlfolder.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmhtmlparser.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmimage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmmodule.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmpch.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmprint.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmproject.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmprojman.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmreportctrl.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmroot.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmsearch.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmsettings.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmshortcut.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmsplitwin.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmsymbols.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmtabctrl.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmtextfolder.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmtextnote.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmtreectrl.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmurl.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmutils.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmwelcome.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmworkspace.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\pmxmlconfig.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\txtstrmex.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\valconfig.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\guide\xpmwriter.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pmcontain.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmdialogs.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmdoctemplate.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmdocview.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmfolder.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmframe.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmhtmldoc.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmhtmlfolder.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmhtmlparser.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmimage.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmmodule.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmprint.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmproject.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmprojman.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmreportctrl.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmroot.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmsearch.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmsettings.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmshortcut.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmsplitwin.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmtabctrl.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmtextfolder.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmtextnote.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmtreectrl.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmurl.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmutils.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmwelcome.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmworkspace.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="pmxmlconfig.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="txtstrmex.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="valconfig.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="xpmwriter.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\docs\notes.txt">
+      <Filter>Docs</Filter>
+    </None>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,23 @@
+/* XPM */
+static char *treectrl_xpm[] = {
+"16 16 4 1",
+" 	c None",
+".	c #000000",
+"X	c #FFFFFF",
+"o	c #808080",
+"                ",
+"................",
+".XXXXXXXXXXXXXX.",
+".XXX...XXXXXXXX.",
+".XXX...XXXXXXXX.",
+".XXX...XXXXXXXX.",
+".XXXXoXXXXXXXXX.",
+".XXXXoXX...XXXX.",
+".XXXXooo...XXXX.",
+".XXXXoXX...XXXX.",
+".XXXXoXXXXXXXXX.",
+".XXXXoXX...XXXX.",
+".XXXXooo...XXXX.",
+".XXXXXXX...XXXX.",
+".XXXXXXXXXXXXXX.",
+"................"};

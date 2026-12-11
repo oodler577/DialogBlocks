@@ -1,0 +1,33 @@
+#include "pagestart.h"
+
+This page gives you settings for C++ resources,
+in particular code for creating user interface elements.<P>
+
+<H3>C++ resources</H3>
+
+DialogBlocks generates a resource class with its own header
+and implementation filenames, containing static functions to
+create resources such as standalone menus.<P>
+
+These settings allow you to specify the resource class
+name, and the header and implementation filenames.<P>
+
+<TABLE>
+MENUITEM(Resource class name, Edit the resource class name here.)
+MENUITEM(Resource header filename, Edit the resource header filename here.)
+MENUITEM(Resource implementation filename, Edit the resource implementation filename here.)
+</TABLE>
+
+<H3>Archive settings</H3>
+
+These settings allow you to choose how DialogBlocks provides XRC files and images for use in your application.<P>
+
+<TABLE>
+MENUITEM(Use separate XRC and image files, Select to have DialogBlocks write separate XRC files and image files only.)
+MENUITEM(Create a zip archive, Select to have DialogBlocks create a zip file containing resource files. You can enter an absolute or relative filename for the zip archive; click <B>Browse</B> to browse for a file.)
+MENUITEM(Generate C++ file, Select to have DialogBlocks create a C++ file containing resources. You can enter an absolute or relative filename for the C++ file; click <B>Browse</B> to browse for a file.)
+MENUITEM(Add all images, Check this to have DialogBlocks add all images to the archive regardless of whether they are used within the project. If you are using XRC\, all images will be written as separate objects in the global XRC file.)
+</TABLE>
+
+
+PAGE_END

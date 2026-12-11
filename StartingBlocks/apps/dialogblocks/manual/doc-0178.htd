@@ -1,0 +1,21 @@
+#include "pagestart.h"
+
+This dialog presents you with some initial
+details to be filled in for your new application
+class element.
+<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Application class name, The name of the application class\, derived from wxApp.)
+MENUITEM(Application header filename, The name of the application header file.)
+MENUITEM(Application implementation filename, The name of the application implementation file.)
+MENUITEM(OK, Click to create the new application class.)
+MENUITEM(Cancel, Click to cancel creation of the application class.)
+#if 0
+MENUITEM(Help, Click to get this help.)
+#endif
+</TABLE>
+
+PAGE_END

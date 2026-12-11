@@ -1,0 +1,257 @@
+Design notes for GuIDE system
+======================================
+
+We will add on several features (to
+the old ProjTree library) to allow us
+build independent components and combine
+them in a unified IDE.
+
+1. UI Modules. A UI module implements
+functionality for a particular feature,
+e.g. HTML editing. This is initialized
+when the IDE starts, cleaned up on exit,
+and also provides a set of virtual function
+for the IDE to call for adding menus, toolbars,
+ascertaining what areas of the main window
+will be used, and so on.
+
+2. We will define a set of windows
+for modules to use. Here is the current list:
+
+- menubar. We will need to have some kind of
+menu-merging API.
+
+- toolbar area. We should have a main toolbar
+(probably implemented using another UI module),
+and one or more toolbars that are shown depending
+on context. It should be possible to set the
+ordering of a toolbar (e.g. main toolbar: at the
+top) and whether it's permanent (though this could
+be done implicitly by the activate/deactivate API).
+
+- workspace. This is the tabbed window on the left hand side.
+Modules may insert their own tabs if required. As well
+as the project window, we may have custom hierarchies
+such as a resource view that may (or may not) be assisted
+by the GuIDE API.
+
+- project view. This is the hierarchy of documents, a tab
+on the workspace window. There may be zero, one or more projects
+active at a time.
+
+- editor container. This is the area to the right of the
+project view that contains a view of the currently selected
+document. The main window (and undocked windows) each have
+a pmContainerWindow which is the parent for any view window
+managed by a pmView. GuIDE manages the activation and deactivation
+of view windows when the user selects a document.
+
+- property window. This (new) area contains an optional
+property view for the document being edited. It is placed
+to the right of the editor container. NOTE: for now
+we could simply get the view to manage this within the
+editor container without any special treatment.
+
+- console window. This is an optional window above the
+status bar, with one or more tabs. This may include
+a predefined output (log) window that GuIDE implements.
+A UI module can specify through its virtual functions
+that it wants the log window to be created (and any other
+tabs on the console window). This window only appears
+on the main frame, and not on undocked frames.
+
+3. Project hierarchy extensions
+
+We need to be able to insert subtrees into the project
+hierarchy, e.g. when loading a file that has components.
+
+4. Project file extensions
+
+The project file needs to be able to handle a module's
+properties, so there should be a section for each
+module.
+
+5. Settings dialog
+
+Modules have to add pages to the settings dialog
+as appropriate, and also have an API for reflecting
+any user changes when OK is pressed.
+
+
+Strategy:
+
+1. define new window areas API, and make the subwindow creation
+code generic (within Guide)
+2. define module system, with project file extensions
+3. show modules working in demo
+4. do toolbar/menu management
+5. extend demo
+6. do settings dialog
+7. do project hierarchy extensions
+
+MERGE FIXES TO ANY OLD PROJTREE BUGS BACK INTO PROJTREE!
+
+How can we notify modules that a frame has closed?
+Just add it to the pmModule API. Call each OnCloseFrame
+in turn, if returns FALSE, stop notifying and veto close.
+Or, have the guide code handle any cleanup stuff itself,
+so the application doesn't have to deal with it.
+
+We need example project data, maybe something that
+can be edited in the Settings dialog.
+
+How are we going to manage settings? Assume that
+we will have a hierarchy. Say we have:
+
+  bool AddSettings(pmSettingsDialog& dialog);
+
+and our implementation calls the pmSettingsDialog
+API to add zero or more dialogs, e.g.
+
+  bool AddPanel(const wxString& path, wxWindow* panel);
+
+where path specifies something like:
+
+  "/General/Sound/Details"
+
+building up a tree of settings. We can also
+optionally specify HTML for intermediate nodes
+if we don't wish to specify a whole panel. E.g.:
+
+  bool AddNodeDescription(const wxString& path, const wxString& htmlDescription);
+
+There will be one panel dedicated to showing HTML descriptions
+for intermediate nodes. But, if we use a pre-written wxTreeNotebook
+class, we may need to use a separate panel for every node :-(
+
+
+
+2002-11-22
+==========
+
+We want to _not_ have multiple documents
+for undocked frames; they should only store
+one document at a time. So, we'll hide the navigation
+bar and use just one container. The mode for
+the multidoc container should be set on creation
+and changed again only for the main frame.
+
+2002-12-04
+==========
+
+There should be a concept of documents that have no
+separate view - they use the parent view. Therefore
+we need to make some changes:
+
+- introduce pmDocument::SetViewable(bool).
+- introduce ActivateChild, DeactivateChild.
+- the current view should be the parent view.
+- should the 'selected' document be the child or parent?
+  -- call with different args e.g.
+   GetSelectedDocument(pmSELECTED_PARENT_DOCUMENT_ONLY)
+   GetSelectedDocument(pmSELECTED_DOCUMENT_OR_CHILD)
+- a non-view document should not be draggable
+  (or should always be locked for drag operations.)
+  NO - the drag operation should be controlled by the
+  parent. It's legitimate to copy or move a control to a different
+  dialog or sizer, for example.
+
+2002-12-16
+==========
+
+Each module should save its configuration (window placement
+etcetera). How does that work for windows within
+views? Whenever a view window changes in a view, we
+can save it within the module. E.g. splitter window
+change. DONE.
+
+How should cut and paste/dragging of documents work?
+
+Each document should implement CanCut (which also
+works for the start of a drag operation, which is
+implemented using cut and paste).
+
+For dropping/pasting, the document should implement
+CanPaste, with the source document (not the drop target)
+deciding where it can be dropped or pasted. So
+we have an ordering of:
+
+  pmDocument::CanCut
+  ...drag starts...
+  pmDocument::CanPaste(pmDocument* parent, pmDocument* insertAt);
+  ...drag stops...
+
+  pmDocument::Cut // the cut happens
+  pmDocument::Paste(pmDocument* parent, pmDocument* insertAt); // the paste happens
+
+The default implementations of Cut and Paste do the
+operations, and they can be overridden to do extra things,
+such as reorder internal structures and refresh the
+view.
+
+CLONING
+=======
+
+We need to build cloning into the framework so
+we can copy and past fragments of dialog boxes, for
+example, and also copy a text note, or other document.
+
+Let's assume cloning involves copying the while hierarchy
+of documents. (Perhaps later we can allow the user to
+copy just one document, e.g. from the context menu.)
+
+Each document implements Clone(). This returns a copy
+of the document and its content, if necessary generating
+a unique filename for it.
+
+To clone a hierarchy, clone each doc.
+
+We need to rationalise Attach and Detach so we
+can override them per document. At present
+they include recursive processing.
+
+Actually we're confusing 2 operations.
+
+(1) Attaching a cloned sub-hierarchy back into the
+actual hierarchy. This only attaches it at one point.
+The rest of the sub-hierarchy should already be
+linked up properly.
+
+(2) Linking a child to its parent at each step
+of the cloning process.
+
+So we should distinguish between Link and Attach.
+
+For wbDialogDocument, we want to override Link
+so that after each doc is cloned, we link the
+proxies as well as the documents.
+
+Attach should call Link to link the top of the
+sub-hierarchy into the document.
+
+2002-12-20
+==========
+
+Undo/Redo.
+
+A module/document can incorporate Guide operations
+into its own Undo/Redo command world.
+
+pmDocument::Cut and pmDocument::Paste, for example,
+can be reimplemented per-document to submit the
+cut/paste command to the command processor, making
+them available for Undo later. The actual Cut/Paste
+mechanics are then implemented in e.g. DoCut, DoPaste,
+or in wxCommand::Do.
+
+This will only work if you limit the types of
+document within a hierarchy. For example if you
+inserted a text note into a dialog hierarchy,
+the text note would route Cut/Paste in the normal
+way and they would be done immediately without
+the Undo mechanism.
+
+
+
+
+

@@ -1,0 +1,34 @@
+<P><HTML>
+<HEAD><TITLE>DialogBlocks</TITLE></HEAD>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<CENTER>
+<img src="logo01.gif"><P>
+<FONT SIZE="+1"><B>Version 5.21</B></FONT><P>
+&copy; Julian Smart, Anthemion Software Ltd.
+</CENTER><P>
+<P><H2>Contents</H2><P><P>
+
+<ul>
+<A HREF="doc-0003.htm">Welcome to DialogBlocks</A><BR>
+<A HREF="doc-0010.htm">Contacts</A><BR>
+<A HREF="doc-0165.htm">Installation</A><BR>
+<A HREF="doc-0015.htm">Registration</A><BR>
+<A HREF="doc-0016.htm">Release notes</A><BR>
+<A HREF="doc-0017.htm">DialogBlocks user interface</A><BR>
+<A HREF="doc-0018.htm">Getting started</A><BR>
+<A HREF="doc-0022.htm">Using menubar commands</A><BR>
+<A HREF="doc-0023.htm">Using context menu commands</A><BR>
+<A HREF="doc-0024.htm">Using toolbar commands</A><BR>
+<A HREF="doc-0025.htm">Using dialogs</A><BR>
+<A HREF="doc-0026.htm">Using keyboard shortcuts</A><BR>
+<A HREF="doc-0088.htm">Command-line options</A><BR>
+<A HREF="doc-0027.htm">How to...</A><BR>
+<A HREF="doc-0028.htm">Reference</A><BR>
+</ul>
+
+</FONT></BODY>
+
+</HTML>

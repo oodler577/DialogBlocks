@@ -1,0 +1,507 @@
+
+
+
+<HTML>
+<head><title>How to work with custom commands</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0203.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0239.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to work with custom commands</H2>
+<B>This is an experimental feature: please use with caution.</B><P>
+
+DialogBlocks lets you define <I>custom commands</I>,
+which are definitions for external commands such as a version control program.
+Each command is triggered by an <i>event</i> such as a menu command or
+detection of a read-only file.<P>
+
+Before the command is executed, the command, its arguments and its working directory
+are subject to keyword replacement. For example, %FILE% will be replaced with the
+full path of the file associated with the event.<P>
+
+If you mark the command as synchronous (recommended), and the application
+is not a GUI application, the command output will be shown in the output
+window, and DialogBlocks will wait for the command to terminate before
+continuing. (It will also wait for the termination of any currently-executing tasks, such as
+a build, before the command is executed, so you may potentially have a long wait
+while the DialogBlocks UI is unavailable.)<P>
+
+If you mark the command as asynchronous, DialogBlocks will execute the command without showing it in the output window or waiting for any pending builds to terminate.<P>
+
+If you mark the command as a being GUI application, DialogBlocks will also execute the command
+(sychronously or asychronously) without showing it in the output window or waiting for
+any pending builds to terminate.<P>
+
+Note that DialogBlocks will be disabled while the command executes. Make sure
+your command does not requires input, because at present you cannot enter
+input and DialogBlocks will hang. If the command takes a long time, it will
+eventually be cancelled if you have specified a non-zero timeout for the
+command.<P>
+
+You manage command definitions using the <a href="doc-0235.htm">Custom Command Settings dialog</a>.<P>
+
+<H3>Custom command events</H3>
+
+These are the events that can be associated with a command. You can select more than one.
+
+<TABLE>
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Tools menu command clicked</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The command is executed when its entry in the Tools menu is clicked.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Files context menu command clicked</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The command is executed when its entry in the project tree context menu associated with a source file is clicked.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Element context menu command clicked</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The command is executed when its entry in the project tree context menu associated with a UI element is clicked.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Write to read-only file</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The command is executed when DialogBlocks tries to write to a read-only file. If your command makes the file writeable, DialogBlocks will then write to the file; otherwise it will complain.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Before project load</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The command is executed before the project is loaded.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>After project load</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The command is executed after the project is loaded.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Before project save</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The command is executed before the project is saved.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>After project save</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The command is executed after the project is loaded.
+</FONT></TD></TR>
+
+
+</TABLE>
+
+<H3>Custom command keywords</H3>
+
+The following keywords are available.<P>
+
+<TABLE>
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%FILE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The full path of the file.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%FILEBASE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The full path of the file, without the extension.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%FILEDIR%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The directory of the file.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%FILENAME%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The name of the file (full path minus directory).
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%FILENAMEBASE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The name of the file (full path minus directory), without the extension.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30></TD><TD COLSPAN=2>
+<FONT FACE="Arial, Lucida, Helvetica">
+<HR COLOR=#C0C0C0>
+</FONT></TD>
+</TR>
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%CPPFILE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The full path of the C++ implementation file associated with the user interface element.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%CPPFILEBASE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The full path of the C++ implementation file associated with the user interface element, without the extension.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%CPPFILEDIR%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The directory containing the C++ implementation file associated with the user interface element.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%CPPFILENAME%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The name of the C++ implementation file associated with the user interface element.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%CPPFILENAMEBASE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The name of the C++ implementation file associated with the user interface element, without the extension.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30></TD><TD COLSPAN=2>
+<FONT FACE="Arial, Lucida, Helvetica">
+<HR COLOR=#C0C0C0>
+</FONT></TD>
+</TR>
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%HFILE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The full path of the C++ header file associated with the user interface element.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%HFILEBASE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The full path of the C++ header file associated with the user interface element, without the extension.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%HFILEDIR%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The directory containing the C++ header file associated with the user interface element.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%HFILENAME%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The name of the C++ header file associated with the user interface element.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%HFILENAMEBASE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The name of the C++ header file associated with the user interface element, without the extension.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30></TD><TD COLSPAN=2>
+<FONT FACE="Arial, Lucida, Helvetica">
+<HR COLOR=#C0C0C0>
+</FONT></TD>
+</TR>
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%XRCFILE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The full path of the XRC file associated with the user interface element.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%XRCFILEBASE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The full path of the XRC file associated with the user interface element, without the extension.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%XRCFILEDIR%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The directory containing the XRC file associated with the user interface element.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%XRCFILENAME%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The name of the XRC file associated with the user interface element.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%XRCFILENAMEBASE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The name of the XRC file associated with the user interface element, without the extension.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30></TD><TD COLSPAN=2>
+<FONT FACE="Arial, Lucida, Helvetica">
+<HR COLOR=#C0C0C0>
+</FONT></TD>
+</TR>
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%PROJECTPATH%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The full path of the project.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%PROJECTPATHBASE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The full path of the project, without the extension.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%PROJECTDIR%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The directory containing the project file.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%PROJECTNAME%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The name of the project file.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>%PROJECTNAMEBASE%</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The name of the project file, without the extension.
+</FONT></TD></TR>
+
+
+</TABLE>
+
+
+
+</FONT></BODY></HTML>

@@ -1,0 +1,36 @@
+/* XPM */
+static char *task_data_exchange24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 6 1",
+". c Black",
+"X c #FFFFFF",
+"o c #000084",
+"O c #C6C6C6",
+"  c None",
+"+ c #848484",
+/* pixels */
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"    .....               ",
+"    .XXX.               ",
+"    .XXX...             ",
+"    .XXX.X.             ",
+"    .....X. ....        ",
+"      .XXX. ...         ",
+"      ..... ....        ",
+"            . ...       ",
+"       ..      ..       ",
+"       ... .            ",
+"        .... ooooooo    ",
+"         ... .OOOOO.    ",
+"        .... .O+O+O.    ",
+"             .OOOOO.    ",
+"             .O+O+O.    ",
+"             .......    ",
+"                        ",
+"                        ",
+"                        ",
+"                        "
+};

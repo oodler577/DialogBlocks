@@ -1,0 +1,28 @@
+#include "pagestart.h"
+
+Sometimes, the user interface guidelines on one platform are incompatible
+with those on a different platform. For example, on Mac, the OK and Cancel buttons are in the reverse order to that on Windows.<P>
+
+To solve this, DialogBlocks has the <B>Platform</B> property.
+Any element can have this property set, which tells DialogBlocks to generate code to restrict the element to the given platform(s). So,
+you might have one horizontal box sizer with OK and Cancel buttons
+for __WXMSW__,__WXGTK__ and another horizontal box sizer with Cancel and OK buttons for __WXMAC__.<P>
+
+You can preview how the UI will look on each platform
+by choosing a platform identifier from the drop-down list
+in the main toolbar.<P>
+
+When generating C++ code, DialogBlocks uses the preprocessor
+to test for the symbols specified in the <B>Platform</B> property.
+When generating XRC, DialogBlocks converts these to the four symbols that XRC recognises: win, unix, mac, and os2.<P>
+
+<table width="95%" border=1>
+<tr>
+<td>
+Note that although you can use the same identifiers and event handlers for more than one hierarchy, DialogBlocks will only generate the event handler implementation stub for the first, since it has no knowledge of the preprocessor when searching for existing functions.
+You will need to edit out the preprocessor statements by hand, but you will only need to do this once per handler.
+</td>
+</tr>
+</table>
+
+PAGE_END

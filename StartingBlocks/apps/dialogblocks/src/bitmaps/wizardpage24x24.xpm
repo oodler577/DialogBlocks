@@ -1,0 +1,37 @@
+/* XPM */
+static char *wizardpage24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 7 1",
+". c Black",
+"@ c #FFFFFF",
+"+ c #6B6B6B",
+"  c None",
+"o c #848484",
+"O c #DEDEDE",
+"X c #8484FF",
+/* pixels */
+"                        ",
+"                        ",
+" ...................... ",
+" .XXXXXoOOOOOOOOOOOOOO. ",
+" .XXXXXoOOOOOOOOOOOOOO. ",
+" .XXXXXoOoOOOOoOOOoOOO. ",
+" .XXXXXoOoOoOooOoOoOOO. ",
+" .XXXXXoOOOOOOOOOOOOOO. ",
+" .XXXXXoOOOOOOOOOOOOOO. ",
+" .XXXXXoOOOOOOOOOOOOOO. ",
+" .XXXXXoOOOOOOOOOOOOOO. ",
+" .XXXXXoOOOOOOOOOOOOOO. ",
+" .XXXXXoOOOOO+OOOOOOOO. ",
+" .XXXXXoOOOO+@+OOOOOOO. ",
+" .XXXXXoOOOOO+OOOOOOOO. ",
+" .XXXXXoOOOOOOOOOOOOOO. ",
+" .XXXXXoOOOOOOOOOOOOOO. ",
+" .XXXXXoOOOOO+OOOOOOOO. ",
+" .XXXXXoOOOO+@+OOOOOOO. ",
+" .XXXXXoOOOOO+OOOOOOOO. ",
+" .XXXXXoOOOOOOOOOOOOOO. ",
+" ...................... ",
+"                        ",
+"                        "
+};

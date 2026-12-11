@@ -1,0 +1,694 @@
+
+
+
+<HTML>
+<head><title>Custom control definition dialog</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0191.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0191.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0235.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Custom control definition dialog</H2>
+DialogBlocks lets you define <I>custom controls</I>,
+which are definitions for foreign controls implemented externally. Although the true behaviour of a custom control cannot be duplicated in DialogBlocks, you can change the appearance of the control in the editor, and add custom properties and events.<P>
+
+This dialog has six tabs containing controls to let you define aspects of your custom control.<P>
+
+<H3>Basics</H3>
+
+This panel lets you define the basic characteristics of a custom control.<P>
+
+<TABLE>
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Class name</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ If this is a new control definition, this is editable. Type the class name of the control here.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Is container</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check this option if the control can contain other controls.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Base on existing control</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check this and choose a base control class. The custom control will inherit the appearance, behaviour and properties of the base control.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Generate class from base class</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check this option for the XRC to use an existing handler, by specifying the base class as the XRC class instead of the <B>Class name</B>.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Generate AttachUnknownControl</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Clear this option if you provide an XRC handler for this control; otherwise, DialogBlocks must generate (for XRC) an AttachUnknownControl call each time the custom control is used.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Description</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Enter your description of the control here. The description can contain simple HTML.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Ctor/Create arguments</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Enter arguments to be passed to the constructor and Create functions, if different from those passed to a wxWindow. You can include keywords in this string which will be replaced by the appropriate values: %PARENT%, %ID%, %POSITION%, %SIZE%, and %STYLE%
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Ctor arguments</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ If the constructor takes different arguments from the Create function, enter the constructor arguments here. This is only useful if two-step creation is switched on, where the object is created and then Create is called to initialise the control's window. See above for the keywords you can use in this string.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Include file</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Enter the include file for this control, so that DialogBlocks can add it to the generated code.
+</FONT></TD></TR>
+
+
+</TABLE>
+
+<P>
+
+<H3>Appearance</H3>
+
+This panel lets you define how the control will initially appear.<P>
+
+<TABLE>
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Preview</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Shows a preview of the control.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Image filename</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Contains the filename for an optional image to be shown on the custom control.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Browse</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Click to change the control's image filename.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Default width</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Specifies the default control width.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Default height</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Specifies the default control height.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Default border style</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Choose an initial border style for the control.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Colour</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Choose a background colour for the control. This is overridden by
+the setting of the control's <B>Background colour</B> property, if the user specifies one .
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Horiz align image</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The horizontal alignment for the image. This is one of Left,
+Right, Centre, and Stretch.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Vert align image</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The vertical alignment for the image. This is one of Top,
+Bottom, Centre, and Stretch.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Tile image</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check to tile the image (the alignment will be ignored).
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Label</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Enter an optional one-line label to be shown in the control. Any of the custom property names can be used as keywords if surrounded by percentage characters, so that when the user changes a property, the
+control label is updated.
+</FONT></TD></TR>
+
+
+</TABLE>
+<P>
+
+<H3>Properties</H3>
+
+This panel lets you define custom properties that will appear
+in addition to the standard foreign control properties.<P>
+
+<TABLE>
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Properties</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Lists the properties currently defined.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Add</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Click to add a new property definition.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Delete</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Click to delete the selected property definition.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Rename</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Click to rename the selected property definition.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Value type</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Select from one of the predefined property value types.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Default value</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Type a default value.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Editor</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Select from one of the predefined property editor types.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>XRC tag</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Type an XRC tag name. If this is present, the property value will be written to generated XRC files.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Setter</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Type a name for the C++ function that is used to set this property. If present, DialogBlocks will generate code to set the property.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Getter</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Type a name for the C++ function that is used to get this property. Not currently used.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Kind</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Select from Normal property
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Can translate</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Check this if the value can be translated (relevant to string properties only).
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Description</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The property description. It will appear in the property editor description window.
+</FONT></TD></TR>
+
+
+</TABLE>
+
+<P>
+
+<H3>Advanced</H3>
+
+This panel lets you define advanced properties.<P>
+
+<TABLE>
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>This control is a book</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ If checked, this control will behave like a book, and will show as a notebook inside DialogBlocks.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>XRC notebook class name</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ This is the class name used to denote a page in XRC. For a standard wxNotebook, it would be notebookpage.
+</FONT></TD></TR>
+
+
+</TABLE>
+
+<P>
+
+<H3>Events</H3>
+
+This panel lets you define custom event types that will appear
+in the control's <B>Event handlers</B> tab in addition to the basic events.<P>
+
+The event name should be the event type name, such as wxEVT_COMMAND_BUTTON_CLICKED.<P>
+
+<TABLE>
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Events</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Lists the events currently defined.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Add</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Click to add a new event definition.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Delete</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Click to delete the selected event definition.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Rename</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Click to rename the selected event definition.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Event table macro</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Type the macro name here. Use the %ID% and %FUNCTION% keywords to stand in for the identifier name and event handler function. For example, EVT_BUTTON(%ID%, %FUNCTION%).
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Event class</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Type the name of the event class used by the event handler. For example, wxCommandEvent.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Default function name</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Type the name to be used as the default event handler function name. Use the keyword %IDNAME% to incorporate a C++-style name derived from the identifier name. For example, On%IDNAME%DoubleClicked.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Default code</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Type default C++ code to be inserted into the event handler function when it is first generated.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Description</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The event handler description. It will appear in the event handler editor description window when this event is selected.
+</FONT></TD></TR>
+
+
+</TABLE>
+
+<P>
+<H3>XRC Handler</H3>
+
+This panel lets you generate an XRC handler based on the properties
+of the control definition. Click Generate, then copy the code to the appropriate place
+in your custom control or library, making any required modifications.<P>
+
+<TABLE>
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Header</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The XRC handler header code.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Implementation</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The XRC handler implementation code.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Generate</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Click to generate the handler code.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Save h...</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Click to save the header code to a file.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Save cpp...</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Click to save the implementation code to a file.
+</FONT></TD></TR>
+
+
+</TABLE>
+
+<P>
+
+
+
+
+
+</FONT></BODY></HTML>

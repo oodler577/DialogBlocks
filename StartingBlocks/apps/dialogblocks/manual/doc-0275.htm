@@ -1,0 +1,67 @@
+
+
+
+<HTML>
+<head><title>How to add online help to your application</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0239.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0028.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to add online help to your application</H2>
+Apart from writing your help file, there are two main steps to allow DialogBlocks to generate code for showing help:<p>
+
+<ol>
+<li> Add a filename to the "Help filename" property in your application object; and
+<li> in a button event handler, choose the "Show help" action and type the topic name in the parameters field.
+</ol>
+
+<p>
+
+If the value for "Help filename" has no extension, DialogBlocks will assume use of the
+wxHelpController alias (HTML Help on Windows, wxHTML Help on other platforms). If you
+specify the .htb extension, then DialogBlocks will assume wxHTML Help on all platforms.
+<p>
+
+DialogBlocks will add several variables and functions to the application class.<p>
+
+<ul>
+<li> ShowHelp(topic, window) will be the function to call to show a topic.
+The topic is a string containing the section title or HTML page. The window
+is passed only if you are showing help from a modal dialog, which cannot
+use non-modal help on some platforms. If you are using a native .chm file
+on Windows, this is ignored, but where HTML Help is used, a wxHtmlModalHelp
+object is created to show the help modally.
+<li> GetHelpFilename() is a function that can be customised by the developer
+to return the absolute path of the help file.
+<li> CreateHelpController() creates the help controller object: again, you can
+customise this if you wish to use a different help controller class than
+the default.
+</ul>
+
+
+
+</FONT></BODY></HTML>

@@ -1,0 +1,27 @@
+#include "pagestart.h"
+
+This dialog allows you to change various preferences
+specific to the currently selected project.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+<!--
+MENUITEM(Filename, The full project filename. This field is not user-editable.)
+MENUITEM(Title, The title of the project.)
+-->
+MENUITEM(Author, The author of the project.)
+MENUITEM(Copyright, A copyright string that will be inserted into generated code.)
+MENUITEM(Clear File History, Clears the file history.)
+MENUITEM(Save as XML, Check to save projects in XML\,
+clear to save projects as binary. Binary files take less time to load and save\, but XML is more CVS-friendly.)
+MENUITEM(Source Encoding, Sets the encoding to be used for reading and writing C++ files. Only applicable in Unicode builds of DialogBlocks; in ANSI builds source files are written in the system encoding. For more information\, please see <a href="doc-0239.htm">How to work with character encodings</a>.)
+MENUITEM(XRC Encoding, Sets the encoding to be used for reading and writing XRC files. Only applicable in Unicode builds of DialogBlocks; in ANSI builds source files are written in the system encoding. For more information\, please see <a href="doc-0239.htm">How to work with character encodings</a>.)
+MENUITEM(Project Encoding, Sets the encoding to be used for reading and writing XML project files. Only applicable in Unicode builds of DialogBlocks; in ANSI builds source files are written in the system encoding. For more information\, please see <a href="doc-0239.htm">How to work with character encodings</a>.)
+MENUITEM(Text File Type, Sets the line ending type to be used when writing source files. By default\, the setting is Native to allow DialogBlocks to write files in the format appropriate for your current platform.)
+<!--
+MENUITEM(Description, A description of the project.)
+-->
+</TABLE>
+
+PAGE_END

@@ -1,0 +1,26 @@
+/* XPM */
+static char *insertlinktopage16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 4 1",
+". c Black",
+"X c #FFFFFF",
+"  c None",
+"o c #848484",
+/* pixels */
+"                ",
+"                ",
+"        ........",
+"    .   .XXXXXX.",
+"......  .XXXXXX.",
+"....... .XooXoX.",
+"......  .XXXXXX.",
+"    .   .XXXXXX.",
+"        .XoXooX.",
+"        .XXXXXX.",
+"        .XXXXXX.",
+"        .XooooX.",
+"        .XXXXXX.",
+"        ........",
+"                ",
+"                "
+};

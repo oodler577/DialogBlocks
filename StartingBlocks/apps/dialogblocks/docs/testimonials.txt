@@ -1,0 +1,50 @@
+
+"I must say that my
+initial impression is... Wow!  It looks really nice - and being an extreme
+wxWidgets newbie - looking at the generated C++ code has been a
+real treat."
+Jeff Godfrey
+
+
+"Thank you very much for your quick response. I must thank you for making
+this great program. Helps making my job much faster!"
+"Mikko Harju" <maharj@utu.fi>
+
+"I have just downloaded and tried the latest version of DialogBlocks,
+and it is really an amazingly good piece of software. It rocks!"
+Nicolas Clemeur
+
+"It's made
+my job alot easier. I was really worried about getting my dialogs
+looking right. I'm not particularly talented when it comes to GUI's,
+I'm more of an engine programmer but, with your tool, I'm doing pretty
+well. The cutting and pasting of specific sizers and their contents
+has been a god-send. It really lets me try many variations of
+dialogs."
+Conrad <minor_c@mediasoft.net>
+
+"Thanks for your DialogBlocks software, it's the best wxWidgets
+dialog editor around."
+"Philippe Strauss" <philou@philou.ch>
+
+"I bought DialogBlocks this week and am finding it extremely
+useful."
+"Neil Crane" <neil@neilcrane.com>
+
+"I have been using DialogBlocks and it is excellent.
+It is making things much easier for me."
+"Paul Jones" <jonesy_boy10@hotmail.com>
+
+"Just noticed that you released 1.26, and this has some more fixes and
+suggestions of mine. Good work."
+"Nick Lindridge" <nick@ioncube.com>
+
+"Just purchased DialogBlocks and am already using it heavily."
+"Terry Farnham" <tjrt@comcast.net>
+
+"I decided to try out DialogBlocks, and wow...that thing is
+better than Visual Studio, in my opinion!"
+Un-Thesis 
+
+
+

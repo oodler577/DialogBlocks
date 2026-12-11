@@ -1,0 +1,37 @@
+/* XPM */
+static char *listbook24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 7 1",
+". c Black",
+"X c #FFFFFF",
+"  c None",
+"@ c #84FF84",
+"O c #C60000",
+"o c #E7E7E7",
+"+ c #8484FF",
+/* pixels */
+"                        ",
+"                        ",
+" ...................... ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXOOXX.ooooooooooooo. ",
+" .XXOOXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XX++XX.ooooooooooooo. ",
+" .XX++XX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XX..XX.ooooooooooooo. ",
+" .XX..XX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XX@@XX.ooooooooooooo. ",
+" .XX@@XX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" .XXXXXX.ooooooooooooo. ",
+" ...................... ",
+"                        ",
+"                        "
+};

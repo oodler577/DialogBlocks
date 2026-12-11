@@ -1,0 +1,198 @@
+Linux and FreeBSD Distributions Investigations
+------------------------------------------------
+
+Installing on PC-BSD
+(currently done for PC-BSD 9.2 64-bit)
+
+* Choose optional packages: GNOME, development. Deselect KDE.
+
+* alias make to gmake and put /usr/local/bin first in PATH
+  in .cshrc.
+  
+  ln -s /usr/local/gmake /usr/local/make
+
+* create the script 'arch' to echo the appropriate architecture:
+  #!/bin/sh
+  # echo i386
+  echo x86_64
+
+* Add this to .cshrc:
+
+  setenv LIBRARY_PATH /usr/local/lib:/usr/lib
+  setenv C_INCLUDE_PATH /usr/local/include:/usr/include
+  setenv CPLUS_INCLUDE_PATH /usr/local/include:/usr/include
+
+  or png.h won't be found.
+
+* To get gtk2 development files, first as root:
+
+  portsnap fetch
+  portsnap extract
+
+  to update ports.
+
+  Then (Zachary W Robinson):
+
+  If you have the ports tree installed and it is in the regular location you can type (as root)
+  "cd /usr/ports/x11-toolkits/gtk20" and then "make install clean". It will fetch all the sources
+  for GTK and its dependencies and compile them automatically.
+
+  Similarly for gnomeprintui.
+
+
+==============================================
+
+
+* Find a Linux that supports libgnomeprintui, but works with a reasonable number of
+  older Linuxes. Can't make Debian Sarge work, so trying Debian Etch. But this is still
+  from 2007. Possibility - find ISOs for Sarge (3.1) so don't have to do net install, which fails.
+  But it might still not install libgnomeprintui.
+
+  Perhaps an older SuSE distribution? Or simply make 2 distributions, for older and newer Linuxes.
+  ftp://ftp.ticklers.org/debian-cd/3.1_r5/i386/iso-cd
+
+  W.C. compiled with Ubuntu 7.04 works with:
+
+  * OpenSUSE 10.3 32-bit.
+  
+  Does NOT work with:
+
+  * Debian Etch (GLIBC_2.4 not found). Etch is a 2.3 system, and Ubuntu 7.04 must be 2.4.
+    GLIBC_2.4
+
+  So: probably need to use a system such as Etch or maybe SuSE 9.1.
+
+  Compromise:
+
+  - Release WC in Debian Sarge and Ubuntu 7.04 variants.
+  - Over time, look into compatibility with other distributions.
+  - Try compiling with Debian Etch and testing on other distros.
+
+W.C. built on Etch works on:
+
+* Debian Etch
+* Ubuntu 7.04
+* OpenSuSE 10.3 32-bit
+* OpenSuSE 10.3 64-bit
+* Ubuntu 7.10 RC
+* Fedora 7
+* Fedora Core 6
+* Ubuntu 6.10 Edgy Eft (October 2006)
+
+W.C. built on Etch DOES NOT work on:
+
+* Debian Sarge - libXfixes.so.3 not found
+* Fedora Core 4 - GCC_4.2.0 not found.
+* SuSE Linux 10.1 32-bit - GCC_4.2.0 not found. Does run the Debian Sarge-built binary.
+  HOWEVER - perhaps binaries built on SuSE Linux 10.1 will work on more systems?
+* PCLinuxOS - GCC_4.2.0 not found.
+* Xandros 4 - GCC_4.2.0 not found.
+
+DB built on OpenSuSE 10.3 64-bit works on:
+
+* Debian 64-bit
+* Gentoo 64-bit
+
+DB built on Ubuntu 6.10 (Edgy Eft) DOES NOT work on:
+
+* Xandros 4 (GCC_4.2.0 not found, GLIBC_2.4 not found))
+
+W.C. built on SuSE 9.2 works on:
+
+W.C. built on SuSE 9.2 DOES NOT work on:
+
+* Debian Sarge (libpng.so.3 not found)
+
+Installing Debian Etch/AMD64 fails on final reboot; X11 can't find display.
+
+
+On Ubuntu 7.04 there are some printing-related errors (see below); we also get the busy cursor in the print
+dialog when it's not busy. Probably a bug in wxGTK. Check it happens for sample.
+
+(writerscafe:17478): GLib-GObject-CRITICAL **: g_object_set: assertion `G_IS_OBJECT (object)' failed
+
+(writerscafe:17478): GnomePrint-CRITICAL **: gnome_print_filter_reset: assertion `GNOME_IS_PRINT_FILTER (f)' failed
+
+(writerscafe:17478): GnomePrint-CRITICAL **: gnome_print_filter_flush: assertion `GNOME_IS_PRINT_FILTER (f)' failed
+
+(storylines:17537): GnomePrint-WARNING **: Could not create filter from description 'GnomePrintFilterSelect': filter 'GnomePrintFilterSelect' is unknown
+
+(storylines:17537): GLib-GObject-WARNING **: invalid (NULL) pointer instance
+
+(storylines:17537): GLib-GObject-CRITICAL **: g_signal_connect_data: assertion `G_TYPE_CHECK_INSTANCE (instance)' failed
+
+(storylines:17537): GnomePrint-WARNING **: Could not create filter from description 'GnomePrintFilterClip [ GnomePrintFilterMultipage ]': filter 'GnomePrintFilterClip' is unknown
+
+(storylines:17537): GLib-GObject-CRITICAL **: g_object_unref: assertion `G_IS_OBJECT (object)' failed
+
+(storylines:17537): libgnomeprintui-CRITICAL **: gnome_print_layout_selector_load_filter: assertion `GNOME_IS_PRINT_FILTER (f)' failed
+
+** (storylines:17537): WARNING **: could not set the value of Settings.Document.Filter, node not found
+
+====
+
+Other distribution info
+===========================
+
+See: http://distrowatch.com/
+
+* Linspire and Freespire are based on Ubuntu 7.04, with KDE etc. added on top. So apps that work
+  on Ubuntu should be fine on these.
+
+* DB compiled on Debian Sarge works fine on PCLinuxOS 2007. Etch-compiled one doesn't.
+  SuSE 9.2-compiled WC does (and so can use GNOME printing).
+
+* To boot Puppy Linux 3.01, had to specify puppy acpi=off when booting or it hangs.
+  Unfortunately, screen then goes blank after selecting Xorg. Could try Xvesa but doesn't
+  support Xinerama. But since it's a pretty crap distro and doesn't seem to allow
+  installation onto a hard disk (easily), it's not worth bothering with.
+
+
+Debugging: unfortunately, if we compile on Debian Sarge linking to stdc++ (required
+for wxDebugReport), it won't run on Debian Etch (though it does run on SuSE Linux 10.1).
+
+So probably for now we should not use wxDebugReport on Linux.
+
+---
+
+DB 4.19, built on Debian Etch with GCC 4:
+
+Tested on:
+
+Fedora 7 - OK
+OpenSuSE 10.3 - OK
+Ubuntu 6.10 - OK
+Ubunto 7.10 RC - OK
+Xandros 4 - FAILED. /lib/libgcc_s.so.1: GCC_4.2.0 not found.
+
+
+DB 4.19, built on Debian Etch with GCC 3.4:
+
+Tested on:
+
+Fedora 7 - OK
+OpenSuSE 10.3 - OK
+Ubuntu 6.10 - OK
+Ubunto 7.10 RC - OK
+Xandros 4 - OK
+Mint 4 - OK
+PCLinuxOS (currently no. 1 distro according to LinuxWatch; uses RPMs but also has Synaptic) - OK
+
+Other distros that are popular:
+
+Mint
+Sabayon
+Mandriva
+
+Linspire is No. 67! Freespire is 34.
+
+PCLinuxOS doesn't have dpkg. 
+
+Must try to get on to pages e.g. Software Portal in Mint.
+
+
+=====
+
+Trying to install an RPM on PCLinuxOS - no file association, and making the association
+with Synaptic shows a "could not find gksu" error when double-clicking.
+

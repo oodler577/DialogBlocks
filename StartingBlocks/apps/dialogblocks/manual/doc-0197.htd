@@ -1,0 +1,32 @@
+#include "pagestart.h"
+
+This dialog is shown when you click on <B>Expand...</B> in the Configurations Settings dialog.
+It lets you see what a particular configuration setting will expand to
+when the relevant makefile is generated. Most low-level configuration
+settings (in blue) have the value %AUTO%, which means that DialogBlocks will
+fill in the value dynamically according to the high-level settings (in yellow).<P>
+
+By clicking on OK in this dialog the setting will take on the expanded
+value (if any), which means that it will no longer respond to changes
+in high-level settings. But you may wish to expand (or simply overwrite)
+the setting in order to provide your own value. Note that you can still
+use %AUTO% in your own setting value. The settings are not <I>fully</I> expanded
+in that only %AUTO% is replaced, and variable names may still be visible,
+so you can still use other setting names and path names in place of actual values.
+<P>
+For more information, please see <a href="doc-0202.htm">How to compile and run your project</a>.
+<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Setting name, Shows the name of the setting.)
+MENUITEM(Expanded setting, The value as expanded before the makefile is generated.)
+MENUITEM(OK, Replaces the current value of the setting with the new value.)
+MENUITEM(Cancel, Cancels the operation\, and preserves the original setting value.)
+MENUITEM(Help, Shows this help topic.)
+</TABLE>
+<P>
+
+
+PAGE_END

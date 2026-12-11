@@ -1,0 +1,121 @@
+
+
+
+<HTML>
+<head><title>Expand variables dialog</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0194.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0196.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0245.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Expand variables dialog</H2>
+This dialog is shown when you click on <B>Expand...</B> in the Configurations Settings dialog.
+It lets you see what a particular configuration setting will expand to
+when the relevant makefile is generated. Most low-level configuration
+settings (in blue) have the value %AUTO%, which means that DialogBlocks will
+fill in the value dynamically according to the high-level settings (in yellow).<P>
+
+By clicking on OK in this dialog the setting will take on the expanded
+value (if any), which means that it will no longer respond to changes
+in high-level settings. But you may wish to expand (or simply overwrite)
+the setting in order to provide your own value. Note that you can still
+use %AUTO% in your own setting value. The settings are not <I>fully</I> expanded
+in that only %AUTO% is replaced, and variable names may still be visible,
+so you can still use other setting names and path names in place of actual values.
+<P>
+For more information, please see <a href="doc-0202.htm">How to compile and run your project</a>.
+<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Setting name</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Shows the name of the setting.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Expanded setting</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ The value as expanded before the makefile is generated.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>OK</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Replaces the current value of the setting with the new value.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Cancel</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Cancels the operation, and preserves the original setting value.
+</FONT></TD></TR>
+
+
+
+<TR><TD WIDTH=30>
+<TD VALIGN=TOP WIDTH=158>
+<FONT FACE="Arial, Lucida, Helvetica">
+<B>Help</B>
+</FONT></TD>
+<TD VALIGN=TOP>
+<FONT FACE="Arial, Lucida, Helvetica">
+ Shows this help topic.
+</FONT></TD></TR>
+
+
+</TABLE>
+<P>
+
+
+
+
+</FONT></BODY></HTML>

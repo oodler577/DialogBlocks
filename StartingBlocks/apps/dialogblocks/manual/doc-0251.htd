@@ -1,0 +1,38 @@
+#include "pagestart.h"
+
+<img src="image0253.jpg"></A>
+
+<P>
+
+The Element Catalogue lists all the available element types, by category.<P>
+
+Click on an element name, such as wxButton, to view a short description.
+For most elements there is a <b>Further information</b> link which will
+invoke the wxWidgets help for that element.
+<p>
+
+To insert a new element using the Element Catalogue, there are four
+ways to do it.<P>
+
+<ol>
+<li> Double-click on the name in the catalogue to insert the element as a
+sibling or child of the currently selected element in the editor  - DialogBlocks will
+choose whether it will be inserted as a sibling or as a child. This
+is equivalent to using a drop-down menu from the editor toolbar.
+<li>Click on <B>Insert After</B> to insert the element just after the selected element.
+<li>Click on <B>Insert Before</B> to insert the element just before the selected element.
+<li>Click on <B>Insert As Child</B> to insert the element as a child of the selected element.
+</ol>
+<p>
+
+You can also use the catalogue to determine the defaults for commonly-used properties.
+Click on the <B>Defaults</B> tab, choose suitable defaults for this element, and check
+<B>Use these defaults for the selected element</B>. When a new element is created (using any
+method), the chosen defaults will be applied for the appropriate properties. These defaults
+are stored globally, not per project.<p>
+
+If you wish to see the catalogue at the same time as the project tree, drag the <B>Elements</B> tab
+to one of the four sides of the notebook containing it, or to one of the other two main notebooks.
+<p>
+
+PAGE_END

@@ -1,0 +1,223 @@
+#include "pagestart.h"
+
+<IMG SRC="image0044.jpg" BORDER="0"><P>
+
+This topic describes the function of the menubar commands.<P>
+
+<CENTER>
+<A HREF="#filemenu">File</A> |
+<A HREF="#editmenu">Edit</A> |
+<A HREF="#elementmenu">Element</A> |
+<A HREF="#buildmenu">Build</A> |
+<A HREF="#viewmenu">View</A> |
+<A HREF="#toolsmenu">Tools</A> |
+<A HREF="#tasksmenu">Tasks</A> |
+<A HREF="#helpmenu">Help</A>
+</CENTER><P>
+
+<H3><A NAME="filemenu">File menu</A></H3>
+
+<TABLE>
+
+MENUITEM(New Project..., Creates a new DialogBlocks project\, invoking the <A HREF="doc-0057.htm">New Project Dialog</A>.)
+MENUITEM(Open Project... (Ctrl+O), Opens an existing DialogBlocks project.)
+MENURULE
+MENUITEM(Close Project, Closes the selected DialogBlocks project.)
+MENUITEM(Close All, Close all DialogBlocks projects.)
+MENURULE
+MENUITEM(Save Project (Ctrl+S), Saves the selected DialogBlocks project\, and all its documents.)
+MENUITEM(Save Project As..., Saves the selected DialogBlocks project under a new name.)
+MENURULE
+MENUITEM(Import Dialog from XRC..., Imports one or more selected dialogs from an XRC file.)
+MENUITEM(Import Dialog from RC..., Imports one or more selected dialogs from a Windows RC file. Note that this feature is experimental and incomplete.)
+MENUITEM(Export XRC..., Exports all dialogs in the project to one XRC file.)
+MENURULE
+MENUITEM(Import Images..., Imports one or more image files into the selected project.)
+MENURULE
+MENUITEM(Document Properties, Shows the selected document's property dialog (if any).)
+<!-- MENUITEM(Project Properties, Shows the selected project's property dialog.) -->
+<!-- MENUITEM(Explore Project Folder, Shows the project folder in Windows Explorer (Windows only).) -->
+MENURULE
+MENUITEM(Exit (Alt+F4), Quits the application.)
+
+</TABLE>
+
+<P>
+
+<H3><A NAME="editmenu">Edit menu</A></H3>
+
+<TABLE>
+
+MENUITEM(Undo (Ctrl+Z), Undoes the last action.)
+MENUITEM(Redo (Ctrl+Y), Redoes the last action.)
+MENURULE
+MENUITEM(Delete Document (Alt+Del), Deletes the currently active document.)
+MENUITEM(Edit Title, Starts editing the title of the currently active document.)
+MENURULE
+MENUITEM(Cut (Ctrl+X), If a text control is selected\, copies the selected text to the clipboard and deletes the text. If a dialog element is selected\, copies it to an internal clipboard and deletes it.)
+MENUITEM(Copy (Ctrl+C), If a text control is selected\, copies the selected text to the clipboard.
+If an image document is selected\, the image is copied to the clipboard. If a dialog
+element is selected\, it is copied to an internal clipboard.)
+MENUITEM(Paste (Ctrl+V), If the active document is a text control\,
+pastes text from the clipboard to the current document. If a dialog element
+is selected and another dialog element has been copied to the clipboard
+previously, the clipboard element will be pasted after the selected
+element (or as a child if this is appropriate).)
+MENUITEM(Paste Preserving Identifiers, The same as Paste\, but does not change window identifiers. This can be useful if defining similar UI elements with different platform symbols.)
+MENUITEM(Paste New Image (Shift+Ctrl+V), If there is image data on the
+clipboard\, it will be pasted into a new image document.)
+<!-- MENUITEM(Word Wrap, Toggles word wrap on and off for the HTML editor.) -->
+MENURULE
+MENUITEM(Find... (Ctrl+F), Finds text in the focused source editor.)
+MENUITEM(Replace... (Ctrl+R), Replaces text in the focused source editor.)
+MENUITEM(Go To Line... (Ctrl+G), Goes to a specified line in the focused source editor.)
+
+</TABLE>
+
+<H3><A NAME="elementmenu">Element menu</A></H3>
+
+The Element menu gives you commands for creating new dialogs,
+wizards, frames, controls, menus, toolbar tools, and sizers.<P>
+
+<TABLE>
+MENUITEM(Add Dialog, Adds a new wxDialog to the <B>Windows</B> section.)
+MENUITEM(Add Top-Level Panel, Adds a new top-level wxPanel to the <B>Windows</B> section.)
+MENUITEM(Add Wizard, Adds a new wxWizard to the <B>Windows</B> section.)
+MENUITEM(Add Frame, Adds a new wxFrame to the <B>Windows</B> section.)
+MENUITEM(Add Window, Adds a new arbitrary window to the <B>Windows</B> section. This allows you to derive a class from any available
+window class without having to add it to a dialog or panel.)
+MENUITEM(Add Menu, Adds a new standalone wxMenu to the <B>Windows</B> section.)
+MENUITEM(Add Menubar, Adds a new standalone wxMenuBar to the <B>Windows</B> section.)
+MENUITEM(Add Image, Adds a new image to the <B>Images</B> section.)
+MENUITEM(Add Text Document, Adds a new text document to the selected
+section.)
+MENUITEM(Add Folder, Adds a new folder to the selected section.)
+MENURULE
+MENUITEM(Add Application Class, Adds an application class to the project\, if there is not one already.)
+MENURULE
+MENUITEM(Add Source Files, Prompts for one or more source file to add under the <B>Sources</B> group.)
+MENURULE
+MENUITEM(Test Window (F5), Shows how the selected dialog or frame will appear.)
+MENUITEM(Test XRC Window (F6), Shows how the selected dialog or frame will appear by
+loading the generated XRC file.)
+MENUITEM(Refresh Window (F7), Refreshes the selected dialog or frame.)
+MENUITEM(Regenerate All, Regenerates code for all elements in a project. You will be prompted to either overwrite the existing source (losing manual changes) or merge into the existing source.)
+MENURULE
+MENUITEM(Static Controls, Shows a popup menu of static controls to insert into the current
+dialog.)
+MENUITEM(Buttons, Shows a popup menu of button controls to insert into the current
+dialog.)
+MENUITEM(Lists, Shows a popup menu of list controls to insert into the current
+dialog.)
+MENUITEM(Text, Shows a popup menu of text controls to insert into the current
+dialog.)
+MENUITEM(Range, Shows a popup menu of range controls to insert into the current
+dialog.)
+MENUITEM(Pickers, Shows a popup menu of picker controls to insert into the current
+dialog.)
+MENUITEM(Books, Shows a popup menu of book controls to insert into the current
+dialog.)
+MENUITEM(Containers, Shows a popup menu of container windows to insert into the current
+dialog.)
+MENUITEM(Advanced, Shows a popup menu of advanced controls to insert into the current dialog.)
+MENUITEM(Sizers, Shows a popup menu of sizers to insert into the current
+dialog.)
+MENURULE
+MENUITEM(Menubar, Shows a popup menu of commands to insert menubar elements.)
+MENUITEM(Toolbar, Shows a popup menu of commands to insert toolbar elements.)
+</TABLE>
+
+<H3><A NAME="buildmenu">Build menu</A></H3>
+
+The Build menu gives you commands related to building the application
+with the selected configuration.<P>
+
+<TABLE>
+MENUITEM(Generate Makefile, Regenerates the project makefile (or project file) for the compiler associated with the current configuration.)
+MENUITEM(Build Project (F8), Builds the project using the current configuration.)
+MENUITEM(Rebuild Project (Ctrl+F8), Cleans and then builds the project using the current configuration.)
+MENUITEM(Clean Project, Cleans the project using the current configuration.)
+MENUITEM(Go To Source Line (Shift+Ctrl+G), Shows the source file at the line indicated by the position of the cursor on the output window.)
+MENURULE
+MENUITEM(Run Project (F9), Runs the project for the current configuration.)
+MENUITEM(Build and Run Project (Ctrl+F9), Builds and then runs the project for the current configuration.)
+MENUITEM(Debug Project, Debugs the project using gdb inside DialogBlocks\, for MinGW and GCC configurations only. For VC++ Project configurations when the VC++ version is 7 or above\, this command invokes the Visual Studio debugger.)
+MENURULE
+MENUITEM(Build wxWidgets, Builds a version of wxWidgets consistent with the current configuration.)
+MENUITEM(Clean wxWidgets, Cleans the version of wxWidgets associated with the current configuration.)
+MENURULE
+MENUITEM(Stop Current Task (F12), Stops the current build or clean operation.)
+MENUITEM(Configurations..., Shows the configurations settings dialog.)
+</TABLE>
+
+<H3><A NAME="viewmenu">View menu</A></H3>
+
+<TABLE>
+MENUITEM(Previous Document (Alt-Up), Moves to the previous document in the project hierarchy.)
+MENUITEM(Next Document (Alt-Down), Moves to the next document in the project hierarchy.)
+MENUITEM(Dock/Undock Window, Switches the state of the active document view between
+docked (displayed within the main DialogBlocks window) and undocked (the view has a
+frame of its own).)
+MENURULE
+<!-- MENUITEM(Show Main Toolbar, Shows or hides the main toolbar.) -->
+<!-- MENUITEM(Show Status Bar, Shows or hides the status bar at the bottom of the DialogBlocks window.) -->
+MENUITEM(Multi-Document Mode, Switches the mode between multi-document (documents
+are shown as tabs) and single-document (only one document is active at a time).)
+MENUITEM(Close Document, In multi-document mode\, closes the active document.)
+MENURULE
+MENUITEM(Dialog Editor (Alt+1), Displays the Dialog Editor tab for visually
+editing the selected dialog.)
+MENUITEM(Header Source (Alt+2), Displays the C++ header source editor.)
+MENUITEM(Implementation Source (Alt+3), Displays the C++ implementation source editor.)
+MENUITEM(XRC Source (Alt+4), Displays the XRC source editor.)
+MENURULE
+MENUITEM(Show Status Bar, Shows or hides the status bar.)
+MENUITEM(Show Toolbar, Shows or hides the main toolbar.)
+MENUITEM(Show Description Window, Displays or hides the description window
+above the property editor.)
+MENUITEM(Show Project Outline Window, Displays or hides the project outline window
+to the left of the dialog editor window.)
+MENUITEM(Show Output Window, Displays or hides the output window.)
+MENUITEM(Show Sizers, Toggles sizer boundary display on and off.)
+MENUITEM(Show Full Screen (F11), Toggles full screen mode on or off.)
+MENURULE
+MENUITEM(Switch Window... (Ctrl+Tab),Shows a list of windows for quick navigation to a specific pane or tab. On Linux the shortcut is Ctrl+/ and on Mac OS X\, it is Alt+Tab.)
+MENURULE
+MENUITEM(Settings... (Ctrl+T),Displays the Settings dialog\, which allows editing of
+a variety of preferences. See <A HREF="doc-0058.htm">Settings Dialog</A>.)
+MENUITEM(Customise Toolbars...,Displays the toolbar customisation dialog.)
+
+</TABLE>
+
+<H3><A NAME="toolsmenu">Tools menu</A></H3>
+
+This menu is populated from Custom Commands that are specified to react to a Tools menu command event.
+
+<TABLE>
+MENUITEM(Edit Tools..., Shows the Custom Commands settings page.)
+</TABLE>
+
+<H3><A NAME="tasksmenu">Tasks menu</A></H3>
+
+This menu contains commands to perform various tasks related to helping you work more effectively with your projects,
+including setting up data transfer, analyzing your project for common errors, and setting up DialogBlocks paths.
+
+<H3><A NAME="helpmenu">Help menu</A></H3>
+
+<TABLE>
+MENUITEM(Help Contents, Shows the online help contents.)
+MENUITEM(What's This?, After selecting this command\, click on a DialogBlocks window to view a short
+tip describing its function.)
+MENUITEM(Support, Shows the DialogBlocks support page using the default web browser.)
+MENURULE
+MENUITEM(Help On Class, Shows the built-in wxWidgets manual at the appropriate topic for the currently edited element\, or selected class name in a code editor.)
+MENURULE
+MENUITEM(Register DialogBlocks..., Shows a dialog prompting for user and registration
+details to fully enable your copy of DialogBlocks.)
+MENUITEM(Go to the DialogBlocks Web Site, Invokes your default web browser to show the DialogBlocks web site.)
+MENUITEM(Check for Updates, Checks for a suitable update on the DialogBlocks web site\, and helps you to download and install it.)
+MENURULE
+MENUITEM(About, Shows an About box giving version and build information.)
+</TABLE>
+
+PAGE_END

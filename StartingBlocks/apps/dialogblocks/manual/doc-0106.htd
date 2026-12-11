@@ -1,0 +1,29 @@
+#include "pagestart.h"
+
+<CENTER>
+
+<table cellpadding=10 border=1 align=center width="80%">
+<tr>
+<td align=center>
+Design and coding by Julian Smart<P>
+
+Additional design and coding by Stefan Csomor and Hans Van Leemputten<P>
+
+Scintilla syntax-highlighting editor &copy; 1998-2002, Neil Hodgson &lt;neilh@scintilla.org&gt;<P>
+
+Robin Dunn wrote the wxSTC port of Scintilla to wxWidgets<P>
+
+Vaclav Slavik wrote the wxHTML family of classes and wxWidgets HTML Help<P>
+
+Thanks to all the other great contributors at www.wxwidgets.org<P>
+
+And last but not least, thank you to my wife Harriet and my
+daughter Antonia for their encouragement, love and good company.
+
+</td>
+</tr>
+</table>
+
+</CENTER>
+
+PAGE_END

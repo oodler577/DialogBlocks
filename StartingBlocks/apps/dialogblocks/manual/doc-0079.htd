@@ -1,0 +1,40 @@
+#include "pagestart.h"
+
+This dialog allows you to specify code generation
+settings for C++ generation. Most of these are project-wide.<P>
+
+<H3>Per-project settings</H3>
+
+<TABLE>
+MENUITEM(Translate strings, Check to allow translation of all strings in C++ code.)
+MENUITEM(Make Unicode strings source-friendly, Check to emit Unicode strings as hex if non-ASCII characters are found.)
+MENUITEM(Extract strings, Check to extract all strings to an additional include file of the form <tt>sourcefile_symbols.h</tt> where <tt>sourcefile</tt> is the root of the C++ filename specified for the current dialog. See <a href="doc-0149.htm">How to use identifiers for string literals</a>.)
+MENUITEM(Include images inline, Check to include the XPM images in the C++ code instead of in separate files.)
+MENUITEM(Use help text for tooltips, Check to use the Help Text property
+for generating Tooltips.)
+MENUITEM(Use two-step Construction, Check to generate C++ code that first creates a window with its default constructor\, and then calls its Create() function.)
+MENUITEM(Use enums for identifiers, Check to have DialogBlocks generate an enum for identifiers within the scope of the class.)
+MENUITEM(Generate virtual event handlers, Check to have DialogBlocks add the <tt>virtual</tt> keyword to event handler declarations. This can be useful if separating out generated code from the hand-crafted implementation.)
+MENUITEM(Use member variable name for identifier name, Check to have DialogBlocks generate the identifier name when the user types in a member variable name.)
+MENUITEM(Use identifier name for generated SetName, Check to have DialogBlocks generate a SetName call using Id name if the Name property is not specified.)
+MENUITEM(Do not convert spacing in dialog units mode, Check to preserve pre-DialogBlocks 5.05 behaviour that did not use dialog units for borders.)
+MENUITEM(Target wxWidgets version, Specify the target wxWidgets version for compiling generated C++ code or loading XRC files. Specify &lt;Any&gt; to have wxWidgets try to generate code that is as generic as possible. Note that specifying a target wxWidgets version will not always change the preview behaviour\, since DialogBlocks has to
+be compiled against a specify version of wxWidgets.)
+MENUITEM(Image mode, Determines how images are handled. "Load image from file" causes images to be loaded from file dynamically\, or included in the source if XPM. "If not XPM\, convert to XPM" causes non-XPM images to be converted to XPM and then included in the source file. "If not XPM\, convert to C data" causes the image to be converted to a data file that can be included directly in the C++ source file and read at run-time using wxMemoryStream. This last option is useful for small PNG images containing alpha channels.)
+MENUITEM(External symbol filenames, List files relative to the project (or absolute) for DialogBlocks to search for #defined identifiers. Separate the filenames with commas. Any found symbols will be treated as per wxWidgets' built-in identifiers.)
+MENUITEM(Reload symbol files, DialogBlocks scans the symbol files when the project is opened. Click on this to reload the symbol files immediately.)
+</TABLE>
+
+<H3>Per-element settings</H3>
+
+<TABLE>
+MENUITEM(Base ID, Specify the base value for identifiers\, for the selected element. This can help avoid clashes between identifiers within different elements. )
+MENUITEM(Reassign IDs, Shows a dialog giving you the choice to either reassign just identifier values\, or to generate unique names and values. Uses the specified base value as a starting point for identifier values.)
+MENUITEM(Use identifier prefix, Check this if you wish to specify an identifier prefix for the current element. This will be prepended to new or copied element id names\, to help make them unique.)
+MENUITEM(Identifier prefix, Specify a name to be prepended to new or copied element id names\, to help make them unique.)
+MENUITEM(Use identifier suffix, Check this if you wish to specify an identifier suffix for the current element. This will be appended to new or copied element id names\, to help make them unique.)
+MENUITEM(Identifier suffix, Specify a name to be appended to new or copied element id names\, to help make them unique.)
+</TABLE>
+
+
+PAGE_END

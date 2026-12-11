@@ -1,0 +1,160 @@
+Uninstalled recent Xcode, installed Xcode from 10.6 disk, ran:
+
+sudo /Library/Developer/Shared/uninstall-devtools --mode=all
+
+Reinstalled SDK from 10.6 with the 10.4u SDK. Then installed recent Xcode again from the App Store.
+
+Building Jutoh.
+
+Get this:
+
+configure:16195: checking for SDK directory /Developer/SDKs/MacOSX10.4u.sdk
+configure:16204: result: exists
+configure:16259: checking if C compiler works with SDK/version options
+configure:16277: gcc-4.0 -isysroot /Developer/SDKs/MacOSX10.4u.sdk -mmacosx-version-min=10.3 -o conftest -arch ppc -arch i386   -arch ppc -arch i386  conftest.c  >&5
+/usr/libexec/gcc/powerpc-apple-darwin10/4.0.1/as: assembler (/usr/bin/../libexec/as/ppc/as or /usr/bin/../local/libexec/as/ppc/as) for architecture ppc not installed
+Installed assemblers are:
+/usr/bin/../libexec/as/x86_64/as for architecture x86_64
+/usr/bin/../libexec/as/i386/as for architecture i386
+/usr/bin/../libexec/as/arm/as for architecture arm
+lipo: can't figure out the architecture type of: /var/folders/wg/6pgyvwxn057c4pt6qv7k0bfh0000gn/T//ccFf6leS.out
+
+In /usr/libexec/gcc/powerpc-apple-darwin10/4.0.1 we have:
+
+lrwxr-xr-x  1 root  wheel        18 11 Jul 18:03 as -> ../../../../bin/as
+-rwxr-xr-x  1 root  wheel  10540144 18 May  2009 cc1
+-rwxr-xr-x  1 root  wheel  10872896 18 May  2009 cc1obj
+-rwxr-xr-x  1 root  wheel  12026880 18 May  2009 cc1objplus
+-rwxr-xr-x  1 root  wheel  11726976 18 May  2009 cc1plus
+-rwxr-xr-x  1 root  wheel    263040 18 May  2009 collect2
+drwxr-xr-x  5 root  wheel       170 18 May  2009 install-tools
+lrwxr-xr-x  1 root  wheel        18 11 Jul 18:03 ld -> ../../../../bin/ld
+
+We should try linking as to the relevant tools in the SDK or here:
+
+/usr/libexec/gcc/darwin/ppc/as
+
+Done.
+
+Next problem:
+
+configure:16195: checking for SDK directory /Developer/SDKs/MacOSX10.4u.sdk
+configure:16204: result: exists
+configure:16259: checking if C compiler works with SDK/version options
+configure:16277: gcc-4.0 -isysroot /Developer/SDKs/MacOSX10.4u.sdk -mmacosx-version-min=10.3 -o conftest -arch ppc -arch i386   -arch ppc -arch i386  conftest.c  >&5
+ld: unknown/unsupported architecture name for: -arch ppc
+collect2: ld returned 1 exit status
+lipo: can't open input file: /var/folders/wg/6pgyvwxn057c4pt6qv7k0bfh0000gn/T//ccvbpbQ0.out (No such file or directory)
+
+Try copying /usr/bin/ld from old machine to ld-4.0 and specifying on configure command line.
+
+Actually, first try:
+
+LD=gcc-4.0
+
+Nope, same error.
+
+Same error if we use LD=ld-4.0. So it isn't using the correct ld.
+
+Try moving old ld to ld.
+
+Gets further.
+
+Fails at link time:
+
+icode-universal/shortcuteditordialog.o /Users/juliansm/build/jutoh-build-releaseunicode-universal/shortcuteditorpanel.o /Users/juliansm/build/jutoh-build-releaseunicode-universal/shortcutitemeditordialog.o \
+				       -shared-libgcc -lstdc++ wxwin-build-releaseunicode-universal/lib/libwx_macu_stc-2.8.a  wxwin-build-releaseunicode-universal/lib/libwx_macu_xrc-2.8.a   `/Users/juliansm/build/wxwin-build-releaseunicode-universal/wx-config --inplace --exec-prefix=/Users/juliansm/build/wxwin-build-releaseunicode-universal --static --libs std richtext`
+ld: warning: object file compiled with -mlong-branch which is no longer needed. To remove this warning, recompile without -mlong-branch: /Developer/SDKs/MacOSX10.4u.sdk/usr/lib/crt1.o
+ld: warning: object file compiled with -mlong-branch which is no longer needed. To remove this warning, recompile without -mlong-branch: /usr/lib/gcc/powerpc-apple-darwin10/4.0.1/crt2.o
+ld: warning: object file compiled with -mlong-branch which is no longer needed. To remove this warning, recompile without -mlong-branch: /usr/lib/gcc/powerpc-apple-darwin10/4.0.1/crt3.o
+ld: warning: in /System/Library/Frameworks//IOKit.framework/IOKit, missing required architecture ppc in file
+ld: warning: in /System/Library/Frameworks//Carbon.framework/Carbon, missing required architecture ppc in file
+ld: warning: in /System/Library/Frameworks//Cocoa.framework/Cocoa, missing required architecture ppc in file
+ld: warning: in /System/Library/Frameworks//System.framework/System, missing required architecture ppc in file
+ld: warning: in /System/Library/Frameworks//QuickTime.framework/QuickTime, file was built for i386 which is not the architecture being linked (ppc)
+ld: warning: in /System/Library/Frameworks//OpenGL.framework/OpenGL, missing required architecture ppc in file
+ld: warning: in /System/Library/Frameworks//AGL.framework/AGL, missing required architecture ppc in file
+ld: in /usr/lib/system/libmathCommon.A.dylib, missing required architecture ppc in file for architecture ppc
+collect2: ld returned 1 exit status
+lipo: can't open input file: /var/folders/wg/6pgyvwxn057c4pt6qv7k0bfh0000gn/T//ccW1tI06.out (No such file or directory)
+make: *** [jutoh-build-releaseunicode-universal/jutoh] Error 1
+
+OK, undid the ld renaming and tried with Intel-only build.
+
+We get:
+
+/Users/juliansm/wxMac-2.8.12/src/common/intl.cpp: In static member function ‘static int wxLocale::GetSystemLanguage()’:
+/Users/juliansm/wxMac-2.8.12/src/common/intl.cpp:2060: error: ‘smScriptLang’ was not declared in this scope
+/Users/juliansm/wxMac-2.8.12/src/common/intl.cpp:2060: error: ‘GetScriptVariable’ was not declared in this scope
+/Users/juliansm/wxMac-2.8.12/src/common/intl.cpp:2061: warning: ‘GetScriptManagerVariable’ is deprecated (declared at /Developer/SDKs/MacOSX10.6.sdk/System/Library/Frameworks/CoreServices.framework/Frameworks/CarbonCore.framework/Headers/Script.h:993)
+/Users/juliansm/wxMac-2.8.12/src/common/intl.cpp:2061: warning: ‘GetScriptManagerVariable’ is deprecated (declared at /Developer/SDKs/MacOSX10.6.sdk/System/Library/Frameworks/CoreServices.framework/Frameworks/CarbonCore.framework/Headers/Script.h:993)
+
+This is with min version=10.5, and the 10.6 SDK. According to the wxWiki, this is because the default architecture is 64 bits.
+So added -arch i386 to ARCHFLAGS and EXTRALINKFLAGS and CONFIGUREARCHFLAGS.
+
+Also changed min OS to 10.4.
+
+Now get bits/c++-config.h not found, so in this folder:
+
+/Developer/SDKs/MacOSX10.6.sdk/usr/include/c++/4.2.1$ 
+
+we do this:
+
+sudo ln -s i686-apple-darwin10 i686-apple-darwin11
+
+as suggested here:
+
+http://hacksoflife.blogspot.co.uk/2012/02/xcode-lion-gcc-oh-my.html
+
+Actually I fixed it by uninstalling latest Xcode, the reinstalling
+the old one from the 10.6 install CD. Then add $(ARCHFLAGS) to link line to make
+sure we have the correct architecture. Should now be able to use
+both 10.4 and 10.6 SDKs.
+
+
+---
+
+Enabling hibernation:
+
+http://www.karthikk.net/2011/12/put-mac-os-x-lion-in-hibernate-deep-sleep-mode-how-to/
+
+sudo pmset -a hibernatemode 25
+
+To reset:
+
+sudo pmset -a hibernatemode 3
+
+---
+
+To fix emacs terminfo error, copy /usr/share/terminfo from other Mac.
+
+---
+
+wxMac-2.8.12/src/mac/carbon/toplevel.cpp
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp: In function ‘void SetupMouseEvent(wxMouseEvent&, wxMacCarbonEvent&)’:
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp:378: error: ‘class wxMouseEvent’ has no member named ‘m_wheelAxis’
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp:378: error: ‘wxMOUSE_WHEEL_HORIZONTAL’ was not declared in this scope
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp: In function ‘OSStatus wxMacTopLevelMouseEventHandler(OpaqueEventHandlerCallRef*, OpaqueEventRef*, void*)’:
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp:602: warning: unused variable ‘currentMouseWindowParent’
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp: In function ‘void SetupMouseEvent(wxMouseEvent&, wxMacCarbonEvent&)’:
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp:378: error: ‘class wxMouseEvent’ has no member named ‘m_wheelAxis’
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp:378: error: ‘wxMOUSE_WHEEL_HORIZONTAL’ was not declared in this scope
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp: In function ‘OSStatus wxMacTopLevelMouseEventHandler(OpaqueEventHandlerCallRef*, OpaqueEventRef*, void*)’:
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp:602: warning: unused variable ‘currentMouseWindowParent’
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp: At global scope:
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp:64: warning: ‘TRACE_ACTIVATE’ defined but not used
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp: At global scope:
+/Users/juliansm/wxMac-2.8.12/src/mac/carbon/toplevel.cpp:64: warning: ‘TRACE_ACTIVATE’ defined but not used
+
+
+---
+
+To fix problem with not being able to type into VNC when starting VNC
+client from another machine, switch off Bluetooth keyboard detection in Settings -> Bluetooth -> Advanced, on the Mac.
+
+---
+
+RealVNC Viewer works where TightVNC Viewer doesn't (with Lion). It seems to be faster too.
+
+---
+

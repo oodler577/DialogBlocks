@@ -1,0 +1,7 @@
+#include "pagestart.h"
+
+If you enter a name in the <B>Member variable name</B> property of a window or sizer, the first parent with its own class will declare this variable, and the item pointer will be initialized in CreateControls().<P>
+
+If you include a square bracket in the name, DialogBlocks will assume that you are assigning the item to an array and will not declare this variable. Add a suitable C++ or wxWidgets array declaration to your class by hand.<P>
+
+PAGE_END

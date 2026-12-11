@@ -1,0 +1,22 @@
+/* XPM */
+static char *browser_newwindow_xpm[] = {
+"16 15 4 1",
+" 	c None",
+".	c #0000FF",
+"X	c #000000",
+"o	c #FFFFFF",
+"      ..........",
+"      ..........",
+"      XooooooooX",
+"      XooooooooX",
+"      XooooooooX",
+" XXXX XooooooooX",
+"  XXX XooooooooX",
+" XXXX XooooooooX",
+"XX  X XooooooooX",
+"X     XXXXXXXXXX",
+"X               ",
+"XX              ",
+" XX             ",
+"  XX            ",
+"                "};

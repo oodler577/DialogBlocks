@@ -1,0 +1,45 @@
+
+
+
+<HTML>
+<head><title>How to work with the wxApp class</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0143.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0250.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to work with the wxApp class</H2>
+You can add an application class element from the toolbar or <B>Element</B> menu. You will be prompted for class name, implementation filename and header filename. This generates the code necessary to initialise an application.<P>
+
+You may specify the main window of the application by setting the <B>Main window</B> property to the appropriate identifier. Code to create this window will be generated as part of the <tt>OnInit</tt> function.<P>
+
+DialogBlocks will also write initialisation for wxImage handlers, and if XRC mode is set for the project, will initialise the XRC resource system and load the global XRC file.<P>
+
+If you wish to extend <tt>OnInit</tt>, you may need to remove the comment block markers around the initialisation code if writing code before or after the markers isn't appropriate.<P>
+
+
+
+</FONT></BODY></HTML>

@@ -1,0 +1,35 @@
+/* XPM */
+static char *checkbox24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 5 1",
+"X c Black",
+"o c #FFFFFF",
+"O c #C6C6C6",
+"  c None",
+". c #848484",
+/* pixels */
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"     ..............     ",
+"     .XXXXXXXXXXXX.     ",
+"     .XooooooooooO.     ",
+"     .XoXXooooXXoO.     ",
+"     .XoXXXooXXXoO.     ",
+"     .XooXXXXXXooO.     ",
+"     .XoooXXXXoooO.     ",
+"     .XoooXXXXoooO.     ",
+"     .XooXXXXXXooO.     ",
+"     .XoXXXooXXXoO.     ",
+"     .XoXXooooXXoO.     ",
+"     .XooooooooooO.     ",
+"     .XOOOOOOOOOOO.     ",
+"     ..............     ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        "
+};

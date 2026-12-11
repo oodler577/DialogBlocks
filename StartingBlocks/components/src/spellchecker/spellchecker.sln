@@ -1,0 +1,68 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual C++ Express 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "spellchecker", "spellchecker.vcxproj", "{5620A03C-1713-4E70-AE00-FB87A61D3444}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug 28 Enh Unicode 64|Win32 = Debug 28 Enh Unicode 64|Win32
+		Debug 28 Enh Unicode 64|x64 = Debug 28 Enh Unicode 64|x64
+		Debug 28 Enh Unicode|Win32 = Debug 28 Enh Unicode|Win32
+		Debug 28 Enh Unicode|x64 = Debug 28 Enh Unicode|x64
+		Debug 28 Unicode|Win32 = Debug 28 Unicode|Win32
+		Debug 28 Unicode|x64 = Debug 28 Unicode|x64
+		Debug 29 Unicode|Win32 = Debug 29 Unicode|Win32
+		Debug 29 Unicode|x64 = Debug 29 Unicode|x64
+		Release 28 Enh Unicode 64|Win32 = Release 28 Enh Unicode 64|Win32
+		Release 28 Enh Unicode 64|x64 = Release 28 Enh Unicode 64|x64
+		Release 28 Enh Unicode|Win32 = Release 28 Enh Unicode|Win32
+		Release 28 Enh Unicode|x64 = Release 28 Enh Unicode|x64
+		Release 28 Unicode Beta|Win32 = Release 28 Unicode Beta|Win32
+		Release 28 Unicode Beta|x64 = Release 28 Unicode Beta|x64
+		Release 28 Unicode|Win32 = Release 28 Unicode|Win32
+		Release 28 Unicode|x64 = Release 28 Unicode|x64
+		Release 29 Unicode|Win32 = Release 29 Unicode|Win32
+		Release 29 Unicode|x64 = Release 29 Unicode|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Enh Unicode 64|Win32.ActiveCfg = Debug 28 Enh Unicode 64|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Enh Unicode 64|Win32.Build.0 = Debug 28 Enh Unicode 64|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Enh Unicode 64|x64.ActiveCfg = Debug 28 Enh Unicode 64|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Enh Unicode 64|x64.Build.0 = Debug 28 Enh Unicode 64|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Enh Unicode|Win32.ActiveCfg = Debug 28 Enh Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Enh Unicode|Win32.Build.0 = Debug 28 Enh Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Enh Unicode|x64.ActiveCfg = Debug 28 Enh Unicode|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Enh Unicode|x64.Build.0 = Debug 28 Enh Unicode|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Unicode|Win32.ActiveCfg = Debug 28 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Unicode|Win32.Build.0 = Debug 28 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Unicode|x64.ActiveCfg = Debug 28 Unicode|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 28 Unicode|x64.Build.0 = Debug 28 Unicode|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 29 Unicode|Win32.ActiveCfg = Debug 29 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 29 Unicode|Win32.Build.0 = Debug 29 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 29 Unicode|x64.ActiveCfg = Debug 29 Unicode|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Debug 29 Unicode|x64.Build.0 = Debug 29 Unicode|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Enh Unicode 64|Win32.ActiveCfg = Release 28 Enh Unicode 64|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Enh Unicode 64|Win32.Build.0 = Release 28 Enh Unicode 64|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Enh Unicode 64|x64.ActiveCfg = Release 28 Enh Unicode 64|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Enh Unicode 64|x64.Build.0 = Release 28 Enh Unicode 64|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Enh Unicode|Win32.ActiveCfg = Release 28 Enh Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Enh Unicode|Win32.Build.0 = Release 28 Enh Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Enh Unicode|x64.ActiveCfg = Release 28 Enh Unicode|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Enh Unicode|x64.Build.0 = Release 28 Enh Unicode|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Unicode Beta|Win32.ActiveCfg = Release 28 Unicode Beta|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Unicode Beta|Win32.Build.0 = Release 28 Unicode Beta|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Unicode Beta|x64.ActiveCfg = Release 28 Unicode Beta|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Unicode Beta|x64.Build.0 = Release 28 Unicode Beta|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Unicode|Win32.ActiveCfg = Release 28 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Unicode|Win32.Build.0 = Release 28 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Unicode|x64.ActiveCfg = Release 28 Unicode|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 28 Unicode|x64.Build.0 = Release 28 Unicode|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 29 Unicode|Win32.ActiveCfg = Release 29 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 29 Unicode|Win32.Build.0 = Release 29 Unicode|Win32
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 29 Unicode|x64.ActiveCfg = Release 29 Unicode|x64
+		{5620A03C-1713-4E70-AE00-FB87A61D3444}.Release 29 Unicode|x64.Build.0 = Release 29 Unicode|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

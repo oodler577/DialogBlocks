@@ -1,0 +1,19 @@
+#include "pagestart.h"
+
+This dialog is shown when you click on <B>Regenerate</B> from
+within a .h or .cpp source editor.<P>
+
+Choose <B>Merge</B> to have DialogBlocks to regenerate
+only the specially-commented code blocks, and leave
+the other code untouched. This is the safest option.<P>
+
+Choose <B>Overwrite</B> to have DialogBlocks delete
+the .cpp and .h files and completely regenerate them
+from scratch. This can be useful if you haven't made
+any manual changes to the files, but have (for example)
+changed the dialog base class from wxDialog to wxPanel,
+or if you wish to have DialogBlocks insert new
+code blocks that didn't exist in an earlier DialogBlocks
+release.<P>
+
+PAGE_END

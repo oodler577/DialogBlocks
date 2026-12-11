@@ -1,0 +1,26 @@
+/* XPM */
+static char *statusbar_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 4 1",
+". c Black",
+"o c #FFFFFF",
+"  c None",
+"X c #C0C0C0",
+/* pixels */
+"                ",
+"                ",
+"................",
+"XXXXXXXXXXXXXXXX",
+"XXXXXX.oXXXXXXXX",
+"XXXXXX.oXXXXXXXX",
+"XXXXXX.oXXXXXXXX",
+"XXXXXX.oXXXXXXXX",
+"XXXXXX.oXXXXXXXX",
+"XXXXXX.oXXXXXXXX",
+"XXXXXX.oXXXXXXXX",
+"XXXXXXXXXXXXXXXX",
+"................",
+"                ",
+"                ",
+"                "
+};

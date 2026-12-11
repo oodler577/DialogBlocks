@@ -1,0 +1,7 @@
+#include "pagestart.h"
+
+It's obvious how to add dialogs, frames, menubars and menus as standalone, top-level classes via the <B>Element</B> menu, but it's perhaps not so obvious that you can also add arbitrary window classes as top-level elements (that is, not as children of other elements).<P>
+
+In the <B>Elements</B> menu, you can choose <B>Window</B> to show a dialog similar to the <B>New Dialog</B> prompt, but with a choice of base class consisting of the usual supported window element classes. Your new class will appear under the <B>Windows</B> folder in the outline, and you can then reference this class in other DialogBlocks elements or from your code.<P>
+
+PAGE_END

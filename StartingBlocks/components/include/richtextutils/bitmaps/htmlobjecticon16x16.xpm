@@ -1,0 +1,37 @@
+/* XPM */
+static char *htmlobjecticon16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 15 1",
+"* c #C63131",
+"O c #C66363",
+"@ c #C65A5A",
+"- c #C61010",
+"= c #C64242",
+"$ c #C63939",
+"+ c #C66B6B",
+". c #C62121",
+"  c None",
+"% c #C61818",
+"X c #C64A4A",
+"; c #C67373",
+"o c #C60000",
+"& c #C65252",
+"# c #C60808",
+/* pixels */
+"      ...       ",
+"   X  oooO +@   ",
+"  #o..ooo#$ooX  ",
+" #ooooooooooooO ",
+" Xooooooooooo%  ",
+"  ooooooooooo+  ",
+"&*oooo#=%oooo-& ",
+"oooooo;  #ooooo;",
+"oooooo&  #ooooo;",
+"#ooooo#=%ooooo#;",
+"  ooooooooooo&  ",
+"  ooooooooooo=  ",
+" -oooooooooooo; ",
+"  #o#%ooo#-ooX  ",
+"   -  oooO .X   ",
+"      ...       "
+};

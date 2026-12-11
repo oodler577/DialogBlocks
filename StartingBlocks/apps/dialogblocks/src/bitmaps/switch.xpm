@@ -1,0 +1,22 @@
+/* XPM */
+static char * switch_xpm[] = {
+"16 15 4 1",
+" 	c None",
+".	c #808080",
+"X	c Gray100",
+"o	c Black",
+"                ",
+"   ...          ",
+"  . X .ooooo    ",
+"  .X X..  .o    ",
+"  .ooo...  o    ",
+"   .ooo... o    ",
+"    .ooo.. o    ",
+"     oooo..o    ",
+"     .oooo.o    ",
+"     . ....o    ",
+"     .  ...o    ",
+"     .   ..o    ",
+"     .    .o    ",
+"     .....oo    ",
+"     .oooooo    "};

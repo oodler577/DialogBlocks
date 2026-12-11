@@ -1,0 +1,566 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+	<title>UIScrollView Class Reference</title>
+	<meta id="Generator" name="Generator" content="Gutenberg">
+	<meta id="GeneratorVersion" name="GeneratorVersion" content="v132">
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+	<meta id="Copyright" name="Copyright" content="Copyright 2009 Apple Inc. All Rights Reserved.">
+	<meta id="IndexTitle" name="IndexTitle" content="UIScrollView Class Reference">
+	<meta id="xcode-display" name="xcode-display" content="render">
+	<meta id="toc-file" name="toc-file" content="../toc.html">
+	<meta id="RESOURCES" content="../../../../Resources">
+	
+	<link rel="stylesheet" type="text/css" href="UIScrollView_files/frameset_styles.css">
+	<script language="JavaScript" type="text/javascript" src="UIScrollView_files/prototype.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIScrollView_files/scriptaculous.js"></script><script type="text/javascript" src="UIScrollView_files/builder.js"></script><script type="text/javascript" src="UIScrollView_files/effects.js"></script><script type="text/javascript" src="UIScrollView_files/dragdrop.js"></script><script type="text/javascript" src="UIScrollView_files/controls.js"></script><script type="text/javascript" src="UIScrollView_files/slider.js"></script><script type="text/javascript" src="UIScrollView_files/sound.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIScrollView_files/page.js"></script>
+	<script language="JavaScript" type="text/javascript" src="UIScrollView_files/pedia.js"></script>
+	<!--[if lte IE 6]>
+		<style type="text/css">
+			/*<![CDATA[*/ 
+			html {overflow-x:auto; overflow-y:hidden;  }
+			/*]]>*/
+		</style>
+	<![endif]-->
+<script charset="utf-8" id="injection_graph_func" src="UIScrollView_files/injection_graph_func.js"></script></head><body onload="initialize_page();" bgcolor="#ffffff"><a name="//apple_ref/doc/uid/TP40006922-CH3" title="UIScrollView"></a>
+    <noscript>
+<div id="tocMenu"> <iframe id="toc_content" name="toc_content"
+SRC="../toc.html" width="210" height="100%" align="left"
+frameborder="0">This document set is best viewed in a browser that
+supports iFrames.</iframe> </div> </noscript>
+    <div id="bodyText">
+        <a name="top"></a>
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of header -->
+        <table style="margin-top: 15px;" border="0" cellpadding="0" cellspacing="0" width="100%" height="92">
+    <tbody><tr>
+        <td colspan="3" style="background: transparent url(/iphone/library/includes/masthead_top.png) no-repeat scroll left top; height: 24px; width: 350px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" align="left" valign="top">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
+        <td style="background: transparent url(/iphone/library/includes/masthead_lt.png) no-repeat scroll left top; height: 68px; width: 450px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" align="left" valign="top">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_md.png) repeat-x scroll left top; height: 68px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;" align="left" valign="top">
+            &nbsp;
+        </td>
+        <td style="background: transparent url(/iphone/library/includes/masthead_rt.png) no-repeat scroll right top; padding-right: 0px; height: 68px; width: 15px; -moz-background-clip: -moz-initial; -moz-background-origin: -moz-initial; -moz-background-inline-policy: -moz-initial;">
+            &nbsp;
+        </td>
+    </tr>
+</tbody></table>
+<!-- END ADC NAVBAR-->
+<!-- googleon: all -->
+
+
+        <!-- end of header -->
+        </div>
+        
+        <!-- start of path -->
+<div class="breadcrumb hideOnPrint hideInXcode"><a href="http://developer.apple.com/iphone/" target="_top">iPhone Dev Center</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/AllResources.html#//apple_ref/doc/uid/TP40007404" target="_top">iPhone Reference Library</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/index.html#//apple_ref/doc/uid/TP40007353" target="_top">Topics</a> &gt; <a href="http://developer.apple.com/iphone/library/navigation/Topics/UserExperience/index.html#//apple_ref/doc/uid/TP40007379" target="_top">User Experience: Windows &amp; Views</a> &gt; <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/index.html" target="_top">UIScrollView Class Reference</a> &gt; </div><br class="hideInXcode"><!-- end of path -->
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCUpperSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIScrollView_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" hidetext="Hide TOC" showtext="Show TOC" border="0" width="15" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <hr>
+        
+        
+        <a name="//apple_ref/occ/cl/UIScrollView" title="UIScrollView"></a><a name="//apple_ref/doc/c_ref/UIScrollView" title="UIScrollView"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW18" title="UIScrollView"></a><h1>UIScrollView Class Reference</h1><div class="spec_sheet_info_box"><table class="specbox" cellspacing="0"><tbody><tr><td scope="row"><strong><span style="white-space: nowrap;">Inherits from</span></strong></td><td><div style="margin-bottom: 1px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/occ/cl/UIView" target="_top">UIView</a> : <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/occ/cl/UIResponder" target="_top">UIResponder</a> : <a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSObject_Class/Reference/Reference.html#//apple_ref/occ/cl/NSObject" target="_top">NSObject</a></div></td></tr><tr><td scope="row"><strong><span class="noWrap">Conforms to</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSCoding_Protocol/Reference/Reference.html#//apple_ref/occ/intf/NSCoding" target="_top">NSCoding (UIView)</a></span><br><span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Protocols/NSObject_Protocol/Reference/NSObject.html#//apple_ref/occ/intf/NSObject" target="_top">NSObject (NSObject)</a></span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Framework</span></strong></td><td><div style="margin-bottom: 1px;">/System/Library/Frameworks/<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKit_Framework/index.html#//apple_ref/doc/uid/TP40006955" target="_top">UIKit.framework</a></div></td></tr><tr><td scope="row"><strong>Availability</strong></td><td><div style="margin-bottom: 1px;"><div>Available in iPhone OS 2.0 and later.</div></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Declared in</span></strong></td><td><div style="margin-bottom: 1px;"><span class="content_text">UIScrollView.h</span><br></div></td></tr><tr><td scope="row"><strong><span style="white-space: nowrap;">Related sample code</span></strong></td><td><div style="margin-bottom: 1px;"><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PageControl/index.html#//apple_ref/doc/uid/DTS40007795" target="_top">PageControl</a></span></div><div><span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Scrolling/index.html#//apple_ref/doc/uid/DTS40008023" target="_top">Scrolling</a></span></div></div></td></tr></tbody></table></div><br><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_1" title="Overview"></a><h2>Overview</h2><p class="spaceabove"><code>UIScrollView</code>
+is the base class for any class that needs to display content that is
+larger than the size of the application’s window. It enables users to
+scroll within that content by making swiping gestures, and to zoom in
+and back from portions of the content by making pinching gestures.</p><p><code>UIScrollView</code> is the superclass of several UIKit classes including <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class/Reference/Reference.html#//apple_ref/occ/cl/UITableView" target="_top">UITableView</a></code> and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextView_Class/Reference/UITextView.html#//apple_ref/occ/cl/UITextView" target="_top">UITextView</a></code>.</p><p>The central notion of a <code>UIScrollView</code>
+object (or, simply, a scroll view) is that it is a view whose origin is
+adjustable over the content view. It clips the content to its frame,
+which generally (but not necessarily) coincides that of the
+application’s main window. A scroll view tracks the movements of
+fingers and adjusts the origin accordingly. The view that is showing
+its content “through” the scroll view draws that portion of itself
+based on the new origin, which is pinned to an offset in the content
+view. The scroll view itself does no drawing except for displaying
+vertical and horizontal scroll indicators. The scroll view must know
+the size of the content view so it knows when to stop scrolling; by
+default, it “bounces” back when scrolling exceeds the bounds of the
+content.</p><p>The object that manages the drawing of content displayed
+in a scroll view should tile the content’s subviews so that no view
+exceeds the size of the screen. As users scroll in the scroll view,
+this object should add and remove subviews as necessary.</p><p>Because
+a scroll view has no scroll bars, it must know whether a touch signals
+an intent to scroll versus an intent to track a subview in the content.
+To make this determination, it temporarily intercepts a touch-down
+event by starting a timer and, before the timer fires, seeing if the
+touching finger makes any movement. If the time fires without a
+significant change in position, the scroll view sends tracking events
+to the touched subview of the content view. If the user then drags his
+or her finger far enough before the timer elapses, the scroll view
+cancels any tracking in the subview and performs the scrolling itself.
+Subclasses can override the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/touchesShouldBegin:withEvent:inContentView:">touchesShouldBegin:withEvent:inContentView:</a></code>, <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/pagingEnabled">pagingEnabled</a></code>, and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/touchesShouldCancelInContentView:">touchesShouldCancelInContentView:</a></code> methods (which are called by the scroll view) to affect how the scroll view handles scrolling gestures.</p><p>A
+scroll view also handles zooming and panning of content. As the user
+makes a pinch-in or pinch-out gesture, the scroll view adjusts the
+offset and the scale of the content. When the gesture ends, the object
+managing the content view should should update subviews of the content
+as necessary. (Note that the gesture can end and a finger could still
+be down.) While the gesture is in progress, the scroll view does not
+send any tracking calls to the subview. </p><p>The <code>UIScrollView</code> class can have a delegate that must adopt the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intf/UIScrollViewDelegate" target="_top">UIScrollViewDelegate</a></code> protocol. For zooming and panning to work, the delegate must implement both <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/doc/uid/TP40006923-CH3-SW7" target="_top">viewForZoomingInScrollView:</a></code> and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidEndZooming:withView:atScale:" target="_top">scrollViewDidEndZooming:withView:atScale:</a></code>; in addition, the maximum (<code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/maximumZoomScale">maximumZoomScale</a></code>) and minimum ( <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/minimumZoomScale">minimumZoomScale</a></code>) zoom scale must be different.  </p><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_3" title="Tasks"></a><h2>Tasks</h2>
+<a name="//apple_ref/doc/uid/TP40006922-CH3-SW19" title="Managing the Display of Content"></a>
+		<h3 class="tasks">Managing the Display of Content</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/setContentOffset:animated:">–&nbsp;setContentOffset:animated:</a></code>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="Sets the offset from the content view’s origin that corresponds to the receiver’s origin." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/contentOffset">&nbsp;&nbsp;contentOffset</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="The point at which the origin of the content view is offset from the origin of the scroll view." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/contentSize">&nbsp;&nbsp;contentSize</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="The size of the content view." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/contentInset">&nbsp;&nbsp;contentInset</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="The distance that the content view is inset from the enclosing scroll view." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006922-CH3-SW23" title="Managing Scrolling"></a>
+		<h3 class="tasks">Managing Scrolling</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/scrollEnabled">&nbsp;&nbsp;scrollEnabled</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether scrolling is enabled." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/directionalLockEnabled">&nbsp;&nbsp;directionalLockEnabled</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether scrolling is disabled in a particular direction" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/scrollsToTop">&nbsp;&nbsp;scrollsToTop</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that controls whether the scroll-to-top gesture is effective" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/scrollRectToVisible:animated:">–&nbsp;scrollRectToVisible:animated:</a></code>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="Scrolls a specific area of the content so that it is visible in the recevier." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/pagingEnabled">&nbsp;&nbsp;pagingEnabled</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether paging is enabled for the scroll view." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/bounces">&nbsp;&nbsp;bounces</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that controls whether the scroll view bounces past the edge of content and back again." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/alwaysBounceVertical">&nbsp;&nbsp;alwaysBounceVertical</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether bouncing always occurs when vertical scrolling reaches the end of the content." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/alwaysBounceHorizontal">&nbsp;&nbsp;alwaysBounceHorizontal</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether whether bouncing always occurs when horizontal scrolling reaches the end of the content view." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/touchesShouldBegin:withEvent:inContentView:">–&nbsp;touchesShouldBegin:withEvent:inContentView:</a></code>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="Overridden by subclasses to customize the default behavior when a finger touches down in displayed content." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/touchesShouldCancelInContentView:">–&nbsp;touchesShouldCancelInContentView:</a></code>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="Returns whether to cancel touches related to the content subview and start dragging." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/canCancelContentTouches">&nbsp;&nbsp;canCancelContentTouches</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that controls whether touches in the content view always lead to tracking." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/delaysContentTouches">&nbsp;&nbsp;delaysContentTouches</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether the scroll view delays the handling of touch-down gestures." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/dragging">&nbsp;&nbsp;dragging</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that indicates whether the user has begun scrolling the content. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/tracking">&nbsp;&nbsp;tracking</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="Returns whether the user has touched the content to initiate scrolling. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/decelerating">&nbsp;&nbsp;decelerating</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="Returns whether the content is moving in the scroll view after the user lifted his or her finger. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006922-CH3-SW31" title="Managing the Scroll Indicator"></a>
+		<h3 class="tasks">Managing the Scroll Indicator</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/indicatorStyle">&nbsp;&nbsp;indicatorStyle</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="The style of the scroll indicators. " border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/scrollIndicatorInsets">&nbsp;&nbsp;scrollIndicatorInsets</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="The distance the scroll indicators are inset from the edge of the scroll view." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/showsHorizontalScrollIndicator">&nbsp;&nbsp;showsHorizontalScrollIndicator</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that controls whether the horizontal scroll indicator is visible." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/showsVerticalScrollIndicator">&nbsp;&nbsp;showsVerticalScrollIndicator</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that controls whether the vertical scroll indicator is visible." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/flashScrollIndicators">–&nbsp;flashScrollIndicators</a></code>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="Displays the scroll indicators momentarily." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006922-CH3-SW36" title="Zooming and Panning"></a>
+		<h3 class="tasks">Zooming and Panning</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/maximumZoomScale">&nbsp;&nbsp;maximumZoomScale</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A floating-point value that specifies the maximum zoom scale." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/minimumZoomScale">&nbsp;&nbsp;minimumZoomScale</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A floating-point value that specifies the minimum zoom scale." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zoomBouncing">&nbsp;&nbsp;zoomBouncing</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that indicates that zooming has exceeded the scaling limits specified for the receiver. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zooming">&nbsp;&nbsp;zooming</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that indicates whether the content view is currently zooming in or out. (read-only)" border="0" width="10" height="10">
+                    
+                </span></li>
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/bouncesZoom">&nbsp;&nbsp;bouncesZoom</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="A Boolean value that determines whether the scroll view bounces zooming exceeds the maximum or minimum limiits." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006922-CH3-SW37" title="Managing the Delegate"></a>
+		<h3 class="tasks">Managing the Delegate</h3>
+		
+		
+		
+		
+		<ul class="tooltip">
+			
+				
+                <li class="tooltip"><span onmouseout="hidetip()" onmouseover="showtip(this,event);">
+                    
+                    <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/delegate">&nbsp;&nbsp;delegate</a></code><span class="task_api_suffix">&nbsp;&nbsp;property</span>
+                    
+                    			
+                        <img src="UIScrollView_files/info_icon.jpg" class="tooltipicon" abstract="The delegate of the scroll-view object." border="0" width="10" height="10">
+                    
+                </span></li>
+			
+		</ul>
+
+
+<a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_4" title="Properties"></a><h2>Properties</h2><p>For more about Objective-C properties, see <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/Articles/ocProperties.html#//apple_ref/doc/uid/TP30001163-CH17" target="_top">“Properties”</a></span> in <em><a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Conceptual/ObjectiveC/index.html#//apple_ref/doc/uid/TP30001163" target="_top">The Objective-C 2.0 Programming Language</a></em>.</p><a name="//apple_ref/occ/instp/UIScrollView/alwaysBounceHorizontal" title="alwaysBounceHorizontal"></a><a name="//apple_ref/occ/instm/UIScrollView/setAlwaysBounceHorizontal:" title="alwaysBounceHorizontal"></a><a name="//apple_ref/occ/instm/UIScrollView/alwaysBounceHorizontal" title="alwaysBounceHorizontal"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW14" title="alwaysBounceHorizontal"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_6"></a><h3 class="verytight">alwaysBounceHorizontal</h3><p class="spaceabove">A
+Boolean value that determines whether whether bouncing always occurs
+when horizontal scrolling reaches the end of the content view.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL alwaysBounceHorizontal</code><br></pre><h5 class="tight">Discussion</h5><p>The default value is <code>NO</code>. if this property is set to YES and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/bounces">bounces</a></code> is <code>YES</code>, horizontal dragging is allowed even if the content is smaller than the bounds of the scroll view.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/alwaysBounceVertical">&nbsp;&nbsp;@property&nbsp;alwaysBounceVertical</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/alwaysBounceVertical" title="alwaysBounceVertical"></a><a name="//apple_ref/occ/instm/UIScrollView/setAlwaysBounceVertical:" title="alwaysBounceVertical"></a><a name="//apple_ref/occ/instm/UIScrollView/alwaysBounceVertical" title="alwaysBounceVertical"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW16" title="alwaysBounceVertical"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_7"></a><h3 class="verytight">alwaysBounceVertical</h3><p class="spaceabove">A Boolean value that determines whether bouncing always occurs when vertical scrolling reaches the end of the content.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL alwaysBounceVertical</code><br></pre><h5 class="tight">Discussion</h5><p>The default value is <code>NO</code>. if this property is set to YES and <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/bounces">bounces</a></code> is <code>YES</code>, vertical dragging is allowed even if the content is smaller than the bounds of the scroll view.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/alwaysBounceHorizontal">&nbsp;&nbsp;@property&nbsp;alwaysBounceHorizontal</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/bounces" title="bounces"></a><a name="//apple_ref/occ/instm/UIScrollView/setBounces:" title="bounces"></a><a name="//apple_ref/occ/instm/UIScrollView/bounces" title="bounces"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW27" title="bounces"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_8"></a><h3 class="verytight">bounces</h3><p class="spaceabove">A Boolean value that controls whether the scroll view bounces past the edge of content and back again.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL bounces</code><br></pre><h5 class="tight">Discussion</h5><p>If the value of the property is <code>YES</code>
+(the default), the scroll view bounces when it encounters a boundary of
+the content. Bouncing visually indicates that scrolling has reached an
+edge of the content. If the value is <code>NO</code>, scrolling stops immediately at the content boundary without bouncing.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/alwaysBounceVertical">&nbsp;&nbsp;@property&nbsp;alwaysBounceVertical</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/alwaysBounceHorizontal">&nbsp;&nbsp;@property&nbsp;alwaysBounceHorizontal</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/bouncesZoom" title="bouncesZoom"></a><a name="//apple_ref/occ/instm/UIScrollView/setBouncesZoom:" title="bouncesZoom"></a><a name="//apple_ref/occ/instm/UIScrollView/bouncesZoom" title="bouncesZoom"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW9" title="bouncesZoom"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_9"></a><h3 class="verytight">bouncesZoom</h3><p class="spaceabove">A Boolean value that determines whether the scroll view bounces zooming exceeds the maximum or minimum limiits.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL bouncesZoom</code><br></pre><h5 class="tight">Discussion</h5><p>If this property is set to <code>YES</code>
+and zooming exceeds either the maximum or minimum limits for scaling,
+the scroll view temporarily animates the content scaling just past
+these limits before returning to them. If the property is set to <code>NO</code>, zooming stops immediately at one a scaling limits. The default is <code>YES</code> . </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/maximumZoomScale">&nbsp;&nbsp;@property&nbsp;maximumZoomScale</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/minimumZoomScale">&nbsp;&nbsp;@property&nbsp;minimumZoomScale</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zoomBouncing">&nbsp;&nbsp;@property&nbsp;zoomBouncing</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zooming">&nbsp;&nbsp;@property&nbsp;zooming</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/canCancelContentTouches" title="canCancelContentTouches"></a><a name="//apple_ref/occ/instm/UIScrollView/setCanCancelContentTouches:" title="canCancelContentTouches"></a><a name="//apple_ref/occ/instm/UIScrollView/canCancelContentTouches" title="canCancelContentTouches"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW17" title="canCancelContentTouches"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_10"></a><h3 class="verytight">canCancelContentTouches</h3><p class="spaceabove">A Boolean value that controls whether touches in the content view always lead to tracking.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL canCancelContentTouches</code><br></pre><h5 class="tight">Discussion</h5><p>If the value of the property is <code>YES</code>
+and a view in the content has begun tracking a finger touching it, and
+if the user drags the finger enough to initiate a scroll, the view
+receives a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/doc/uid/TP40006783-CH4-SW10" target="_top">touchesCancelled:withEvent:</a></code> message and the scroll view handles the touch as a scroll. If the value of the property is <code>NO</code>, the scroll view does not scroll regardless of finger movement once the content view starts tracking.  </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/contentInset" title="contentInset"></a><a name="//apple_ref/occ/instm/UIScrollView/setContentInset:" title="contentInset"></a><a name="//apple_ref/occ/instm/UIScrollView/contentInset" title="contentInset"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW21" title="contentInset"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_11"></a><h3 class="verytight">contentInset</h3><p class="spaceabove">The distance that the content view is inset from the enclosing scroll view.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitDataTypesReference/Reference/reference.html#//apple_ref/doc/c_ref/UIEdgeInsets" target="_top">UIEdgeInsets</a> contentInset</code><br></pre><h5 class="tight">Discussion</h5><p>Use this property to add to the scrolling area around the content. The unit of size is points. The default value is <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitConstantsReference/Reference/reference.html#//apple_ref/doc/c_ref/UIEdgeInsetsZero" target="_top">UIEdgeInsetsZero</a></code>. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/contentOffset" title="contentOffset"></a><a name="//apple_ref/occ/instm/UIScrollView/setContentOffset:" title="contentOffset"></a><a name="//apple_ref/occ/instm/UIScrollView/contentOffset" title="contentOffset"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW6" title="contentOffset"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_12"></a><h3 class="verytight">contentOffset</h3><p class="spaceabove">The point at which the origin of the content view is offset from the origin of the scroll view.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGPoint" target="_top">CGPoint</a> contentOffset</code><br></pre><h5 class="tight">Discussion</h5><p>The default value is <code><!--a target="_top" -->CGPointZero<!--/a--></code>. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/setContentOffset:animated:">–&nbsp;setContentOffset:animated:</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PageControl/index.html#//apple_ref/doc/uid/DTS40007795" target="_top">PageControl</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/contentSize" title="contentSize"></a><a name="//apple_ref/occ/instm/UIScrollView/setContentSize:" title="contentSize"></a><a name="//apple_ref/occ/instm/UIScrollView/contentSize" title="contentSize"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW20" title="contentSize"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_13"></a><h3 class="verytight">contentSize</h3><p class="spaceabove">The size of the content view.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGSize" target="_top">CGSize</a> contentSize</code><br></pre><h5 class="tight">Discussion</h5><p>The unit of size is points. The default size is <code><!--a target="_top" -->CGSizeZero<!--/a--></code>. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PageControl/index.html#//apple_ref/doc/uid/DTS40007795" target="_top">PageControl</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/decelerating" title="decelerating"></a><a name="//apple_ref/occ/instm/UIScrollView/isDecelerating" title="decelerating"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW30" title="decelerating"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_14"></a><h3 class="verytight">decelerating</h3><p class="spaceabove">Returns whether the content is moving in the scroll view after the user lifted his or her finger. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, getter=isDecelerating) BOOL decelerating</code><br></pre><h5 class="tight">Discussion</h5><p>The returned value is <code>YES</code> if user isn't dragging the content but scrolling is still occurring. 
+</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/XMLPerformance/index.html#//apple_ref/doc/uid/DTS40008094" target="_top">XMLPerformance</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/delaysContentTouches" title="delaysContentTouches"></a><a name="//apple_ref/occ/instm/UIScrollView/setDelaysContentTouches:" title="delaysContentTouches"></a><a name="//apple_ref/occ/instm/UIScrollView/delaysContentTouches" title="delaysContentTouches"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW29" title="delaysContentTouches"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_15"></a><h3 class="verytight">delaysContentTouches</h3><p class="spaceabove">A Boolean value that determines whether the scroll view delays the handling of touch-down gestures.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL delaysContentTouches</code><br></pre><h5 class="tight">Discussion</h5><p>If the value of this property is <code>YES</code>
+(the default), the scroll view delays handling the touch-down gesture
+until it can determine if scrolling is the intent. if the value is <code>NO</code> , the scroll view immediately calls <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/touchesShouldBegin:withEvent:inContentView:">touchesShouldBegin:withEvent:inContentView:</a></code>. See the class description for a fuller discussion.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/delegate" title="delegate"></a><a name="//apple_ref/occ/instm/UIScrollView/setDelegate:" title="delegate"></a><a name="//apple_ref/occ/instm/UIScrollView/delegate" title="delegate"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW38" title="delegate"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_16"></a><h3 class="verytight">delegate</h3><p class="spaceabove">The delegate of the scroll-view object.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, assign) <!--a  -->id&lt;UIScrollViewDelegate&gt;<!--/a--> delegate</code><br></pre><h5 class="tight">Discussion</h5><p>The delegate must adopt the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intf/UIScrollViewDelegate" target="_top">UIScrollViewDelegate</a></code> protocol.The <code>UIScrollView</code> class, which does not retain the delegate, invokes each protocol method the delegate implements.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PageControl/index.html#//apple_ref/doc/uid/DTS40007795" target="_top">PageControl</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/directionalLockEnabled" title="directionalLockEnabled"></a><a name="//apple_ref/occ/instm/UIScrollView/setDirectionalLockEnabled:" title="directionalLockEnabled"></a><a name="//apple_ref/occ/instm/UIScrollView/isDirectionalLockEnabled" title="directionalLockEnabled"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW25" title="directionalLockEnabled"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_17"></a><h3 class="verytight">directionalLockEnabled</h3><p class="spaceabove">A Boolean value that determines whether scrolling is disabled in a particular direction</p><p class="spaceabove"></p><pre><code>@property(nonatomic, getter=isDirectionalLockEnabled) BOOL directionalLockEnabled</code><br></pre><h5 class="tight">Discussion</h5><p>The default value is <code>NO</code>, which means that scrolling is permitted in both horizontal and vertical directions. If the value is <code>YES</code>
+and the user begins dragging in one general direction (horizontally or
+vertically), the scroll view disables scrolling in the other direction.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/dragging" title="dragging"></a><a name="//apple_ref/occ/instm/UIScrollView/isDragging" title="dragging"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW2" title="dragging"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_18"></a><h3 class="verytight">dragging</h3><p class="spaceabove">A Boolean value that indicates whether the user has begun scrolling the content. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, getter=isDragging) BOOL dragging</code><br></pre><h5 class="tight">Discussion</h5><p>The value held by this property might require some time or distance of scrolling before it is set to <code>YES</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/tracking">&nbsp;&nbsp;@property&nbsp;tracking</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/XMLPerformance/index.html#//apple_ref/doc/uid/DTS40008094" target="_top">XMLPerformance</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/indicatorStyle" title="indicatorStyle"></a><a name="//apple_ref/occ/instm/UIScrollView/setIndicatorStyle:" title="indicatorStyle"></a><a name="//apple_ref/occ/instm/UIScrollView/indicatorStyle" title="indicatorStyle"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW15" title="indicatorStyle"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_19"></a><h3 class="verytight">indicatorStyle</h3><p class="spaceabove">The style of the scroll indicators. </p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollViewIndicatorStyle">UIScrollViewIndicatorStyle</a> indicatorStyle</code><br></pre><h5 class="tight">Discussion</h5><p>The default style is <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/c/econst/UIScrollViewIndicatorStyleDefault">UIScrollViewIndicatorStyleDefault</a></code>. See <span class="content_text"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/c/tdef/UIScrollViewIndicatorStyle">“Scroll Indicator Style”</a></span> for descriptions of these constants.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Scrolling/index.html#//apple_ref/doc/uid/DTS40008023" target="_top">Scrolling</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/maximumZoomScale" title="maximumZoomScale"></a><a name="//apple_ref/occ/instm/UIScrollView/setMaximumZoomScale:" title="maximumZoomScale"></a><a name="//apple_ref/occ/instm/UIScrollView/maximumZoomScale" title="maximumZoomScale"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW10" title="maximumZoomScale"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_20"></a><h3 class="verytight">maximumZoomScale</h3><p class="spaceabove">A floating-point value that specifies the maximum zoom scale.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) float maximumZoomScale</code><br></pre><h5 class="tight">Discussion</h5><p>This
+value determines how large the content can be scaled. It must be
+greater than the minimum zoom scale for zooming to be enabled. The
+default value is 1.0.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/minimumZoomScale">&nbsp;&nbsp;@property&nbsp;minimumZoomScale</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zoomBouncing">&nbsp;&nbsp;@property&nbsp;zoomBouncing</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/bouncesZoom">&nbsp;&nbsp;@property&nbsp;bouncesZoom</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zoomBouncing">&nbsp;&nbsp;@property&nbsp;zoomBouncing</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zooming">&nbsp;&nbsp;@property&nbsp;zooming</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/minimumZoomScale" title="minimumZoomScale"></a><a name="//apple_ref/occ/instm/UIScrollView/setMinimumZoomScale:" title="minimumZoomScale"></a><a name="//apple_ref/occ/instm/UIScrollView/minimumZoomScale" title="minimumZoomScale"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW7" title="minimumZoomScale"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_21"></a><h3 class="verytight">minimumZoomScale</h3><p class="spaceabove">A floating-point value that specifies the minimum zoom scale.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) float minimumZoomScale</code><br></pre><h5 class="tight">Discussion</h5><p>This value determines how small the content can be scaled. The default value is 1.0</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/maximumZoomScale">&nbsp;&nbsp;@property&nbsp;maximumZoomScale</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zoomBouncing">&nbsp;&nbsp;@property&nbsp;zoomBouncing</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/bouncesZoom">&nbsp;&nbsp;@property&nbsp;bouncesZoom</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zoomBouncing">&nbsp;&nbsp;@property&nbsp;zoomBouncing</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zooming">&nbsp;&nbsp;@property&nbsp;zooming</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/pagingEnabled" title="pagingEnabled"></a><a name="//apple_ref/occ/instm/UIScrollView/setPagingEnabled:" title="pagingEnabled"></a><a name="//apple_ref/occ/instm/UIScrollView/isPagingEnabled" title="pagingEnabled"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW13" title="pagingEnabled"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_22"></a><h3 class="verytight">pagingEnabled</h3><p class="spaceabove">A Boolean value that determines whether paging is enabled for the scroll view.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, getter=isPagingEnabled) BOOL pagingEnabled</code><br></pre><h5 class="tight">Discussion</h5><p>If the value of the property is <code>YES</code>, the scroll view stops on multiples of the view bounds when the user scrolls. The default value is <code>NO</code>.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PageControl/index.html#//apple_ref/doc/uid/DTS40007795" target="_top">PageControl</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Scrolling/index.html#//apple_ref/doc/uid/DTS40008023" target="_top">Scrolling</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/scrollEnabled" title="scrollEnabled"></a><a name="//apple_ref/occ/instm/UIScrollView/setScrollEnabled:" title="scrollEnabled"></a><a name="//apple_ref/occ/instm/UIScrollView/isScrollEnabled" title="scrollEnabled"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW24" title="scrollEnabled"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_23"></a><h3 class="verytight">scrollEnabled</h3><p class="spaceabove">A Boolean value that determines whether scrolling is enabled.</p><p class="spaceabove"></p><pre><code>@property(nonatomic, getter=isScrollEnabled) BOOL scrollEnabled</code><br></pre><h5 class="tight">Discussion</h5><p>If the value of the property is <code>YES</code> , scrolling is enabled, and if it is <code>NO</code> , scrolling is disabled. The default is <code>YES</code>. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/AppPrefs/index.html#//apple_ref/doc/uid/DTS40007799" target="_top">AppPrefs</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Reachability/index.html#//apple_ref/doc/uid/DTS40007324" target="_top">Reachability</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/Scrolling/index.html#//apple_ref/doc/uid/DTS40008023" target="_top">Scrolling</a></span></li><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/UICatalog/index.html#//apple_ref/doc/uid/DTS40007710" target="_top">UICatalog</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/scrollIndicatorInsets" title="scrollIndicatorInsets"></a><a name="//apple_ref/occ/instm/UIScrollView/setScrollIndicatorInsets:" title="scrollIndicatorInsets"></a><a name="//apple_ref/occ/instm/UIScrollView/scrollIndicatorInsets" title="scrollIndicatorInsets"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW32" title="scrollIndicatorInsets"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_24"></a><h3 class="verytight">scrollIndicatorInsets</h3><p class="spaceabove">The distance the scroll indicators are inset from the edge of the scroll view.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIKitDataTypesReference/Reference/reference.html#//apple_ref/doc/c_ref/UIEdgeInsets" target="_top">UIEdgeInsets</a> scrollIndicatorInsets</code><br></pre><h5 class="tight">Discussion</h5><p>The default value is <em>UIEdgeInsetsZero</em>. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/scrollsToTop" title="scrollsToTop"></a><a name="//apple_ref/occ/instm/UIScrollView/setScrollsToTop:" title="scrollsToTop"></a><a name="//apple_ref/occ/instm/UIScrollView/scrollsToTop" title="scrollsToTop"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW28" title="scrollsToTop"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_25"></a><h3 class="verytight">scrollsToTop</h3><p class="spaceabove">A Boolean value that controls whether the scroll-to-top gesture is effective</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL scrollsToTop</code><br></pre><h5 class="tight">Discussion</h5><p>The scroll-to-top gesture is a tap on the status bar; when this property is <code>YES</code>, the scroll view jumps to the top of the content when this gesture occurs. The default value of this property is <code>YES</code>.
+By default, this gesture works on a single visible scroll view; if
+there are multiple scroll views (for example, a date picker) with this
+property set, or if the delegate returns <code>NO</code> in <code><!--a target="_top" -->scrollViewWillScrollToTop:<!--/a--></code>, <code>UIScrollView</code> ignores the request. After the scroll view scrolls to the top of the content view, it sends the delegate a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollViewDelegate_Protocol/Reference/UIScrollViewDelegate.html#//apple_ref/occ/intfm/UIScrollViewDelegate/scrollViewDidScrollToTop:" target="_top">scrollViewDidScrollToTop:</a></code> message.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PageControl/index.html#//apple_ref/doc/uid/DTS40007795" target="_top">PageControl</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/showsHorizontalScrollIndicator" title="showsHorizontalScrollIndicator"></a><a name="//apple_ref/occ/instm/UIScrollView/setShowsHorizontalScrollIndicator:" title="showsHorizontalScrollIndicator"></a><a name="//apple_ref/occ/instm/UIScrollView/showsHorizontalScrollIndicator" title="showsHorizontalScrollIndicator"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW33" title="showsHorizontalScrollIndicator"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_26"></a><h3 class="verytight">showsHorizontalScrollIndicator</h3><p class="spaceabove">A Boolean value that controls whether the horizontal scroll indicator is visible.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL showsHorizontalScrollIndicator</code><br></pre><h5 class="tight">Discussion</h5><p>The default value is <code>YES</code>. The indicator is visible while tracking is underway and fades out after tracking.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PageControl/index.html#//apple_ref/doc/uid/DTS40007795" target="_top">PageControl</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/showsVerticalScrollIndicator" title="showsVerticalScrollIndicator"></a><a name="//apple_ref/occ/instm/UIScrollView/setShowsVerticalScrollIndicator:" title="showsVerticalScrollIndicator"></a><a name="//apple_ref/occ/instm/UIScrollView/showsVerticalScrollIndicator" title="showsVerticalScrollIndicator"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW34" title="showsVerticalScrollIndicator"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_27"></a><h3 class="verytight">showsVerticalScrollIndicator</h3><p class="spaceabove">A Boolean value that controls whether the vertical scroll indicator is visible.</p><p class="spaceabove"></p><pre><code>@property(nonatomic) BOOL showsVerticalScrollIndicator</code><br></pre><h5 class="tight">Discussion</h5><p>The default value is <code>YES</code>. The indicator is visible while tracking is underway and fades out after tracking.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PageControl/index.html#//apple_ref/doc/uid/DTS40007795" target="_top">PageControl</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/tracking" title="tracking"></a><a name="//apple_ref/occ/instm/UIScrollView/isTracking" title="tracking"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW3" title="tracking"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_28"></a><h3 class="verytight">tracking</h3><p class="spaceabove">Returns whether the user has touched the content to initiate scrolling. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, getter=isTracking) BOOL tracking</code><br></pre><h5 class="tight">Discussion</h5><p>The property holds <code>YES</code> if the user has touched the content view but might not have yet have started dragging it.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/dragging">&nbsp;&nbsp;@property&nbsp;dragging</a></code></li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/XMLPerformance/index.html#//apple_ref/doc/uid/DTS40008094" target="_top">XMLPerformance</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/zoomBouncing" title="zoomBouncing"></a><a name="//apple_ref/occ/instm/UIScrollView/isZoomBouncing" title="zoomBouncing"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW8" title="zoomBouncing"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_29"></a><h3 class="verytight">zoomBouncing</h3><p class="spaceabove">A Boolean value that indicates that zooming has exceeded the scaling limits specified for the receiver. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, getter=isZoomBouncing) BOOL zoomBouncing</code><br></pre><h5 class="tight">Discussion</h5><p>The value of this property is <code>YES</code> if the scroll view is zooming back to a minimum or maximum zoom scaling value; otherwise the value is <code>NO</code> .</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/maximumZoomScale">&nbsp;&nbsp;@property&nbsp;maximumZoomScale</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/minimumZoomScale">&nbsp;&nbsp;@property&nbsp;minimumZoomScale</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zooming">&nbsp;&nbsp;@property&nbsp;zooming</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/bouncesZoom">&nbsp;&nbsp;@property&nbsp;bouncesZoom</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instp/UIScrollView/zooming" title="zooming"></a><a name="//apple_ref/occ/instm/UIScrollView/isZooming" title="zooming"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW11" title="zooming"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_30"></a><h3 class="verytight">zooming</h3><p class="spaceabove">A Boolean value that indicates whether the content view is currently zooming in or out. (read-only)</p><p class="spaceabove"></p><pre><code>@property(nonatomic, readonly, getter=isZooming) BOOL zooming</code><br></pre><h5 class="tight">Discussion</h5><p>The value of this property is <code>YES</code> if user is making a zoom gesture, otherwise it is <code>NO</code> .</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/maximumZoomScale">&nbsp;&nbsp;@property&nbsp;maximumZoomScale</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/minimumZoomScale">&nbsp;&nbsp;@property&nbsp;minimumZoomScale</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/zoomBouncing">&nbsp;&nbsp;@property&nbsp;zoomBouncing</a></code></li><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/bouncesZoom">&nbsp;&nbsp;@property&nbsp;bouncesZoom</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_5" title="Instance Methods"></a><h2>Instance Methods</h2><a name="//apple_ref/occ/instm/UIScrollView/flashScrollIndicators" title="flashScrollIndicators"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW35" title="flashScrollIndicators"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_31"></a><h3 class="verytight">flashScrollIndicators</h3><p class="spaceabove">Displays the scroll indicators momentarily.</p><p class="spaceabovemethod">- (void)flashScrollIndicators</p><h5 class="tight">Discussion</h5><p>You should call this method whenever you bring the scroll view to front.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instm/UIScrollView/scrollRectToVisible:animated:" title="scrollRectToVisible:animated:"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW26" title="scrollRectToVisible:animated:"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_32"></a><h3 class="verytight">scrollRectToVisible:animated:</h3><p class="spaceabove">Scrolls a specific area of the content so that it is visible in the recevier.</p><p class="spaceabovemethod">- (void)scrollRectToVisible:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGRect" target="_top">CGRect</a>)<em>rect</em> animated:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>rect</em></dt><dd><p>A rectangle defining an area of the content view.</p></dd><dt><em>animated</em></dt><dd><p><code>YES</code> if the scrolling should be animated, <code>NO</code> if it should be immediate.</p></dd></dl><h5 class="tight">Discussion</h5><p>This method scrolls the content view so that the area defined by <em>rect</em> is just visible inside the scroll view. If the area is already visible, the method does nothing.</p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">Related Sample Code</h5><ul class="availability"><li class="availability">  <span class="content_text"><a href="http://developer.apple.com/iphone/library/samplecode/PageControl/index.html#//apple_ref/doc/uid/DTS40007795" target="_top">PageControl</a></span></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instm/UIScrollView/setContentOffset:animated:" title="setContentOffset:animated:"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW1" title="setContentOffset:animated:"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_33"></a><h3 class="verytight">setContentOffset:animated:</h3><p class="spaceabove">Sets the offset from the content view’s origin that corresponds to the receiver’s origin.</p><p class="spaceabovemethod">- (void)setContentOffset:(<a href="http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CGGeometry/Reference/reference.html#//apple_ref/doc/c_ref/CGPoint" target="_top">CGPoint</a>)<em>contentOffset</em> animated:(BOOL)<em>animated</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>contentOffset</em></dt><dd><p>A point (expressed in points) that is offset from the content view’s origin.</p></dd><dt><em>animated</em></dt><dd><p><code>YES</code> to animate the transition at a constant velocity to the new offset, <code>NO</code> to make the transition immediate.</p></dd></dl><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/contentOffset">&nbsp;&nbsp;@property&nbsp;contentOffset</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instm/UIScrollView/touchesShouldBegin:withEvent:inContentView:" title="touchesShouldBegin:withEvent:inContentView:"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW12" title="touchesShouldBegin:withEvent:inContentView:"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_34"></a><h3 class="verytight">touchesShouldBegin:withEvent:inContentView:</h3><p class="spaceabove">Overridden by subclasses to customize the default behavior when a finger touches down in displayed content.</p><p class="spaceabovemethod">- (BOOL)touchesShouldBegin:(<a href="http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSSet_Class/Reference/Reference.html#//apple_ref/doc/c_ref/NSSet" target="_top">NSSet</a> *)<em>touches</em> withEvent:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIEvent_Class/Reference/Reference.html#//apple_ref/doc/c_ref/UIEvent" target="_top">UIEvent</a> *)<em>event</em> inContentView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *)<em>view</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>touches</em></dt><dd><p>A set of <code>UITouch</code> instances that represent the touches for the starting phase of the event represented by <em>event</em>.</p></dd><dt><em>event</em></dt><dd><p>An object representing the event to which the touch objects in <em>touches</em> belong.</p></dd><dt><em>view</em></dt><dd><p>The subview in the content where the touch-down gesture occurred. </p></dd></dl><h5 class="tight">Return Value</h5><p>Return <code>NO</code> if you don’t want the scroll view to send event messages to <em>view</em>. If you want <em>view</em> to receive those messages, return <code>YES</code> (the default).</p><h5 class="tight">Discussion</h5><p>The default behavior of <code>UIScrollView</code> is to invoke the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIResponder_Class/Reference/Reference.html#//apple_ref/occ/cl/UIResponder" target="_top">UIResponder</a></code> event-handling methods of the target subview that the touches occur in. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/touchesShouldCancelInContentView:">–&nbsp;touchesShouldCancelInContentView:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/occ/instm/UIScrollView/touchesShouldCancelInContentView:" title="touchesShouldCancelInContentView:"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW22" title="touchesShouldCancelInContentView:"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_35"></a><h3 class="verytight">touchesShouldCancelInContentView:</h3><p class="spaceabove">Returns whether to cancel touches related to the content subview and start dragging.</p><p class="spaceabovemethod">- (BOOL)touchesShouldCancelInContentView:(<a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class/UIView/UIView.html#//apple_ref/doc/c_ref/UIView" target="_top">UIView</a> *)<em>view</em></p><h5 class="tight">Parameters</h5><dl class="termdef"><dt><em>view</em></dt><dd><p>The view object in the content that is being touched.</p></dd></dl><h5 class="tight">Return Value</h5><p><code>YES</code> to cancel further touch messages to <em>view</em>, <code>NO</code> to have <code>view</code> continue to receive those messages. The default returned value is <code>YES</code> if <em>view</em> is not a <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIControl_Class/Reference/Reference.html#//apple_ref/occ/cl/UIControl" target="_top">UIControl</a></code> object; otherwise, it returns <code>NO</code>.</p><h5 class="tight">Discussion</h5><p>The
+subview calls this method just after it starts sending tracking
+messages to the content view. If it receives NO from this method, it
+stops dragging and forwards the touch events to the content subview.
+The subview does not call this method if the value of the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/canCancelContentTouches">canCancelContentTouches</a></code> property is <code>NO</code>. </p><h5 class="tight">Availability</h5><ul class="availability"><li class="availability">Available in iPhone OS 2.0 and later.</li></ul><h5 class="tight">See Also</h5><ul class="availability"><li class="availability">  <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instm/UIScrollView/touchesShouldBegin:withEvent:inContentView:">–&nbsp;touchesShouldBegin:withEvent:inContentView:</a></code></li></ul><h5 class="tight">Declared In</h5><code>UIScrollView.h</code><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_2" title="Constants"></a><h2>Constants</h2><a name="//apple_ref/c/tdef/UIScrollViewIndicatorStyle" title="Scroll Indicator Style" role="Enum"></a><a name="//apple_ref/doc/c_ref/UIScrollViewIndicatorStyle" title="Scroll Indicator Style" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW5" title="Scroll Indicator Style" role="Enum"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_36"></a><h3 class="tight">Scroll Indicator Style</h3><p class="spaceabove">The style of the scroll indicators. You use these constants to set the value of the <code><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/occ/instp/UIScrollView/indicatorStyle">indicatorStyle</a></code> style.</p><p class="spaceabove"></p><pre>   typedef enum {
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollViewIndicatorStyleDefault">UIScrollViewIndicatorStyleDefault</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollViewIndicatorStyleBlack">UIScrollViewIndicatorStyleBlack</a>,
+   <a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/Reference/UIScrollView.html#//apple_ref/doc/c_ref/UIScrollViewIndicatorStyleWhite">UIScrollViewIndicatorStyleWhite</a>
+} UIScrollViewIndicatorStyle;
+</pre><h5 class="tight">Constants</h5><dl class="termdef"><a name="//apple_ref/c/econst/UIScrollViewIndicatorStyleDefault" title="UIScrollViewIndicatorStyleDefault"></a><a name="//apple_ref/doc/c_ref/UIScrollViewIndicatorStyleDefault" title="UIScrollViewIndicatorStyleDefault"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW4" title="UIScrollViewIndicatorStyleDefault"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_37"></a><dt><code>UIScrollViewIndicatorStyleDefault</code></dt><dd><p>The default style of scroll indicator, which is black with a white border. This style is good against any content background. </p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIScrollView.h</code>.</p></dd><a name="//apple_ref/c/econst/UIScrollViewIndicatorStyleBlack" title="UIScrollViewIndicatorStyleBlack"></a><a name="//apple_ref/doc/c_ref/UIScrollViewIndicatorStyleBlack" title="UIScrollViewIndicatorStyleBlack"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW39" title="UIScrollViewIndicatorStyleBlack"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_38"></a><dt><code>UIScrollViewIndicatorStyleBlack</code></dt><dd><p>A style of indicator which is black and smaller than the default style. This style is good against a white content background.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIScrollView.h</code>.</p></dd><a name="//apple_ref/c/econst/UIScrollViewIndicatorStyleWhite" title="UIScrollViewIndicatorStyleWhite"></a><a name="//apple_ref/doc/c_ref/UIScrollViewIndicatorStyleWhite" title="UIScrollViewIndicatorStyleWhite"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-SW40" title="UIScrollViewIndicatorStyleWhite"></a><a name="//apple_ref/doc/uid/TP40006922-CH3-DontLinkElementID_39"></a><dt><code>UIScrollViewIndicatorStyleWhite</code></dt><dd><p>A style of indicator which is white and smaller than the default style. This style is good against a black content background.</p><p>Available in iPhone OS 2.0 and later.</p><p>Declared in <code>UIScrollView.h</code>.</p></dd></dl>
+
+        <br><br> 
+        
+        <div class="mini_nav_text" align="left">
+        <span class="navButtons">
+        <!-- Previous button --><span style="margin-left: 8px;"><a href="http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIScrollView_Class/RevisionHistory.html">Next Page &gt;</a></span>
+        </span>
+        <span id="showHideTOCLowerSpan">
+        <a href="#" onclick="showHideTOC();"><img src="UIScrollView_files/show_toc_icon.gif" style="margin-bottom: -2px;" alt="" border="0" width="15" height="14"></a> <a href="#" onclick="showHideTOC();">Hide TOC</a>
+        </span>
+        </div>
+
+        <br><hr><div align="center"><p class="content_text" dir="ltr" lang="en"> Last updated: 2008-09-09</p></div>
+
+        
+        <div class="hideOnPrint hideInXcode">
+        <!-- start of footer -->
+        <hr>
+&nbsp;
+<div><center>
+				<table class="graybox" border="0" cellpadding="0" cellspacing="0">
+					<tbody><tr>
+						<th>Did this document help you?</th>
+					</tr>
+					<tr>
+						<td><a href="http://developer.apple.com/feedback/?v=1" target="_blank">Yes</a>:  Tell us what works for you.<br><img src="UIScrollView_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=2" target="_blank">It’s good, but:</a> Report typos, inaccuracies, and so forth.<br><img src="UIScrollView_files/1dot.gif" alt="" width="10" height="8"><br>
+							<a href="http://developer.apple.com/feedback/?v=3" target="_blank">It wasn’t helpful</a>: Tell us what would have helped.</td>
+					</tr>
+				</tbody></table>
+</center>
+</div>
+
+        <!-- googleoff: index -->
+<!-- START FOOTER TABLE -->
+<!-- This is special for TechPubs -->
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tbody><tr><td rowspan="4" width="25"><img src="UIScrollView_files/1dot.gif" alt="" width="25" height="1"></td>
+	<td><img src="UIScrollView_files/1dot.gif" alt="" width="1" height="48"></td>
+	<td rowspan="4" width="25"><img src="UIScrollView_files/1dot.gif" alt="" width="25" height="1"></td>
+</tr>
+<tr><td style="border-bottom: 1px solid rgb(153, 153, 153);" width="100%"></td></tr>
+<tr><td><img src="UIScrollView_files/1dot.gif" alt="" width="1" height="15"></td></tr>
+<tr style="font-size: 10px; font-family: lucida grande,geneva,helvetica,arial,sans-serif;">
+        <td><div align="center">Get information on <a href="http://www.apple.com/" target="_top">Apple</a> products.<br>
+		Visit the Apple Store <a href="http://store.apple.com/" target="_top">online</a> or at 
+		<a href="http://www.apple.com/retail/" target="_top">retail</a> locations.<br>
+		1-800-MY-APPLE<br>
+		<br>
+		Copyright © 2007 Apple Inc. <br>
+	<a href="http://www.apple.com/legal/" target="_top">All rights reserved.</a> | <a href="http://www.apple.com/legal/" target="_top">Terms of use</a> | <a href="http://www.apple.com/legal/privacy/" target="_top">Privacy Notice</a> 
+
+		<p></p>
+		</div>
+	</td>
+	<td></td>
+</tr>
+</tbody></table>
+<!--END FOOTER TABLE-->
+
+<!-- googleon: index -->
+
+        <!-- end of footer -->
+        </div>
+    </div>
+<div id="tocMenu"><iframe id="toc_content" name="toc_content" src="UIScrollView_files/toc.htm" align="left" width="210" frameborder="0" height="100%">This document set is best viewed in a browser that supports iFrames.</iframe></div><div id="tooltip"></div></body></html>

@@ -1,0 +1,11 @@
+#include "pagestart.h"
+
+<IMG SRC="image0215.jpg" BORDER="0"><P>
+
+The debugger window allows interaction with gdb, available
+when MinGW and GCC configurations are selected (and gdb is installed).<P>
+
+You can toggle this window on and off from the <B>View | Show Output Window</B>
+menu command.
+
+PAGE_END

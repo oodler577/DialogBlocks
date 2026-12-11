@@ -1,0 +1,26 @@
+/* XPM */
+static char *favourites16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 4 1",
+"o c #FF4242",
+"X c #F74242",
+"  c None",
+". c #C60000",
+/* pixels */
+"                ",
+"   ...    ...   ",
+"  .Xoo.  .XoX.  ",
+" .Xoooo..ooooX. ",
+" .oooooXXooooo. ",
+" .oooooooooooX. ",
+"  .oooooooooo.  ",
+"  .Xooooooooo.  ",
+"   .oooooooo.   ",
+"    .oooooo.    ",
+"     .oooo.     ",
+"     .XooX.     ",
+"      .oo.      ",
+"       ..       ",
+"       ..       ",
+"                "
+};

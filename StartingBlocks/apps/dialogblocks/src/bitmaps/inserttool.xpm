@@ -1,0 +1,25 @@
+/* XPM */
+static char *inserttool_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 15 4 1",
+". c Black",
+"o c #FFFFFF",
+"  c None",
+"X c #C0C0C0",
+/* pixels */
+"                ",
+"                ",
+"................",
+"XXXXXXXXXXXXXXXX",
+"X......XXXXXXXXX",
+"X.ooo.o.XXXXXXXX",
+"X.ooo...XXX.....",
+"X.ooooo.XXXX...X",
+"X.ooooo.XXXXX.XX",
+"X.ooooo.XXXXXXXX",
+"X.......XXXXXXXX",
+"XXXXXXXXXXXXXXXX",
+"................",
+"                ",
+"                "
+};

@@ -1,0 +1,35 @@
+/* XPM */
+static char *spinctrl24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 5 1",
+". c Black",
+"O c #ADAD9C",
+"X c #FFFFFF",
+"  c None",
+"o c #EFEFDE",
+/* pixels */
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+" ........... .........  ",
+" .XXXXXXXXX..XXXXXXXXX. ",
+" .XXXXXXXXX..XoooooooO. ",
+" .XXXXXXXXX..Xoo..oooO. ",
+" .XX...XXXX..Xo....ooO. ",
+" .XXX.XXXXX..XoooooooO. ",
+" .XXX.XXXXX..OOOOOOOOO. ",
+" .XXX.XXXXX. .........  ",
+" .XXX.XXXXX..XXXXXXXXX. ",
+" .XXX.XXXXX..XoooooooO. ",
+" .XX...XXXX..Xo....ooO. ",
+" .XXXXXXXXX..Xoo..oooO. ",
+" .XXXXXXXXX..XoooooooO. ",
+" .XXXXXXXXX..OOOOOOOOO. ",
+" ........... .........  ",
+"                        ",
+"                        ",
+"                        ",
+"                        ",
+"                        "
+};

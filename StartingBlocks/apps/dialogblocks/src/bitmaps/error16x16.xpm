@@ -1,0 +1,30 @@
+/* XPM */
+static char *error16x16_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 8 1",
+". c #EFA5A5",
+"# c #F7E7E7",
+"o c #E78484",
+"  c None",
+"+ c #EFB5B5",
+"O c #C60000",
+"X c #D64242",
+"@ c #EFC6C6",
+/* pixels */
+"                ",
+"                ",
+"      .XX.      ",
+"      oOOo      ",
+"      oOOo      ",
+"      +OO+      ",
+"      @OO@      ",
+"      @OO@      ",
+"      @OO@      ",
+"      @OO@      ",
+"                ",
+"      .XX.      ",
+"      oOOo      ",
+"      #@@#      ",
+"                ",
+"                "
+};

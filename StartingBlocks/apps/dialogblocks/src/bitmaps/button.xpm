@@ -1,0 +1,27 @@
+/* XPM */
+static char *button_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 5 1",
+". c Black",
+"X c #FFFFFF",
+"o c #C6C6C6",
+"  c None",
+"O c #848484",
+/* pixels */
+"                ",
+"                ",
+"                ",
+"                ",
+"  ............  ",
+" .XXXXXXXXXXXo. ",
+" .XooooooooooO. ",
+" .XooooooooooO. ",
+" .XooooooooooO. ",
+" .XooooooooooO. ",
+" .oOOOOOOOOOOO. ",
+"  ............  ",
+"                ",
+"                ",
+"                ",
+"                "
+};

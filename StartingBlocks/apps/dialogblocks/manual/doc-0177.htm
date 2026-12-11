@@ -1,0 +1,53 @@
+
+
+
+<HTML>
+<head><title>How to use identifiers defined in other files</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0027.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0148.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0149.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>How to use identifiers defined in other files</H2>
+DialogBlocks normally generates identifier names and values for elements, putting definitions in the relevant header file. Standard wxWidgets identifiers such as wxID_COPY, wxID_HELP are treated differently: no definition is generated, and you cannot change the identifier value for these. Also, reassigning identifier values from the Settings dialog will not touch these identifier values.<P>
+
+You may wish to define your own identifiers in a similar manner, so that DialogBlocks knows about them and doesn't attempt to define or reassign them. You can achieve this by entering a comma-separated list of symbol filenames in the <B>External symbol filenames</B> field of the C++ Code Generation dialog. When the project is opened, these files are scanned and lines of the form:
+
+<pre>
+ #define ID_SYMBOL 2000
+</pre>
+
+are recognised and added to DialogBlocks' table of standard identifiers.<P>
+
+DialogBlocks will offer these names in its drop-down list of identifiers in <B>Id name</B> properties, and the value will be filled in accordingly.<P>
+
+You can use either filenames relative to the project, or absolute filenames.<P>
+
+
+
+
+
+</FONT></BODY></HTML>

@@ -1,0 +1,86 @@
+#include "pagestart.h"
+
+<B>This is an experimental feature: please use with caution.</B><P>
+
+DialogBlocks lets you define <I>custom commands</I>,
+which are definitions for external commands such as a version control program.
+Each command is triggered by an <i>event</i> such as a menu command or
+detection of a read-only file.<P>
+
+Before the command is executed, the command, its arguments and its working directory
+are subject to keyword replacement. For example, %FILE% will be replaced with the
+full path of the file associated with the event.<P>
+
+If you mark the command as synchronous (recommended), and the application
+is not a GUI application, the command output will be shown in the output
+window, and DialogBlocks will wait for the command to terminate before
+continuing. (It will also wait for the termination of any currently-executing tasks, such as
+a build, before the command is executed, so you may potentially have a long wait
+while the DialogBlocks UI is unavailable.)<P>
+
+If you mark the command as asynchronous, DialogBlocks will execute the command without showing it in the output window or waiting for any pending builds to terminate.<P>
+
+If you mark the command as a being GUI application, DialogBlocks will also execute the command
+(sychronously or asychronously) without showing it in the output window or waiting for
+any pending builds to terminate.<P>
+
+Note that DialogBlocks will be disabled while the command executes. Make sure
+your command does not requires input, because at present you cannot enter
+input and DialogBlocks will hang. If the command takes a long time, it will
+eventually be cancelled if you have specified a non-zero timeout for the
+command.<P>
+
+You manage command definitions using the <a href="doc-0235.htm">Custom Command Settings dialog</a>.<P>
+
+<H3>Custom command events</H3>
+
+These are the events that can be associated with a command. You can select more than one.
+
+<TABLE>
+MENUITEM(Tools menu command clicked, The command is executed when its entry in the Tools menu is clicked.)
+MENUITEM(Files context menu command clicked, The command is executed when its entry in the project tree context menu associated with a source file is clicked.)
+MENUITEM(Element context menu command clicked, The command is executed when its entry in the project tree context menu associated with a UI element is clicked.)
+MENUITEM(Write to read-only file, The command is executed when DialogBlocks tries to write to a read-only file. If your command makes the file writeable\, DialogBlocks will then write to the file; otherwise it will complain.)
+MENUITEM(Before project load, The command is executed before the project is loaded.)
+MENUITEM(After project load, The command is executed after the project is loaded.)
+MENUITEM(Before project save, The command is executed before the project is saved.)
+MENUITEM(After project save, The command is executed after the project is loaded.)
+</TABLE>
+
+<H3>Custom command keywords</H3>
+
+The following keywords are available.<P>
+
+<TABLE>
+MENUITEM(%FILE%, The full path of the file.)
+MENUITEM(%FILEBASE%, The full path of the file\, without the extension.)
+MENUITEM(%FILEDIR%, The directory of the file.)
+MENUITEM(%FILENAME%, The name of the file (full path minus directory).)
+MENUITEM(%FILENAMEBASE%, The name of the file (full path minus directory)\, without the extension.)
+MENURULE
+MENUITEM(%CPPFILE%, The full path of the C++ implementation file associated with the user interface element.)
+MENUITEM(%CPPFILEBASE%, The full path of the C++ implementation file associated with the user interface element\, without the extension.)
+MENUITEM(%CPPFILEDIR%, The directory containing the C++ implementation file associated with the user interface element.)
+MENUITEM(%CPPFILENAME%, The name of the C++ implementation file associated with the user interface element.)
+MENUITEM(%CPPFILENAMEBASE%, The name of the C++ implementation file associated with the user interface element\, without the extension.)
+MENURULE
+MENUITEM(%HFILE%, The full path of the C++ header file associated with the user interface element.)
+MENUITEM(%HFILEBASE%, The full path of the C++ header file associated with the user interface element\, without the extension.)
+MENUITEM(%HFILEDIR%, The directory containing the C++ header file associated with the user interface element.)
+MENUITEM(%HFILENAME%, The name of the C++ header file associated with the user interface element.)
+MENUITEM(%HFILENAMEBASE%, The name of the C++ header file associated with the user interface element\, without the extension.)
+MENURULE
+MENUITEM(%XRCFILE%, The full path of the XRC file associated with the user interface element.)
+MENUITEM(%XRCFILEBASE%, The full path of the XRC file associated with the user interface element\, without the extension.)
+MENUITEM(%XRCFILEDIR%, The directory containing the XRC file associated with the user interface element.)
+MENUITEM(%XRCFILENAME%, The name of the XRC file associated with the user interface element.)
+MENUITEM(%XRCFILENAMEBASE%, The name of the XRC file associated with the user interface element\, without the extension.)
+MENURULE
+MENUITEM(%PROJECTPATH%, The full path of the project.)
+MENUITEM(%PROJECTPATHBASE%, The full path of the project\, without the extension.)
+MENUITEM(%PROJECTDIR%, The directory containing the project file.)
+MENUITEM(%PROJECTNAME%, The name of the project file.)
+MENUITEM(%PROJECTNAMEBASE%, The name of the project file\, without the extension.)
+</TABLE>
+
+PAGE_END

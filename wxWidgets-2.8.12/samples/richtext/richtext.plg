@@ -1,0 +1,35 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: richtext - Win32 Unicode Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating command line "rc.exe /l 0x409 /fo"vc_mswud\richtext/sample.res" /i ".\..\..\lib\vc_lib\mswud" /i ".\..\..\include" /i "." /i ".\..\..\samples" /i "\wxWidgets-2.8.12\samples" /d "_DEBUG" /d "__WXMSW__" /d "__WXDEBUG__" /d "_UNICODE" /d "_WINDOWS" /d "NOPCH" "C:\wxWidgets-2.8.12\samples\sample.rc"" 
+Creating temporary file "C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP18C4.tmp" with contents
+[
+/nologo /MDd /W4 /Gm /GR /Zi /Od /I ".\..\..\lib\vc_lib\mswud" /I ".\..\..\include" /I "." /I ".\..\..\samples" /D "WIN32" /D "_DEBUG" /D "__WXMSW__" /D "__WXDEBUG__" /D "_UNICODE" /D "_WINDOWS" /D "NOPCH" /Fo"vc_mswud\richtext/" /Fd"vc_mswud\richtext.pdb" /FD /EHsc /c 
+"C:\wxWidgets-2.8.12\samples\richtext\richtext.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP18C4.tmp" 
+Creating temporary file "C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP18C5.tmp" with contents
+[
+wxmsw28ud_richtext.lib wxmsw28ud_adv.lib wxmsw28ud_html.lib wxmsw28ud_core.lib wxbase28ud_xml.lib wxbase28ud.lib wxtiffd.lib wxjpegd.lib wxpngd.lib wxzlibd.lib wxregexud.lib wxexpatd.lib kernel32.lib user32.lib gdi32.lib comdlg32.lib winspool.lib winmm.lib shell32.lib comctl32.lib ole32.lib oleaut32.lib uuid.lib rpcrt4.lib advapi32.lib wsock32.lib odbc32.lib /nologo /subsystem:windows /incremental:yes /pdb:"vc_mswud/richtext.pdb" /debug /machine:I386 /out:"vc_mswud/richtext.exe" /libpath:".\..\..\lib\vc_lib" 
+".\vc_mswud\richtext\richtext.obj"
+".\vc_mswud\richtext\sample.res"
+]
+Creating command line "link.exe @C:\DOCUME~1\JULIAN~1\LOCALS~1\Temp\RSP18C5.tmp"
+<h3>Output Window</h3>
+Compiling resources...
+Compiling...
+richtext.cpp
+Linking...
+
+
+
+<h3>Results</h3>
+richtext.exe - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

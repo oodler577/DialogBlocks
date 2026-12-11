@@ -1,0 +1,37 @@
+/* XPM */
+static char *checked_win_plain_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 15 1",
+"@ c Black",
+"; c #5A5A5A",
+"# c #080808",
+"X c #FFFFFF",
+"+ c #ADADAD",
+". c #737373",
+"o c #7B7B7B",
+"  c None",
+"* c #292929",
+"% c #CECECE",
+"- c #393939",
+"O c #DEDEDE",
+"= c #9C9C9C",
+"& c #4A4A4A",
+"$ c #EFEFEF",
+/* pixels */
+"                ",
+"                ",
+" .............  ",
+" .XXXXXXXXXXX.  ",
+" .XXXXXXXXoOX.  ",
+" .XXXXXXX+@#X.  ",
+" .XXXXXX$#@oX.  ",
+" .XXo%XX&@*XX.  ",
+" .X=@#%+@@%XX.  ",
+" .X$*@@#@oXXX.  ",
+" .XX$-@@*XXXX.  ",
+" .XXXX;@%XXXX.  ",
+" .XXXXX%XXXXX.  ",
+" .XXXXXXXXXXX.  ",
+" .............  ",
+"                "
+};

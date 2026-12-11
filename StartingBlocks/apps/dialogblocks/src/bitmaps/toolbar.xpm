@@ -1,0 +1,28 @@
+/* XPM */
+static char *toolbar_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 6 1",
+". c Black",
+"o c #FFFFFF",
+"O c #FFFF00",
+"  c None",
+"X c #C0C0C0",
+"+ c #808000",
+/* pixels */
+"                ",
+"                ",
+"................",
+"XXXXXXXXXXXXXXXX",
+"X......XX..XXXXX",
+"X.ooo.o.X.O.....",
+"X.ooo...X.OOOOOO",
+"X.ooooo.X.OO....",
+"X.ooooo.X.O.++++",
+"X.ooooo.X..+++++",
+"X.......X.......",
+"XXXXXXXXXXXXXXXX",
+"................",
+"                ",
+"                ",
+"                "
+};

@@ -1,0 +1,1590 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Command Editor">
+      <UniqueIdentifier>{41ed572f-d482-4952-a8f5-2e8c9ac296f4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UI Utilities">
+      <UniqueIdentifier>{4c32b410-c4ad-4937-9d6e-79e585d16bc9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Toolbar Customisation">
+      <UniqueIdentifier>{63f63ca8-77cf-4a70-ac63-fdc9b46957d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Image Utilities">
+      <UniqueIdentifier>{befec0af-8835-429b-9a75-24a67054527b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Variant Utilities">
+      <UniqueIdentifier>{1b7feddc-5155-4e5a-9964-d49a4dd32245}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File Browser">
+      <UniqueIdentifier>{62b281c2-d17e-4271-90c2-61d6549540eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Thumbnail Control">
+      <UniqueIdentifier>{c5edd89c-69ca-49a4-b089-218a89871957}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Epub Utilities">
+      <UniqueIdentifier>{40c7745a-b4b0-47bf-9991-804e1d6d4394}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="File Utilities">
+      <UniqueIdentifier>{da5f319b-b13d-4bcc-ba4f-c7ab57bb29c8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Data Utilities">
+      <UniqueIdentifier>{0d20e284-c1a1-4dc5-813b-6d77e97d27ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="XML Utilities">
+      <UniqueIdentifier>{114313ec-1ec0-40ba-a371-62d9d9f42046}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Rich Text Utilities">
+      <UniqueIdentifier>{1bc290e5-6799-4a42-a11c-d3c5997c4dcf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shareware Utilities">
+      <UniqueIdentifier>{ff14211d-f977-4393-ac82-734a99c1aa4c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Search Utilities">
+      <UniqueIdentifier>{a68b73d1-a638-45b5-a5e2-114ecca81343}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Web Utilities">
+      <UniqueIdentifier>{693e27a4-a91b-4b31-badf-2d3285c01160}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Internet Utilities">
+      <UniqueIdentifier>{db6b4305-413d-4f8d-8ad8-c3fb4ef75d3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Update Utilities">
+      <UniqueIdentifier>{661af991-b609-4427-8dc0-e2df5a384e40}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Debugging Utilities">
+      <UniqueIdentifier>{f2fcde30-c4c7-4b26-9292-ffed12b7c9c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Language Utilities">
+      <UniqueIdentifier>{9a0be545-e307-494f-8049-ea5f37e398ca}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="PCH Files">
+      <UniqueIdentifier>{475527dc-ae91-4896-9a43-97ec162fa706}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shortcuts">
+      <UniqueIdentifier>{003713fd-ce1e-47bc-a5af-2fa481e875d9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Pinboard">
+      <UniqueIdentifier>{9d326e2d-a9b1-4f57-a1f7-724be96706bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Code Editor">
+      <UniqueIdentifier>{0d694c69-1144-4de8-af92-46fb0801abe1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Multihelp">
+      <UniqueIdentifier>{ab75fe43-c9a9-4595-bc46-a9731066e24e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Desktop">
+      <UniqueIdentifier>{ce7143db-95bd-483c-9aa5-eb61ea1a147a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Xi">
+      <UniqueIdentifier>{bdeacc11-6399-4720-87bd-c0360da2cbb1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Clip Manager">
+      <UniqueIdentifier>{9c1ac77c-1a49-48ef-b5b6-aa93aca782ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Cover Designer">
+      <UniqueIdentifier>{7b32c194-daf1-4d7b-ab7f-a5047b4c5974}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Markdown">
+      <UniqueIdentifier>{24d64fb7-5882-4ea0-b7c5-ba38a2b712aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Property Editor Utilities">
+      <UniqueIdentifier>{dd78ec6d-841a-4bb7-9fa8-e2baed0ba515}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="commandeditor\commandeditor.cpp">
+      <Filter>Command Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="commandeditor\commandeditordialog.cpp">
+      <Filter>Command Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="commandeditor\commandeditorpanel.cpp">
+      <Filter>Command Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="commandeditor\commandeditortypedialog.cpp">
+      <Filter>Command Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="commandeditor\mimetypedb.cpp">
+      <Filter>Command Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="commandeditor\mimetypedbeditordialog.cpp">
+      <Filter>Command Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\advancedsettings.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="toolbarcust\toolbarcust.cpp">
+      <Filter>Toolbar Customisation</Filter>
+    </ClCompile>
+    <ClCompile Include="toolbarcust\toolbarcustdlg.cpp">
+      <Filter>Toolbar Customisation</Filter>
+    </ClCompile>
+    <ClCompile Include="imageutils\imageblock.cpp">
+      <Filter>Image Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="imageutils\imagecache.cpp">
+      <Filter>Image Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="imageutils\imageutils.cpp">
+      <Filter>Image Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="imageutils\imagevalidator.cpp">
+      <Filter>Image Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="imageutils\imagxbm.cpp">
+      <Filter>Image Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="imageutils\xpmwriter.cpp">
+      <Filter>Image Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="variantutils\valgenvariant.cpp">
+      <Filter>Variant Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="variantutils\varianthandlers.cpp">
+      <Filter>Variant Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="variantutils\variantimage.cpp">
+      <Filter>Variant Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="variantutils\variantpropertyobj.cpp">
+      <Filter>Variant Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="variantutils\variantref.cpp">
+      <Filter>Variant Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="variantutils\variantutils.cpp">
+      <Filter>Variant Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="filebrowser\browseimage.cpp">
+      <Filter>File Browser</Filter>
+    </ClCompile>
+    <ClCompile Include="filebrowser\browser.cpp">
+      <Filter>File Browser</Filter>
+    </ClCompile>
+    <ClCompile Include="thumbnail\cachedimagebrowser.cpp">
+      <Filter>Thumbnail Control</Filter>
+    </ClCompile>
+    <ClCompile Include="thumbnail\cachedthumbnailctrl.cpp">
+      <Filter>Thumbnail Control</Filter>
+    </ClCompile>
+    <ClCompile Include="thumbnail\thumbnailctrl.cpp">
+      <Filter>Thumbnail Control</Filter>
+    </ClCompile>
+    <ClCompile Include="thumbnail\thumbnaildlg.cpp">
+      <Filter>Thumbnail Control</Filter>
+    </ClCompile>
+    <ClCompile Include="epubutils\epub_basicbookpanel.cpp">
+      <Filter>Epub Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="epubutils\epub_custommetadatadialog.cpp">
+      <Filter>Epub Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="epubutils\epub_editor.cpp">
+      <Filter>Epub Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="epubutils\epub_editorpanel.cpp">
+      <Filter>Epub Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="epubutils\epub_elementeditordialog.cpp">
+      <Filter>Epub Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="epubutils\epub_keywords.cpp">
+      <Filter>Epub Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="epubutils\epub_property.cpp">
+      <Filter>Epub Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="epubutils\epub_utils.cpp">
+      <Filter>Epub Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="fileutils\fileutils.cpp">
+      <Filter>File Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="datautils\appresources.cpp">
+      <Filter>Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="datautils\datautils.cpp">
+      <Filter>Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="datautils\docselection.cpp">
+      <Filter>Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="datautils\floatvalidator.cpp">
+      <Filter>Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="datautils\htmlformatter.cpp">
+      <Filter>Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="datautils\keyword_provider.cpp">
+      <Filter>Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="datautils\macrostore.cpp">
+      <Filter>Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="datautils\sourcefileprocessor.cpp">
+      <Filter>Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="datautils\stringtable.cpp">
+      <Filter>Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="xmlutils\htmlparser.cpp">
+      <Filter>XML Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="xmlutils\xmlparser.cpp">
+      <Filter>XML Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\indexentrydialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\inserturldialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextautoreplace.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextautoreplaceeditordialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextautostyles.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextbookmarkdialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextbufmanip.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextcontainer.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextcontents.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextdocument.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextdocx.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtexteditordialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextfootnotes.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtexthruledialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtexthtml_adv.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtexthtmlobject.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtexthtmlpropertiesdialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextimageobject.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextimagepropertiesdialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextindexobject.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextmediaobject.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextmediapropertiesdialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextmiscobjects.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextodt.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextodtimport.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextpicturepage.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextproject.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextproperties.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextspecial.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextstylesheetdb.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextutils.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="shareware\md5.cpp">
+      <Filter>Shareware Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="shareware\shareware.cpp">
+      <Filter>Shareware Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="search\globalsearchdlg.cpp">
+      <Filter>Search Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="web\IEHtmlWin.cpp">
+      <Filter>Web Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="web\webbrowser.cpp">
+      <Filter>Web Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="web\wxactivex.cpp">
+      <Filter>Web Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="propertyeditor\propertyeditor.cpp">
+      <Filter>Property Editor Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="propertyeditor\propgridextra.cpp">
+      <Filter>Property Editor Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="propertyeditor\wbproperty.cpp">
+      <Filter>Property Editor Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="internet\download.cpp">
+      <Filter>Internet Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="internet\smapi.cpp">
+      <Filter>Internet Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="update\downloadselectiondlg.cpp">
+      <Filter>Update Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="update\installation.cpp">
+      <Filter>Update Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="debugging\debugreport.cpp">
+      <Filter>Debugging Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="language\applocale.cpp">
+      <Filter>Language Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="language\encodings.cpp">
+      <Filter>Language Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="pch\pch.cpp">
+      <Filter>PCH Files</Filter>
+    </ClCompile>
+    <ClCompile Include="coverdesigner\coverdesigndialog.cpp">
+      <Filter>Cover Designer</Filter>
+    </ClCompile>
+    <ClCompile Include="coverdesigner\coverdesigner.cpp">
+      <Filter>Cover Designer</Filter>
+    </ClCompile>
+    <ClCompile Include="coverdesigner\coverdesignerpanel.cpp">
+      <Filter>Cover Designer</Filter>
+    </ClCompile>
+    <ClCompile Include="coverdesigner\coverdesignexportdialog.cpp">
+      <Filter>Cover Designer</Filter>
+    </ClCompile>
+    <ClCompile Include="coverdesigner\coverdesignviewer.cpp">
+      <Filter>Cover Designer</Filter>
+    </ClCompile>
+    <ClCompile Include="coverdesigner\designthumbnaildialog.cpp">
+      <Filter>Cover Designer</Filter>
+    </ClCompile>
+    <ClCompile Include="shortcuts\shortcuteditordialog.cpp">
+      <Filter>Shortcuts</Filter>
+    </ClCompile>
+    <ClCompile Include="shortcuts\shortcuteditorpanel.cpp">
+      <Filter>Shortcuts</Filter>
+    </ClCompile>
+    <ClCompile Include="shortcuts\shortcutitemeditordialog.cpp">
+      <Filter>Shortcuts</Filter>
+    </ClCompile>
+    <ClCompile Include="shortcuts\shortcuts.cpp">
+      <Filter>Shortcuts</Filter>
+    </ClCompile>
+    <ClCompile Include="pinboard\imageshapepropertiesdialog.cpp">
+      <Filter>Pinboard</Filter>
+    </ClCompile>
+    <ClCompile Include="pinboard\pinboardctrl.cpp">
+      <Filter>Pinboard</Filter>
+    </ClCompile>
+    <ClCompile Include="pinboard\pinboarddata.cpp">
+      <Filter>Pinboard</Filter>
+    </ClCompile>
+    <ClCompile Include="pinboard\pinboardimage.cpp">
+      <Filter>Pinboard</Filter>
+    </ClCompile>
+    <ClCompile Include="pinboard\pinboardrichtext.cpp">
+      <Filter>Pinboard</Filter>
+    </ClCompile>
+    <ClCompile Include="pinboard\pinboardshapes.cpp">
+      <Filter>Pinboard</Filter>
+    </ClCompile>
+    <ClCompile Include="codeeditor\codeeditor.cpp">
+      <Filter>Code Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="codeeditor\codeeditorsettingspanel.cpp">
+      <Filter>Code Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\bmpbuttonminimal.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\calendarctrl.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\checktreectrl.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\clipview.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\colourswatch.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\datedialog.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\dockcontainer.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\dropshadow.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\editorcontainer.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\externalcontrollerbook.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\filesaveproblemdialog.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\fontctrl.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\htmlaboutdlg.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\htmlhelpprovider.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\htmlinfodialog.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\htmltipdialog.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\htmltipwindow.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\htmlwindowenh.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\imageviewer.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\ledctrl.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\messageboxex.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\multiplechoicedlg.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\picturebrowser.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\progressnotifier.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\scrollingdialog.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\scrollingwizard.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\switcherdlg.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\tageditordialog.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\tags.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\tagtypeeditordialog.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\textanddescriptiondialog.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\timerctrl.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\toolstrip.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\uitheme.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\uiutils.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\widgets.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextsymbolhighlight.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextpagesize.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextresampledialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextadvancedfinddialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextstyleselectiondialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="multihelp\multihelp.cpp">
+      <Filter>Multihelp</Filter>
+    </ClCompile>
+    <ClCompile Include="multihelp\multihelppanel.cpp">
+      <Filter>Multihelp</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextboxpage.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextobjpropertiespage.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextmediapropertiespage.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextdrawing.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextimagefield.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextdrawingpropertiesdialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtexthtml_properties.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtexttagpropertiespage.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\timectrl.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextinspectorpalette.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtexthtml_input.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\fixedsearchctrl.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextnote.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextnotedialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextrules.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextmultipurposefield.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextmultipurposefielddialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextpagelayoutdialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextoutlinestyledialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\htmlchecklistbox.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextconditional.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextconditionaldialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\besttoolbar.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="desktop\desktopctrl.cpp">
+      <Filter>Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="desktop\toolsdb.cpp">
+      <Filter>Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="desktop\desktop_clock.cpp">
+      <Filter>Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="desktop\toolproperties.cpp">
+      <Filter>Desktop</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\namedimagelist.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextbibref.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextbibliographyeditor.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextbibliographytemplateeditor.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="xi\xi.cpp">
+      <Filter>Xi</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextbibliographynewrefdialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextbibliographyformatdialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="clipmanager\clipmanager.cpp">
+      <Filter>Clip Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="clipmanager\cliplibrarydialog.cpp">
+      <Filter>Clip Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="clipmanager\cliplibrarydetailsdialog.cpp">
+      <Filter>Clip Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextfontbundle.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="clipmanager\cliplibraryselectiondialog.cpp">
+      <Filter>Clip Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextconcordance.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextsequenceseditordialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextref.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextssml.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="propertyeditor\newprofiledialog.cpp">
+      <Filter>Property Editor Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="propertyeditor\profileeditor.cpp">
+      <Filter>Property Editor Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="propertyeditor\profileeditorpanel.cpp">
+      <Filter>Property Editor Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextmarker.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextdtb.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextdrawingpropertiespage.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextnotespage.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextlinkstyles.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextlinkstyledialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="codeeditor\codeeditingdialog.cpp">
+      <Filter>Code Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextdropcapspage.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextformatdlgex.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextinsertdropcapsdialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\embeddedwizard.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\richpanel.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\htmlwriter.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\helpwindowenh.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\commandhistorydialog.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextadvancedfindpresetdialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextadvancedfindpresetmanagerpanel.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextadvancedfindpresetmanagerdialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextadvancedfindexceptiondialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextadvancedfindbulkexceptiondialog.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="fileutils\filelockinfo.cpp">
+      <Filter>File Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="markdown\autolink.c">
+      <Filter>Markdown</Filter>
+    </ClCompile>
+    <ClCompile Include="markdown\buffer.c">
+      <Filter>Markdown</Filter>
+    </ClCompile>
+    <ClCompile Include="markdown\document.c">
+      <Filter>Markdown</Filter>
+    </ClCompile>
+    <ClCompile Include="markdown\escape.c">
+      <Filter>Markdown</Filter>
+    </ClCompile>
+    <ClCompile Include="markdown\html.c">
+      <Filter>Markdown</Filter>
+    </ClCompile>
+    <ClCompile Include="markdown\html_blocks.c">
+      <Filter>Markdown</Filter>
+    </ClCompile>
+    <ClCompile Include="markdown\html_smartypants.c">
+      <Filter>Markdown</Filter>
+    </ClCompile>
+    <ClCompile Include="markdown\markdown.cpp">
+      <Filter>Markdown</Filter>
+    </ClCompile>
+    <ClCompile Include="markdown\stack.c">
+      <Filter>Markdown</Filter>
+    </ClCompile>
+    <ClCompile Include="markdown\version.c">
+      <Filter>Markdown</Filter>
+    </ClCompile>
+    <ClCompile Include="datautils\sha1.c">
+      <Filter>Data Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextdrawinginfo.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\htmllistboxex.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextautoreplaceeditorpanel.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextautoreplaceeditordialog2.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\checklistbox.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="shortcuts\shortcutsymboldialog.cpp">
+      <Filter>Shortcuts</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\buttonsizer.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\thumbwheel.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\lineardial.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="richtextutils\richtextactivespellcheck.cpp">
+      <Filter>Rich Text Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\colordlgex.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\colrdlgg2.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="uiutils\multilinetextinputdialog.cpp">
+      <Filter>UI Utilities</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\include\commandeditor\commandeditor.h">
+      <Filter>Command Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\commandeditor\commandeditordialog.h">
+      <Filter>Command Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\commandeditor\commandeditorpanel.h">
+      <Filter>Command Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\commandeditor\commandeditortypedialog.h">
+      <Filter>Command Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\commandeditor\mimetypedb.h">
+      <Filter>Command Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\commandeditor\mimetypedbeditordialog.h">
+      <Filter>Command Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\toolbarcust\toolbarcust.h">
+      <Filter>Toolbar Customisation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\toolbarcust\toolbarcustdlg.h">
+      <Filter>Toolbar Customisation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\imageutils\imageblock.h">
+      <Filter>Image Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\imageutils\imagecache.h">
+      <Filter>Image Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\imageutils\imageutils.h">
+      <Filter>Image Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\imageutils\imagevalidator.h">
+      <Filter>Image Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\imageutils\imagxbm.h">
+      <Filter>Image Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\imageutils\xpmwriter.h">
+      <Filter>Image Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\variantutils\valgenvariant.h">
+      <Filter>Variant Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\variantutils\varianthandlers.h">
+      <Filter>Variant Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\variantutils\variantimage.h">
+      <Filter>Variant Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\variantutils\variantpropertyobj.h">
+      <Filter>Variant Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\variantutils\variantref.h">
+      <Filter>Variant Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\variantutils\variantutils.h">
+      <Filter>Variant Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\filebrowser\browseimage.h">
+      <Filter>File Browser</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\filebrowser\browser.h">
+      <Filter>File Browser</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\thumbnail\cachedimagebrowser.h">
+      <Filter>Thumbnail Control</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\thumbnail\cachedthumbnailctrl.h">
+      <Filter>Thumbnail Control</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\thumbnail\thumbnailctrl.h">
+      <Filter>Thumbnail Control</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\thumbnail\thumbnaildlg.h">
+      <Filter>Thumbnail Control</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\epubutils\epub_basicbookpanel.h">
+      <Filter>Epub Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\epubutils\epub_custommetadatadialog.h">
+      <Filter>Epub Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\epubutils\epub_editor.h">
+      <Filter>Epub Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\epubutils\epub_editorpanel.h">
+      <Filter>Epub Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\epubutils\epub_elementeditordialog.h">
+      <Filter>Epub Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\epubutils\epub_keywords.h">
+      <Filter>Epub Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\epubutils\epub_property.h">
+      <Filter>Epub Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\epubutils\epub_utils.h">
+      <Filter>Epub Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\fileutils\fileutils.h">
+      <Filter>File Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\datautils\appresources.h">
+      <Filter>Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\datautils\datautils.h">
+      <Filter>Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\datautils\docselection.h">
+      <Filter>Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\datautils\floatvalidator.h">
+      <Filter>Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\datautils\htmlformatter.h">
+      <Filter>Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\datautils\keyword_provider.h">
+      <Filter>Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\datautils\macrostore.h">
+      <Filter>Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\datautils\sourcefileprocessor.h">
+      <Filter>Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\datautils\stringtable.h">
+      <Filter>Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\xmlutils\htmlparser.h">
+      <Filter>XML Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\xmlutils\xmlparser.h">
+      <Filter>XML Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\indexentrydialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\inserturldialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextautoreplace.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextautoreplaceeditordialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextautostyles.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextbookmarkdialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextbufmanip.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextcontainer.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextcontents.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextdocument.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextdocx.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtexteditordialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextfootnotes.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtexthruledialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtexthtml_adv.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtexthtmlobject.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtexthtmlpropertiesdialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextimageobject.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextimagepropertiesdialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextindexobject.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextmediaobject.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextmediapropertiesdialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextmiscobjects.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextodt.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextodtimport.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextpicturepage.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextproject.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextproperties.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextspecial.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextstylesheetdb.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextutils.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\shareware\md5.h">
+      <Filter>Shareware Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\shareware\shareware.h">
+      <Filter>Shareware Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\search\globalsearchdlg.h">
+      <Filter>Search Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\web\IEHtmlWin.h">
+      <Filter>Web Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\web\webbrowser.h">
+      <Filter>Web Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\web\wxactivex.h">
+      <Filter>Web Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\propertyeditor\propertyeditor.h">
+      <Filter>Property Editor Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\propertyeditor\propgridextra.h">
+      <Filter>Property Editor Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\propertyeditor\wbproperty.h">
+      <Filter>Property Editor Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\internet\download.h">
+      <Filter>Internet Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\internet\smapi.h">
+      <Filter>Internet Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\update\downloadselectiondlg.h">
+      <Filter>Update Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\update\installation.h">
+      <Filter>Update Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\debugging\debugreport.h">
+      <Filter>Debugging Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\language\applocale.h">
+      <Filter>Language Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\language\encodings.h">
+      <Filter>Language Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\coverdesigner\coverdesigndialog.h">
+      <Filter>Cover Designer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\coverdesigner\coverdesigner.h">
+      <Filter>Cover Designer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\coverdesigner\coverdesignerpanel.h">
+      <Filter>Cover Designer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\coverdesigner\coverdesignexportdialog.h">
+      <Filter>Cover Designer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\coverdesigner\coverdesignviewer.h">
+      <Filter>Cover Designer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\coverdesigner\designthumbnaildialog.h">
+      <Filter>Cover Designer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\shortcuts\shortcuteditordialog.h">
+      <Filter>Shortcuts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\shortcuts\shortcuteditorpanel.h">
+      <Filter>Shortcuts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\shortcuts\shortcutitemeditordialog.h">
+      <Filter>Shortcuts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\shortcuts\shortcuts.h">
+      <Filter>Shortcuts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\pinboard\imageshapepropertiesdialog.h">
+      <Filter>Pinboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\pinboard\pinboardctrl.h">
+      <Filter>Pinboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\pinboard\pinboarddata.h">
+      <Filter>Pinboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\pinboard\pinboardimage.h">
+      <Filter>Pinboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\pinboard\pinboardrichtext.h">
+      <Filter>Pinboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\pinboard\pinboardshapes.h">
+      <Filter>Pinboard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\codeeditor\codeeditor.h">
+      <Filter>Code Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\codeeditor\codeeditorsettingspanel.h">
+      <Filter>Code Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\advancedsettings.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\bmpbuttonminimal.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\calendarctrl.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\checktreectrl.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\clipview.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\colourswatch.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\datedialog.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\dockcontainer.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\dropshadow.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\editorcontainer.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\externalcontrollerbook.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\filesaveproblemdialog.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\fontctrl.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\htmlaboutdlg.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\htmlhelpprovider.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\htmlinfodialog.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\htmltipdialog.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\htmltipwindow.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\htmlwindowenh.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\imageviewer.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\ledctrl.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\messageboxex.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\multiplechoicedlg.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\picturebrowser.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\progressnotifier.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\scrollingdialog.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\scrollingwizard.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\switcherdlg.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\tageditordialog.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\tags.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\tagtypeeditordialog.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\textanddescriptiondialog.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\timerctrl.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\toolstrip.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\uicustomization.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\uitheme.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\uiutils.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\widgets.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextsymbolhighlight.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextpagesize.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextresampledialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextadvancedfinddialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextstyleselectiondialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\multihelp\multihelp.h">
+      <Filter>Multihelp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\multihelp\multihelppanel.h">
+      <Filter>Multihelp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextboxpage.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextobjpropertiespage.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextmediapropertiespage.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextdrawing.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextimagefield.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextdrawingpropertiesdialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtexthtml_properties.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtexttagpropertiespage.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\timectrl.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextinspectorpalette.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtexthtml_input.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\fixedsearchctrl.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextnote.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextnotedialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextrules.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextmultipurposefield.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextmultipurposefielddialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextpagelayoutdialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextoutlinestyledialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\htmlchecklistbox.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextconditional.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextconditionaldialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\core\wxcompat.h">
+      <Filter>Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\besttoolbar.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\desktop\desktopctrl.h">
+      <Filter>Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\desktop\toolsdb.h">
+      <Filter>Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\desktop\desktop_clock.h">
+      <Filter>Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\desktop\toolproperties.h">
+      <Filter>Desktop</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\namedimagelist.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextbibref.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextbibliographyeditor.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextbibliographytemplateeditor.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\xi\xi.h">
+      <Filter>Xi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextbibliographynewrefdialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextbibliographyformatdialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\clipmanager\clipmanager.h">
+      <Filter>Clip Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\clipmanager\cliplibrarydialog.h">
+      <Filter>Clip Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\clipmanager\cliplibrarydetailsdialog.h">
+      <Filter>Clip Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextfontbundle.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\clipmanager\cliplibraryselectiondialog.h">
+      <Filter>Clip Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextconcordance.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextsequenceseditordialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextref.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextssml.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\propertyeditor\newprofiledialog.h">
+      <Filter>Property Editor Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\propertyeditor\profileeditor.h">
+      <Filter>Property Editor Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\propertyeditor\profileeditorpanel.h">
+      <Filter>Property Editor Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextmarker.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextdtb.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextdrawingpropertiespage.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextnotespage.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextlinkstyles.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextlinkstyledialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\codeeditor\codeeditingdialog.h">
+      <Filter>Code Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextdropcapspage.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextformatdlgex.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextinsertdropcapsdialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\embeddedwizard.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\richpanel.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\htmlwriter.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\embeddedwizard_inc.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\helpwindowenh.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\commandhistorydialog.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextadvancedfindpresetdialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextadvancedfindpresetmanagerpanel.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextadvancedfindpresetmanagerdialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextadvancedfindexceptiondialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextadvancedfindbulkexceptiondialog.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\fileutils\filelockinfo.h">
+      <Filter>File Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\markdown\markdown.h">
+      <Filter>Markdown</Filter>
+    </ClInclude>
+    <ClInclude Include="markdown\autolink.h">
+      <Filter>Markdown</Filter>
+    </ClInclude>
+    <ClInclude Include="markdown\buffer.h">
+      <Filter>Markdown</Filter>
+    </ClInclude>
+    <ClInclude Include="markdown\document.h">
+      <Filter>Markdown</Filter>
+    </ClInclude>
+    <ClInclude Include="markdown\escape.h">
+      <Filter>Markdown</Filter>
+    </ClInclude>
+    <ClInclude Include="markdown\html.h">
+      <Filter>Markdown</Filter>
+    </ClInclude>
+    <ClInclude Include="markdown\stack.h">
+      <Filter>Markdown</Filter>
+    </ClInclude>
+    <ClInclude Include="markdown\version.h">
+      <Filter>Markdown</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\datautils\sha1.h">
+      <Filter>Data Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextdrawinginfo.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\extraids.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\htmllistboxex.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextautoreplaceeditorpanel.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextautoreplaceeditordialog2.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\checklistbox.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\shortcuts\shortcutsymboldialog.h">
+      <Filter>Shortcuts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\buttonsizer.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\buttonsizer_replace.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextadvancedattr.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\thumbwheel.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\lineardial.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\richtextutils\richtextactivespellcheck.h">
+      <Filter>Rich Text Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\colordlgex.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\colrdlgg2.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\uiutils\multilinetextinputdialog.h">
+      <Filter>UI Utilities</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

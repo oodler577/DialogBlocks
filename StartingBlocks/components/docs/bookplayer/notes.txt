@@ -1,0 +1,12 @@
+Notes
+---------------------
+
+How to implement playing of a book? We want to keep it separate from
+the visualisation and book loading. So could have a wxBookPlaybackHandler
+which is used by each wxBookPlayerContentProvider, since it might change
+according to context. Problem is we then can't stop/start multiple
+books, perhaps. Could ignore this for now and assume only one books is playing
+at a time.
+
+Say we have store the speech object separately. Also, we could handle basic
+traversal function in the view so as to not have yet another class.

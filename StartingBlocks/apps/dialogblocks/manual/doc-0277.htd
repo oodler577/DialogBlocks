@@ -1,0 +1,25 @@
+#include "pagestart.h"
+
+Normally, you enter text where labels are required and DialogBlocks will generate the code for either translating the string (<B>Translate strings</B> is checked in C++ Generation Settings) or not translating the string (<B>Translate strings</B> is not checked). The underscore macro will be used to wrap the string if it's to be translated, otherwise the _T macro will be used.<P>
+
+If you want to override the current translation setting, prefix your label with the equals character ('=') and then use the appropriate macro, enclosing your string in quotation marks. For example:<P>
+
+<code>
+=_T("My label")
+</code>
+<P>
+
+or<P>
+
+<code>
+=_("My label")
+</code>
+<P>
+
+This is the notation as described in <a href="doc-0149.htm">How to use identifiers for string literals</a>, only the identifier is omitted.<P>
+
+Any macro prefixed with an underscore is acceptable, so you can use your own macros if you wish.<P>
+
+If you want to simply specify a string that happens to contain an equals character, prefix it with a percent symbol (%) and the label will not be parsed in this way. Escaping with % is only required for the first equals character.<P>
+
+PAGE_END

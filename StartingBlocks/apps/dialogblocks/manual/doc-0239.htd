@@ -1,0 +1,18 @@
+#include "pagestart.h"
+
+DialogBlocks lets you choose source and project encodings in the Project settings dialog
+and New Project wizard. The source encoding is used
+to specify how source files and XRC files are read and written, and the project encoding
+allows you to specify how project files are encoded (but only when using the XML format for project files).<P>
+
+If you specify <b>&lt;System&gt;</b>, the Unicode build of DialogBlocks will write files in UTF-8,
+and the ANSI build will write files in the current encoding.<P>
+
+Note that most compilers can't cope with non-ASCII characters embedded directly into C++ source code
+(XRC doesn't have this problem). If you use non-ASCII characters in your strings, by default DialogBlocks
+will emit hex numbers to create these strings. You can turn this behaviour
+off from the C++ Settings dialog, by unchecking "Make Unicode strings source-friendly".
+
+
+
+PAGE_END

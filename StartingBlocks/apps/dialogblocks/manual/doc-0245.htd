@@ -1,0 +1,18 @@
+#include "pagestart.h"
+
+This dialog is shown when you click on <B>Import...</B> from
+within the Configurations dialog.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Configurations, The choice of configurations to be imported.)
+MENUITEM(Check All, Click to check all the configurations\, selecting them for import.)
+MENUITEM(Clear All, Click to check all the configurations\, selecting none for import.)
+MENUITEM(Replace existing, Check to have DialogBlocks replace all existing configurations of the same name automatically\, or clear to have DialogBlocks prompt for each old configuration that should be deleted.)
+MENUITEM(OK, Click to import the checked configurations.)
+MENUITEM(Cancel, Click to cancel the import.)
+MENUITEM(Help, Click to get this help.)
+</TABLE>
+
+PAGE_END

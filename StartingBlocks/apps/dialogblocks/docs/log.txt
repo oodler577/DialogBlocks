@@ -1,0 +1,11 @@
+
+DialogBlocks Log
+=============================
+
+2007-12-16
+
+Added check in wbWizardPageProxy::CreateElement for parent being a wizard,
+since you could paste a page into e.g. a splitter and then get a crash,
+as per debug report from Armindo Antunes, 2007-12-15.
+
+

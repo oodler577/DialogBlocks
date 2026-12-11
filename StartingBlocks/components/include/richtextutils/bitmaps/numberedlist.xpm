@@ -1,0 +1,25 @@
+/* XPM */
+static char *numberedlist_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 3 1",
+". c #4A4AA5",
+"  c None",
+"X c #4A4A4A",
+/* pixels */
+"                ",
+"  .             ",
+" ..   XXXXXXXXX ",
+"  .             ",
+" ...            ",
+"                ",
+" ..             ",
+"   .  XXXXXXXXX ",
+"  .             ",
+" ...            ",
+"                ",
+" ...            ",
+"  .   XXXXXXXXX ",
+"   .            ",
+" ..             ",
+"                "
+};

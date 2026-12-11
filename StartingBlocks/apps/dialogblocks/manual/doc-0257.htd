@@ -1,0 +1,16 @@
+#include "pagestart.h"
+
+This dialog lets you choose how the wxWidgets framework location will be specified.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(At a specific location, Click on this to specify that wxWidgets can be found at the given location.)
+MENUITEM(At a location determined by invoking wx-config, Click on this to specify that wxWidgets can be found by running the wx-config command.)
+MENUITEM(None of the above, Click on this to delay specifying the wxWidgets location.)
+MENUITEM(Enter the root of your wxWidgets distribution, Enter the wxWidgets location.)
+MENUITEM(Use a specified path for invoking wx-config, Check this and enter a path to override the wx-config default.)
+</TABLE>
+
+
+PAGE_END

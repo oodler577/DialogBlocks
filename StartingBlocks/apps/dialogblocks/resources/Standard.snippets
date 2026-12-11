@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<snippets version="1.0.0.0" xmlns="http://www.dialogblocks.com/snippets">
+
+<snippet>
+    <name>wxFileDialog: open</name>
+    <description>
+A dialog for selecting one or more files to open.
+
+The wildcard may be a specification for multiple
+types of file with a description for each, such as:&lt;p&gt;
+&lt;tt&gt;
+ BMP and GIF files (*.bmp;*.gif)|*.bmp;*.gif|PNG files (*.png)|*.png
+&lt;/tt&gt;
+&lt;p&gt;
+
+Valid dialog styles are wxFD_OPEN, wxFD_FILE_MUST_EXIST, wxFD_MULTIPLE, wxFD_CHANGE_DIR (change directory
+to location of chosen file), wxFD_PREVIEW (show a preview of the file - GTK+ only).
+    </description>
+    <category>Common dialogs</category>
+    <include>#include "wx/filedlg.h"</include>
+
+    <code>
+\twxWindow* parentWindow = %Parent window%;
+\twwxString title(%Title%);
+\twxString defaultFolder(%Default folder%);
+\twxString defaultFile(%Default file%);
+\twxString wildcard(%Wildcard%);
+\tlong style = %Style%;
+
+\twxFileDialog dialog(parentWindow, title, defaultFolder, defaultFile, wildcard, style);
+\tif (dialog.ShowModal() == wxID_OK)
+\t{
+\t\twxString path = dialog.GetPath();
+\t}
+
+</code>
+
+    <parameters>
+        <parameter name="Parent window" description="The dialog's parent window.">NULL</parameter>
+        <parameter name="Title" description="The dialog title.">_("Open File")</parameter>
+        <parameter name="Default file" description="The default filename to show.">wxEmptyString</parameter>
+        <parameter name="Default folder" description="The default folder to show.">wxEmptyString</parameter>
+        <parameter name="Wildcard" description="One or more wildcard specifications separated by pipe symbols (|).">_("*.*")</parameter>
+        <parameter name="Style" description="The dialog style.">wxFD_OPEN|wxFD_FILE_MUST_EXIST</parameter>
+    </parameters>
+
+</snippet>
+
+<snippet>
+    <name>wxFileDialog: save</name>
+    <description>
+A dialog for selecting a file name for saving.
+
+The wildcard may be a specification for multiple
+types of file with a description for each, such as:&lt;p&gt;
+&lt;tt&gt;
+ BMP and GIF files (*.bmp;*.gif)|*.bmp;*.gif|PNG files (*.png)|*.png
+&lt;/tt&gt;
+&lt;p&gt;
+
+Valid dialog styles are wxFD_SAVE, wxFD_OVERWRITE_PROMPT, wxFD_FILE_MUST_EXIST, wxFD_CHANGE_DIR (change directory
+to location of chosen file).
+    </description>
+    <category>Common dialogs</category>
+    <include>#include "wx/filedlg.h"</include>
+
+    <code>
+\twxWindow* parentWindow = %Parent window%;
+\twxString title(%Title%);
+\twxString defaultFolder(%Default folder%);
+\twxString defaultFile(%Default file%);
+\twxString wildcard(%Wildcard%);
+\tlong style = %Style%;
+
+\twxFileDialog dialog(parentWindow, title, defaultFolder, defaultFile, wildcard, style);
+\tif (dialog.ShowModal() == wxID_OK)
+\t{
+\t\twxString path = dialog.GetPath();
+\t}
+</code>
+
+    <parameters>
+        <parameter name="Parent window" description="The dialog's parent window.">NULL</parameter>
+        <parameter name="Title" description="The dialog title.">_("Save File")</parameter>
+        <parameter name="Default file" description="The default filename to show.">wxEmptyString</parameter>
+        <parameter name="Default folder" description="The default folder to show.">wxEmptyString</parameter>
+        <parameter name="Wildcard" description="One or more wildcard specifications separated by pipe symbols (|).">_("*.*")</parameter>
+        <parameter name="Style" description="The dialog style.">wxFD_SAVE|wxFD_OVERWRITE_PROMPT</parameter>
+    </parameters>
+
+</snippet>
+
+<snippet>
+    <name>wxMessageDialog</name>
+    <description>
+A dialog for showing a message.
+    </description>
+    <category>Common dialogs</category>
+    <include>#include "wx/msgdlg.h"</include>
+
+    <code>
+\twxWindow* parentWindow = %Parent window%;
+\twwxString message(%Message%);
+\twwxString title(%Title%);
+\tlong style = %Style%;
+
+\twxMessageDialog dialog(parentWindow, message, title, style);
+\tint retcode = dialog.ShowModal();
+\tif (retcode == wxID_OK)
+\t{
+\t}
+</code>
+
+    <parameters>
+        <parameter name="Parent window" description="The dialog's parent window.">NULL</parameter>
+        <parameter name="Message" description="The dialog message.">_("A message.")</parameter>
+        <parameter name="Title" description="The dialog title.">_("Message")</parameter>
+        <parameter name="Style" description="The dialog style.">wxOK|wxICON_INFORMATION</parameter>
+    </parameters>
+
+</snippet>
+
+<snippet>
+    <name>wxStringTokenizer</name>
+    <description>
+wxStringTokenizer helps you to break a string up into a number of tokens.
+    </description>
+    <category>Data manipulation</category>
+    <include>#include "wx/tokenzr.h"</include>
+
+    <code>
+\twxString tokens;
+\twxString separator(%Separator%);
+\twxStringTokenizer tkz(tokens, separator);
+\twhile ( tkz.HasMoreTokens() )
+\t{
+\t\twxString token = tkz.GetNextToken();
+
+\t\t// process token here
+\t}
+</code>
+
+    <parameters>
+        <parameter name="Separator" description="The token separator.">wxT(":")</parameter>
+    </parameters>
+
+</snippet>
+
+</snippets>

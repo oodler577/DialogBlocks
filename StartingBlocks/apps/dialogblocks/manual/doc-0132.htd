@@ -1,0 +1,37 @@
+#include "pagestart.h"
+
+A context help button is a small question mark button
+that the user can press to go into a special 'context help mode',
+where clicking on a window will show a popup help window
+with the text that you specified in the <B>Help text</B> property.<P>
+
+On Windows, dialogs can have a context help button on
+the dialog titlebar if you specify the wxDIALOG_EX_CONTEXTHELP
+extra style. On other platforms, you have to provide
+a button somewhere on the dialog instead. You can
+add a wxContextHelpButton to your dialog, and then
+specify in the button's <B>Platform</B> property
+a comma-separated list of C++ symbols that should
+be defined for the context help button to appear.
+For example, you might specify <B>__WXGTK__,__WXMAC__</B> for
+the button to appear on these two platforms but
+no other.<P>
+
+When generating standalone C++ code, a wxContextHelpButton
+will be used, but XRC does not support it, so instead
+a csquery.xpm file will be generated and a bitmap button
+will be used. Code will be generated to remove the button
+from the sizer layout for platforms other than those
+specified.<P>
+
+Note that if you turn wxDIALOG_EX_CONTEXTHELP on
+but don't regenerate the code from scratch, you will
+need to add this line to your dialog constructor
+code just in front of the Create call:
+
+<PRE>
+    SetExtraStyle(wxDIALOG_EX_CONTEXTHELP);
+</PRE>
+
+
+PAGE_END

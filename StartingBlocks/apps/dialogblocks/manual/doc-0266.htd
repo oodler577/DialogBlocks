@@ -1,0 +1,19 @@
+#include "pagestart.h"
+
+This dialog is shown when you click on <B>Options</B> in the Analysis tab, allowing
+you to choose which checks will be performed when clicking on <B>Analyze Now</B>.
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(Errors to check, A tree of error checks and categories. Clear the problems you don't want to be analyzed.)
+MENUITEM(Check configurations, Check if you wish DialogBlocks to check configurations for problems.)
+MENUITEM(Auto-check, Check this option to have DialogBlocks perform the analysis as the project is edited. This will slow DialogBlocks down so normally you should leave this cleared.)
+MENUITEM(Check the whole project, Enable this option to analyze the whole project. If this is cleared\, only the current element will be analyzed.)
+MENUITEM(OK, Click to confirm your changes.)
+MENUITEM(Cancel, Click to cancel your changes.)
+MENUITEM(Help, Click to get this help.)
+</TABLE>
+
+
+PAGE_END

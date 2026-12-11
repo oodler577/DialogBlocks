@@ -1,0 +1,93 @@
+
+
+
+<HTML>
+<head><title>Editing element properties</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0018.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0094.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0141.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Editing element properties</H2>
+The primary method for editing properties is to use
+the property editor to the right of the dialog preview pane.<P>
+
+The properties are generally self-explanatory,
+and when you select a property it is described briefly
+in the description window above the property editor.
+Mostly the properties correspond with wxWidgets accessors,
+styles or sizer attributes. However sometimes there
+is no direct correlation, and properties may refer
+to such DialogBlocks-specific things as filenames for code
+generation, class name, and so on.<P>
+
+Most properties can be edited in-situ, but some
+have special editors that you can invoke
+by double-clicking on the property name or value,
+or by clicking on the <B>Edit</B> button. For example, bitmap filenames can be selected with an image chooser, and
+wxStaticText labels can be edited using the multi-line
+text editor dialog.<P>
+
+Another way to edit properties is by double-clicking
+on the control in the dialog preview pane. If the
+control has a 'default property', that property will
+be highlighted and the special editor invoked.<P>
+
+Some commonly-used properties have toolbar equivalents:
+these are alignment, borders, and stretch factor.<P>
+
+If you want a quick description of an element, you
+can toggle the description tool on the editor toolbar.
+Now the description window will show an English
+equivalent of the important properties for the selected
+element, along with the sizer code that will be
+generated.<P>
+
+<img src="image0140.png">
+<br clear=all>
+<P>
+
+To delete an element, you can use <B>Ctrl-X</B> or <B>Alt-Del</B>,
+or the <B>Delete</B> toolbar button. If you have
+copied an element to the clipboard (with <B>Ctrl-X</B> or
+<B>Ctrl-C</B>) you can paste it back by right-clicking on an element in
+the tree, and selecting one of the paste commands.<P>
+
+You can rearrange elements in the tree by drag and drop.
+Holding down <B>Control</B> makes sure that the element becomes a sibling
+of the drop target, and holding down <B>Shift</B> forces the element
+to be a child of the drop target (if possible).
+If you find it's not putting it in the right place,
+try cutting it and then pasting it using the context menu,
+as described above.<P>
+
+You can undo and redo actions in the usual way,
+using <B>Edit | Undo</B>, <B>Edit | Redo</B> or the equivalent
+toolbar commands.<P>
+
+
+
+</FONT></BODY></HTML>

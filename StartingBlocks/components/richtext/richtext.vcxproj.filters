@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Header files">
+      <UniqueIdentifier>{88818816-e63a-4371-ae8f-1fe947c537b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source files">
+      <UniqueIdentifier>{cc563ac5-ec2c-4992-b36f-699d50187186}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Docs">
+      <UniqueIdentifier>{32b5e239-27f8-4b34-b9ca-16d5610bae2b}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\wx\richtext\richtextbackgroundpage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextborderspage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextbuffer.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextbulletspage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextctrl.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextdialogpage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextfontpage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextformatdlg.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtexthtml.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextimagedlg.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextindentspage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextliststylepage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextmarginspage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextprint.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextsizepage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextstyledlg.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextstylepage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextstyles.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextsymboldlg.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtexttabspage.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextuicustomization.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextxml.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\textattr.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtexttabletemplate.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextinserttabledialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtexttablegallerydialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtexttabletemplatedialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtexttablepropertiesdialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextdimensiondialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\wx\richtext\richtextinsertrowcoldialog.h">
+      <Filter>Header files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\richtext\richtextbuffer.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtextctrl.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtextformatdlg.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtexthtml.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtextimagedlg.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtextprint.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtextstyledlg.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtextstyles.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtextsymboldlg.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtextxml.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\textattr.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtexttabletemplate.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtextinserttabledialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtexttablegallerydialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtexttabletemplatedialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtexttablepropertiesdialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtextdimensiondialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\richtext\richtextinsertrowcoldialog.cpp">
+      <Filter>Source files</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

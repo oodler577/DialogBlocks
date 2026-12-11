@@ -1,0 +1,13 @@
+#include "pagestart.h"
+
+This dialog lets you specify the wxWidgets version that will be used for generating makefiles and adapting C++ code
+to differences in wxWidgets releases.<P>
+
+<H3>Dialog fields</H3>
+
+<TABLE>
+MENUITEM(wxWidgets version, Enter the version. If you specified an existing wxWidgets distribution in the previous page\, this field will be given an initial value.)
+</TABLE>
+
+
+PAGE_END

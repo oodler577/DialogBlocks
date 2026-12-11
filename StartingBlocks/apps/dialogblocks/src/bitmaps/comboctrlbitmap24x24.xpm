@@ -1,0 +1,38 @@
+/* XPM */
+static char *comboctrlbitmap24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 8 1",
+"# c Black",
+"X c #FFFFFF",
+"@ c #FFFF00",
+"o c #C6C6C6",
+"  c None",
+"+ c #0000C6",
+". c #848484",
+"O c #C60000",
+/* pixels */
+"                        ",
+"                        ",
+"                        ",
+"  ....................  ",
+"  .XXXXXXXXXXXX.ooooo.  ",
+"  .XOOOX+++X@@X.ooooo.  ",
+"  .XOOOX+++X@@X.#####.  ",
+"  .XOOOX+++X@@X.o###o.  ",
+"  .XOOOX+++X@@X.oo#oo.  ",
+"  .XXXXXXXXXXXX.ooooo.  ",
+"  ....................  ",
+"     .ooooooooooooooo.  ",
+"     .oOOOo+++o@@@ooo.  ",
+"     .oOOOo+++o@@@ooo.  ",
+"     .oOOOo+++o@@@ooo.  ",
+"     .oOOOo+++o@@@ooo.  ",
+"     .ooooooooooooooo.  ",
+"     .ooooooooooooooo.  ",
+"     .ooooooooooooooo.  ",
+"     .ooooooooooooooo.  ",
+"     .................  ",
+"                        ",
+"                        ",
+"                        "
+};

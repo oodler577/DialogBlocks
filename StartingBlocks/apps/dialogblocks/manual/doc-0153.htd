@@ -1,0 +1,164 @@
+#include "pagestart.h"
+
+<H3>Properties associated with data transfer</H3>
+
+The relevant properties discussed in this section
+are found in the Data Transfer page of the property
+editor. The properties are:<p>
+
+<ul>
+<li> <b>Data variable</b> - the C++ variable to be used for transferring data to and from this control.
+<li> <b>Data validator</b> - the validator class to be used for transferring data to and from this control.
+<li> <b>Data source</b> - the location of the data.
+<li> <b>Data class name</b> - the name of the class.
+<li> <b>Data class implementation filename</b> - the filename for the implementation of the data class.
+<li> <b>Data class header filename</b> - the filename for the the data class declarations.
+<li> <b>Data class manager window</b> - the name of the window class that's managing the data class (if not this window class).
+</ul>
+<p>
+
+You do not have to use any of these properties, if you have
+alternative ways of getting data to and from your controls
+(for example doing everything from your <tt>TransferDataToWindow()/TransferDataFromWindow()</tt> functions).
+Or, you could simply use the first two properties, if your data
+is implemented as variables that are members of your window class.
+The remaining properties are useful if you wish DialogBlocks to
+maintain separate data classes for your dialogs, so you can
+pass around the data cleanly and keep data separate from
+GUI implementation.<p>
+
+First, we will look at the simplest case of using variables and validators.
+We then look at implementing a separate data class.<p>
+
+<H3>Using variables and validators</H3>
+
+DialogBlocks supports <I>validators</I>, which
+are objects that handle transfer of
+values from controls to C++ variables, and vice
+versa. They can also validate the data the user
+enters, giving error messages when incorrect data
+is entered. For a description of validators,
+please see <I>Validator overview</I> in the
+wxWidgets manual.<P>
+
+To use a validator from DialogBlocks, first
+click on the <B>Variables</B> tab and enter
+a variable, with suitable type, for example
+wxString. You can edit variables for
+the top-level dialog, or any panel that has
+a child sizer (and therefore has a class
+generated for it).<P>
+
+Then go to a control, say a wxTextCtrl that
+you wish to reflect the value of the variable.
+Click on the Data Transfer property page, and select
+the variable name from the drop-down list
+in the <B>Data variable</B> property. Then
+select a suitable validator from the <B>Data validator</B>
+drop-down list. Now when you regenerate your dialog
+code, there will be code in CreateControls()
+to set the validator. For example, for pure C++
+code:
+
+<PRE>
+    // Set validators
+    item6->SetValidator( wxGenericValidator(& m_text) );
+</PRE>
+
+And when using XRC:
+
+<PRE>
+    // Set validators
+    if (FindWindow(XRCID("ID_TEXTCTRL")))
+        FindWindow(XRCID("ID_TEXTCTRL"))->SetValidator( wxGenericValidator(& m_text) );
+</PRE>
+
+There are two built-in validators, wxTextValidator (for text transfer and validation) and wxGenericValidator (a general purpose validator for transfer between several C++ types and the majority of wxWidgets controls).<P>
+
+If you have written your own special-purpose validators, you can simply type the constructor call into the <B>Data validator</B> property, writing %VARIABLE% where the selected variable name will be passed to the validator constructor.<P>
+
+Validators do their work when wxWidgets (or your code) calls wxWindow::TransferDataToWindow, wxWindow::TransferDataFromWindow, and wxWindow::Validate. This is usually handled for you, by wxWindow::InitDialog, wxDialog::Show[Modal], and wxDialog::OnOK, but you can call them yourself if required.
+
+<H3>Creating a separate data class</H3>
+
+DialogBlocks can help you create and maintain a separate class to store your data. You'll still
+use validators (where possible), but the data variables will be in their own
+object, stored in the window's <tt>m_data</tt> variable and accessible with <tt>GetData()/SetData()</tt>.<p>
+
+Invoke the Data Transfer wizard by clicking on the Set Up Data Transfer task (under Tasks in the tool palette).
+Enter the data class name, base class name, and other details when prompted.
+When you press Finish, the data class will be created and added to the Sources folder.<p>
+
+When you add variables, you need to check "Add to data class" if you want the variables
+to be included in the data class.<p>
+
+Now when you drop down the list of variables in the Data Variable property (accessible from
+the Data Transfer property page), you'll find that they are prefixed by some access code,
+such as <tt>GetData()</tt>.<p>
+
+If you want to use an existing data class, you can select "Use an existing data class" in the Data
+Transfer wizard, and you can then select the window class that maintains the data class of interest.
+If that window class is an ancestor of the current window, then you can use <tt>GetDataWindow()->GetData()</tt> as
+the data source and your program will find the window using the <tt>GetDataWindow()</tt> function that
+DialogBlocks added. If the data class is not associated
+with an ancestor window class, then you must set the Data Source to a function or piece of code
+that will return the appropriate data location.<p>
+
+To use the data class, you might have code that looks like this:
+
+<pre>
+// Responds to an Edit Data menu command, for example
+void MyFrame::OnEditData(wxCommandEvent& event)
+{
+   MyData myData;
+   MyDialog myDialog(this);
+   myDialog.SetData(myData);
+
+   if (myDialog.ShowModal() == wxID_OK)
+       myData = myDialog.GetData();
+} 
+</pre>
+<p>
+
+Notice how easy it is to set the data for the dialog, and retrieve the data
+from the dialog. The <tt>MyData</tt> class has its own copy constructor,
+assignment operator and equality operator, all generated by DialogBlocks,
+so the data can be copied without worrying about the individual variables.
+You can add your own custom code to the data class if you wish.<p>
+
+Note that the Data Transfer wizard adds <tt>TransferDataToWindow()/TransferDataFromWindow()</tt> functions
+to the window class, so what can't be achieved with validators can be implemented
+in these functions. Make sure to call the base functions as well as your own code, since otherwise any
+validators you are using will cease to work. For example:
+
+<pre>
+bool MyDialog::TransferDataToWindow()
+{
+    int selection = GetCurrentSelection(); // some custom function
+    m_listCtrl->SetSelection(selection);
+
+    return TransferDataToWindow();
+}
+
+bool MyDialog::TransferDataFromWindow()
+{
+    TransferDataFromWindow();
+
+    int selection = m_listCtrl->GetSelection();
+    SetCurrentSelection(selection); // some custom function
+
+    return true;
+}
+</pre>
+
+You can also use mix validators and custom code for the same controls.
+Radio buttons are a common case where you may wish to
+retrieve a single value that represents a choice,
+although the choice is implemented across several buttons. In this case,
+you can use a validator for each of the radio buttons, but make it act
+on temporary boolean variables. Then in your data transfer functions,
+convert those boolean values into a single selection value, and set the
+appropriate variable in your data class.<p>
+
+
+PAGE_END

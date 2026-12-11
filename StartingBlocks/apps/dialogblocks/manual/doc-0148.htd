@@ -1,0 +1,19 @@
+#include "pagestart.h"
+
+One way is to use this kind of syntax
+from within your event handlers and other code:
+
+<pre>
+  // C++
+  wxButton* button = wxDynamicCast(FindWindow(ID_MYBUTTON), wxButton);
+  
+  // XRC
+  wxButton* button = wxDynamicCast(FindWindow(XRCID("ID_MYBUTTON")), wxButton);
+</pre>
+
+Or you can specify a name in the <B>Member variable name</B>
+property for a window. This will tell DialogBlocks
+to add an appropriate variable to the class, and initialise
+it in the CreateControls() function.
+
+PAGE_END

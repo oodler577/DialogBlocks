@@ -1,0 +1,124 @@
+
+
+
+<HTML>
+<head><title>Generating code</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#000000 LINK=#000000 ALINK=#000000>
+<FONT FACE="Arial, Lucida, Helvetica">
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+<A HREF="doc-0005.htm">
+<img align=center src="contents.gif" BORDER=0 ALT="Contents"></A>
+
+<A HREF="doc-0018.htm">
+<img align=center src="up.gif" BORDER=0 ALT="Up"></A>
+
+<A HREF="doc-0139.htm">
+<img align=center src="back.gif" BORDER=0 ALT="Previous"></A>
+
+<A HREF="doc-0142.htm">
+<img align=center src="forward.gif" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+
+<!-- A narrow row representing the horizontal rule -->
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Generating code</H2>
+There are various ways to use the output of DialogBlocks. You can:<P>
+
+<ol>
+<li> Directly use the (re)generated C++ .h and .cpp files that
+you specify for each dialog, where the C++ code doesn't
+use XRC resources;
+<li> use a separate XRC resource file for each dialog and
+either use your own code to load it, or have DialogBlocks
+generate code to wrap it in a class;
+<li> specify a global XRC resource file that contains all
+dialog resources, using your own code to load it;
+<li> specify no files and simply copy and paste the
+C++ or XRC code into your own project.
+</ol>
+<P>
+
+If you use the pure C++ output, you can still edit
+the files it produces if you avoid the specially-commented
+blocks of code that DialogBlocks will re-insert
+when the dialog changes. Although DialogBlocks
+will do its best to change the code to reflect
+property changes, you will have to manually
+edit generated code in these circumstances:<P>
+
+<ul>
+<LI> You changed the base class: edit the
+constructor/Create() parameters, which will
+change according to the base class. For example,
+wxDialog takes a caption parameter, while wxPanel does
+not.
+<LI> You removed a control. You will need to delete
+any event handler code manually.
+</ul>
+
+<P>
+
+If you haven't yet edited the C++ code but have
+made a change mentioned above, you can
+click on <B>Regenerate</B> on one of the
+editor tabs and choose <B>Yes</B> to completely
+regenerate the class from scratch. This will
+avoid making any manual changes.<P>
+
+If you wish to stop DialogBlocks regenerating a particular
+block of code, remove the special comments.<P>
+
+To have DialogBlocks generate C++ code that
+uses XRC files, go to the <B>Code Generation
+Settings Dialog</B> and check <B>Generate C++ for using XRC</B>.<P>
+
+Then regenerate the code using the <B>Regenerate</B> button
+on one of the editor tabs.<P>
+
+<H3>Generating event handlers</H3>
+
+Click on the <B>Event handlers</B> tab to see the events that are valid for the selected window. You can click on each one
+to see a description and edit the associated event handler
+function name that will be used. Check the event to have
+DialogBlocks generate a stub and an event table entry.<P>
+
+Note that the window's <B>Id value</B> has to be a value greater
+than -1 for event handlers to be generated.<P>
+
+Also, if you leave the function name as-is, it
+will change to reflect the <B>Id name</B> if it is changed.<P>
+
+<H3>Generating a separate file for string literals</H3>
+
+You can specify <b>Extract strings to separate include file</b>
+in the <B>Code Generation Settings Dialog</B>, and then any string property values will be assumed to have syntax of this form:
+
+<pre>
+My string literal
+MYSYMBOL=My string literal
+MYSYMBOL="My string literal"
+MYSYMBOL=_T("My string literal")
+MYSYMBOL=_("My string literal")
+</pre>
+
+The last example shows that if you enter quotation marks explicitly, you can avoid having
+a separate symbol for this particular literal.<P>
+
+DialogBlocks will generate a file called <tt>sourcefile_symbols.h</tt>
+where <tt>sourcefile</tt> is the base of the filename you gave for
+C++ source code, for this dialog.
+<P>
+
+
+
+</FONT></BODY></HTML>

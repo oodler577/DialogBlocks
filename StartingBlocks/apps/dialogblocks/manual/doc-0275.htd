@@ -1,0 +1,33 @@
+#include "pagestart.h"
+
+Apart from writing your help file, there are two main steps to allow DialogBlocks to generate code for showing help:<p>
+
+<ol>
+<li> Add a filename to the "Help filename" property in your application object; and
+<li> in a button event handler, choose the "Show help" action and type the topic name in the parameters field.
+</ol>
+
+<p>
+
+If the value for "Help filename" has no extension, DialogBlocks will assume use of the
+wxHelpController alias (HTML Help on Windows, wxHTML Help on other platforms). If you
+specify the .htb extension, then DialogBlocks will assume wxHTML Help on all platforms.
+<p>
+
+DialogBlocks will add several variables and functions to the application class.<p>
+
+<ul>
+<li> ShowHelp(topic, window) will be the function to call to show a topic.
+The topic is a string containing the section title or HTML page. The window
+is passed only if you are showing help from a modal dialog, which cannot
+use non-modal help on some platforms. If you are using a native .chm file
+on Windows, this is ignored, but where HTML Help is used, a wxHtmlModalHelp
+object is created to show the help modally.
+<li> GetHelpFilename() is a function that can be customised by the developer
+to return the absolute path of the help file.
+<li> CreateHelpController() creates the help controller object: again, you can
+customise this if you wish to use a different help controller class than
+the default.
+</ul>
+
+PAGE_END

@@ -1,0 +1,24 @@
+#include "pagestart.h"
+
+<h3>Strings and translation</h3>
+
+If you're generating C++ code and don't use XRC, then
+your code will contain suitable strings using the _() macro that can be scanned by a tool such as poEdit, ready for translation.<P>
+
+However, if you're using XRC files, which cannot currently be scanned by poEdit for strings to translate, you need a way to tell poEdit about the strings.<P>
+
+If you check the <B>Extract strings</B> in the
+C++ generation settings dialog, DialogBlocks will extract all strings to an additional include file of the form <tt>sourcefile_symbols.h</tt> where <tt>sourcefile</tt> is the root of the C++ filename specified for the current dialog.<P>
+
+Now you can let poEdit loose on your code and it will
+find the header, extracting the strings that need to be
+translated.<P>
+
+<h3>Unicode issues</h3>
+
+If you use non-ASCII characters in your strings, by default DialogBlocks will emit hex numbers to create these strings,
+because most compilers can't cope with non-ASCII characters embedded directly into the source. You can turn this behaviour
+off from the C++ Settings dialog, by unchecking "Make Unicode strings source-friendly".
+
+
+PAGE_END

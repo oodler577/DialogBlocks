@@ -1,0 +1,134 @@
+#
+# Makefile for GuIDE library
+#
+# Author:      Rolf Ackermann
+# Modified by:
+# Copyright:   (c) 2003 by Rolf Ackermann
+#
+
+#
+# Test if GuIDE directory is set
+#
+!if "$(GUIDEDIR)" == ""
+!message Please set the directory containing the source code
+!message of GuIDE (environment variable GUIDEDIR)
+!error
+!endif
+
+#
+# Test if wxWindows directory is set
+#
+!if "$(WXWIN)" == ""
+!message You have to set the environment variable WXWIN to the
+!message  directory where wxWindows is located
+!error
+!endif
+
+#
+# Some basic definitions
+#
+THISDIR		= $(GUIDEDIR)\..\samples\demo
+SRCDIR		= $(GUIDEDIR)
+BCBDIR		= C:\Tools\CBuilder5
+INCDIR		= $(GUIDEDIR)\..\include;$(BCBDIR)\include;$(WXWIN)\include
+LIBDIR		= $(GUIDEDIR)\..\lib;$(WXWIN)\lib
+
+#
+# Test if we want to compile in debug or final mode
+#
+!if "$(FINAL)" == ""
+FINAL		= 0
+!endif
+
+#
+# Compiler flags
+#
+!if "$(FINAL)" == "0"
+CFLAGS          = -Hc -d -a1 -R- -X -tWM -c -y -v
+!else
+CFLAGS          = -Hc -d -a1 -R- -X -tWM -c
+!endif
+WFLAGS          = -w-pia -w-par -w-aus -w-hid -w-inl- -w-com- -w-ccc -w-rch
+LFLAGS          = /Tpe /ap /c /L$(LIBDIR) /x
+RFLAGS		= 
+AFLAGS		= /mx /w2 /zd
+LIBS		= import32.lib cw32mt.lib $(WXWIN)\lib\winpng.lib $(WXWIN)\lib\jpeg $(WXWIN)\lib\zlib.lib $(WXWIN)\lib\xpm.lib
+!if "$(FINAL)" == "0"
+LOBJ            = c0w32.obj
+LIBS            = $(LIBS) $(WXWIN)\lib\wx32ds.lib $(GUIDEDIR)\..\lib\GuIDE_d.lib
+LFLAGS		= $(LFLAGS) /v
+!else
+LOBJ            = c0w32.obj
+LIBS            = $(LIBS) $(WXWIN)\lib\wx32s.lib $(GUIDEDIR)\..\lib\GuIDE.lib
+!endif
+
+#
+# compiler and linker definitions
+#
+BCC32 		= bcc32
+CPP32 		= cpp32
+TASM32		= tasm32
+LINKER		= ilink32
+BRCC32		= brcc32
+
+#
+# diff. settings
+#
+OBJ_EXT		= obj
+DIR_SEP		= \\
+
+#
+# Setting for this project
+#
+!if "$(FINAL)" == "0"
+DEFINES         = WIN32 -D_WIN32 -D_WINDOWS -D__WIN95__ -D__WINDOWS__ -D__WXMSW__ -D__WIN32__ -DSTRICT -D__WXDEBUG__
+!else
+DEFINES         = WIN32 -D_WIN32 -D_WINDOWS -D__WIN95__ -D__WINDOWS__ -D__WXMSW__ -D__WIN32__ -DSTRICT
+!endif
+TARGET          = Demo.exe
+RES             = Demo.res
+DEFFILE		= 
+
+#
+# Additional settings
+#
+ALLOBJ		= $(OBJECTS) $(LOBJ)
+
+!include Files.lst
+
+$(TARGET):	$(OBJECTS) $(RES) $(DEFFILE)
+		$(BCBDIR)\BIN\$(LINKER) @&&!
+		$(LFLAGS) +
+		$(ALLOBJ), +
+		$(TARGET),, +
+		$(LIBS), +
+		$(DEFFILE), +
+		$(RES)
+!
+
+.cpp.obj:
+    $(BCBDIR)\BIN\$(BCC32) $(CFLAGS) $(WFLAGS) -I$(INCDIR) -D$(DEFINES) -n$(@D) {$< }
+
+.c.obj:
+    $(BCBDIR)\BIN\$(BCC32) $(CFLAGS) $(WFLAGS) -I$(INCDIR) -D$(DEFINES) -n$(@D) {$< }
+
+.c.i:
+    $(BCBDIR)\BIN\$(CPP32) $(CFLAGS) $(WFLAGS) -I$(INCDIR) -D$(DEFINES) -n. {$< }
+
+.cpp.i:
+    $(BCBDIR)\BIN\$(CPP32) $(CFLAGS) $(WFLAGS) -I$(INCDIR) -D$(DEFINES) -n. {$< }
+
+.asm.obj:
+    $(BCBDIR)\BIN\$(TASM32) $(AFLAGS) -i$(INCDIR:;= -i) -d$(DEFINES:;= -d) $<, $@
+
+.rc.res:
+    $(BCBDIR)\BIN\$(BRCC32) $(RFLAGS) -I$(INCDIR) -D$(DEFINES) -fo$@ $<
+
+clean:
+		-erase $(OBJECTS)
+		-erase $(RES)
+		-erase $(TARGET)
+		-erase *.il?
+		-erase *.map
+		-erase *.tds
+

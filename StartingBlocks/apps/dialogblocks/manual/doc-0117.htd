@@ -1,0 +1,32 @@
+#include "pagestart.h"
+
+On Windows, settings are stored in the registry
+in this key:<P>
+
+HKEY_CURRENT_USER/Software/Anthemion Software/DialogBlocks<P>
+
+You can run <tt>regedit</tt> to edit
+settings if necessary, such as the main
+window size if the display resolution has
+changed and it has become impossible
+to resize.<P>
+
+<!--
+DialogBlocks searches for a place to
+store its global settings by examining
+the environment variables HOME, HOMEDRIVE, HOMEPATH,
+and USERPROFILE. If none of these variables
+is set, it will use the program directory
+instead.<P>
+-->
+
+On Linux, DialogBlocks searches for a place to
+store its global settings by examining
+the environment variables HOME, USER, and
+LOGNAME. If none of these variables is set it will use the results of the getpwnam or getpwuid functions.<P>
+
+Look for a file called DialogBlocks.ini.
+You can edit this with a text editor if you're
+careful.
+
+PAGE_END

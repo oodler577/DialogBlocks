@@ -1,0 +1,19 @@
+#include "pagestart.h"
+
+DialogBlocks normally generates identifier names and values for elements, putting definitions in the relevant header file. Standard wxWidgets identifiers such as wxID_COPY, wxID_HELP are treated differently: no definition is generated, and you cannot change the identifier value for these. Also, reassigning identifier values from the Settings dialog will not touch these identifier values.<P>
+
+You may wish to define your own identifiers in a similar manner, so that DialogBlocks knows about them and doesn't attempt to define or reassign them. You can achieve this by entering a comma-separated list of symbol filenames in the <B>External symbol filenames</B> field of the C++ Code Generation dialog. When the project is opened, these files are scanned and lines of the form:
+
+<pre>
+ #define ID_SYMBOL 2000
+</pre>
+
+are recognised and added to DialogBlocks' table of standard identifiers.<P>
+
+DialogBlocks will offer these names in its drop-down list of identifiers in <B>Id name</B> properties, and the value will be filled in accordingly.<P>
+
+You can use either filenames relative to the project, or absolute filenames.<P>
+
+
+
+PAGE_END

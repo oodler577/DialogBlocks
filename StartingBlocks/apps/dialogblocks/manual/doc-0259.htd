@@ -1,0 +1,10 @@
+#include "pagestart.h"
+
+This dialog lets you specify the locations for compilers supported by DialogBlocks.
+You can adjust them later using the Paths page of the Settings dialog.<P>
+
+On Windows, DialogBlocks will find all available versions of Visual Studio.
+You can set the current Visual Studio path by simply selecting a version from
+the drop-down control.<P>
+
+PAGE_END

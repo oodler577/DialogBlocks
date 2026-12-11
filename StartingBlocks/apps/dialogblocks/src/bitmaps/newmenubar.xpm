@@ -1,0 +1,22 @@
+/* XPM */
+static const char *newmenubar_xpm[] = {
+"16 15 4 1",
+" 	c #808080",
+".	c #000000",
+"X	c #FFFFFF",
+"o	c None",
+" ..   .         ",
+" .. . . ..      ",
+" .  . . .       ",
+"                ",
+" XXXXXXXXX      ",
+"oXXXXXXXXXoooooo",
+"oX..X.X..Xoooooo",
+"oXXXXXXXXXoooooo",
+"oXXXXXXXXXoooooo",
+"oX       Xoooooo",
+"oXXXXXXXXXoooooo",
+"oXXXXXXXXXoooooo",
+"oX.X..X.XXoooooo",
+"oXXXXXXXXXoooooo",
+"oooooooooooooooo"};

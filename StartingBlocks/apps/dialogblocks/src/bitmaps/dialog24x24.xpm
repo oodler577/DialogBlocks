@@ -1,0 +1,36 @@
+/* XPM */
+static char *dialog24x24_xpm[] = {
+/* columns rows colors chars-per-pixel */
+"24 24 6 1",
+"+ c Black",
+"O c #FFFFFF",
+". c #4242FF",
+"  c None",
+"X c #848484",
+"o c #DEDEDE",
+/* pixels */
+"                        ",
+" ...................... ",
+" ...................... ",
+" ...................... ",
+" XooooooooooooooooooooX ",
+" XoXXXXXXXXXXXXXXXXXooX ",
+" XoXOOOOOOOOOOOOOOOXooX ",
+" XoXOOOOOOOOOOOOOOOXooX ",
+" XoXOOOOOOOOOOOOOOOXooX ",
+" XoXOOOOOOOOOOOOOOOXooX ",
+" XoXXXXXXXXXXXXXXXXXooX ",
+" XooooooooooooooooooooX ",
+" XoXXXXXooooooooooooooX ",
+" XoX+O+XooooooooooooooX ",
+" XoXO+OXooooooooooooooX ",
+" XoX+O+XooooooooooooooX ",
+" XoXXXXXooooooooooooooX ",
+" XooooooooooooooooooooX ",
+" XoXXXXXXoooooXXXXXXooX ",
+" XoXooooXoooooXooooXooX ",
+" XoXXXXXXoooooXXXXXXooX ",
+" XooooooooooooooooooooX ",
+" XXXXXXXXXXXXXXXXXXXXXX ",
+"                        "
+};

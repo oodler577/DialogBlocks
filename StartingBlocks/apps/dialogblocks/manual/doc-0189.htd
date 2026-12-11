@@ -1,0 +1,37 @@
+#include "pagestart.h"
+
+This dialog shows settings related to the built-in source code editor.
+
+<H3>Language settings</H3>
+
+These settings are for the languages you edit in code windows. As well
+as listing languages such as C++ and HTML, there
+are also <B>Output</B> and <B>Debugger</B> 'languages' for changing the output window
+and debugger window fonts.<P>
+
+<TABLE>
+MENUITEM(Language, Choose a language whose settings you would like to edit.)
+MENUITEM(Font, This shows a preview of the default font. Click to change the size and style.  Initially\, individual styles (edited in the <B>Styles</B> page) do not have font face and size information and so this setting will override the style settings. Changing a style's font will cause the language's font face and size to no longer apply to that style.)
+MENUITEM(Enable syntax highlighting, If checked\, turns on the colour highlighting in the editor.)
+MENUITEM(Wrap initially, If checked\, switches on line wrapping.)
+MENUITEM(Show white space, If checked\, displays white space using special symbols.)
+MENUITEM(Enable auto-indent, If checked\, the editor will automatically indent lines.)
+MENUITEM(Show line endings, If checked\, line endings will be shown with special symbols.)
+MENUITEM(Show line numbers, If checked\, line numbers will be shown in the margin.)
+MENUITEM(Tab size, Enter the number of spaces inserted when the tab key is pressed.)
+MENUITEM(Indent size, Enter the number of spaces used for indenting.)
+MENUITEM(Use tabs, If checked\, real tabs will be inserted into the text when the tab key is pressed\, otherwise spaces are inserted.)
+</TABLE>
+
+<H3>Find settings</H3>
+
+These settings influence the behaviour of searches in the editor.<P>
+
+<TABLE>
+MENUITEM(Match case, If checked\, matches only text with the same case as the target.)
+MENUITEM(Match whole words, If checked\, only whole words will be matched.)
+MENUITEM(Regular expressions, If checked\, the target can be a regular expression, such as My*Class.)
+</TABLE>
+
+
+PAGE_END
