@@ -33,6 +33,9 @@ cmd.exe /d /c call $environmentScript |
     }
 if ($LASTEXITCODE -ne 0) { throw 'Could not initialize the x86 toolchain' }
 
+# Current Windows SDKs declare power events in WinUser.h. wx 2.8
+# already provides a compile guard for SDKs that omit the standalone pbt.h.
+$env:CL = "$env:CL /DNEED_PBT_H"
 $wxArgs = '-nologo','-f','makefile.vc','BUILD=release','UNICODE=1','SHARED=0','DEBUG_INFO=1','all'
 foreach ($directory in 'build\msw','contrib\build\stc') {
     Push-Location (Join-Path $env:WXWIN28 $directory)
