@@ -18,7 +18,14 @@ $app = Join-Path $env:STARTINGBLOCKS 'apps\dialogblocks'
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
 $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 if (-not $vs) { throw 'Could not locate Visual Studio C++' }
-cmd /s /c "`"`"$vs\VC\Auxiliary\Build\vcvarsall.bat`" x86 && set`"" |
+$environmentScript = Join-Path $env:RUNNER_TEMP 'dialogblocks-vcenv.cmd'
+@(
+    '@echo off'
+    ('call "{0}\VC\Auxiliary\Build\vcvarsall.bat" x86 >nul' -f $vs)
+    'if errorlevel 1 exit /b 1'
+    'set'
+) | Set-Content -Encoding Ascii $environmentScript
+cmd.exe /d /c call $environmentScript |
     ForEach-Object {
         if ($_ -match '^([^=]+)=(.*)$') {
             [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2], 'Process')
