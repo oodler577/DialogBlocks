@@ -2,7 +2,7 @@ name: DialogBlocks 5.21
 on:
   push:
     branches: [main]
-    tags: [ci-release-5.21-*]
+    tags: [ci-release-5.21-*, ci-diagnose-5.21-*]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -14,7 +14,7 @@ permissions:
   contents: read
 jobs:
   linux:
-    if: github.event.repository.private == true
+    if: github.event.repository.private == true && !startsWith(github.ref, 'refs/tags/ci-diagnose-5.21-')
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
@@ -40,7 +40,7 @@ jobs:
           path: ${{ runner.temp }}/out/*.tar.gz
           if-no-files-found: error
   windows:
-    if: github.event.repository.private == true
+    if: github.event.repository.private == true && !startsWith(github.ref, 'refs/tags/ci-diagnose-5.21-')
     runs-on: windows-2022
     timeout-minutes: 55
     steps:
@@ -91,7 +91,7 @@ jobs:
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "DialogBlocks 5.21 CI $GITHUB_RUN_NUMBER" --notes "Windows x86 and Linux GTK2 x86-64 packages built from commit $GITHUB_SHA. Both passed fresh-profile C++/XRC generation without a registration key." -- *.zip *.exe *.tar.gz SHA256SUMS
 
   record-release-attempt:
-    if: always() && github.event.repository.private == true && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/ci-release-5.21-')
+    if: always() && github.event.repository.private == true && github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/ci-release-5.21-') || startsWith(github.ref, 'refs/tags/ci-diagnose-5.21-'))
     needs: [linux, windows, prerelease]
     runs-on: ubuntu-24.04
     permissions:
@@ -116,6 +116,19 @@ jobs:
               printf '\nFailed job: %s\n%s\n' "$name" "$url"
               gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" |
                 grep -iE 'error [a-z][0-9]{3,5}:|error:|##\[error\]|returned [1-9]' | tail -20 || true
+            done
+            for run_id in 48833310261 "$GITHUB_RUN_ID"; do
+              printf '\nStep status for run %s\n' "$run_id"
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs" \
+                --jq '.jobs[] | {name, conclusion, steps: [.steps[] | {name, conclusion}]}'
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs" \
+                --jq '.jobs[] | select(.conclusion == "failure") | .id' |
+              while read -r job_id; do
+                printf '\nFinal log lines for failed job %s\n' "$job_id"
+                gh run view "$run_id" --repo "$GITHUB_REPOSITORY" --job "$job_id" --log-failed 2>&1 | tail -40 || true
+                gh api "repos/$GITHUB_REPOSITORY/check-runs/$job_id/annotations" \
+                  --jq '.[] | {annotation_level, message}' | head -30 || true
+              done
             done
             if [[ "$RELEASE_RESULT" == success ]]; then
               gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json url,assets --jq '.url, (.assets[] | .name)'
