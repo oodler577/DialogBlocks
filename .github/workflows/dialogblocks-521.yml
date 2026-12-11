@@ -89,3 +89,38 @@ jobs:
             tag="$GITHUB_REF_NAME"
           fi
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "DialogBlocks 5.21 CI $GITHUB_RUN_NUMBER" --notes "Windows x86 and Linux GTK2 x86-64 packages built from commit $GITHUB_SHA. Both passed fresh-profile C++/XRC generation without a registration key." -- *.zip *.exe *.tar.gz SHA256SUMS
+
+  record-release-attempt:
+    if: always() && github.event.repository.private == true && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/ci-release-5.21-')
+    needs: [linux, windows, prerelease]
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Record build results for maintainers using Git SSH
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LINUX_RESULT: ${{ needs.linux.result }}
+          WINDOWS_RESULT: ${{ needs.windows.result }}
+          RELEASE_RESULT: ${{ needs.prerelease.result }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = private
+          {
+            printf 'Run: %s/%s/actions/runs/%s\nLinux: %s\nWindows: %s\nRelease: %s\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$LINUX_RESULT" "$WINDOWS_RESULT" "$RELEASE_RESULT"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+              --jq '.jobs[] | select(.conclusion == "failure") | [.id, .name, .html_url] | @tsv' |
+            while IFS=$'\t' read -r id name url; do
+              printf '\nFailed job: %s\n%s\n' "$name" "$url"
+              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" |
+                grep -iE 'error [a-z][0-9]{3,5}:|error:|##\[error\]|returned [1-9]' | tail -20 || true
+            done
+            if [[ "$RELEASE_RESULT" == success ]]; then
+              gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json url,assets --jq '.url, (.assets[] | .name)'
+            fi
+          } > "$RUNNER_TEMP/result.txt"
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            notes --ref="ci-$GITHUB_REF_NAME-$GITHUB_RUN_ATTEMPT" add -F "$RUNNER_TEMP/result.txt" "$GITHUB_SHA"
+          git push origin "refs/notes/ci-$GITHUB_REF_NAME-$GITHUB_RUN_ATTEMPT"
