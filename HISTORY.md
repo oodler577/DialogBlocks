@@ -2,9 +2,15 @@
 
 ## DialogBlocks and Julian Smart
 
-Julian Smart created DialogBlocks at Anthemion Software as a visual builder for wxWidgets applications. It lets developers design windows and dialogs and generate C++ or XRC. Its C++ generator uses comment markers so developers can regenerate a design while keeping their own code outside the generated sections.
+Julian Smart created DialogBlocks at [Anthemion Software](http://www.anthemion.co.uk/) as a visual builder for wxWidgets applications. It lets developers design windows and dialogs and generate C++ or XRC. Its C++ generator uses comment markers so developers can regenerate a design while keeping their own code outside the generated sections.
 
 In 2026, Julian shared the DialogBlocks 5.21 source with Brett Estrade, along with supporting libraries and the modified wxWidgets 2.8.12 kits used for Windows and Linux. Julian gave Brett permission to preserve DialogBlocks and carry the project forward. Brett is maintaining the continuation, with Perl generation for wxPerl as its first planned major extension. The original source files retain their copyright and contributor notices, including those for the supporting components.
+
+### More of Julian Smart’s work
+
+- [Jutoh](https://www.jutoh.com/), Anthemion’s ebook editing and publishing software.
+- [Books by Julian Smart](https://www.juliansmart.com/books.html), including the Thomas Rufford Mysteries.
+- [Cross-Platform GUI Programming with wxWidgets](https://wxwidgets.org/docs/book/), by Julian Smart and Kevin Hock with Stefan Csomor. The book includes a chapter on DialogBlocks.
 
 ## The DialogBlocks 5.21 preservation snapshot
 
