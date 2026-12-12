@@ -4,7 +4,7 @@ Julian Smart created DialogBlocks at [Anthemion Software](http://www.anthemion.c
 
 The [archive branch](https://github.com/oodler577/DigitalBlocks/tree/archive/original-5.21) and [annotated tag](https://github.com/oodler577/DigitalBlocks/tree/archive-5.21) preserve the reviewed 5.21 import. Development takes place on `main`.
 
-This private repository contains the reviewed portions of the DialogBlocks source and the modified Windows wxWidgets and Linux wxGTK 2.8.12 kits. The original downloads are held under restricted access.
+This repository contains the reviewed portions of the DialogBlocks source and the modified Windows wxWidgets and Linux wxGTK 2.8.12 kits. The original downloads are held under restricted access.
 
 | Original file | SHA-256 |
 | --- | --- |
@@ -13,7 +13,9 @@ This private repository contains the reviewed portions of the DialogBlocks sourc
 
 The import omitted historical deployment and account material, installed binaries, build products, backups, nested distribution archives, and the separate ImageBlocks application. Source copyright and component notices remain with their respective files.
 
-GitHub Actions builds native Windows x86 Unicode and Linux x86-64 GTK2 packages. The build scripts use the supplied application registration behavior and exercise code generation in a clean profile. Use the workflow's publish input for a private prerelease after the build and package checks pass. CI build outputs and the original historical installer have different provenance.
+The first milestone preserves DialogBlocks 5.21 and reproduces its Windows x86 Unicode and Linux x86-64 GTK2 builds. The CI smoke tests exercise C++ and XRC generation with a clean profile. The CI builds and the original Windows installer have separate provenance, described in the [project history](HISTORY.md).
+
+The next milestone is to build DigitalBlocks against wxWidgets 3.x. Perl code generation for wxPerl is planned after that port.
 
 ## Licensing
 
