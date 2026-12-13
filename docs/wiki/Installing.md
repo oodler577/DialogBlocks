@@ -4,7 +4,9 @@ The 5.22 candidate targets Windows x86 Unicode with the supplied modified wxWidg
 
 ## Windows
 
-Extract the portable ZIP into a new directory and run `dialogblocks.exe`, or use the setup executable. A 5.22 setup uses a separate application directory. Keep a copy of 5.21 if you are trying the candidate. Project files can be kept outside either installation. A registration key is unnecessary.
+Extract the portable ZIP into a new directory and run `dialogblocks.exe` to try the candidate alongside 5.21. A registration key is unnecessary.
+
+Windows Setup uses the existing DialogBlocks directory for a registered installation. It shows **Update** for an older version and **Repair / Reinstall** for the same version. If the original installation was for all users, let Setup restart in that mode. For an unattended update or repair of an all-users installation, pass `/ALLUSERS`. A new installation defaults to the current user. Setup stops on newer versions, conflicting registrations and unregistered copies in the proposed destination.
 
 To build from the maintenance branch, use the existing Windows x86 MSVC build on Windows Server 2022 with Visual Studio 2022 C++ tools, Python and Inno Setup 6. The candidate workflow calls `ci/windows.ps1`. The workflow has the precise runner and inputs for reproducing the package.
 

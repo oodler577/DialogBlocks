@@ -79,17 +79,14 @@ if (-not (Test-Path $crt)) { throw 'Matching x86 MSVC redistributable directory 
 Copy-Item "$crt\*.dll" $stage
 
 $short = (git -C $repo rev-parse --short HEAD).Trim()
-Compress-Archive -Path "$stage\*" -DestinationPath "$Output\DialogBlocks-5.22-rc1-win32-unicode-$short.zip"
+$candidate = (Get-Content -Raw "$PSScriptRoot/candidate-version.txt").Trim()
+Compress-Archive -Path "$stage\*" -DestinationPath "$Output\DialogBlocks-$candidate-win32-unicode-$short.zip"
 $unpacked = Join-Path $env:RUNNER_TEMP 'dialogblocks-unpacked'
-Expand-Archive "$Output\DialogBlocks-5.22-rc1-win32-unicode-$short.zip" $unpacked
+Expand-Archive "$Output\DialogBlocks-$candidate-win32-unicode-$short.zip" $unpacked
 Invoke-Checked python.exe @("$PSScriptRoot\smoke.py", "$unpacked\dialogblocks.exe", "$unpacked\samples\Frame\FrameProject.pjd", "$Output\portable")
 
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 if (-not (Test-Path $iscc)) { throw 'Inno Setup 6 is unavailable on this runner' }
-Invoke-Checked $iscc @("/DStage=$stage", "/O$Output", "/FDialogBlocks-5.22-rc1-win32-setup-$short", "$PSScriptRoot\installer.iss")
-$installed = Join-Path $env:RUNNER_TEMP 'dialogblocks-installed'
-$setup = Start-Process "$Output\DialogBlocks-5.22-rc1-win32-setup-$short.exe" -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$installed`"") -Wait -PassThru
-if ($setup.ExitCode -ne 0) { throw "Installer returned $($setup.ExitCode)" }
-Invoke-Checked python.exe @("$PSScriptRoot\smoke.py", "$installed\dialogblocks.exe", "$installed\samples\Frame\FrameProject.pjd", "$Output\installed")
-$uninstall = Start-Process "$installed\unins000.exe" -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
-if ($uninstall.ExitCode -ne 0 -or (Test-Path "$installed\dialogblocks.exe")) { throw 'Uninstall failed' }
+$setupName = "DialogBlocks-$candidate-win32-setup-$short"
+Invoke-Checked $iscc @("/DStage=$stage", "/DPackageVersion=$candidate", "/O$Output", "/F$setupName", "$PSScriptRoot\installer.iss")
+& "$PSScriptRoot\windows-installer-test.ps1" -Setup "$Output\$setupName.exe" -Stage $stage -Version $candidate -Output $Output

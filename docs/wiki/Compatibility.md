@@ -14,6 +14,8 @@ The test references are Dr. Julian Smart’s original Windows 5.21 installer and
 
 ## Return to 5.21
 
-Close the candidate. If installed using setup, uninstall 5.22. Launch your preserved 5.21 installation and open the project again. Keep both the pre-test copy and the project you edited until you have confirmed your settings, files and generated application. 5.22’s default install location is separate. Personal preferences may be shared between installations, so include your profile in your backup.
+Close the candidate. For an in-place update, uninstall the candidate from Installed Apps and run the preserved 5.21 setup again. For a candidate run from a portable ZIP, launch the separate 5.21 copy. Back up projects, generated source, templates and the shared preferences profile before evaluating the candidate. Save edited copies of bundled examples to your own project directory, since the original 5.21 uninstaller tracks the sample files it installed.
+
+When an update or repair fails, Setup attempts to restore program files it had already replaced. If it cannot restore one, it reports the `DialogBlocks Setup Recovery` directory in the installation. Close any programs using the affected files and recover them from that directory before retrying.
 
 Record the reference build, candidate commit, platform, project structure and actual result when reporting a compatibility issue. Remove confidential project information before sharing a fixture.
