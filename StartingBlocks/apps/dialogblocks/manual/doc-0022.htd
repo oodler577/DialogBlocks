@@ -19,7 +19,7 @@ This topic describes the function of the menubar commands.<P>
 
 <TABLE>
 
-MENUITEM(New Project..., Creates a new DialogBlocks project\, invoking the <A HREF="doc-0057.htm">New Project Dialog</A>.)
+MENUITEM(New Project..., Creates a new DialogBlocks project\, invoking the <A HREF="doc-0073.htm">New Project Wizard</A>.)
 MENUITEM(Open Project... (Ctrl+O), Opens an existing DialogBlocks project.)
 MENURULE
 MENUITEM(Close Project, Closes the selected DialogBlocks project.)
@@ -212,8 +212,6 @@ MENUITEM(Support, Shows the DialogBlocks support page using the default web brow
 MENURULE
 MENUITEM(Help On Class, Shows the built-in wxWidgets manual at the appropriate topic for the currently edited element\, or selected class name in a code editor.)
 MENURULE
-MENUITEM(Register DialogBlocks..., Shows a dialog prompting for user and registration
-details to fully enable your copy of DialogBlocks.)
 MENUITEM(Go to the DialogBlocks Web Site, Invokes your default web browser to show the DialogBlocks web site.)
 MENUITEM(Check for Updates, Checks for a suitable update on the DialogBlocks web site\, and helps you to download and install it.)
 MENURULE

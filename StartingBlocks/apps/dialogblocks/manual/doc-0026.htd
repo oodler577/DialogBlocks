@@ -69,7 +69,7 @@ MENUITEM(Alt+Up, Goes to the previous document.)
 MENUITEM(Alt+Down, Goes to the next document.)
 </TABLE>
 
-<H3><A NAME="formatting">Element shortcuts</A></H3>
+<H3><A NAME="element"></A><A NAME="formatting">Element shortcuts</A></H3>
 
 These are the shortcuts for inserting elements into your dialog.<P>
 

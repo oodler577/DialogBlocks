@@ -17,7 +17,6 @@ those that should be imported.
 
 <H3><a name="rc">Importing RC files</a></H3>
 
-In registered copies of DialogBlocks,
 Windows RC files can be imported, although
 the process is imperfect. Only dialogs are
 imported, not menubars or other resources. DialogBlocks
