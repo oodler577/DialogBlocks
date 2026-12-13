@@ -8,13 +8,15 @@ AppPublisher=DialogBlocks maintainers
 DefaultDirName={code:InstallDirectory}
 DefaultGroupName=DialogBlocks
 PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=commandline
+PrivilegesRequiredOverridesAllowed=dialog commandline
+UsePreviousPrivileges=no
 UsePreviousAppDir=no
 UsePreviousLanguage=no
 UninstallDisplayIcon={app}\dialogblocks.exe
 LicenseFile={#Stage}\license.txt
 Compression=lzma2
 SolidCompression=yes
+SetupLogging=yes
 
 [Files]
 Source: "{#Stage}\*"; DestDir: "{app}"; Flags: ignoreversion; BeforeInstall: SavePreviousProgramFile
@@ -192,7 +194,6 @@ end;
 function InitializeSetup: Boolean;
 var
   Problem: String;
-  ErrorCode: Integer;
 begin
   Result := False;
   Problem := DetectInstallation;
@@ -204,22 +205,11 @@ begin
   if (RegisteredId <> '') and (RegisteredForAllUsers <> IsAdminInstallMode) then
   begin
     if RegisteredForAllUsers then
-    begin
-      Problem := 'DialogBlocks ' + RegisteredVersion + ' is installed for all users at ' +
-        RegisteredPath + '. Run Setup with /ALLUSERS to maintain this installation.';
-      Log(Problem);
-      if not WizardSilent then
-        if SuppressibleMsgBox('DialogBlocks ' + RegisteredVersion + ' is installed for all users at:' +
-          Chr(13) + Chr(10) + RegisteredPath + Chr(13) + Chr(10) + Chr(13) + Chr(10) +
-          'Restart Setup for all users? Windows may ask for administrator approval.',
-          mbConfirmation, MB_YESNO, IDNO) = IDYES then
-          if not ShellExec('runas', ExpandConstant('{srcexe}'), '/ALLUSERS',
-            '', SW_SHOWNORMAL, ewNoWait, ErrorCode) then
-            ExplainBlock('Could not restart Setup for all users. ' + SysErrorMessage(ErrorCode));
-    end
+      ExplainBlock('DialogBlocks ' + RegisteredVersion + ' is installed for all users at ' + RegisteredPath +
+        '. Restart Setup and choose Install for all users. Run Setup with /ALLUSERS for an unattended update.')
     else
-      ExplainBlock('DialogBlocks is installed for the current user at ' + RegisteredPath +
-        '. Run Setup without /ALLUSERS to maintain this installation.');
+      ExplainBlock('DialogBlocks ' + RegisteredVersion + ' is installed for the current user at ' + RegisteredPath +
+        '. Restart Setup and choose Install for me only. Use /CURRENTUSER for an unattended update.');
     Exit;
   end;
   Result := True;
