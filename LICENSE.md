@@ -1,4 +1,4 @@
-# DigitalBlocks licensing notice
+# DialogBlocks licensing notice
 
 Copyright in the material in this repository remains with the respective copyright holders. This notice grants no additional permissions or sublicenses. Existing licenses and separate permissions from the applicable rights holders continue to apply within their respective scope.
 

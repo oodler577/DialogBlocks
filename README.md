@@ -1,6 +1,6 @@
-# DigitalBlocks
+# DialogBlocks
 
-Julian Smart created DialogBlocks at [Anthemion Software](http://www.anthemion.co.uk/) and supplied the 5.21 source as the basis for DigitalBlocks, the maintained continuation. Brett Estrade maintains this repository and plans to extend DialogBlocks with Perl generation for wxPerl. See the [project history and credits](HISTORY.md).
+Julian Smart created DialogBlocks at [Anthemion Software](http://www.anthemion.co.uk/) and supplied the 5.21 source so the project could be preserved and carried forward. Brett Estrade maintains this repository and plans to extend DialogBlocks with Perl generation for wxPerl. See the [project history and credits](HISTORY.md).
 
 The [archive branch](https://github.com/oodler577/DigitalBlocks/tree/archive/original-5.21) and [annotated tag](https://github.com/oodler577/DigitalBlocks/tree/archive-5.21) preserve the reviewed 5.21 import. Development takes place on `main`.
 
@@ -15,7 +15,7 @@ The import omitted historical deployment and account material, installed binarie
 
 The first milestone preserves DialogBlocks 5.21 and reproduces its Windows x86 Unicode and Linux x86-64 GTK2 builds. The CI smoke tests exercise C++ and XRC generation with a clean profile. The CI builds and the original Windows installer have separate provenance, described in the [project history](HISTORY.md).
 
-The next milestone is to build DigitalBlocks against wxWidgets 3.x. Perl code generation for wxPerl is planned after that port.
+The next milestone is to build DialogBlocks against wxWidgets 3.x. Perl code generation for wxPerl is planned after that port.
 
 ## Licensing
 
