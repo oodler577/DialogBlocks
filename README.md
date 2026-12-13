@@ -2,7 +2,7 @@
 
 Julian Smart created DialogBlocks at [Anthemion Software](http://www.anthemion.co.uk/) and supplied the 5.21 source so the project could be preserved and carried forward. Brett Estrade maintains this repository and plans to extend DialogBlocks with Perl generation for wxPerl. See the [project history and credits](HISTORY.md).
 
-The [archive branch](https://github.com/oodler577/DigitalBlocks/tree/archive/original-5.21) and [annotated tag](https://github.com/oodler577/DigitalBlocks/tree/archive-5.21) preserve the reviewed 5.21 import. Development takes place on `main`.
+The [archive branch](https://github.com/oodler577/DialogBlocks/tree/archive/original-5.21) and [annotated tag](https://github.com/oodler577/DialogBlocks/tree/archive-5.21) preserve the reviewed 5.21 import. Development takes place on `main`.
 
 This repository contains the reviewed portions of the DialogBlocks source and the modified Windows wxWidgets and Linux wxGTK 2.8.12 kits. The original downloads are held under restricted access.
 
