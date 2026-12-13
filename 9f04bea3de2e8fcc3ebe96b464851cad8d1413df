@@ -1,0 +1,53 @@
+RUN 49061348460
+150913434977	linux	in_progress
+150913435121	windows	in_progress
+
+RUN 49061193372
+150912928815	windows	in_progress
+150912929076	linux	in_progress
+
+RUN 49060912318
+150912029814	windows	in_progress
+150912030040	linux	in_progress
+
+RUN 49060650527
+150911180889	windows	completed	failure	Build and test the Windows packages
+150911181130	linux	completed	failure	Build and test the Linux package
+150913159100	record	completed	success
+
+JOB 150911180889
+2026-12-13T03:21:22.0000045Z generate exit 4294967295
+2026-12-13T03:21:22.2466014Z resource exit 4294967295
+2026-12-13T03:21:22.6608420Z merge exit 4294967295
+2026-12-13T03:21:22.6715407Z The merge did not preserve the edit and update the title
+2026-12-13T03:21:22.8139771Z python.exe returned 1
+2026-12-13T03:21:22.8141835Z + ...  if ($LASTEXITCODE -ne 0) { throw "$Command returned $LASTEXITCODE" }
+2026-12-13T03:21:22.8143378Z     + CategoryInfo          : OperationStopped: (python.exe returned 1:String) [], RuntimeException
+2026-12-13T03:21:22.8144131Z     + FullyQualifiedErrorId : python.exe returned 1
+2026-12-13T03:21:22.8441368Z ##[error]Process completed with exit code 1.
+
+JOB 150911181130
+2026-12-13T03:19:47.2443065Z   190 |     wxCHECK_MSG(child, false, wxT("Cannot insert a NULL pointer!"));
+2026-12-13T03:20:22.7696636Z /home/runner/work/DialogBlocks/DialogBlocks/wxGTK-2.8.12/src/richtext/richtexthtml.cpp:589:25: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+2026-12-13T03:20:22.7700095Z /home/runner/work/DialogBlocks/DialogBlocks/wxGTK-2.8.12/src/richtext/richtexthtml.cpp:589:28: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+2026-12-13T03:20:31.3288718Z  1230 |         wxCHECK_RET(imgTypeMap, wxT("Unexpected NULL imgTypeMap"));
+2026-12-13T03:20:50.9447167Z /home/runner/work/DialogBlocks/DialogBlocks/wxGTK-2.8.12/contrib/src/stc/scintilla/src/LexTCL.cxx:54:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+2026-12-13T03:21:44.1296526Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/apps/dialogblocks/src/wbmodule.cpp:886:5: warning: this ‘else’ clause does not guard... [-Wmisleading-indentation]
+2026-12-13T03:21:44.1336309Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/apps/dialogblocks/src/wbmodule.cpp:996:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+2026-12-13T03:21:52.4046846Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/apps/dialogblocks/src/wbproxy.cpp:10452:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+2026-12-13T03:22:38.9451559Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/components/src/shareware/md5.cpp:170:21: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+2026-12-13T03:22:38.9455605Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/components/src/shareware/md5.cpp:170:24: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+2026-12-13T03:22:38.9458742Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/components/src/shareware/md5.cpp:170:27: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+2026-12-13T03:22:38.9463725Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/components/src/shareware/md5.cpp:170:30: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+2026-12-13T03:23:10.3772363Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/components/guide/src/pmutils.cpp:2084:25: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+2026-12-13T03:23:10.3775030Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/components/guide/src/pmutils.cpp:2084:28: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+2026-12-13T03:23:16.7765376Z  1244 |     wxCHECK_RET( rect.x >= 0, wxT("unexpected measure call") );
+2026-12-13T03:23:16.9635361Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/components/contrib/src/propgrid/propgrid.cpp:9881:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+2026-12-13T03:23:16.9644237Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/components/contrib/src/propgrid/propgrid.cpp:10222:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+2026-12-13T03:23:16.9832439Z /home/runner/work/DialogBlocks/DialogBlocks/StartingBlocks/components/contrib/src/propgrid/props.cpp:361:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+2026-12-13T03:23:20.8046038Z version exit 255
+2026-12-13T03:23:21.1516179Z generate exit 255
+2026-12-13T03:23:21.2985153Z resource exit 255
+2026-12-13T03:23:21.4496923Z merge exit 255
+2026-12-13T03:23:21.4525958Z The merge did not preserve the edit and update the title
+2026-12-13T03:23:21.7840200Z ##[error]Process completed with exit code 1.
