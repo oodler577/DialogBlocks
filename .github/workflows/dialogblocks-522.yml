@@ -105,7 +105,7 @@ jobs:
             while IFS=$'\t' read -r id name url steps; do
               printf '\nFailed job: %s\n%s\nFailed steps: %s\n' "$name" "$url" "$steps"
               curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" |
-                grep -iE 'fatal error|error (C|U|LNK)[0-9]+|returned|##\[error\]|not found|unexpected|missing|could not|cannot|did not|does not|changed|Traceback|exit [0-9]+|gen.*passed|^Error:' |
+                grep -iE 'fatal error|error (C|U|LNK)[0-9]+|returned|##\[error\]|not found|unexpected|missing|could not|cannot|did not|does not|changed|Traceback|exit [0-9]+|gen.*passed|did not update|Error:' |
                 tail -30 | cut -c1-650 || true
             done
           } > "$RUNNER_TEMP/result.txt"

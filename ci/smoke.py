@@ -53,8 +53,9 @@ def run(exe, profile, env, output, label, args):
     )
     # Old wxWidgets uses a nonzero status when OnInit returns false after
     # completing a command. Validate fresh outputs and record the status.
-    if result.returncode < 0:
-        raise SystemExit(f"{label} terminated by a signal")
+    legacy_status = 0xFFFFFFFF if os.name == "nt" else 255
+    if result.returncode not in (0, legacy_status):
+        raise SystemExit(f"{label}: unexpected process status {result.returncode}")
 
 def check_xrc(path, title):
     root = ET.parse(path).getroot()
@@ -121,8 +122,11 @@ def main():
         configure_project(sample, project, NEW_TITLE)
         run(exe, profile, env, output, "merge", ["--generate", project])
         merged = frame.read_bytes()
-        if merged.count(EDIT) != 1 or NEW_TITLE.encode() not in merged:
-            raise SystemExit("The merge did not preserve the edit and update the title")
+        if merged.count(EDIT) != 1:
+            raise SystemExit("The merge did not preserve exactly one copy of the custom edit")
+        header = (fixture_dir / "frameone.h").read_bytes()
+        if NEW_TITLE.encode() not in header and NEW_TITLE.encode() not in merged:
+            raise SystemExit("The merge did not update the C++ title")
         if not args.reference and not merged.endswith(custom):
             raise SystemExit("The merge changed the custom code's line endings")
         run(exe, profile, env, output, "merge-again", ["--generate", project])

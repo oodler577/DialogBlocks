@@ -1949,9 +1949,6 @@ bool wbWriteText1(const wxString& filename, const wxString& str, pmProject* proj
 
         wxString backupFilename = filename + wxT(".bak");
 
-        if (wxFileExists(backupFilename))
-            wxRemoveFile(backupFilename);
-
         {
             wxFFile file(tempFilename, wxT("wb"));
             if (file.IsOpened())
@@ -1961,44 +1958,34 @@ bool wbWriteText1(const wxString& filename, const wxString& str, pmProject* proj
                 wbTextFileType textFileType = wbGetTextFileType(project);
                 wbApplyTextFileType(str1, textFileType);
 
+                bool success = false;
                 if (encoding.IsEmpty() || encoding == wxT("<System>"))
                 {
                     // This will write in UTF-8
-                    file.Write(str1);
+                    success = file.Write(str1);
                 }
                 else
                 {
+                    wxCSConv conv(encoding);
 #if wxUSE_UNICODE
-                    wxCSConv conv(encoding);
-#if 1
-                    bool success = false;
                     const wxWX2MBbuf buf = str1.mb_str(conv);
-                    if (!buf)
+                    if (buf)
                     {
-                        wxString msg;
-                        msg.Printf(wxT("There was a problem converting to encoding %s while writing to %s."), encoding.c_str(), filename.c_str());
-                        wxLogError(msg);
-                        return false;
-                    }
-                    size_t size = strlen(buf);
-                    success = file.Write((const char *)buf, size) == size;
-                    if (!success)
-                    {
-                        wxString msg;
-                        msg.Printf(wxT("Could not write to %s."), filename.c_str());
-                        wxLogError(msg);
+                        const size_t size = strlen(buf);
+                        success = file.Write((const char *)buf, size) == size;
                     }
 #else
-                    // This crashes if the conversion fails
-                    file.Write(str1, conv);
-#endif
-#else
-                    wxCSConv conv(encoding);
                     wxString str2(str1.wc_str(*wxConvCurrent), conv);
-                    file.Write(str2.mb_str(), str2.Length());
+                    success = file.Write(str2.mb_str(), str2.Length()) == str2.Length();
 #endif
                 }
-                file.Close();
+                const bool closed = file.Close();
+                if (!success || !closed)
+                {
+                    wxRemoveFile(tempFilename);
+                    wxLogError(_("Could not write the temporary output for %s."), filename.c_str());
+                    return false;
+                }
 
                 bool doRename = true;
 
@@ -2011,7 +1998,14 @@ bool wbWriteText1(const wxString& filename, const wxString& str, pmProject* proj
 
                 if (doRename)
                 {
-                    // Renaming old file to backup
+                    // Keep the previous file recoverable until replacement succeeds.
+                    // Leave any backup from an earlier failure available.
+                    if (wxFileExists(backupFilename) || wxDirExists(backupFilename))
+                    {
+                        wxRemoveFile(tempFilename);
+                        wxLogError(_("A previous backup already exists at %s."), backupFilename.c_str());
+                        return false;
+                    }
                     if (wxFileExists(filename))
                     {
                         if (!wxRenameFile(filename, backupFilename))
@@ -2021,31 +2015,28 @@ bool wbWriteText1(const wxString& filename, const wxString& str, pmProject* proj
                                 wxString msg;
                                 msg.Printf(wxT("Could not rename %s to a backup.\nNot replacing this file."), (const wxChar*) filename);
                                 wxLogError(msg);
-                                return FALSE;
+                                wxRemoveFile(tempFilename);
+                                return false;
                             }
-                            else
-                                wxRemoveFile(filename);
+                            if (!wxRemoveFile(filename))
+                            {
+                                wxRemoveFile(tempFilename);
+                                return false;
+                            }
                         }
                     }
-                    
+
                     if (!wxRenameFile(tempFilename, filename))
                     {
-                        if (!wxCopyFile(tempFilename, filename, TRUE))
-                        {
-                            wxString msg;
-                            msg.Printf(wxT("Could not rename %s to %s.\nPlease do the renaming manually."), (const wxChar*) tempFilename, (const wxChar*) filename);
-                            wxLogError(msg);
-                            return FALSE;
-                        }
-                        else
-                            wxRemoveFile(tempFilename);
+                        wxLogError(_("Could not replace %s."), filename.c_str());
+                        if (wxFileExists(backupFilename) && !wxRenameFile(backupFilename, filename))
+                            wxLogError(_("Recover the previous output from %s."), backupFilename.c_str());
+                        wxRemoveFile(tempFilename);
+                        return false;
                     }
-                    else
-                    {
-                        // Success, so remove backup
-                        if (!backupFilename.IsEmpty() && wxFileExists(backupFilename))
-                            wxRemoveFile(backupFilename);
-                    }
+
+                    if (wxFileExists(backupFilename))
+                        wxRemoveFile(backupFilename);
                 }
 
                 return true;
