@@ -147,6 +147,34 @@ def main():
                 details += log.read_text(encoding="utf-8", errors="replace")
             if "Could not open" not in details or frame.read_bytes() != before:
                 raise SystemExit("Missing-project failure was not reported safely")
+        if not args.reference:
+            original_header = (fixture_dir / "frameone.h").read_bytes()
+            # Keep the implementation path valid, but make the header's
+            # parent an ordinary file so the second write cannot succeed.
+            (fixture_dir / "blocked").write_text("This is not a directory.", encoding="ascii")
+            design = ET.parse(project)
+            for definition in design.findall(".//db:document", NS):
+                if definition.findtext('db:string[@name="proxy-Class"]', namespaces=NS) == '"FrameOne"':
+                    definition.find('db:string[@name="proxy-Header filename"]', NS).text = '"blocked/frameone.h"'
+                    break
+            design.write(project, encoding="utf-8", xml_declaration=True)
+            run(exe, profile, env, output, "failed-overwrite",
+                ["--generate", "--overwrite", project])
+            if frame.read_bytes() != before:
+                raise SystemExit("A failed header write changed the previous implementation")
+            if (fixture_dir / "frameone.h").read_bytes() != original_header:
+                raise SystemExit("A failed header write changed the previous header")
+            if list(fixture_dir.glob("*.dialogblocks-backup")):
+                raise SystemExit("Rollback left a backup after restoring the outputs")
+            diagnostic = output / "failed-overwrite.log"
+            if not diagnostic.exists() or "Generation stopped" not in diagnostic.read_text(
+                encoding="utf-8", errors="replace"
+            ):
+                raise SystemExit("The failed overwrite was not reported")
+            configure_project(sample, project, NEW_TITLE)
+            run(exe, profile, env, output, "retry", ["--generate", project])
+            if frame.read_bytes().count(EDIT) != 1:
+                raise SystemExit("Retry failed to preserve the custom edit")
         generated = output / "generated"
         generated.mkdir(exist_ok=True)
         for pattern in ("*.h", "*.cpp", "*.xrc"):

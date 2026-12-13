@@ -376,6 +376,8 @@ public:
 
     /// Set/get local settings mode where all app settings are stored
     /// in the app installation directory
+    bool IsNonInteractive() const { return m_nonInteractive; }
+
     bool GetLocalSettingsMode() const { return m_localSettingsMode; }
     void SetLocalSettingsMode(bool b) { m_localSettingsMode = b; }
 
@@ -402,6 +404,7 @@ protected:
     wxString                    m_setupToRunOnExit;
 
     wxString                    m_appDir;
+    bool                        m_nonInteractive;
 
     wxLocale                    m_locale;
 

@@ -364,6 +364,7 @@ wbApp::wbApp()
     m_translateHelp = false;
     m_singleInstanceChecker = NULL;
     m_localSettingsMode = false;
+    m_nonInteractive = false;
     m_runningOnExternalDrive = false;
 
 #ifdef __WXGTK__
@@ -444,7 +445,6 @@ bool wbApp::OnInit(void)
     bool generateCPP = false;
     bool generateMakefiles = false;
     bool overwriteCode = false;
-    bool nonInteractive = false;
 
     if (res == -1 || res > 0 || cmdParser.Found(wxT("h")))
     {
@@ -527,7 +527,7 @@ bool wbApp::OnInit(void)
 
     if ((generateFullXRC || generateCPP || generateMakefiles) && !cmdFilename.IsEmpty())
     {
-        nonInteractive = true;
+        m_nonInteractive = true;
         if (!gs_logFile)
             wxLog::SetActiveTarget(new wxLogStderr);
         if (!wxFileExists(cmdFilename))
@@ -646,7 +646,7 @@ bool wbApp::OnInit(void)
 
 #if wbUSE_IPC // && wbUSE_SINGLE_INSTANCE && wbUSE_SINGLE_INSTANCE_CHECKER
     // if (!m_singleInstanceChecker->IsAnotherRunning())
-    if (!nonInteractive)
+    if (!m_nonInteractive)
     {
         // Create a new server
         m_server = new wbServer;
@@ -1409,9 +1409,10 @@ bool wbApp::OnInit(void)
     {
         if (!wxFileName(cmdFilename).IsAbsolute())
             cmdFilename = currentDir + wxFILE_SEP_PATH + cmdFilename;
-        if (OpenProjectFile(cmdFilename) && nonInteractive)
+        const bool opened = OpenProjectFile(cmdFilename);
+        if (m_nonInteractive)
         {
-            if (generateFullXRC || generateCPP || generateMakefiles)
+            if (opened && (generateFullXRC || generateCPP || generateMakefiles))
             {
                 int flags = 0;
 
@@ -2432,7 +2433,10 @@ bool wbApp::OpenProjectFile(const wxString& filename)
         wxString errMsg;
         errMsg.Printf(_("Could not open %s"), (const wxChar*) filename);
 
-        wxMessageBox(errMsg, _("Open File"), wxICON_EXCLAMATION|wxOK, GetTopWindow());
+        if (m_nonInteractive)
+            wxLogError(wxT("%s"), errMsg.c_str());
+        else
+            wxMessageBox(errMsg, _("Open File"), wxICON_EXCLAMATION|wxOK, GetTopWindow());
         return false;
     }
 

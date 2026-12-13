@@ -2068,6 +2068,8 @@ bool wbWriteText(const wxString& filename, const wxString& str, pmProject* proje
 {
     while (!wbWriteText1(filename, str, project, encoding, checkContentEquality))
     {
+        if (wxGetApp().IsNonInteractive())
+            return false;
         wxString msg;
         msg.Printf(_("Could not save %s.\nTry again?"), (const wxChar*) filename);
         if (wxNO == wxMessageBox(msg, _("File Save Problem"), wxYES_NO|wxICON_QUESTION, wxTheApp->GetTopWindow()))

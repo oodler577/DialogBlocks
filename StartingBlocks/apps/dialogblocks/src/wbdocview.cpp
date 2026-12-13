@@ -1917,6 +1917,66 @@ void wbDialogDocument::TestXRC()
     }
 }
 
+// Keep each overwritten output beside its old path so failure leaves a
+// recoverable source file. A backup left by an interruption is never reused.
+class wbGeneratedFileBackup
+{
+public:
+    explicit wbGeneratedFileBackup(const wxString& path)
+        : m_path(path), m_active(false), m_hadFile(false)
+    {
+    }
+
+    bool Save()
+    {
+        if (m_path.IsEmpty())
+            return true;
+
+        m_backup = m_path + wxT(".dialogblocks-backup");
+        if (wxFileExists(m_backup) || wxDirExists(m_backup) ||
+            (!wbGetIgnoreReadOnly() && wbIsReadOnly(m_path)))
+        {
+            wxLogError(_("Cannot protect the existing output %s."), m_path.c_str());
+            return false;
+        }
+        m_hadFile = wxFileExists(m_path);
+        if (m_hadFile && !wxRenameFile(m_path, m_backup, false))
+        {
+            wxLogError(_("Could not back up %s."), m_path.c_str());
+            return false;
+        }
+        m_active = true;
+        return true;
+    }
+
+    void Finish()
+    {
+        if (m_active && m_hadFile && !wxRemoveFile(m_backup))
+            wxLogWarning(_("The previous output is still available at %s."), m_backup.c_str());
+        m_active = false;
+    }
+
+    ~wbGeneratedFileBackup()
+    {
+        if (!m_active)
+            return;
+        if (m_hadFile)
+        {
+            if (!wxRenameFile(m_backup, m_path, true))
+                wxLogError(_("Could not restore %s. Recover the original from %s."),
+                           m_path.c_str(), m_backup.c_str());
+        }
+        else if (wxFileExists(m_path))
+            wxRemoveFile(m_path);
+    }
+
+private:
+    wxString m_path;
+    wxString m_backup;
+    bool m_active;
+    bool m_hadFile;
+};
+
 /// Generate C++ code
 bool wbDialogDocument::GenerateCode(bool deleteFiles, bool generateCPP, bool generateXRC)
 {
@@ -1924,43 +1984,36 @@ bool wbDialogDocument::GenerateCode(bool deleteFiles, bool generateCPP, bool gen
     wxBusyCursor busy;
 #endif
 
+    wbProxy* proxy = GetProxy();
+    if (!proxy)
+        return false;
+    const wxString source = generateCPP ? proxy->GetImplementationFilename() : wxString();
+    const wxString header = generateCPP ? proxy->GetHeaderFilename() : wxString();
+    wbGeneratedFileBackup sourceBackup(source);
+    wbGeneratedFileBackup headerBackup(header);
+
     if (generateCPP)
     {
-        wxString sourceFilename = GetProxy()->GetImplementationFilename();
+        if (deleteFiles && (!sourceBackup.Save() || !headerBackup.Save()))
+            return false;
 
-        if (deleteFiles && (!sourceFilename.IsEmpty() && wxFileExists(sourceFilename)))
-        {
-            wxRemoveFile(sourceFilename);
-        }
-
-        wxString str = GenerateCPP();
-
-    }
-    
-    if (generateCPP)
-    {
-        // Find the .h filename. Assume just the top-level dialog
-        // has a filename for now.
-        wxString headerFilename = GetProxy()->GetHeaderFilename();
-        if (deleteFiles && (!headerFilename.IsEmpty() && wxFileExists(headerFilename)))
-        {
-            wxRemoveFile(headerFilename);
-        }
-        wxString str = GenerateH();
+        if (GenerateCPP().IsEmpty() && !source.IsEmpty())
+            return false;
+        if (GenerateH().IsEmpty() && !header.IsEmpty())
+            return false;
     }
 
-    if (generateXRC)
-    {
-        wxString str = GenerateXRC();
-    }
+    if (generateXRC && GenerateXRC().IsEmpty() && !proxy->GetXRCFilename().IsEmpty())
+        return false;
 
-    // We've applied any changes to .h and .cpp,
-    // so clear.
+    sourceBackup.Finish();
+    headerBackup.Finish();
+
+    // Only discard pending changes once generation has completed.
     if (GetViewableDocument())
-        ((wbDialogDocument*) GetViewableDocument())->ClearCodeChanges(GetProxy());
+        ((wbDialogDocument*) GetViewableDocument())->ClearCodeChanges(proxy);
 
     SetModified(false);
-
     return true;
 }
 

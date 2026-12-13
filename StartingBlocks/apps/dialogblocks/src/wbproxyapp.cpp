@@ -521,8 +521,9 @@ wxString wbAppProxy::GenerateH()
 
         if (!headerFilename.IsEmpty() && !wxFileExists(headerFilename))
         {
-            if (wbWriteText(headerFilename, str, GetDocument()->GetProject(), clientData->m_sourceEncoding, true /* check equality */))
-                SetLastModifiedH(wxFileName(headerFilename).GetModificationTime());
+            if (!wbWriteText(headerFilename, str, GetDocument()->GetProject(), clientData->m_sourceEncoding, true /* check equality */))
+                return wxEmptyString;
+            SetLastModifiedH(wxFileName(headerFilename).GetModificationTime());
         }
     }
     else
@@ -649,8 +650,13 @@ wxString wbAppProxy::GenerateH()
             {
                 wxString msg;
                 msg.Printf(_("Could not save %s.\nTry again?"), (const wxChar*) headerFilename);
+                if (wxGetApp().IsNonInteractive())
+                {
+                    wxFprintf(stderr, wxT("%s\n"), msg.c_str());
+                    return wxEmptyString;
+                }
                 if (wxNO == wxMessageBox(msg, _("File Save Problem"), wxYES_NO|wxICON_QUESTION))
-                    break;        
+                    return wxEmptyString;
             }
 
             // Now read the whole thing into memory to return
@@ -877,8 +883,9 @@ wxString wbAppProxy::GenerateCPP()
 
         if (!sourceFilename.IsEmpty() && !wxFileExists(sourceFilename))
         {
-            if (wbWriteText(sourceFilename, str, GetDocument()->GetProject(), clientData->m_sourceEncoding, true /* check equality */))
-                SetLastModifiedCPP(wxFileName(sourceFilename).GetModificationTime());
+            if (!wbWriteText(sourceFilename, str, GetDocument()->GetProject(), clientData->m_sourceEncoding, true /* check equality */))
+                return wxEmptyString;
+            SetLastModifiedCPP(wxFileName(sourceFilename).GetModificationTime());
         }
     }
     else
@@ -994,8 +1001,13 @@ wxString wbAppProxy::GenerateCPP()
             {
                 wxString msg;
                 msg.Printf(_("Could not save %s.\nTry again?"), (const wxChar*) sourceFilename);
+                if (wxGetApp().IsNonInteractive())
+                {
+                    wxFprintf(stderr, wxT("%s\n"), msg.c_str());
+                    return wxEmptyString;
+                }
                 if (wxNO == wxMessageBox(msg, _("File Save Problem"), wxYES_NO|wxICON_QUESTION))
-                    break;        
+                    return wxEmptyString;
             }
         }
 

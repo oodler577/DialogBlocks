@@ -3564,8 +3564,14 @@ void wbDialogModule::Regenerate(int flags)
                             while (node2)
                             {
                                 wbProxy* p = (wbProxy*) node2->GetData();
-                                if (p->GetDocument())
-                                    p->GetDocument()->GenerateCode(deleteFiles, (flags & wbREGENERATE_CPP) != 0, (flags & wbREGENERATE_INDIVIDUAL_XRC) != 0);
+                                if (p->GetDocument() &&
+                                    !p->GetDocument()->GenerateCode(deleteFiles,
+                                        (flags & wbREGENERATE_CPP) != 0,
+                                        (flags & wbREGENERATE_INDIVIDUAL_XRC) != 0))
+                                {
+                                    wxLogError(_("Generation stopped because an output could not be written."));
+                                    return;
+                                }
                                 
                                 node2 = node2->GetNext();
                             }
@@ -8634,10 +8640,9 @@ wxString wbDialogModule::GenerateResourceCPP(wbProxy* proxy)
 
         if (!sourceFilename.IsEmpty() && !wxFileExists(sourceFilename))
         {
-            if (wbWriteText(sourceFilename, str, project, clientData->m_sourceEncoding, true /* check equality */))
-                // TODO: this should be associated with the project since
-                // otherwise it will not have the write date
-                proxy->SetLastModifiedCPP(wxFileName(sourceFilename).GetModificationTime());
+            if (!wbWriteText(sourceFilename, str, project, clientData->m_sourceEncoding, true /* check equality */))
+                return wxEmptyString;
+            proxy->SetLastModifiedCPP(wxFileName(sourceFilename).GetModificationTime());
         }
     }
     else
@@ -8792,8 +8797,13 @@ wxString wbDialogModule::GenerateResourceCPP(wbProxy* proxy)
             {
                 wxString msg;
                 msg.Printf(_("Could not save %s.\nTry again?"), (const wxChar*) sourceFilename);
+                if (wxGetApp().IsNonInteractive())
+                {
+                    wxFprintf(stderr, wxT("%s\n"), msg.c_str());
+                    return wxEmptyString;
+                }
                 if (wxNO == wxMessageBox(msg, _("File Save Problem"), wxYES_NO|wxICON_QUESTION, wxTheApp->GetTopWindow()))
-                    break;        
+                    return wxEmptyString;
             }
         }
 
@@ -9383,9 +9393,9 @@ wxString wbDialogModule::GenerateResourceH(wbProxy* proxy)
 
         if (!headerFilename.IsEmpty() && !wxFileExists(headerFilename))
         {
-            if (wbWriteText(headerFilename, str, proxy->GetDocument()->GetProject(), clientData->m_sourceEncoding, true /* check equality */))
-                // TODO: this should be global
-                proxy->SetLastModifiedH(wxFileName(headerFilename).GetModificationTime());
+            if (!wbWriteText(headerFilename, str, proxy->GetDocument()->GetProject(), clientData->m_sourceEncoding, true /* check equality */))
+                return wxEmptyString;
+            proxy->SetLastModifiedH(wxFileName(headerFilename).GetModificationTime());
         }
     }
     else
@@ -9467,8 +9477,13 @@ wxString wbDialogModule::GenerateResourceH(wbProxy* proxy)
             {
                 wxString msg;
                 msg.Printf(_("Could not save %s.\nTry again?"), (const wxChar*) headerFilename);
+                if (wxGetApp().IsNonInteractive())
+                {
+                    wxFprintf(stderr, wxT("%s\n"), msg.c_str());
+                    return wxEmptyString;
+                }
                 if (wxNO == wxMessageBox(msg, _("File Save Problem"), wxYES_NO|wxICON_QUESTION, wxTheApp->GetTopWindow()))
-                    break;        
+                    return wxEmptyString;
             }
         }
 

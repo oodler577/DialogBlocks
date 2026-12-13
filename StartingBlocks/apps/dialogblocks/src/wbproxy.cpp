@@ -5856,8 +5856,9 @@ wxString wbProxy::GenerateCPP()
 
         if (!sourceFilename.IsEmpty() && !wxFileExists(sourceFilename))
         {
-            if (wbWriteText(sourceFilename, str, GetPertinentProxy()->GetDocument()->GetProject(), clientData->m_sourceEncoding, true /* check equality */))
-                SetLastModifiedCPP(wxFileName(sourceFilename).GetModificationTime());
+            if (!wbWriteText(sourceFilename, str, GetPertinentProxy()->GetDocument()->GetProject(), clientData->m_sourceEncoding, true /* check equality */))
+                return wxEmptyString;
+            SetLastModifiedCPP(wxFileName(sourceFilename).GetModificationTime());
         }
     }
     else
@@ -6094,8 +6095,13 @@ wxString wbProxy::GenerateCPP()
             {
                 wxString msg;
                 msg.Printf(_("Could not save %s.\nTry again?"), (const wxChar*) sourceFilename);
+                if (wxGetApp().IsNonInteractive())
+                {
+                    wxFprintf(stderr, wxT("%s\n"), msg.c_str());
+                    return wxEmptyString;
+                }
                 if (wxNO == wxMessageBox(msg, _("File Save Problem"), wxYES_NO|wxICON_QUESTION, pmGetProjectManager().GetCurrentFrame()))
-                    break;        
+                    return wxEmptyString;
             }
         }
         
@@ -6598,8 +6604,9 @@ wxString wbProxy::GenerateH()
 
         if (!headerFilename.IsEmpty() && !wxFileExists(headerFilename))
         {
-            if (wbWriteText(headerFilename, str, GetPertinentProxy()->GetDocument()->GetProject(), clientData->m_sourceEncoding, true /* check equality */))
-                SetLastModifiedH(wxFileName(headerFilename).GetModificationTime());
+            if (!wbWriteText(headerFilename, str, GetPertinentProxy()->GetDocument()->GetProject(), clientData->m_sourceEncoding, true /* check equality */))
+                return wxEmptyString;
+            SetLastModifiedH(wxFileName(headerFilename).GetModificationTime());
         }
     }
     else
@@ -6731,8 +6738,13 @@ wxString wbProxy::GenerateH()
             {
                 wxString msg;
                 msg.Printf(_("Could not save %s.\nTry again?"), (const wxChar*) headerFilename);
+                if (wxGetApp().IsNonInteractive())
+                {
+                    wxFprintf(stderr, wxT("%s\n"), msg.c_str());
+                    return wxEmptyString;
+                }
                 if (wxNO == wxMessageBox(msg, _("File Save Problem"), wxYES_NO|wxICON_QUESTION, pmGetProjectManager().GetCurrentFrame()))
-                    break;        
+                    return wxEmptyString;
             }
             
             // Now read the whole thing into memory to return
@@ -7054,6 +7066,9 @@ wxString wbProxy::GenerateXRC(bool useMemoryFS)
             if (!exporter.Export(GetPertinentProxy()->GetDocument(), stream, clientData->m_xrcEncoding))
             {
                 wxLogError(_("Sorry, XRC generation failed."));
+                if (isTemp)
+                    wxRemoveFile(filename);
+                return wxEmptyString;
             }
         }
 
@@ -7063,7 +7078,13 @@ wxString wbProxy::GenerateXRC(bool useMemoryFS)
             filename = wbCreateTempFileName(wxT("xrc"));
         }
 
-        wbWriteText(filename, xrcData, GetPertinentProxy()->GetDocument()->GetProject(), clientData->m_sourceEncoding, true /* check equality */);
+        if (!wbWriteText(filename, xrcData, GetPertinentProxy()->GetDocument()->GetProject(),
+                         clientData->m_sourceEncoding, true /* check equality */))
+        {
+            if (isTemp)
+                wxRemoveFile(filename);
+            return wxEmptyString;
+        }
     }
 
     // Read from file
