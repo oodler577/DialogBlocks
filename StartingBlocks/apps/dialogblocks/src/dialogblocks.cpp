@@ -526,7 +526,17 @@ bool wbApp::OnInit(void)
 */
 
     if ((generateFullXRC || generateCPP || generateMakefiles) && !cmdFilename.IsEmpty())
+    {
         nonInteractive = true;
+        if (!gs_logFile)
+            wxLog::SetActiveTarget(new wxLogStderr);
+        if (!wxFileExists(cmdFilename))
+        {
+            wxLogError(_("Could not open %s"), cmdFilename.c_str());
+            wxLog::FlushActive();
+            return false;
+        }
+    }
 
     wxFileSystem::AddHandler(new wxMemoryFSHandler);
     wxFileSystem::AddHandler(new wxZipFSHandler);

@@ -3499,7 +3499,7 @@ void wbWindowProxy::IntegrityCheck(wbIntegrityErrorInstanceArray& errors)
                         if (prop->GetGroupName() == wxT("sizer-flag"))
                             sizerNote = wxT(" Note that this style is listed in the Sizer properties page, not the Styles page.");
 
-                        if (checkInapplicableStyle && !prop->GetMinVersion().IsEmpty() && wbVersionGe(prop->GetMinVersion(), version))
+                        if (checkInapplicableStyle && !prop->GetMinVersion().IsEmpty() && wbVersionGt(prop->GetMinVersion(), version))
                         {
                             wbIntegrityErrorInstance inst(wbIntegrityErrorStyleNotApplicable, this);
                             wxString text(wxString::Format(_("The style %s is not applicable to version %s of wxWidgets."), styleName.c_str(), version.c_str()));
@@ -3511,7 +3511,7 @@ void wbWindowProxy::IntegrityCheck(wbIntegrityErrorInstanceArray& errors)
                             inst.SetExtraDescription(text);
                             errors.Add(inst);
                         }
-                        if (checkObsoleteStyle && !prop->GetMaxVersion().IsEmpty() && wbVersionGe(version, prop->GetMaxVersion()))
+                        if (checkObsoleteStyle && !prop->GetMaxVersion().IsEmpty() && wbVersionGt(version, prop->GetMaxVersion()))
                         {
                             wbIntegrityErrorInstance inst(wbIntegrityErrorObsoleteStyle, this);
                             wxString text(wxString::Format(_("The style %s is obsolete in version %s of wxWidgets."), styleName.c_str(), version.c_str()));

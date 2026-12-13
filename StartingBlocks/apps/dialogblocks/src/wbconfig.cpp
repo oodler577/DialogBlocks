@@ -1631,6 +1631,7 @@ bool wbConfigDataTemplate::PopulatePropertiesLowLevel(wbConfigDataDocument* doc,
         versionChoices.Add(wxT("2.6.0"));
         versionChoices.Add(wxT("2.7.0"));
         versionChoices.Add(wxT("2.8.0"));
+        versionChoices.Add(wxT("2.8.12"));
         versionChoices.Add(wxT("2.9.0"));
         versionChoices.Add(wxT("%WXVERSION%"));
         prop->SetChoices(versionChoices);
@@ -12066,6 +12067,7 @@ wxArrayString wbToolDetector::GetWXVersions()
     versionCtrlStrings.Add(wxT("2.8.7"));
     versionCtrlStrings.Add(wxT("2.8.8"));
     versionCtrlStrings.Add(wxT("2.8.9"));
+    versionCtrlStrings.Add(wxT("2.8.12"));
     versionCtrlStrings.Add(wxT("2.9.0"));
     versionCtrlStrings.Add(wxT("2.9.1"));
     versionCtrlStrings.Add(wxT("2.9.2"));

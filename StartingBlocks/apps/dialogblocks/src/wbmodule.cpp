@@ -10362,7 +10362,7 @@ void wbDialogModule::RunSetupWizard(wxWindow* parent)
     }
     if (setVersion)
     {
-        pmGetProjectManager().SetConfigValue(_T("General/SetupWizardRunLastVersion"), (long) (100 * dbVERSION_NUMBER));
+        pmGetProjectManager().SetConfigValue(_T("General/SetupWizardRunLastVersion"), dbVERSION_NUMBER_MAJOR * 100L + dbVERSION_NUMBER_MINOR);
     }
 #endif
 }

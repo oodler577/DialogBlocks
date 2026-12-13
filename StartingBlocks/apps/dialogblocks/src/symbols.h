@@ -30,11 +30,11 @@
 //// Build settings
 
 // Version
-#define dbVERSION_NUMBER            5.21
+#define dbVERSION_NUMBER            5.22
 #define dbVERSION_NUMBER_MAJOR      5
-#define dbVERSION_NUMBER_MINOR      21
+#define dbVERSION_NUMBER_MINOR      22
 #define dbVERSION_NUMBER_BUILD      0
-#define dbVERSION_NUMBER_RC_STRING  "5.21.0.0\000"
+#define dbVERSION_NUMBER_RC_STRING  "5.22.0.0\000"
 
 // Whether to have titles for pop-up menus
 #define wbUSE_MENU_TITLES 0

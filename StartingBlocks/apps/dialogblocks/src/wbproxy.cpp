@@ -2127,7 +2127,7 @@ void wbProxy::AddSizerItemProperties(wbProxy* parent)
             wxT(""), // exclusivity group name
             wxRESERVE_SPACE_EVEN_IF_HIDDEN));
         
-        adjustMinSizeProp->SetMinMaxVersion(wxT("2.8.8"), wxT(""));
+        reserveSpaceEvenIfHidden->SetMinMaxVersion(wxT("2.8.8"), wxT(""));
         
     }
 
