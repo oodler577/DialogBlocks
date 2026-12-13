@@ -149,6 +149,8 @@ public:
     bool HasStyle(long s) { return (m_style & s) != 0; }
 
 private:
+    wxTextFileType GeneratedLineType() const;
+
     wxTextFile  m_textFile;
     wxString    m_encoding;
     wxString    m_filename;

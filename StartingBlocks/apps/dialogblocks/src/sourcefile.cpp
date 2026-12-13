@@ -105,13 +105,6 @@ bool wbSourceFile::Write(pmProject* project, const wxString& encoding, bool chec
     if (enc.IsEmpty())
         enc = m_encoding;
 
-    wxTextFileType fileType;
-    wbTextFileType ownFileType = wbResolveTextFileType(wbGetTextFileType(project));
-    if (ownFileType == wbTextFileType_Windows)
-        fileType = wxTextFileType_Dos;
-    else
-        fileType = wxTextFileType_Unix;
-
     if (checkContentEquality && wxFileExists(m_filename))
     {
         wxTextFile existingFile;
@@ -148,17 +141,13 @@ bool wbSourceFile::Write(pmProject* project, const wxString& encoding, bool chec
         }
     }
 
-    bool success;
-
+    // Preserve the original line breaks around user-authored content.
+    // Newly inserted lines use the project setting.
     if (enc.IsEmpty() || enc == wxT("<System>"))
-        success = m_textFile.Write(fileType);
-    else
-    {
-        wxCSConv conv(enc);
-        success = m_textFile.Write(fileType, conv);
-    }
+        return m_textFile.Write(wxTextFileType_None);
 
-    return success;
+    wxCSConv conv(enc);
+    return m_textFile.Write(wxTextFileType_None, conv);
 }
 
 /// Does the file exist?
@@ -308,19 +297,20 @@ bool wbSourceFile::InsertSection(const wxString& sectionName, const wxString& te
     {
         if (insertAt == -1)
         {
-            m_textFile.AddLine(beginName);
+            AppendAsLines(beginName, -1);
             AppendAsLines(text1, -1);
-            m_textFile.AddLine(endName);
+            AppendAsLines(endName, -1);
         }
         else
         {
-            m_textFile.InsertLine(beginName, insertAt);
+            m_textFile.InsertLine(beginName, insertAt, GeneratedLineType());
             
             int originalNoLines = m_textFile.GetLineCount();
             AppendAsLines(text1, insertAt + 1);
             int newNoLines = m_textFile.GetLineCount();
             
-            m_textFile.InsertLine(endName, insertAt + 1 + (newNoLines - originalNoLines));
+            m_textFile.InsertLine(endName, insertAt + 1 + (newNoLines - originalNoLines),
+                                  GeneratedLineType());
         }
         return TRUE;
     }
@@ -521,6 +511,12 @@ wxString wbSourceFile::GetFullEndSectionName(const wxString& name) const
     return m_endCommentMarker + wxT(" ") + name;
 }
 
+wxTextFileType wbSourceFile::GeneratedLineType() const
+{
+    return wbResolveTextFileType(wbGetTextFileType(GetProject())) == wbTextFileType_Windows
+        ? wxTextFileType_Dos : wxTextFileType_Unix;
+}
+
 /// Splits the given newline-terminated text into lines
 /// and inserts at the given point.
 bool wbSourceFile::AppendAsLines(const wxString& text, int insertAt)
@@ -531,6 +527,17 @@ bool wbSourceFile::AppendAsLines(const wxString& text, int insertAt)
     if (HasStyle(wbSOURCEFILE_REPLACE_TABS) && GetProject())
         wbReplaceTabs(text1, GetProject());
     text1.Replace(wxT("\r"), wxEmptyString);
+    const wxTextFileType lineType = GeneratedLineType();
+    size_t lineCount = m_textFile.GetLineCount();
+    if (insertAt == -1 && !text1.IsEmpty() && lineCount &&
+        m_textFile.GetLineType(lineCount - 1) == wxTextFileType_None)
+    {
+        // Add a separator if the generator inserts code after a final
+        // user line that had no terminator.
+        wxString lastLine = m_textFile.GetLine(lineCount - 1);
+        m_textFile.RemoveLine(lineCount - 1);
+        m_textFile.AddLine(lastLine, lineType);
+    }
 
     while (!text1.IsEmpty())
     {
@@ -540,19 +547,19 @@ bool wbSourceFile::AppendAsLines(const wxString& text, int insertAt)
             wxString line(text1.Left(pos));
             text1 = text1.Mid(pos+1);
             if (insertAt == -1)
-                m_textFile.AddLine(line);
+                m_textFile.AddLine(line, lineType);
             else
             {
-                m_textFile.InsertLine(line, currentInsertionPos);
+                m_textFile.InsertLine(line, currentInsertionPos, lineType);
                 currentInsertionPos ++;
             }
         }
         else
         {
             if (insertAt == -1)
-                m_textFile.AddLine(text1);
+                m_textFile.AddLine(text1, lineType);
             else
-                m_textFile.InsertLine(text1, currentInsertionPos);
+                m_textFile.InsertLine(text1, currentInsertionPos, lineType);
             text1 = wxEmptyString;
 
         }

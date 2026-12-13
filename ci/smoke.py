@@ -115,12 +115,16 @@ def main():
         frame = fixture_dir / "frameone.cpp"
         original = frame.read_bytes()
         newline = b"\r\n" if b"\r\n" in original else b"\n"
-        frame.write_bytes(original + newline + EDIT + newline)
+        other_newline = b"\n" if newline == b"\r\n" else b"\r\n"
+        custom = EDIT + other_newline + b"// Keep the final line unterminated."
+        frame.write_bytes(original + newline + custom)
         configure_project(sample, project, NEW_TITLE)
         run(exe, profile, env, output, "merge", ["--generate", project])
         merged = frame.read_bytes()
         if merged.count(EDIT) != 1 or NEW_TITLE.encode() not in merged:
             raise SystemExit("The merge did not preserve the edit and update the title")
+        if not args.reference and not merged.endswith(custom):
+            raise SystemExit("The merge changed the custom code's line endings")
         run(exe, profile, env, output, "merge-again", ["--generate", project])
         if not args.reference and frame.read_bytes() != merged:
             raise SystemExit("No-change regeneration changed the C++ implementation")

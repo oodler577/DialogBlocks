@@ -101,11 +101,11 @@ jobs:
             printf 'Run: %s/%s/actions/runs/%s\nVisibility: private\nLinux: %s\nWindows: %s\n' \
               "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$LINUX_RESULT" "$WINDOWS_RESULT"
             jobs="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs"
-            gh api "$jobs" --jq '.jobs[] | select(.conclusion == "failure") | [.id, .name, .html_url] | @tsv' |
-            while IFS=$'\t' read -r id name url; do
-              printf '\nFailed job: %s\n%s\n' "$name" "$url"
-              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" |
-                grep -iE 'fatal error|error (C|U|LNK)[0-9]+|returned|##\[error\]|not found|unexpected|missing|could not|cannot|did not|does not|changed' |
+            gh api "$jobs" --jq '.jobs[] | select(.conclusion == "failure") | [.id, .name, .html_url, ([.steps[] | select(.conclusion == "failure") | .name] | join(", "))] | @tsv' |
+            while IFS=$'\t' read -r id name url steps; do
+              printf '\nFailed job: %s\n%s\nFailed steps: %s\n' "$name" "$url" "$steps"
+              curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" |
+                grep -iE 'fatal error|error (C|U|LNK)[0-9]+|returned|##\[error\]|not found|unexpected|missing|could not|cannot|did not|does not|changed|Traceback|exit [0-9]+|gen.*passed|^Error:' |
                 tail -30 | cut -c1-650 || true
             done
           } > "$RUNNER_TEMP/result.txt"
