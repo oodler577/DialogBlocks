@@ -28,11 +28,9 @@ if ldd "$stage/dialogblocks" | tee "$output/linux-dependencies.txt" | grep -q 'n
   exit 1
 fi
 sha=$(git -C "$repo" rev-parse --short HEAD)
-tar -C "$stage" -czf "$output/DialogBlocks-5.21-linux-x86_64-gtk2-$sha.tar.gz" .
+tar -C "$stage" -czf "$output/DialogBlocks-5.22-rc1-linux-x86_64-gtk2-$sha.tar.gz" .
 verify="$build/unpacked"
 mkdir "$verify"
-tar -C "$verify" -xzf "$output/DialogBlocks-5.21-linux-x86_64-gtk2-$sha.tar.gz"
-export DIALOGBLOCKSDIR="$verify"
+tar -C "$verify" -xzf "$output/DialogBlocks-5.22-rc1-linux-x86_64-gtk2-$sha.tar.gz"
 fixture="$verify/samples/Frame/FrameProject.pjd"
-find "$(dirname "$fixture")" -maxdepth 1 \( -name '*.cpp' -o -name '*.h' -o -name '*.xrc' \) -delete
-xvfb-run -a python3 "$repo/ci/smoke.py" "$verify/dialogblocks" "$fixture" "$output"
+xvfb-run -a python3 "$repo/ci/smoke.py" "$verify/dialogblocks" "$fixture" "$output/candidate" --cxx-config "$build/wxwin-build-releaseunicode/wx-config"

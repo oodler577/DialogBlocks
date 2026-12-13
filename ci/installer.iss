@@ -1,10 +1,11 @@
 [Setup]
-AppId=DialogBlocks-CI-5.21
-AppName=DialogBlocks 5.21
-AppVersion=5.21
-AppPublisher=Anthemion Software
-DefaultDirName={localappdata}\Programs\DialogBlocks-5.21
-DefaultGroupName=DialogBlocks 5.21
+AppId=DialogBlocks-CI-5.22
+AppName=DialogBlocks 5.22-rc1
+AppVersion=5.22-rc1
+VersionInfoVersion=5.22.0.0
+AppPublisher=DialogBlocks maintainers
+DefaultDirName={localappdata}\Programs\DialogBlocks-5.22
+DefaultGroupName=DialogBlocks 5.22
 PrivilegesRequired=lowest
 UninstallDisplayIcon={app}\dialogblocks.exe
 LicenseFile={#Stage}\license.txt
@@ -15,4 +16,4 @@ SolidCompression=yes
 Source: "{#Stage}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\DialogBlocks 5.21"; Filename: "{app}\dialogblocks.exe"; WorkingDir: "{app}"
+Name: "{group}\DialogBlocks 5.22"; Filename: "{app}\dialogblocks.exe"; WorkingDir: "{app}"

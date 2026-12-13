@@ -53,15 +53,21 @@ if (-not $guard -or ($guard.Matches.Groups | Where-Object { $_.Value -match '^[1
 foreach ($link in $xml.SelectNodes('//m:AdditionalDependencies', $names)) {
     $link.InnerText = ($link.InnerText.Split(';') | Where-Object { $_ -ne 'iptklib_wx28u.lib' }) -join ';'
 }
-$xml.Save($project)
+$originalProject = [IO.File]::ReadAllBytes($project)
 
 $msArgs = '/nologo','/m:2','/p:Configuration=Release 28 Unicode','/p:Platform=Win32','/p:PlatformToolset=v143'
 Invoke-Checked msbuild.exe (@((Join-Path $env:STARTINGBLOCKS 'components\richtext\richtext.vcxproj')) + $msArgs)
-Invoke-Checked msbuild.exe (@((Join-Path $app 'src\dialogblocks.sln')) + $msArgs)
+try {
+    $xml.Save($project)
+    Invoke-Checked msbuild.exe (@((Join-Path $app 'src\dialogblocks.sln')) + $msArgs)
+} finally {
+    [IO.File]::WriteAllBytes($project, $originalProject)
+}
 $exe = Join-Path $app 'src\Release28Unicode\dialogblocks.exe'
 if (-not (Test-Path $exe -PathType Leaf)) { throw "Fresh executable missing at $exe" }
-if ((Get-Item $exe).VersionInfo.FileVersion -notmatch '5[.,]21') {
-    throw 'Fresh executable does not report version 5.21 in its PE resource'
+$version = (Get-Item $exe).VersionInfo
+if ($version.FileMajorPart -ne 5 -or $version.FileMinorPart -ne 22 -or $version.FileBuildPart -ne 0) {
+    throw "Unexpected PE file version $($version.FileVersion)"
 }
 
 $stage = Join-Path $env:RUNNER_TEMP 'dialogblocks-stage'
@@ -73,23 +79,17 @@ if (-not (Test-Path $crt)) { throw 'Matching x86 MSVC redistributable directory 
 Copy-Item "$crt\*.dll" $stage
 
 $short = (git -C $repo rev-parse --short HEAD).Trim()
-Compress-Archive -Path "$stage\*" -DestinationPath "$Output\DialogBlocks-5.21-win32-unicode-$short.zip"
+Compress-Archive -Path "$stage\*" -DestinationPath "$Output\DialogBlocks-5.22-rc1-win32-unicode-$short.zip"
 $unpacked = Join-Path $env:RUNNER_TEMP 'dialogblocks-unpacked'
-Expand-Archive "$Output\DialogBlocks-5.21-win32-unicode-$short.zip" $unpacked
-Get-ChildItem "$unpacked\samples\Frame" -File |
-    Where-Object Extension -in '.cpp','.h','.xrc' | Remove-Item
-$env:DIALOGBLOCKSDIR = $unpacked
-Invoke-Checked python.exe @("$PSScriptRoot\smoke.py", "$unpacked\dialogblocks.exe", "$unpacked\samples\Frame\FrameProject.pjd", $Output)
+Expand-Archive "$Output\DialogBlocks-5.22-rc1-win32-unicode-$short.zip" $unpacked
+Invoke-Checked python.exe @("$PSScriptRoot\smoke.py", "$unpacked\dialogblocks.exe", "$unpacked\samples\Frame\FrameProject.pjd", "$Output\portable")
 
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 if (-not (Test-Path $iscc)) { throw 'Inno Setup 6 is unavailable on this runner' }
-Invoke-Checked $iscc @("/DStage=$stage", "/O$Output", "/FDialogBlocks-5.21-win32-setup-$short", "$PSScriptRoot\installer.iss")
+Invoke-Checked $iscc @("/DStage=$stage", "/O$Output", "/FDialogBlocks-5.22-rc1-win32-setup-$short", "$PSScriptRoot\installer.iss")
 $installed = Join-Path $env:RUNNER_TEMP 'dialogblocks-installed'
-$setup = Start-Process "$Output\DialogBlocks-5.21-win32-setup-$short.exe" -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$installed`"") -Wait -PassThru
+$setup = Start-Process "$Output\DialogBlocks-5.22-rc1-win32-setup-$short.exe" -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$installed`"") -Wait -PassThru
 if ($setup.ExitCode -ne 0) { throw "Installer returned $($setup.ExitCode)" }
-$env:DIALOGBLOCKSDIR = $installed
-Get-ChildItem "$installed\samples\Frame" -File |
-    Where-Object Extension -in '.cpp','.h','.xrc' | Remove-Item
-Invoke-Checked python.exe @("$PSScriptRoot\smoke.py", "$installed\dialogblocks.exe", "$installed\samples\Frame\FrameProject.pjd", $Output)
+Invoke-Checked python.exe @("$PSScriptRoot\smoke.py", "$installed\dialogblocks.exe", "$installed\samples\Frame\FrameProject.pjd", "$Output\installed")
 $uninstall = Start-Process "$installed\unins000.exe" -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
 if ($uninstall.ExitCode -ne 0 -or (Test-Path "$installed\dialogblocks.exe")) { throw 'Uninstall failed' }

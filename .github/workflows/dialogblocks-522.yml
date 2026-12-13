@@ -1,0 +1,115 @@
+name: DialogBlocks 5.22 candidate
+on:
+  push:
+    branches: [maintenance/5.22]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the preserved build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-12 g++-12 libgtk2.0-dev libpng-dev zlib1g-dev libjpeg-dev libexpat1-dev libx11-dev libsm-dev libxt-dev libgl-dev libglu1-mesa-dev libxpm-dev xvfb xauth
+      - name: Build and test the Linux package
+        run: bash ci/linux.sh "$RUNNER_TEMP/out"
+      - name: Run the same generation checks on preserved 5.21
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ref="$RUNNER_TEMP/reference"
+          mkdir -p "$ref"
+          gh release download v5.21-linux-ci-4 --pattern '*.tar.gz' --dir "$ref"
+          tar -xzf "$ref"/*.tar.gz -C "$ref"
+          xvfb-run -a python3 ci/smoke.py "$ref/dialogblocks" "$ref/samples/Frame/FrameProject.pjd" "$RUNNER_TEMP/out/reference" --version 5.21 --reference
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-test-results
+          path: |
+            ${{ runner.temp }}/out/**/*.txt
+            ${{ runner.temp }}/out/**/*.log
+            ${{ runner.temp }}/out/**/generated/*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-package
+          path: ${{ runner.temp }}/out/*.tar.gz
+          if-no-files-found: error
+  windows:
+    if: github.event.repository.private == true
+    runs-on: windows-2022
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and test the Windows packages
+        shell: powershell
+        run: ./ci/windows.ps1 -Output "$env:RUNNER_TEMP/out"
+      - name: Run the same generation checks on preserved 5.21
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ref = Join-Path $env:RUNNER_TEMP 'reference'
+          New-Item -ItemType Directory $ref | Out-Null
+          gh release download ci-windows-5.21-1 --pattern '*.zip' --dir $ref
+          if ($LASTEXITCODE) { throw 'Could not download the reference' }
+          $zip = Get-ChildItem "$ref/*.zip" | Select-Object -First 1
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath $ref
+          python.exe ci/smoke.py "$ref/dialogblocks.exe" "$ref/samples/Frame/FrameProject.pjd" "$env:RUNNER_TEMP/out/reference" --version 5.21 --reference
+          if ($LASTEXITCODE) { throw 'Windows reference test failed' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: windows-test-results
+          path: |
+            ${{ runner.temp }}/out/**/*.txt
+            ${{ runner.temp }}/out/**/*.log
+            ${{ runner.temp }}/out/**/generated/*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-package
+          path: |
+            ${{ runner.temp }}/out/*.zip
+            ${{ runner.temp }}/out/*.exe
+          if-no-files-found: error
+  record:
+    if: always() && github.event.repository.private == true
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Record the candidate run for maintainers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LINUX_RESULT: ${{ needs.linux.result }}
+          WINDOWS_RESULT: ${{ needs.windows.result }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = private
+          {
+            printf 'Run: %s/%s/actions/runs/%s\nVisibility: private\nLinux: %s\nWindows: %s\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$LINUX_RESULT" "$WINDOWS_RESULT"
+            jobs="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs"
+            gh api "$jobs" --jq '.jobs[] | select(.conclusion == "failure") | [.id, .name, .html_url] | @tsv' |
+            while IFS=$'\t' read -r id name url; do
+              printf '\nFailed job: %s\n%s\n' "$name" "$url"
+              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" |
+                grep -iE 'fatal error|error (C|U|LNK)[0-9]+|returned|##\[error\]|not found|unexpected|missing|could not|cannot|did not|does not|changed' |
+                tail -30 | cut -c1-650 || true
+            done
+          } > "$RUNNER_TEMP/result.txt"
+          ref="ci-522-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            notes --ref="$ref" add -F "$RUNNER_TEMP/result.txt" "$GITHUB_SHA"
+          git push origin "refs/notes/$ref"
