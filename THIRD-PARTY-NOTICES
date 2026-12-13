@@ -1,0 +1,39 @@
+DialogBlocks Third-Party Notices
+===============================
+
+The MIT License in LICENSE applies within the scope described in LICENSE.md.
+Other material retains its own copyright and license notices.
+
+wxWidgets and wxGTK 2.8.12
+The Windows and Linux packages use the corresponding modified toolkit trees.
+The wxWindows Library Licence and referenced Library GPL are included below.
+The wizard in StartingBlocks/apps/dialogblocks/src/wbwizard.cpp and
+wbwizard.h (Vadim Zeitlin, with modifications including Robert Cavanaugh
+and Julian Smart) and the XML resource compiler in wxrc.cpp (Vaclav Slavik
+and Eduardo Marques) have wxWidgets/wxWindows license notices in the source.
+The shared rich text and guide components retain their source notices.
+
+Scintilla and SciTE
+The editor uses Scintilla. The toolkit's Scintilla license is included below.
+
+Independent JPEG Group
+This software is based in part on the work of the Independent JPEG Group.
+See its README and the Legal Issues section included below.
+
+Other toolkit libraries
+The source kits retain the notices for Expat, TIFF, libpng and zlib. Packages
+include the applicable bundled notices below. Shared system libraries used
+on Linux are supplied by the host distribution and carry its notices.
+
+Microsoft Visual C++ runtime (Windows)
+The application-local Microsoft runtime DLLs retain the Microsoft Software
+License Terms. See Microsoft's Visual C++ redistribution documentation:
+https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files
+
+Other included material
+Source files for the XRC exporter and Windows RC importer under
+StartingBlocks/apps/dialogblocks/src/ include contributions by Stefan Csomor.
+The corresponding notices remain with the source. Review the rights for
+these contributions, shared StartingBlocks components, and bundled assets
+before any public redistribution. This notice does not assign MIT terms
+to material outside the scope in LICENSE.md.

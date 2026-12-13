@@ -17,4 +17,4 @@ The `maintenance/5.22` branch prepares the first community maintenance release. 
 
 ## Licensing
 
-See the [repository licensing notice](LICENSE.md) for the status of the DialogBlocks source and the terms that accompany bundled components.
+See [LICENSE](LICENSE) for the MIT text, [LICENSE.md](LICENSE.md) for its scope and the historical permission record, and [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) for the bundled components. Private candidate packages include copies of these notices.

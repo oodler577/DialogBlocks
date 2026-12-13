@@ -13,10 +13,14 @@ UsePreviousPrivileges=no
 UsePreviousAppDir=no
 UsePreviousLanguage=no
 UninstallDisplayIcon={app}\dialogblocks.exe
-LicenseFile={#Stage}\license.txt
+InfoBeforeFile={#Stage}\license.txt
 Compression=lzma2
 SolidCompression=yes
 SetupLogging=yes
+
+[Messages]
+WizardInfoBefore=License and notices
+InfoBeforeLabel=License information for this build is included below.
 
 [Files]
 Source: "{#Stage}\*"; DestDir: "{app}"; Flags: ignoreversion; BeforeInstall: SavePreviousProgramFile

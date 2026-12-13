@@ -1,0 +1,13 @@
+DialogBlocks License and Third-Party Notices
+
+DialogBlocks was originally developed by Julian Smart and Anthemion Software.
+
+Copyright (c) 2002-2025 Anthemion Software.
+Copyright (c) Julian Smart.
+The source preserves additional file-specific copyright notices.
+
+The MIT License applies to the DialogBlocks material described in LICENSE.md. It permits use, copying, modification, and distribution of that material, including for commercial purposes. When redistributing copies or substantial portions, include the applicable copyright and permission notices.
+
+The MIT License in LICENSE includes the warranty disclaimer and limitation of liability. The licenses of bundled components are described in THIRD-PARTY-NOTICES.
+
+Select Next to continue installing DialogBlocks.

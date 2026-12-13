@@ -1,17 +1,15 @@
-# DialogBlocks licensing notice
+# DialogBlocks license scope
 
-Copyright in the material in this repository remains with the respective copyright holders. This notice grants no additional permissions or sublicenses. Existing licenses and separate permissions from the applicable rights holders continue to apply within their respective scope.
+The MIT License in [LICENSE](LICENSE) applies to the original DialogBlocks application code and documentation under `StartingBlocks/apps/dialogblocks/` to the extent Julian Smart or Anthemion Software controls the copyright. Retain the applicable copyright and permission notices when redistributing copies or substantial portions of that material. Keep the notice in this file with a copy of the license so recipients can identify its scope.
 
-## DialogBlocks 5.21 and the original handoff
+The source retains its individual copyright and license notices. The MIT grant covers only the DialogBlocks-owned portions. The wxWidgets and wxGTK kits, shared StartingBlocks components, independently authored code, and bundled assets retain their applicable terms. See [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) for known examples and parts whose terms still require review.
 
-Julian Smart created DialogBlocks at Anthemion Software and gave Brett Estrade permission to preserve and extend the project. The [project history](HISTORY.md) records the handoff. A public license for the DialogBlocks material covered by that permission has yet to be specified. Any additional permission to use, modify, or redistribute that material must come from the relevant rights holders.
+## Preservation and permission record
 
-The [historical DialogBlocks installer agreement](StartingBlocks/apps/dialogblocks/docs/license.txt) is retained as part of the 5.21 source record.
+Julian Smart created DialogBlocks at Anthemion Software. In January 2025 he indicated that the software could be relicensed under a suitable open-source license. In December 2026 he gave Brett Estrade permission to create a repository and extend DialogBlocks. Brett proposed MIT specifically for the parts Julian and Anthemion control. See [project history](HISTORY.md) for the original handoff and archive identifiers.
 
-## wxWidgets and other components
+This is the license scope for the private maintenance candidate. Before a public source or binary release, record the approved file and component scope, including rights to the original 5.21 binaries if those will be offered. The [original 5.21 agreement](StartingBlocks/apps/dialogblocks/docs/license.txt) remains part of the historical record. The original installer and the archive tag retain their original contents.
 
-The supplied [Windows wxWidgets kit](wxWidgets-2.8.12/docs/licence.txt) and [Linux wxGTK kit](wxGTK-2.8.12/docs/licence.txt) include the wxWindows Library Licence. Bundled components may carry separate terms. Consult the license files and source notices that accompany each component.
+## Later contributions
 
-## New contributions
-
-Any explicit license attached to a new contribution applies according to its terms. Where no license or separate permission covers the proposed use, obtain permission from the relevant copyright holder.
+Retain the copyright and license notices for incoming contributions. Record the license of new code and preserve any terms attached to independently licensed components.

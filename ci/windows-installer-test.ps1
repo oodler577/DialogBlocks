@@ -123,6 +123,8 @@ Assert-FileHash "$unexpected\dialogblocks.exe" $programHash
 
 Invoke-Installer $Setup 'fresh-install' -Extra @("/DIR=`"$fresh`"") -ExpectedLog "Install DialogBlocks $Version"
 $uninstaller = Assert-Registration $Version $fresh 'CurrentUser'
+& python.exe "$PSScriptRoot\stage-notices.py" windows $fresh --check
+if ($LASTEXITCODE -ne 0) { throw 'The fresh install is missing its license notices' }
 & python.exe "$PSScriptRoot\smoke.py" "$fresh\dialogblocks.exe" "$fresh\samples\Frame\FrameProject.pjd" "$Output\installed"
 if ($LASTEXITCODE -ne 0) { throw 'The installed copy failed the DialogBlocks generation checks' }
 
@@ -186,6 +188,8 @@ Assert-FileHash "$legacy\dialogblocks.bin" $originalDataHash
 
 Invoke-Installer $Setup 'update-from-original' -Extra @('/ALLUSERS') -ExpectedLog "Update DialogBlocks 5.21 to $Version"
 if ((Assert-Registration $Version $legacy 'LocalMachine') -ne $uninstaller) { throw 'In-place update changed the registered uninstaller' }
+& python.exe "$PSScriptRoot\stage-notices.py" windows $legacy --check
+if ($LASTEXITCODE -ne 0) { throw 'The update did not replace the original EULA with the current notices' }
 Assert-FileHash "$legacy\dialogblocks.exe" $programHash
 Assert-FileHash $project $projectHash
 Assert-FileHash $settings $settingsHash

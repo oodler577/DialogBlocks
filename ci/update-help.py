@@ -20,6 +20,14 @@ def replace(text, old, new):
     return text.replace(old, new)
 
 def update_topics(pages):
+    manual = Path(__file__).resolve().parents[1] / "StartingBlocks/apps/dialogblocks/manual"
+    license_source = (manual / "doc-0016.htd").read_bytes().decode("latin-1")
+    scintilla_title = "<B>License for Scintilla and SciTE</B>"
+    license_notice = license_source.split("\r\n", 1)[1].lstrip("\r\n").split(scintilla_title, 1)[0]
+    license_page = pages["doc-0016.htm"]
+    start = license_page.index("<B>DialogBlocks End User License Agreement</B>")
+    end = license_page.index(scintilla_title, start)
+    pages["doc-0016.htm"] = license_page[:start] + license_notice + license_page[end:]
     pages["doc-0005.htm"] = replace(pages["doc-0005.htm"], "Version 5.21", "Version 5.22")
     pages["doc-0026.htm"] = replace(
         pages["doc-0026.htm"], '<A NAME="formatting">Element shortcuts',

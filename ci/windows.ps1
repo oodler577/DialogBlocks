@@ -72,7 +72,8 @@ if ($version.FileMajorPart -ne 5 -or $version.FileMinorPart -ne 22 -or $version.
 
 $stage = Join-Path $env:RUNNER_TEMP 'dialogblocks-stage'
 New-Item -ItemType Directory (Join-Path $stage 'samples') -Force | Out-Null
-Copy-Item $exe, "$app\src\dialogblocks.bin", "$app\manual\dialogblocks.chm", "$app\docs\license.txt" $stage
+Copy-Item $exe, "$app\src\dialogblocks.bin", "$app\manual\dialogblocks.chm" $stage
+Invoke-Checked python.exe @("$PSScriptRoot\stage-notices.py", "windows", $stage)
 Copy-Item "$app\samples\Frame" "$stage\samples" -Recurse
 $crt = Join-Path $env:VCToolsRedistDir 'x86\Microsoft.VC143.CRT'
 if (-not (Test-Path $crt)) { throw 'Matching x86 MSVC redistributable directory not found' }
@@ -83,6 +84,7 @@ $candidate = (Get-Content -Raw "$PSScriptRoot/candidate-version.txt").Trim()
 Compress-Archive -Path "$stage\*" -DestinationPath "$Output\DialogBlocks-$candidate-win32-unicode-$short.zip"
 $unpacked = Join-Path $env:RUNNER_TEMP 'dialogblocks-unpacked'
 Expand-Archive "$Output\DialogBlocks-$candidate-win32-unicode-$short.zip" $unpacked
+Invoke-Checked python.exe @("$PSScriptRoot\stage-notices.py", "windows", $unpacked, "--check")
 Invoke-Checked python.exe @("$PSScriptRoot\smoke.py", "$unpacked\dialogblocks.exe", "$unpacked\samples\Frame\FrameProject.pjd", "$Output\portable")
 
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
