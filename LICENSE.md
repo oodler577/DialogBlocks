@@ -4,7 +4,7 @@ Copyright in the material in this repository remains with the respective copyrig
 
 ## DialogBlocks 5.21 and the original handoff
 
-Julian Smart created DialogBlocks at Anthemion Software and gave Brett Estrade permission to preserve and extend the project. The [project history](https://github.com/oodler577/DigitalBlocks/blob/main/HISTORY.md) records the handoff. A public license for the DialogBlocks material covered by that permission has yet to be specified. Any additional permission to use, modify, or redistribute that material must come from the relevant rights holders.
+Julian Smart created DialogBlocks at Anthemion Software and gave Brett Estrade permission to preserve and extend the project. The [project history](https://github.com/oodler577/DialogBlocks/blob/main/HISTORY.md) records the handoff. A public license for the DialogBlocks material covered by that permission has yet to be specified. Any additional permission to use, modify, or redistribute that material must come from the relevant rights holders.
 
 The [historical DialogBlocks installer agreement](StartingBlocks/apps/dialogblocks/docs/license.txt) is retained as part of the 5.21 source record.
 
