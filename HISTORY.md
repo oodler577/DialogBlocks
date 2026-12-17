@@ -4,7 +4,7 @@
 
 Julian Smart created DialogBlocks at [Anthemion Software](http://www.anthemion.co.uk/) as a visual builder for wxWidgets applications. It lets developers design windows and dialogs and generate C++ or XRC. Its C++ generator uses comment markers so developers can regenerate a design while keeping their own code outside the generated sections.
 
-In 2026, Julian shared the DialogBlocks 5.21 source with Brett Estrade, along with supporting libraries and the modified wxWidgets 2.8.12 kits used for Windows and Linux. Julian gave Brett permission to preserve DialogBlocks and carry the project forward. Brett is maintaining the continuation, with Perl generation for wxPerl as its first planned major extension. The original source files retain their copyright and contributor notices, including those for the supporting components.
+In 2026, Julian shared the DialogBlocks 5.21 source with Brett Estrade, along with supporting libraries and the modified wxWidgets 2.8.12 kits used for Windows and Linux. Julian gave Brett permission to preserve DialogBlocks and carry the project forward. On December 17, 2026, Brett confirmed Julian’s authorization to redistribute DialogBlocks-owned portions and documentation under MIT, including rebuilt binaries. Original artifacts remain separate under their historical terms. Brett is maintaining the continuation, with Perl generation for wxPerl as its first planned major extension. The original source files retain their copyright and contributor notices, including those for the supporting components.
 
 ### More of Julian Smart’s work
 
@@ -20,4 +20,4 @@ The historical Windows installer is `DialogBlocks-5.21-Setup.exe`. The copy supp
 
 ## First builds from the maintained repository
 
-The first maintenance work reproduced the 5.21 build and tested C++ and XRC generation with no registration key. The [Linux x86-64 GTK2 package](https://github.com/oodler577/DialogBlocks/releases/tag/v5.21-linux-ci-4) and [Windows x86 installer and ZIP](https://github.com/oodler577/DialogBlocks/releases/tag/ci-windows-5.21-1) are private CI rebuilds from the maintained branch. Each release identifies the revision used to build it.
+The first maintenance work reproduced the 5.21 build and tested C++ and XRC generation with no registration key. The [Linux x86-64 GTK2 package](https://github.com/oodler577/DialogBlocks/releases/tag/v5.21-linux-ci-4) and [Windows x86 installer and ZIP](https://github.com/oodler577/DialogBlocks/releases/tag/ci-windows-5.21-1) are historical CI rebuilds from the maintained branch. Each release identifies the revision used to build it.

@@ -1,6 +1,7 @@
 """Stage or verify license files for maintained DialogBlocks packages."""
 
 import argparse
+import zipfile
 from pathlib import Path
 
 
@@ -43,6 +44,20 @@ def main():
     parser.add_argument("directory", type=Path)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    # The resource file is the runtime copy, not merely a source HTML template.
+    app = ROOT / "StartingBlocks/apps/dialogblocks"
+    try:
+        with zipfile.ZipFile(args.directory / "dialogblocks.bin") as archive:
+            if archive.testzip() is not None:
+                parser.exit(1, "Corrupt dialogblocks.bin resource archive\n")
+            for name in ("about.htm", "welcome.htm"):
+                if archive.read(name) != (app / "resources" / name).read_bytes():
+                    parser.exit(1, f"Packaged resource differs from source: {name}\n")
+            about = archive.read("about.htm")
+            if b"MIT License" not in about or b"Julian Smart" not in about or b"No registration key required" not in about:
+                parser.exit(1, "Missing updated About notice\n")
+    except (OSError, KeyError, zipfile.BadZipFile) as exc:
+        parser.exit(1, f"Invalid DialogBlocks resources: {exc}\n")
     for filename, content in package_files(args.target).items():
         path = args.directory / filename
         if args.check:

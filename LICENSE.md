@@ -6,9 +6,9 @@ The source retains its individual copyright and license notices. The MIT grant c
 
 ## Preservation and permission record
 
-Julian Smart created DialogBlocks at Anthemion Software. In January 2025 he indicated that the software could be relicensed under a suitable open-source license. In December 2026 he gave Brett Estrade permission to create a repository and extend DialogBlocks. Brett proposed MIT specifically for the parts Julian and Anthemion control. See [project history](HISTORY.md) for the original handoff and archive identifiers.
+Julian Smart created DialogBlocks at Anthemion Software. In January 2025 he indicated that the software could be relicensed under a suitable open-source license. In December 2026 he gave Brett Estrade permission to create a repository and extend DialogBlocks. Brett proposed MIT specifically for the parts Julian and Anthemion control. On December 17, 2026, Brett confirmed Julian’s authorization for public redistribution under MIT of those DialogBlocks-owned portions and documentation, including rebuilt binaries incorporating them. See [project history](HISTORY.md) for the original handoff and archive identifiers.
 
-This is the license scope for the private maintenance candidate. Before a public source or binary release, record the approved file and component scope, including rights to the original 5.21 binaries if those will be offered. The [original 5.21 agreement](StartingBlocks/apps/dialogblocks/docs/license.txt) remains part of the historical record. The original installer and the archive tag retain their original contents.
+This is the license scope for the community maintenance line. Original 5.21 archives and installers remain separate historical artifacts under their original terms and are not relicensed. Review file-specific and third-party redistribution restrictions separately; this grant does not extend MIT to independent components or assets. The [original 5.21 agreement](StartingBlocks/apps/dialogblocks/docs/license.txt) remains part of the historical record. The original installer and the archive tag retain their original contents.
 
 ## Later contributions
 

@@ -2,9 +2,9 @@
 
 Julian Smart created DialogBlocks at [Anthemion Software](http://www.anthemion.co.uk/) and supplied the 5.21 source so the project could be preserved and carried forward. Brett Estrade maintains this repository and plans to extend DialogBlocks with Perl generation for wxPerl. See the [project history and credits](HISTORY.md).
 
-The [archive branch](https://github.com/oodler577/DialogBlocks/tree/archive/original-5.21) and [annotated tag](https://github.com/oodler577/DialogBlocks/tree/archive-5.21) preserve the reviewed 5.21 import. Development takes place on `main`.
+The [archive branch](https://github.com/oodler577/DialogBlocks/tree/archive/original-5.21) and [annotated tag](https://github.com/oodler577/DialogBlocks/tree/archive-5.21) preserve the reviewed 5.21 import. Development takes place on `main` and maintenance branches.
 
-This private repository contains the reviewed portions of the DialogBlocks source and the modified Windows wxWidgets and Linux wxGTK 2.8.12 kits. The original downloads are held under restricted access.
+This repository contains the reviewed portions of the DialogBlocks source and the modified Windows wxWidgets and Linux wxGTK 2.8.12 kits. The original downloads are held under restricted access.
 
 | Original file | SHA-256 |
 | --- | --- |
@@ -13,8 +13,8 @@ This private repository contains the reviewed portions of the DialogBlocks sourc
 
 The import omitted historical deployment and account material, installed binaries, build products, backups, nested distribution archives, and the separate ImageBlocks application. Source copyright and component notices remain with their respective files.
 
-The `maintenance/5.22` branch prepares the first community maintenance release. GitHub Actions produces private Windows x86 Unicode and Linux x86-64 GTK2 candidate artifacts. See the [candidate verification checklist](docs/5.22-validation.md) and the [user guides](docs/wiki/Home.md). Dr. Smart's original 5.21 installer and previous CI packages retain their original version and provenance.
+The `maintenance/5.22` branch prepares the first community maintenance release. GitHub Actions builds Windows x86 Unicode and Linux x86-64 GTK2 candidate packages. See [Releases](https://github.com/oodler577/DialogBlocks/releases) for published packages and the [project wiki](https://github.com/oodler577/DialogBlocks/wiki) for setup, tutorials, history and wxPerl plans. See the [candidate verification checklist](docs/5.22-validation.md) and the [user guides](docs/wiki/Home.md). Dr. Smart's original 5.21 installer and previous CI packages retain their original version and provenance.
 
 ## Licensing
 
-See [LICENSE](LICENSE) for the MIT text, [LICENSE.md](LICENSE.md) for its scope and the historical permission record, and [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) for the bundled components. Private candidate packages include copies of these notices.
+See [LICENSE](LICENSE) for the MIT text, [LICENSE.md](LICENSE.md) for its scope and the historical permission record, and [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) for the bundled components. Maintenance candidate packages include copies of these notices. The MIT grant applies only to DialogBlocks-owned portions; original 5.21 artifacts retain their historical terms.

@@ -2,12 +2,12 @@ name: DialogBlocks 5.22 candidate
 on:
   push:
     branches: [maintenance/5.22]
+    tags: [v5.22-rc*]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   linux:
-    if: github.event.repository.private == true
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
@@ -43,7 +43,6 @@ jobs:
           path: ${{ runner.temp }}/out/*.tar.gz
           if-no-files-found: error
   windows:
-    if: github.event.repository.private == true
     runs-on: windows-2022
     timeout-minutes: 55
     steps:
@@ -113,3 +112,45 @@ jobs:
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
             notes --ref="$ref" add -F "$RUNNER_TEMP/result.txt" "$GITHUB_SHA"
           git push origin "refs/notes/$ref"
+
+  release-draft:
+    # Explicit candidate tag, successful builds, and a human review before publication.
+    if: startsWith(github.ref, 'refs/tags/v5.22-rc') && needs.linux.result == 'success' && needs.windows.result == 'success'
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Assemble verified candidate assets and draft prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/release"
+          cd "$RUNNER_TEMP/release"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name linux-package --dir .
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name windows-package --dir .
+          shopt -s nullglob
+          linux=(*-linux-*.tar.gz)
+          zips=(*-win32-unicode-*.zip)
+          setups=(*-win32-setup-*.exe)
+          test "${#linux[@]}" -eq 1
+          test "${#zips[@]}" -eq 1
+          test "${#setups[@]}" -eq 1
+          sha256sum "${linux[0]}" "${zips[0]}" "${setups[0]}" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cat > "$RUNNER_TEMP/release-notes.md" <<EOF
+          Community maintenance release candidate $GITHUB_REF_NAME, based on Dr. Julian Smart's preserved DialogBlocks 5.21.
+
+          Build commit: $GITHUB_SHA
+          CI: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+
+          Windows x86 Unicode ZIP and installer; Linux x86-64 GTK2 tarball. Historical 5.21 artifacts remain separate and retain their original terms.
+
+          Includes updated About and Welcome notices, community maintenance documentation, MIT license within the documented DialogBlocks-owned scope, and separate third-party notices. No registration key is needed. This is not a modern wxWidgets port or a Perl generator release.
+
+          Release review: verify the assets and checksums, confirm component-specific redistribution obligations, and review the platform/compatibility checklist before publishing this draft prerelease. See the project wiki.
+          EOF
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease --title "DialogBlocks $GITHUB_REF_NAME — MIT maintenance candidate" --notes-file "$RUNNER_TEMP/release-notes.md" "${linux[0]}" "${zips[0]}" "${setups[0]}" SHA256SUMS.txt
